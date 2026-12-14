@@ -39,7 +39,7 @@ mkdir -p "$out"
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$wasm" -o "$out" \
 	-n LinuxWasm2Cs -c Kernel \
-	--no-bounds-checks --data resource \
+	--no-bounds-checks --data resource --step-budget \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \

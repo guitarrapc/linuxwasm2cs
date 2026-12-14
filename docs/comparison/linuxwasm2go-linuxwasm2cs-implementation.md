@@ -10,7 +10,7 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | Where the kernel is translated | in goccy/linux-wasm's CI (`release.yml` on a `v*` tag); this repository only vendors the result | in this repository: `scripts/gen-kernel.sh`, run locally and in CI |
 | The converter | wasm2go v0.7.0, chosen by linux-wasm | wasm2cs at the commit of the `external/wasm2cs` submodule, built from source by `gen-kernel.sh` |
 | Preprocessing the wasm | linux-wasm's `kwslots` rewrites the module so that `kw_run` and the TLB flushes go through table slots 8622–8625, and writes `kwslots.go` | none: wasm2cs's `--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range` does the same while translating (same slots) |
-| Translation options | the gcasm backend (assembly for amd64 v2 and arm64 next to a pure-Go fallback), a step budget, guarded memory | `--no-bounds-checks --data resource --outline 0 --table-calls …`, two custom sections extracted |
+| Translation options | the gcasm backend (assembly for amd64 v2 and arm64 next to a pure-Go fallback), a step budget, guarded memory | `--no-bounds-checks --data resource --step-budget --outline 0 --table-calls …`, two custom sections extracted |
 | `KernelDigest` | `6be539a3…` (the module linux-wasm translated) | `74d63419…` (the unkernel release asset as downloaded). The digests differ, and so does `data.bin` (1,544,604 bytes against 1,544,396), so a memory saved by one cannot be resumed by the other |
 | Compiling | by the consumer's `go build` | here, by Roslyn: `dotnet build` of the kernel took 1 min 42 s (cs-linux noted about 75 s) |
 | Packing | `make bundle`: download the release's tarball and manifest, replace the bundle in place, verify, commit | `scripts/build-guard.sh` (the guard helper for linux-x64 and linux-arm64), then `dotnet pack`, with `Wasm2Cs.Runtime.dll` bundled inside |
@@ -33,8 +33,8 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | The memory's base | `mBase := m.M`, read again after every call (a heap memory can move when it grows) | `byte* M = m.Mem0.Base` once per function (a guarded reservation never moves) |
 | Constant addresses | gathered into a per-package table `_consts` (1,567 in `p0`) and read as `_consts[8]` | written in place (`M + (uint)1638512`) |
 | Identity helpers | `base.I`, `base.Ui`, `base.B` around values (about 52,000 in `p0_pure.go`) so that the Go compiler keeps wasm's wrap-around semantics and does not fold them | `unchecked` C# operators; `W.DivZero32` and the like only where a constant would fold to a compile-time error |
-| Step counting | in every function: `__steps := m.StepsLeft`, decremented at each call and loop head, `base.StepsOut` when a slice is spent (2,432 in `p0_pure.go`) | none |
-| Element segments (table 0) | 39 `InitElemSeg_*` functions spread over the packages | one array literal of about 8,600 `Ref(n)` in the constructor |
+| Step counting | in every function: `__steps := m.StepsLeft`, decremented at each call and loop head, `base.StepsOut` when a slice is spent (2,432 in `p0_pure.go`) | since v0.3.0: the instance field `__stepsLeft`, decremented at each function entry and loop header, `StepBudget.Out` when a slice of 65536 is spent |
+| Element segments (table 0) | 39 `InitElemSeg_*` functions spread over the packages | since v0.3.0: one `int` collection literal (assembly data) that `Refs` turns into entries in a loop; the constructor is 1.6 KB of IL (156 KB before) |
 | Data segments | `data.bin` by `//go:embed`, copied by `initData_0` | `Kernel.data.bin` as an embedded resource, copied by the constructor |
 | Exports | each wraps the call in `SetPanicOnFault(true)` and a `recover` that turns a fault in the reservation into `memoryOutOfBounds` | each catches the `NullReferenceException` the guard helper turns the fault into (`when (GuardTraps.Take())`) and throws `WasmTrap.MemoryOutOfBounds` |
 | Keeping imports alive | `keepalive_*.go` pins every import method, which assembly calls hide from the linker | ― (the IL calls the interface directly) |
@@ -56,14 +56,14 @@ Where linuxwasm2cs gives less than linuxwasm2go because of what wasm2cs generate
 
 | # | Gap | linuxwasm2go has | Where it would be closed |
 | --- | --- | --- | --- |
-| 1 | No step budget or `Interrupt()` in the package | steps counted in every function; `Interrupt` stops a runaway kernel | wasm2cs has `--step-budget` (fb659e5): move the submodule and add the option in `gen-kernel.sh` |
-| 2 | No copy-on-write images, fork, or restore of globals | `SharedImage`, `ForkMemory`, `NewFromSnapshot` | wasm2cs plan step 6 (CoW snapshots and fork), and a way to set the globals from a snapshot |
+| 1 | No step budget or `Interrupt()` in the package | steps counted in every function; `Interrupt` stops a runaway kernel | ✅ v0.3.0: `gen-kernel.sh` passes `--step-budget`. Measured in cs-linux (NativeAOT): a shell loop of 100,000 +8% interpreted, +3% with `--jit=block`; `sha256sum` of 16 MB unchanged |
+| 2 | No copy-on-write images, fork, or restore of globals | `SharedImage`, `ForkMemory`, `NewFromSnapshot` | ✅ v0.3.0: `Kernel.SaveGlobals()` / `RestoreGlobals(words)`, `new Kernel(imports, InstanceInit.Resume)`, and Wasm2Cs.Runtime's `MemoryImage` (memfd, `MAP_PRIVATE`) and `LinearMemory.Fork()` |
 | 3 | No optimization at translation time; the JIT gives the 14 largest methods MinOpts | SSA passes (ConstProp, CSE, MemOpt, DCE, leaf inlining) before Go code is written | wasm2cs plan step 5 |
 | 4 | No native code in the package: without ReadyToRun or NativeAOT the kernel runs on the JIT | assembly for amd64 and arm64 in the module | a ReadyToRun-compiled assembly per RID in the package (`runtimes/<rid>/lib`), or leave it to the consumer as now |
 | 5 | Faults become traps only on linux-x64 and linux-arm64 | 64-bit Linux and macOS through the Go runtime, no native code | the guard helper for osx-x64/osx-arm64 in the package; Windows needs a vectored exception handler in wasm2cs |
-| 6 | The memory must be made by the host and imported; no pre-sized reservation or data-segment installer | `NewWithWASIReserve`, `NewWithMemory`, `InstallDataSegments` | wasm2cs: an option to own an imported memory, and a static `InstallDataSegments` |
-| 7 | No constants for the table-call slots | `kwslots.go` (`KWRunSlot` and the rest) | wasm2cs `--table-calls` writing a constant per slot |
-| 8 | Table 0 is filled by one array literal of about 8,600 entries in the constructor: one large method run once | split into 39 functions | wasm2cs: split element segments into chunks |
+| 6 | The memory must be made by the host and imported; no pre-sized reservation or data-segment installer | `NewWithWASIReserve`, `NewWithMemory`, `InstallDataSegments` | ✅ v0.3.0: `Kernel.InstallDataSegments(memory)` and `InstanceInit.DataInstalled`; the host sizes the reservation with `LinearMemory`'s `reservePages` |
+| 7 | No constants for the table-call slots | `kwslots.go` (`KWRunSlot` and the rest) | ✅ v0.3.0: `Kernel.TableCallSlotsStart`, `KwRunSlot`, `KwSetPgdSlot`, `KwFlushTlbAllSlot`, `KwFlushTlbRangeSlot` |
+| 8 | Table 0 is filled by one array literal of about 8,600 entries in the constructor: one large method run once | split into 39 functions | ✅ v0.3.0: constant data instead of calls (see Element segments above) |
 | 9 | No WASI implementation to use | `base`'s WASI preview1, deny-by-default | outside wasm2cs's scope by design (cs-linux implements what the kernel uses) |
 
 Where linuxwasm2cs is ahead because of wasm2cs: a single assembly for every platform (no per-architecture source, no linkname aliases), 54 MB of source against 480 MB, the memory's base loaded once per function, a refusal to run unchecked code on an unguarded memory instead of running it, and a single-file NativeAOT binary with the guard helper linked in.
