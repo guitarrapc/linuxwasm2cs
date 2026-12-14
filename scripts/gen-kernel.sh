@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Downloads unkernel's Linux kernel module (WebAssembly), checks its digest, and translates it
+# into C# with wasm2cs into src/LinuxWasm2Cs/Generated, with the initramfs and command line
+# the module carries in its custom sections. WASM2CS_OUTLINE=16000 outlines large blocks and loops
+# (faster under the JIT, e.g. `dotnet run`; slower in a published ReadyToRun build).
+set -euo pipefail
+
+UNKERNEL_REPO=${UNKERNEL_REPO:-pithings/unkernel}
+UNKERNEL_RELEASE=${UNKERNEL_RELEASE:-v0.3.0-261207-8a09fc1}
+UNKERNEL_ASSET=${UNKERNEL_ASSET:-unkernel-up.wasm}
+UNKERNEL_SHA256=${UNKERNEL_SHA256:-74d63419e054458a1a7934b220f74afa78958db161644be58e8f6fed4da418e9}
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+cache="$root/.cache"
+wasm="$cache/$UNKERNEL_RELEASE/$UNKERNEL_ASSET"
+out="$root/src/LinuxWasm2Cs/Generated"
+
+if [ ! -f "$wasm" ]; then
+	mkdir -p "$(dirname "$wasm")"
+	curl -fSL --proto '=https' --tlsv1.2 -o "$wasm.download" \
+		"https://github.com/$UNKERNEL_REPO/releases/download/$UNKERNEL_RELEASE/$UNKERNEL_ASSET"
+	mv "$wasm.download" "$wasm"
+fi
+digest() { (command -v sha256sum >/dev/null && sha256sum "$1" || shasum -a 256 "$1") | cut -d' ' -f1; }
+sum=$(digest "$wasm")
+if [ "$sum" != "$UNKERNEL_SHA256" ]; then
+	echo "gen-kernel: $wasm has digest $sum, expected $UNKERNEL_SHA256" >&2
+	exit 1
+fi
+
+wasm2cs="$root/external/wasm2cs"
+if [ ! -f "$wasm2cs/src/Wasm2Cs.Cli/Wasm2Cs.Cli.csproj" ]; then
+	echo "gen-kernel: wasm2cs is missing: run git submodule update --init" >&2
+	exit 1
+fi
+dotnet build "$wasm2cs/src/Wasm2Cs.Cli" -c Release -v quiet -nologo -o "$cache/wasm2cs" >/dev/null
+rm -rf "$out"
+mkdir -p "$out"
+dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
+	-i "$wasm" -o "$out" \
+	-n LinuxWasm2Cs -c Kernel \
+	--no-bounds-checks --data resource \
+	--outline "${WASM2CS_OUTLINE:-0}" \
+	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
+	--custom-section unkernel.initrd="$out/initrd.cpio" \
+	--custom-section unkernel.cmdline="$out/cmdline"
+echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
