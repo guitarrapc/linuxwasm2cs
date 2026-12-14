@@ -19,9 +19,10 @@ package for linux-x64, linux-arm64, osx-arm64 and osx-x64:
 `buildTransitive/LinuxWasm2Cs.targets` links into a NativeAOT binary, so that
 `PublishAot` gives one file.
 
-On linux-x64 the kernel assembly is ReadyToRun-compiled, so it runs from
-native code under the JIT too (`dotnet run`, `dotnet test`); other platforms
-use its IL, and NativeAOT compiles the IL.
+For linux-x64 the package also carries the assemblies ReadyToRun-compiled
+(`runtimes/linux-x64/lib/net11.0`), so the kernel runs from native code under
+the JIT too (`dotnet run`, `dotnet test`, with or without a RID). Every other
+platform uses the IL in `lib/net11.0`, and NativeAOT compiles the IL.
 
 The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
 `Interrupt()`). It can be saved and resumed (`SaveGlobals`,
@@ -59,8 +60,9 @@ dotnet test tests/LinuxWasm2Cs.Tests
 
 CI builds the guard helper for the osx RIDs on a macOS runner, then runs
 `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
-pull request, and checks that the package holds both assemblies (the kernel's
-ReadyToRun-compiled), the guard helper for each RID and its targets.
+pull request, and checks that the package holds both assemblies (IL in
+`lib/`, ReadyToRun for linux-x64), the guard helper for each RID and its
+targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 How the package compares with linuxwasm2go, feature by feature and in its generated code:
 [docs/comparison](docs/comparison/README.md).

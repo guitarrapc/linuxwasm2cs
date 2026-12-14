@@ -24,7 +24,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageTags>linux;kernel;webassembly;wasm2cs</PackageTags>
     <!-- Wasm2Cs.Runtime goes into the package next to this assembly (see IncludeWasm2CsRuntime). -->
-    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeWasm2CsRuntime;UseReadyToRunKernel</TargetsForTfmSpecificBuildOutput>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeWasm2CsRuntime</TargetsForTfmSpecificBuildOutput>
   </PropertyGroup>
 
   <ItemGroup>
@@ -52,23 +52,20 @@
   </ItemGroup>
 
   <!--
-    With ReadyToRunDir (set by CI after a ReadyToRun publish), the package's assembly is the ReadyToRun one compiled
-    there for linux-x64: native code next to the IL, so the JIT (dotnet run, dotnet test, a
-    framework-dependent app) starts from compiled code on linux-x64 instead of compiling the
-    kernel's 15,000 methods (the hottest of them with MinOpts only, as they are past the JIT's
-    limits). Other platforms ignore the native code and use the IL; NativeAOT compiles the IL.
+    With ReadyToRunDir (set by CI after a ReadyToRun publish), the package also carries the
+    ReadyToRun image compiled there for linux-x64, in runtimes/linux-x64/lib/net11.0. A
+    linux-x64 app (a RID-less one too: its deps.json lists the asset and the host picks it by
+    RID) then starts from native code under the JIT (dotnet run, dotnet test) instead of
+    compiling the kernel's 15,000 methods, the hottest of them with MinOpts only. Every other
+    platform gets the IL in lib/net11.0: CoreCLR refuses a linux-x64 image outright elsewhere.
+    NativeAOT compiles the IL either way.
   -->
-  <PropertyGroup Condition="'$(ReadyToRunDir)' != ''">
-    <!-- The IL assembly that pack adds after this target is left out on purpose. -->
-    <NoWarn>$(NoWarn);NU5118</NoWarn>
-  </PropertyGroup>
-  <Target Name="UseReadyToRunKernel" Condition="'$(ReadyToRunDir)' != ''">
-    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
-    <ItemGroup>
-      <_KernelIl Include="@(BuildOutputInPackage)" Condition="'%(Filename)%(Extension)' == 'LinuxWasm2Cs.dll'" />
-      <BuildOutputInPackage Remove="@(_KernelIl)" />
-      <BuildOutputInPackage Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll" TargetPath="LinuxWasm2Cs.dll" />
-    </ItemGroup>
+  <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
+    <!-- A RID's lib folder replaces lib/ whole, so the runtime goes there too. -->
+    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
+  </ItemGroup>
+  <Target Name="CheckReadyToRunKernel" BeforeTargets="GenerateNuspec" Condition="'$(ReadyToRunDir)' != ''">
+    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
   </Target>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">
