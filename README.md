@@ -3,56 +3,45 @@
 The Linux kernel that [unkernel](https://github.com/pithings/unkernel) builds
 for WebAssembly, translated into C# by
 [wasm2cs](https://github.com/guitarrapc/wasm2cs): the NuGet package
-`LinuxWasm2Cs`, which [cs-linux](https://github.com/guitarrapc/cs-linux) runs.
+`LinuxWasm2Cs`.
 
-The package holds one assembly of the kernel (`LinuxWasm2Cs.dll`: the class
-`LinuxWasm2Cs.Kernel` and the `KernelBundle` with its initramfs, command line
-and wasm digest) and the `Wasm2Cs.Runtime.dll` it was generated against, so a
-consumer references `LinuxWasm2Cs` alone.
-
-## Using
-
-The package is published to GitHub Packages
-(`https://nuget.pkg.github.com/guitarrapc/index.json`), which needs a token
-with `read:packages` even to restore:
-
-```sh
-dotnet nuget add source https://nuget.pkg.github.com/guitarrapc/index.json \
-  --name guitarrapc --username <github user> --password <token> --store-password-in-clear-text
-dotnet add package LinuxWasm2Cs
-```
-
-## Building
-
-```sh
-git submodule update --init           # wasm2cs, at the commit the kernel is translated with
-scripts/gen-kernel.sh                 # download unkernel (sha256 pinned), translate into src/LinuxWasm2Cs/Generated
-dotnet test tests/LinuxWasm2Cs.Tests
-dotnet pack src/LinuxWasm2Cs -c Release -o artifacts
-```
-
-`WASM2CS_OUTLINE=16000 scripts/gen-kernel.sh` outlines large blocks and loops,
-which is faster under the JIT and slower in a ReadyToRun build; the package is
-built without it.
+`scripts/gen-kernel.sh` downloads the kernel module (`unkernel-up.wasm`) of an
+unkernel release, checks its SHA-256, and translates it with wasm2cs at the
+commit the `external/wasm2cs` submodule points at. The package carries the
+translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line) and
+the `Wasm2Cs.Runtime.dll` it was generated against.
 
 ## Updating
 
-- The kernel: set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh`.
-- The translator: move the `external/wasm2cs` submodule to the wasm2cs commit.
+Set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh` to the
+unkernel release (or move the `external/wasm2cs` submodule), bump `<Version>`
+in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 
-Then bump `<Version>` in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`. A snapshot of
-a cs-linux machine belongs to one kernel build (`KernelBundle.KernelDigest`).
+```sh
+git submodule update --init                          # fetch wasm2cs
+scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
+dotnet pack src/LinuxWasm2Cs -c Release -o artifacts # build the package
+```
 
-## Releasing
+Pushing the tag `v<Version>` publishes the package to GitHub Packages and a
+GitHub release.
 
-CI generates, tests and packs on every push and pull request, and keeps the
-`.nupkg` as a workflow artifact. Pushing a tag `v<Version>` publishes it to
-GitHub Packages and attaches it to a GitHub release.
-The workflows and how their actions are locked are described in
-[docs/github-actions.md](docs/github-actions.md).
+## Verifying
+
+```sh
+dotnet test tests/LinuxWasm2Cs.Tests
+```
+
+- `scripts/gen-kernel.sh` — the kernel module matches its pinned SHA-256.
+- `LinuxWasm2Cs.Tests` — the initramfs, command line, wasm digest and kernel
+  class are in the assembly.
+
+CI runs `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
+pull request, and checks that the package holds both assemblies.
+The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 
 ## License
 
 GPL-2.0-only (`LICENSE`), as the Linux kernel it is translated from; the
 initramfs it carries (`initrd.cpio`) holds software under the licenses listed
-in unkernel's `THIRD-PARTY.md`. See `THIRD-PARTY-NOTICES.md`.
+in unkernel's `THIRD-PARTY.md`.
