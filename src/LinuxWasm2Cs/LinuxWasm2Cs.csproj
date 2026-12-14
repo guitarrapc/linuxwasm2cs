@@ -42,7 +42,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
-    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">
