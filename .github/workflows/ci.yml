@@ -74,6 +74,8 @@ jobs:
           key: unkernel-${{ hashFiles('scripts/gen-kernel.sh') }}-${{ hashFiles('.gitmodules') }}
       - name: Generate kernel
         run: scripts/gen-kernel.sh
+      - name: Check the generated code against the manifest
+        run: scripts/verify-generated.sh
       - name: Build the guard helper
         run: |
           sudo apt-get update -q
@@ -109,10 +111,14 @@ jobs:
           r2r=$(unzip -l artifacts/*.nupkg | awk '$4 == "runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.dll" {print $1}')
           [ "$lib" -eq "$il" ] || { echo "::error::lib/net11.0/LinuxWasm2Cs.dll ($lib bytes) is not the IL ($il bytes)"; exit 1; }
           [ "$r2r" -gt "$il" ] || { echo "::error::the linux-x64 LinuxWasm2Cs.dll ($r2r bytes) is not ReadyToRun (IL is $il bytes)"; exit 1; }
+      - name: Add the manifest of the generated code
+        run: cp linuxwasm2cs.sha256 artifacts/
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: nupkg
-          path: artifacts/*.nupkg
+          path: |
+            artifacts/*.nupkg
+            artifacts/linuxwasm2cs.sha256
           if-no-files-found: error
 
   release:
@@ -151,4 +157,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" artifacts/*.nupkg --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
+        run: gh release create "$TAG" artifacts/*.nupkg artifacts/linuxwasm2cs.sha256 --repo "$GITHUB_REPOSITORY" --title "$TAG" --generate-notes
