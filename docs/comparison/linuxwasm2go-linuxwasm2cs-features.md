@@ -11,7 +11,7 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | Size | about 480 MB of source in the repository: p0–p6 hold 190 MB of pure Go, 140 MB of amd64 assembly and 141 MB of arm64 assembly; `base` 1.2 MB, `data.bin` 1.5 MB, `initrd.cpio` 1.6 MB | the package 5.4 MB (`LinuxWasm2Cs.dll` 15.5 MB of IL, `Wasm2Cs.Runtime.dll` 45 KB, the guard helper per RID); the C# it is built from 53.7 MB |
 | What a consumer builds | the module itself: on amd64 (v2) and arm64 the kernel's functions go through the Go assembler (only their declarations through the compiler); elsewhere the Go compiler compiles the pure-Go fallback | nothing of the kernel: the assembly is compiled once in this repository. ReadyToRun or NativeAOT compiles the IL to native code at publish time |
 | What it carries besides the kernel | `Initrd`, `Cmdline`, `KernelDigest` | `KernelBundle.Initrd`, `KernelBundle.Cmdline`, `KernelBundle.KernelDigest` |
-| The guest CPU's replaceable slots | constants `KWSlotsStart`, `KWRunSlot`, `KWSetPgdSlot`, `KWFlushTLBAllSlot`, `KWFlushTLBRangeSlot` (`kwslots.go`) | the same slots (8622–8625 of table 0) exist, but no constants: a host finds them by the functions' names |
+| The guest CPU's replaceable slots | constants `KWSlotsStart`, `KWRunSlot`, `KWSetPgdSlot`, `KWFlushTLBAllSlot`, `KWFlushTLBRangeSlot` (`kwslots.go`) | ✅ constants `TableCallSlotsStart`, `KwRunSlot`, `KwSetPgdSlot`, `KwFlushTlbAllSlot`, `KwFlushTlbRangeSlot` (slots 8622–8625 of table 0) |
 | A WASI implementation | ✅ in `base` (preview1, host access denied unless configured: `NewWASI(WASIConfig{})`, `HostWASIConfig()`) | ❌ the host implements `IWasiSnapshotPreview1` (cs-linux does) |
 | License | GPL-2.0-only | GPL-2.0-only |
 
@@ -21,12 +21,12 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | --- | --- | --- |
 | Constructor | `New`, `NewWithWASI`, `NewWithWASIReserve` (pre-sized reservation) | `new Kernel(Imports)` |
 | Who owns the memory | the module: the constructor reserves and maps it (or takes one: `NewWithMemory`) | the host: it passes a guarded `LinearMemory` as the import `env.memory`; the constructor refuses one that is not guarded |
-| Data segments into a memory of one's own | ✅ `InstallDataSegments(memory)` | 🟡 only through the constructor |
-| Resuming from a saved memory | ✅ `NewFromSnapshot(…, memory, memSize, globals)` restores the globals too | 🟡 the host restores the memory itself (cs-linux does); globals are internal fields with no setter |
-| Copy-on-write images and fork | ✅ `SharedImage` (`NewSharedImage`, `NewSharedSnapshot`, `…InPlace`), `ForkMemory`, `MapMemory`, `UnmapMemory` (64-bit Linux uses memfd and `MAP_PRIVATE`) | ❌ |
+| Data segments into a memory of one's own | ✅ `InstallDataSegments(memory)` | ✅ `Kernel.InstallDataSegments(memory)`, then `new Kernel(imports, InstanceInit.DataInstalled)` |
+| Resuming from a saved memory | ✅ `NewFromSnapshot(…, memory, memSize, globals)` restores the globals too | ✅ `new Kernel(imports, InstanceInit.Resume)` on the saved memory, then `RestoreGlobals(words)` (`SaveGlobals()` gives them) |
+| Copy-on-write images and fork | ✅ `SharedImage` (`NewSharedImage`, `NewSharedSnapshot`, `…InPlace`), `ForkMemory`, `MapMemory`, `UnmapMemory` (64-bit Linux uses memfd and `MAP_PRIVATE`) | ✅ Wasm2Cs.Runtime's `MemoryImage.Capture`, `NewMemory`, `LinearMemory.Fork()` (64-bit Linux uses memfd and `MAP_PRIVATE`; a copy elsewhere) |
 | Growing and releasing the memory from the host | ✅ `GrowMemory`, `ReleaseMemory`, `Memory` | ✅ through `LinearMemory` (`Grow`, `Dispose`, `Base`) |
 | Exports | `KwResume`, `RetFromFork`, `Start`, `WasmHostIrqs` and the other exported globals | `kw_resume()`, `ret_from_fork()`, `_start()`, `kw_abi_version()`, properties for the exported globals, `ExportedFunction(name)` / `ExportedGlobal(name)` |
-| Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ❌ (wasm2cs has `--step-budget` since fb659e5, after the commit the package was made with) |
+| Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ✅ compiled in (`SetStepLimit`, `Steps`, `Interrupt()`) |
 | Threads (wasm threads in the kernel) | `ThreadPool` and a memory lock are set up | ― (the kernel is single-core: `unkernel-up`) |
 
 ## Safety

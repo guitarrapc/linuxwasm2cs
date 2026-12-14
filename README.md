@@ -17,6 +17,13 @@ package for linux-x64 and linux-arm64: `runtimes/<rid>/native/libwasm2cs_guard.s
 for the JIT, and `libwasm2cs_guard.a`, which `buildTransitive/LinuxWasm2Cs.targets`
 links into a NativeAOT binary, so that `PublishAot` gives one file.
 
+The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
+`Interrupt()`). It can be saved and resumed (`SaveGlobals`,
+`RestoreGlobals`, `new Kernel(imports, InstanceInit.Resume)`,
+`InstallDataSegments`), and its memory can be shared copy-on-write between
+instances with Wasm2Cs.Runtime's `MemoryImage` and `LinearMemory.Fork()`. The
+table-call slots have constants (`KwRunSlot` and the rest).
+
 ## Updating
 
 Set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh` to the
