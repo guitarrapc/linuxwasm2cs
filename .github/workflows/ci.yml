@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       # wasm2cs is private: a fine-grained token with read access to its contents, kept in the
@@ -34,11 +34,11 @@ jobs:
           auth=$(printf 'x-access-token:%s' "$WASM2CS_TOKEN" | base64 -w0)
           echo "::add-mask::$auth"
           git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" submodule update --init --depth 1
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: "11.0.x"
       - name: Cache kernel wasm
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: .cache
           key: unkernel-${{ hashFiles('scripts/gen-kernel.sh') }}-${{ hashFiles('.gitmodules') }}
@@ -55,7 +55,7 @@ jobs:
           for f in LinuxWasm2Cs.dll Wasm2Cs.Runtime.dll; do
             unzip -l artifacts/*.nupkg | grep -q "lib/net11.0/$f" || { echo "::error::$f is not in the package"; exit 1; }
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: nupkg
           path: artifacts/*.nupkg
@@ -69,11 +69,11 @@ jobs:
       contents: write
       packages: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         with:
           name: nupkg
           path: artifacts
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: "11.0.x"
       - name: Check the tag names the package's version
