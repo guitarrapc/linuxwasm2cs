@@ -38,6 +38,7 @@ dotnet test tests/LinuxWasm2Cs.Tests
 
 CI runs `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies.
+The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 
 ## License
 
