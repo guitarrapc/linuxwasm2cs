@@ -19,6 +19,10 @@ package for linux-x64, linux-arm64, osx-arm64 and osx-x64:
 `buildTransitive/LinuxWasm2Cs.targets` links into a NativeAOT binary, so that
 `PublishAot` gives one file.
 
+On linux-x64 the kernel assembly is ReadyToRun-compiled, so it runs from
+native code under the JIT too (`dotnet run`, `dotnet test`); other platforms
+use its IL, and NativeAOT compiles the IL.
+
 The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
 `Interrupt()`). It can be saved and resumed (`SaveGlobals`,
 `RestoreGlobals`, `new Kernel(imports, InstanceInit.Resume)`,
@@ -36,7 +40,8 @@ in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 git submodule update --init                          # fetch wasm2cs
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
 scripts/build-guard.sh                               # the guard helper per RID: Linux RIDs on Linux (linux-arm64 needs aarch64-linux-gnu-gcc), osx RIDs on macOS
-dotnet pack src/LinuxWasm2Cs -c Release -o artifacts # build the package
+dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o .cache/r2r
+dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=$PWD/.cache/r2r # build the package
 ```
 
 Pushing the tag `v<Version>` publishes the package to GitHub Packages and a
@@ -54,8 +59,8 @@ dotnet test tests/LinuxWasm2Cs.Tests
 
 CI builds the guard helper for the osx RIDs on a macOS runner, then runs
 `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
-pull request, and checks that the package holds both assemblies, the guard
-helper for each RID and its targets.
+pull request, and checks that the package holds both assemblies (the kernel's
+ReadyToRun-compiled), the guard helper for each RID and its targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 How the package compares with linuxwasm2go, feature by feature and in its generated code:
 [docs/comparison](docs/comparison/README.md).

@@ -85,8 +85,10 @@ jobs:
           path: .cache/guard/
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
+      - name: Compile the kernel ahead of time (ReadyToRun, linux-x64)
+        run: dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o .cache/r2r
       - name: Pack
-        run: dotnet pack src/LinuxWasm2Cs -c Release -o artifacts
+        run: dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=${{ github.workspace }}/.cache/r2r
       - name: Check the package
         run: |
           ls -la artifacts
@@ -98,6 +100,10 @@ jobs:
               runtimes/osx-x64/native/libwasm2cs_guard.dylib runtimes/osx-x64/native/libwasm2cs_guard.a; do
             unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
+          # The kernel is the ReadyToRun one: larger than its IL.
+          r2r=$(unzip -l artifacts/*.nupkg | awk '$4 == "lib/net11.0/LinuxWasm2Cs.dll" {print $1}')
+          il=$(stat -c %s src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.dll)
+          [ "$r2r" -gt "$il" ] || { echo "::error::lib/net11.0/LinuxWasm2Cs.dll ($r2r bytes) is not ReadyToRun (IL is $il bytes)"; exit 1; }
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: nupkg
