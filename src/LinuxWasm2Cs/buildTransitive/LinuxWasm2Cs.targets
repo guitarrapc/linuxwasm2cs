@@ -1,7 +1,8 @@
 <Project>
   <!--
     NativeAOT: link wasm2cs's guard helper into the binary, so that a fault in the kernel's guarded
-    memory becomes a trap in a single file. The JIT loads runtimes/<rid>/native/libwasm2cs_guard.so.
+    memory becomes a trap in a single file. The JIT loads runtimes/<rid>/native/libwasm2cs_guard.so
+    (Linux) or libwasm2cs_guard.dylib (macOS).
   -->
   <Target Name="LinuxWasm2CsLinkGuard" BeforeTargets="SetupProperties;SetupOSSpecificProps" Condition="'$(PublishAot)' == 'true'">
     <PropertyGroup>

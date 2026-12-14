@@ -14,7 +14,37 @@ env:
   DOTNET_NOLOGO: "1"
 
 jobs:
+  # The guard helper for osx-arm64 and osx-x64, built with Apple clang; the package job packs it.
+  guard-osx:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # wasm2cs is private: a fine-grained token with read access to its contents, kept in the
+      # repository secret WASM2CS_TOKEN, fetches the submodule.
+      - name: Fetch wasm2cs (submodule)
+        env:
+          WASM2CS_TOKEN: ${{ secrets.WASM2CS_TOKEN }}
+        run: |
+          if [ -z "$WASM2CS_TOKEN" ]; then
+            echo "::error::the repository secret WASM2CS_TOKEN (read access to guitarrapc/wasm2cs) is not set"
+            exit 1
+          fi
+          auth=$(printf 'x-access-token:%s' "$WASM2CS_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" submodule update --init --depth 1
+      - name: Build the guard helper
+        run: scripts/build-guard.sh
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: guard-osx
+          path: .cache/guard/
+          if-no-files-found: error
+
   package:
+    needs: guard-osx
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -49,6 +79,10 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q gcc-aarch64-linux-gnu
           scripts/build-guard.sh
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: guard-osx
+          path: .cache/guard/
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
       - name: Pack
@@ -59,7 +93,9 @@ jobs:
           unzip -l artifacts/*.nupkg
           for f in lib/net11.0/LinuxWasm2Cs.dll lib/net11.0/Wasm2Cs.Runtime.dll buildTransitive/LinuxWasm2Cs.targets \
               runtimes/linux-x64/native/libwasm2cs_guard.so runtimes/linux-x64/native/libwasm2cs_guard.a \
-              runtimes/linux-arm64/native/libwasm2cs_guard.so runtimes/linux-arm64/native/libwasm2cs_guard.a; do
+              runtimes/linux-arm64/native/libwasm2cs_guard.so runtimes/linux-arm64/native/libwasm2cs_guard.a \
+              runtimes/osx-arm64/native/libwasm2cs_guard.dylib runtimes/osx-arm64/native/libwasm2cs_guard.a \
+              runtimes/osx-x64/native/libwasm2cs_guard.dylib runtimes/osx-x64/native/libwasm2cs_guard.a; do
             unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
       - uses: actions/upload-artifact@v7.0.2
