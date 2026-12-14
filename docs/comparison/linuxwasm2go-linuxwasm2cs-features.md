@@ -35,7 +35,7 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | --- | --- | --- |
 | Bounds checks in the kernel's code | none: the accesses go to a guarded reservation | none: the same (`--no-bounds-checks`) |
 | A fault in the reservation becomes a trap | ✅ every export and constructor turns it into `memoryOutOfBounds` (`debug.SetPanicOnFault`, then `MemoryAccessTrap`) | ✅ every export turns it into `WasmTrap` (`MemoryOutOfBounds`) through wasm2cs's guard helper |
-| Where that works | 64-bit Linux and macOS (the Go runtime does it; no native code) | linux-x64 and linux-arm64 only (the helper is native and the package carries it for these). macOS: the runtime supports it but the package carries no helper. Windows: the memory is guarded but a fault ends the process |
+| Where that works | 64-bit Linux and macOS (the Go runtime does it; no native code) | linux-x64, linux-arm64, osx-arm64 and osx-x64, under the JIT and NativeAOT (the helper is native and the package carries it for these). Windows: the memory is guarded but a fault ends the process |
 | NativeAOT / static binary | ― (Go binaries are static anyway) | ✅ `buildTransitive/LinuxWasm2Cs.targets` links `libwasm2cs_guard.a` into the binary, so `PublishAot` still gives one file |
 | Other platforms | 32-bit and other Unix, Windows: an `mmap` or heap memory without guard pages: the kernel runs, but its code has no bounds checks either, so an access out of bounds is not caught | 32-bit: refused (a guarded memory needs a 64-bit process) |
 

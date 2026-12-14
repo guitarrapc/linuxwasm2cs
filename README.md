@@ -13,9 +13,11 @@ the `Wasm2Cs.Runtime.dll` it was generated against.
 
 The kernel's memory is a guarded reservation, so its accesses carry no bounds
 check. wasm2cs's guard helper, which turns a fault there into a trap, is in the
-package for linux-x64 and linux-arm64: `runtimes/<rid>/native/libwasm2cs_guard.so`
-for the JIT, and `libwasm2cs_guard.a`, which `buildTransitive/LinuxWasm2Cs.targets`
-links into a NativeAOT binary, so that `PublishAot` gives one file.
+package for linux-x64, linux-arm64, osx-arm64 and osx-x64:
+`runtimes/<rid>/native/libwasm2cs_guard.so` (Linux) or `libwasm2cs_guard.dylib`
+(macOS) for the JIT, and `libwasm2cs_guard.a`, which
+`buildTransitive/LinuxWasm2Cs.targets` links into a NativeAOT binary, so that
+`PublishAot` gives one file.
 
 The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
 `Interrupt()`). It can be saved and resumed (`SaveGlobals`,
@@ -33,7 +35,7 @@ in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 ```sh
 git submodule update --init                          # fetch wasm2cs
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
-scripts/build-guard.sh                               # the guard helper per RID (linux-arm64 needs aarch64-linux-gnu-gcc)
+scripts/build-guard.sh                               # the guard helper per RID: Linux RIDs on Linux (linux-arm64 needs aarch64-linux-gnu-gcc), osx RIDs on macOS
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts # build the package
 ```
 
@@ -50,7 +52,8 @@ dotnet test tests/LinuxWasm2Cs.Tests
 - `LinuxWasm2Cs.Tests` — the initramfs, command line, wasm digest and kernel
   class are in the assembly.
 
-CI runs `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
+CI builds the guard helper for the osx RIDs on a macOS runner, then runs
+`scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies, the guard
 helper for each RID and its targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).

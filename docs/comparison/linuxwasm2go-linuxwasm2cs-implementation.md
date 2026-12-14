@@ -13,9 +13,9 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | Translation options | the gcasm backend (assembly for amd64 v2 and arm64 next to a pure-Go fallback), a step budget, guarded memory | `--no-bounds-checks --data resource --step-budget --outline 0 --table-calls …`, two custom sections extracted |
 | `KernelDigest` | `6be539a3…` (the module linux-wasm translated) | `74d63419…` (the unkernel release asset as downloaded). The digests differ, and so does `data.bin` (1,544,604 bytes against 1,544,396), so a memory saved by one cannot be resumed by the other |
 | Compiling | by the consumer's `go build` | here, by Roslyn: `dotnet build` of the kernel took 1 min 42 s (cs-linux noted about 75 s) |
-| Packing | `make bundle`: download the release's tarball and manifest, replace the bundle in place, verify, commit | `scripts/build-guard.sh` (the guard helper for linux-x64 and linux-arm64), then `dotnet pack`, with `Wasm2Cs.Runtime.dll` bundled inside |
+| Packing | `make bundle`: download the release's tarball and manifest, replace the bundle in place, verify, commit | `scripts/build-guard.sh` (the guard helper for linux-x64 and linux-arm64, and on a macOS runner for osx-arm64 and osx-x64), then `dotnet pack`, with `Wasm2Cs.Runtime.dll` bundled inside |
 | Release | a commit of the new bundle and a module tag (`v0.2.0`) | a `v*` tag runs CI, which packs, pushes to GitHub Packages and makes a GitHub release with the `.nupkg`. The tag is pushed by the maintainer |
-| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the private wasm2cs submodule with `WASM2CS_TOKEN`, `gen-kernel.sh`, `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
+| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the private wasm2cs submodule with `WASM2CS_TOKEN`, `build-guard.sh` for the osx RIDs on macOS, `gen-kernel.sh`, `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
 
 ## The generated code
 
@@ -44,8 +44,8 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | Concern | linuxwasm2go (build tags in `base`) | linuxwasm2cs |
 | --- | --- | --- |
 | Guarded memory | `linearmem_guard.go` (`linux \|\| darwin`), with `_race` / `_norace` variants | `LinearMemory` in Wasm2Cs.Runtime: `mmap` or `VirtualAlloc`, guarded on any 64-bit OS |
-| Fault to trap | the Go runtime (`debug.SetPanicOnFault`) | `native/wasm2cs_guard.c`: a SIGSEGV handler chained before .NET's, built per RID by `scripts/build-guard.sh` (`.so` for the JIT, `.a` linked by NativeAOT) |
-| Other Unix / no Unix | `linearmem_mmap.go` (`unix && !linux && !darwin`), `linearmem_other.go` (`!unix`, heap) | one code path; the guard helper is only shipped for linux-x64 and linux-arm64 |
+| Fault to trap | the Go runtime (`debug.SetPanicOnFault`) | `native/wasm2cs_guard.c`: a SIGSEGV/SIGBUS handler chained before .NET's, and on macOS under the JIT a Mach exception port in front of CoreCLR's that relays to it; built per RID by `scripts/build-guard.sh` (`.so`/`.dylib` for the JIT, `.a` linked by NativeAOT) |
+| Other Unix / no Unix | `linearmem_mmap.go` (`unix && !linux && !darwin`), `linearmem_other.go` (`!unix`, heap) | one code path; the guard helper is shipped for linux-x64, linux-arm64, osx-arm64 and osx-x64 |
 | Copy-on-write images | `sharedimage_cow_linux.go` (64-bit Linux), `sharedimage_mmap.go`, `_nommap`, `_noreserve_*` | ― |
 | WASI | `wasip1_native_*` for Linux, Darwin and others (descriptors, sockets, terminal, IPC) | ― (the host's) |
 | Native code | assembly per architecture, generated with the Go compiler at translation time | none in the package; the consumer's ReadyToRun or NativeAOT |
@@ -60,7 +60,7 @@ Where linuxwasm2cs gives less than linuxwasm2go because of what wasm2cs generate
 | 2 | No copy-on-write images, fork, or restore of globals | `SharedImage`, `ForkMemory`, `NewFromSnapshot` | ✅ v0.3.0: `Kernel.SaveGlobals()` / `RestoreGlobals(words)`, `new Kernel(imports, InstanceInit.Resume)`, and Wasm2Cs.Runtime's `MemoryImage` (memfd, `MAP_PRIVATE`) and `LinearMemory.Fork()` |
 | 3 | No optimization at translation time; the JIT gives the 14 largest methods MinOpts | SSA passes (ConstProp, CSE, MemOpt, DCE, leaf inlining) before Go code is written | wasm2cs plan step 5 |
 | 4 | No native code in the package: without ReadyToRun or NativeAOT the kernel runs on the JIT | assembly for amd64 and arm64 in the module | a ReadyToRun-compiled assembly per RID in the package (`runtimes/<rid>/lib`), or leave it to the consumer as now |
-| 5 | Faults become traps only on linux-x64 and linux-arm64 | 64-bit Linux and macOS through the Go runtime, no native code | the guard helper for osx-x64/osx-arm64 in the package; Windows needs a vectored exception handler in wasm2cs |
+| 5 | Faults become traps only on linux-x64 and linux-arm64 | 64-bit Linux and macOS through the Go runtime, no native code | ✅ v0.4.0: the guard helper for osx-arm64 and osx-x64 in the package, for the JIT (a Mach exception relay in wasm2cs) and NativeAOT; Windows needs a vectored exception handler in wasm2cs |
 | 6 | The memory must be made by the host and imported; no pre-sized reservation or data-segment installer | `NewWithWASIReserve`, `NewWithMemory`, `InstallDataSegments` | ✅ v0.3.0: `Kernel.InstallDataSegments(memory)` and `InstanceInit.DataInstalled`; the host sizes the reservation with `LinearMemory`'s `reservePages` |
 | 7 | No constants for the table-call slots | `kwslots.go` (`KWRunSlot` and the rest) | ✅ v0.3.0: `Kernel.TableCallSlotsStart`, `KwRunSlot`, `KwSetPgdSlot`, `KwFlushTlbAllSlot`, `KwFlushTlbRangeSlot` |
 | 8 | Table 0 is filled by one array literal of about 8,600 entries in the constructor: one large method run once | split into 39 functions | ✅ v0.3.0: constant data instead of calls (see Element segments above) |
