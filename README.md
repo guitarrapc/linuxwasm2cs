@@ -47,6 +47,8 @@ CI runs `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies, the guard
 helper for each RID and its targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
+How the package compares with linuxwasm2go, feature by feature and in its generated code:
+[docs/comparison](docs/comparison/README.md).
 
 ## License
 

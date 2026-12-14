@@ -1,0 +1,33 @@
+# Comparison documents
+
+Tables comparing linuxwasm2cs with [goccy/linuxwasm2go](https://github.com/goccy/linuxwasm2go), the project it follows.
+Both repositories carry the same kernel translated by a converter, so these tables are also where the
+difference between wasm2cs's output and wasm2go's output shows as an artifact. The comparison of the
+converters themselves is in [wasm2cs's docs/comparison](https://github.com/guitarrapc/wasm2cs/tree/main/docs/comparison),
+and that of go-linux and cs-linux in [cs-linux's docs/comparison](https://github.com/guitarrapc/cs-linux/tree/main/docs/comparison).
+They are updated together with the code.
+
+| Document | Covers |
+| --- | --- |
+| [linuxwasm2go-linuxwasm2cs-features.md](linuxwasm2go-linuxwasm2cs-features.md) | linuxwasm2go and linuxwasm2cs, feature by feature (what each package gives its user) |
+| [linuxwasm2go-linuxwasm2cs-implementation.md](linuxwasm2go-linuxwasm2cs-implementation.md) | linuxwasm2go and linuxwasm2cs, implementation by implementation (how each is made, and what the generated code looks like), with the gaps that come from wasm2cs |
+
+## Versions compared
+
+| Project | Version |
+| --- | --- |
+| goccy/linuxwasm2go | v0.2.0 (079bc8c, 2026-12-12): the bundle of goccy/linux-wasm v0.2.0, translated by wasm2go v0.7.0 |
+| linuxwasm2cs | v0.2.0 (`LinuxWasm2Cs` 0.2.0, cb6ff97): wasm2cs 8b7e4ae |
+| The kernel | unkernel `unkernel-up.wasm` v0.3.0-261207-8a09fc1 for both |
+
+## Symbols
+
+- ✅ supported
+- 🟡 partly supported, or implemented but not tested
+- ❌ not supported
+- ― not applicable
+
+## How they are kept up to date
+
+- A change that adds or changes a feature updates its rows in the same PR.
+- A new release of either package, or a move of the `external/wasm2cs` submodule, updates "Versions compared" above and the measured numbers.
