@@ -1,0 +1,58 @@
+# linuxwasm2go and linuxwasm2cs: features
+
+What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm2cs-implementation.md](linuxwasm2go-linuxwasm2cs-implementation.md). The versions compared and the symbols are in the [README](README.md).
+
+## The package
+
+| Item | linuxwasm2go | linuxwasm2cs |
+| --- | --- | --- |
+| What it is | the Go module `github.com/goccy/linuxwasm2go`: the generated source, committed | the NuGet package `LinuxWasm2Cs`: the compiled assembly; the generated source is not committed |
+| Where it is fetched from | the Go module proxy (public) | GitHub Packages (private; needs a token with `read:packages`) |
+| Size | about 480 MB of source in the repository: p0–p6 hold 190 MB of pure Go, 140 MB of amd64 assembly and 141 MB of arm64 assembly; `base` 1.2 MB, `data.bin` 1.5 MB, `initrd.cpio` 1.6 MB | the package 5.4 MB (`LinuxWasm2Cs.dll` 15.5 MB of IL, `Wasm2Cs.Runtime.dll` 45 KB, the guard helper per RID); the C# it is built from 53.7 MB |
+| What a consumer builds | the module itself: on amd64 (v2) and arm64 the kernel's functions go through the Go assembler (only their declarations through the compiler); elsewhere the Go compiler compiles the pure-Go fallback | nothing of the kernel: the assembly is compiled once in this repository. ReadyToRun or NativeAOT compiles the IL to native code at publish time |
+| What it carries besides the kernel | `Initrd`, `Cmdline`, `KernelDigest` | `KernelBundle.Initrd`, `KernelBundle.Cmdline`, `KernelBundle.KernelDigest` |
+| The guest CPU's replaceable slots | constants `KWSlotsStart`, `KWRunSlot`, `KWSetPgdSlot`, `KWFlushTLBAllSlot`, `KWFlushTLBRangeSlot` (`kwslots.go`) | the same slots (8622–8625 of table 0) exist, but no constants: a host finds them by the functions' names |
+| A WASI implementation | ✅ in `base` (preview1, host access denied unless configured: `NewWASI(WASIConfig{})`, `HostWASIConfig()`) | ❌ the host implements `IWasiSnapshotPreview1` (cs-linux does) |
+| License | GPL-2.0-only | GPL-2.0-only |
+
+## Instantiating and running
+
+| Item | linuxwasm2go | linuxwasm2cs |
+| --- | --- | --- |
+| Constructor | `New`, `NewWithWASI`, `NewWithWASIReserve` (pre-sized reservation) | `new Kernel(Imports)` |
+| Who owns the memory | the module: the constructor reserves and maps it (or takes one: `NewWithMemory`) | the host: it passes a guarded `LinearMemory` as the import `env.memory`; the constructor refuses one that is not guarded |
+| Data segments into a memory of one's own | ✅ `InstallDataSegments(memory)` | 🟡 only through the constructor |
+| Resuming from a saved memory | ✅ `NewFromSnapshot(…, memory, memSize, globals)` restores the globals too | 🟡 the host restores the memory itself (cs-linux does); globals are internal fields with no setter |
+| Copy-on-write images and fork | ✅ `SharedImage` (`NewSharedImage`, `NewSharedSnapshot`, `…InPlace`), `ForkMemory`, `MapMemory`, `UnmapMemory` (64-bit Linux uses memfd and `MAP_PRIVATE`) | ❌ |
+| Growing and releasing the memory from the host | ✅ `GrowMemory`, `ReleaseMemory`, `Memory` | ✅ through `LinearMemory` (`Grow`, `Dispose`, `Base`) |
+| Exports | `KwResume`, `RetFromFork`, `Start`, `WasmHostIrqs` and the other exported globals | `kw_resume()`, `ret_from_fork()`, `_start()`, `kw_abi_version()`, properties for the exported globals, `ExportedFunction(name)` / `ExportedGlobal(name)` |
+| Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ❌ (wasm2cs has `--step-budget` since fb659e5, after the commit the package was made with) |
+| Threads (wasm threads in the kernel) | `ThreadPool` and a memory lock are set up | ― (the kernel is single-core: `unkernel-up`) |
+
+## Safety
+
+| Item | linuxwasm2go | linuxwasm2cs |
+| --- | --- | --- |
+| Bounds checks in the kernel's code | none: the accesses go to a guarded reservation | none: the same (`--no-bounds-checks`) |
+| A fault in the reservation becomes a trap | ✅ every export and constructor turns it into `memoryOutOfBounds` (`debug.SetPanicOnFault`, then `MemoryAccessTrap`) | ✅ every export turns it into `WasmTrap` (`MemoryOutOfBounds`) through wasm2cs's guard helper |
+| Where that works | 64-bit Linux and macOS (the Go runtime does it; no native code) | linux-x64 and linux-arm64 only (the helper is native and the package carries it for these). macOS: the runtime supports it but the package carries no helper. Windows: the memory is guarded but a fault ends the process |
+| NativeAOT / static binary | ― (Go binaries are static anyway) | ✅ `buildTransitive/LinuxWasm2Cs.targets` links `libwasm2cs_guard.a` into the binary, so `PublishAot` still gives one file |
+| Other platforms | 32-bit and other Unix, Windows: an `mmap` or heap memory without guard pages: the kernel runs, but its code has no bounds checks either, so an access out of bounds is not caught | 32-bit: refused (a guarded memory needs a 64-bit process) |
+
+## Trust in the artifact
+
+| Item | linuxwasm2go | linuxwasm2cs |
+| --- | --- | --- |
+| The input kernel is pinned | ✅ (by linux-wasm, which builds the bundle) | ✅ SHA-256 in `scripts/gen-kernel.sh` |
+| The output can be checked against a manifest | ✅ `make verify-release` (`linux_wasm2go.sha256`) and `make verify-complete` (no file outside the manifest) | ❌ the generated code is not committed; the package is not checked against a manifest |
+| Build provenance | ✅ SLSA build-provenance attestation of linux-wasm's `release.yml`, checked offline per file with `gh attestation verify` (`make verify-attestation`) | ❌ none; the package is built by this repository's CI from a tag |
+| The generated code can be read and diffed | ✅ in the repository | 🟡 only by running `scripts/gen-kernel.sh` (deterministic: wasm2cs at the submodule commit, the pinned wasm) |
+| A test of the package | `go build ./...` | the bundle's resources and the kernel class are in the assembly (`LinuxWasm2Cs.Tests`), and the package's files are checked; the boot test is in cs-linux |
+
+## Using it from the host project
+
+| Item | go-linux (linuxwasm2go) | cs-linux (linuxwasm2cs) |
+| --- | --- | --- |
+| Adding the dependency | `go get github.com/goccy/linuxwasm2go@v0.2.0` | a `PackageReference` and a `nuget.config` source for GitHub Packages with credentials |
+| Build time of the host | the Go linker on the assembled packages (the kernel's code is already in assembly on amd64/arm64) | seconds (the assembly is compiled); ReadyToRun or NativeAOT add the kernel's native compile at publish |
+| Speed without ahead-of-time compilation | ― (always native code) | the JIT optimizes 14 of the kernel's methods with MinOpts only (over its size limits), the hottest among them; use ReadyToRun or NativeAOT |
