@@ -48,6 +48,8 @@ a cs-linux machine belongs to one kernel build (`KernelBundle.KernelDigest`).
 CI generates, tests and packs on every push and pull request, and keeps the
 `.nupkg` as a workflow artifact. Pushing a tag `v<Version>` publishes it to
 GitHub Packages and attaches it to a GitHub release.
+The workflows and how their actions are locked are described in
+[docs/github-actions.md](docs/github-actions.md).
 
 ## License
 
