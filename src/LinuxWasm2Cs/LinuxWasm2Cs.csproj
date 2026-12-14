@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The Linux kernel of unkernel (an arm64 Linux with an emulated CPU, built for WebAssembly),
+    translated into C# by wasm2cs. Generated/ is made by scripts/gen-kernel.sh and not committed.
+  -->
+  <PropertyGroup>
+    <RootNamespace>LinuxWasm2Cs</RootNamespace>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS0162;CS0164;CS0168;CS0219;CS8981;NU5100</NoWarn>
+    <Optimize>true</Optimize>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>LinuxWasm2Cs</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>guitarrapc</Authors>
+    <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on.</Description>
+    <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/guitarrapc/linuxwasm2cs</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>linux;kernel;webassembly;wasm2cs</PackageTags>
+    <!-- Wasm2Cs.Runtime goes into the package next to this assembly (see IncludeWasm2CsRuntime). -->
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeWasm2CsRuntime</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      wasm2cs is not a package: its runtime ships inside this one, so a consumer references
+      LinuxWasm2Cs alone and gets the runtime the kernel was generated against.
+    -->
+    <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Generated/Kernel.data.bin" LogicalName="Kernel.data.bin" />
+    <EmbeddedResource Include="Generated/initrd.cpio" LogicalName="initrd.cpio" />
+    <EmbeddedResource Include="Generated/cmdline" LogicalName="cmdline" />
+    <EmbeddedResource Include="Generated/kernel.sha256" LogicalName="kernel.sha256" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' And ('%(ReferenceCopyLocalPaths.Extension)' == '.dll' Or '%(ReferenceCopyLocalPaths.Extension)' == '.xml')" />
+    </ItemGroup>
+  </Target>
+</Project>

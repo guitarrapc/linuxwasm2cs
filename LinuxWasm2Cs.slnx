@@ -1,0 +1,12 @@
+<Solution>
+  <!-- Needs src/LinuxWasm2Cs/Generated: run scripts/gen-kernel.sh first. -->
+  <Folder Name="/external/">
+    <Project Path="external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LinuxWasm2Cs/LinuxWasm2Cs.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LinuxWasm2Cs.Tests/LinuxWasm2Cs.Tests.csproj" />
+  </Folder>
+</Solution>
