@@ -11,6 +11,12 @@ commit the `external/wasm2cs` submodule points at. The package carries the
 translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line) and
 the `Wasm2Cs.Runtime.dll` it was generated against.
 
+The kernel's memory is a guarded reservation, so its accesses carry no bounds
+check. wasm2cs's guard helper, which turns a fault there into a trap, is in the
+package for linux-x64 and linux-arm64: `runtimes/<rid>/native/libwasm2cs_guard.so`
+for the JIT, and `libwasm2cs_guard.a`, which `buildTransitive/LinuxWasm2Cs.targets`
+links into a NativeAOT binary, so that `PublishAot` gives one file.
+
 ## Updating
 
 Set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh` to the
@@ -20,6 +26,7 @@ in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 ```sh
 git submodule update --init                          # fetch wasm2cs
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
+scripts/build-guard.sh                               # the guard helper per RID (linux-arm64 needs aarch64-linux-gnu-gcc)
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts # build the package
 ```
 
@@ -37,7 +44,8 @@ dotnet test tests/LinuxWasm2Cs.Tests
   class are in the assembly.
 
 CI runs `scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
-pull request, and checks that the package holds both assemblies.
+pull request, and checks that the package holds both assemblies, the guard
+helper for each RID and its targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 
 ## License

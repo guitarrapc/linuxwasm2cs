@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    NativeAOT: link wasm2cs's guard helper into the binary, so that a fault in the kernel's guarded
+    memory becomes a trap in a single file. The JIT loads runtimes/<rid>/native/libwasm2cs_guard.so.
+  -->
+  <Target Name="LinuxWasm2CsLinkGuard" BeforeTargets="SetupProperties;SetupOSSpecificProps" Condition="'$(PublishAot)' == 'true'">
+    <PropertyGroup>
+      <LinuxWasm2CsGuardLib>$(MSBuildThisFileDirectory)../runtimes/$(RuntimeIdentifier)/native/libwasm2cs_guard.a</LinuxWasm2CsGuardLib>
+    </PropertyGroup>
+    <Warning Condition="!Exists('$(LinuxWasm2CsGuardLib)')" Text="LinuxWasm2Cs carries no guard helper for $(RuntimeIdentifier): a fault in the kernel's memory will end the process instead of trapping" />
+    <ItemGroup Condition="Exists('$(LinuxWasm2CsGuardLib)')">
+      <DirectPInvoke Include="wasm2cs_guard" />
+      <NativeLibrary Include="$(LinuxWasm2CsGuardLib)" />
+    </ItemGroup>
+  </Target>
+</Project>
