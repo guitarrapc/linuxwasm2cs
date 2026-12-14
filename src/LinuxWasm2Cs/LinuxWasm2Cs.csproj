@@ -15,7 +15,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>LinuxWasm2Cs</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>guitarrapc</Authors>
     <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on.</Description>
     <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
@@ -42,6 +42,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <!-- wasm2cs's guard helper per RID (scripts/build-guard.sh), and the targets that link it into a
+         NativeAOT binary. -->
+    <None Include="../../.cache/guard/linux-x64/libwasm2cs_guard.*" Pack="true" PackagePath="runtimes/linux-x64/native/" />
+    <None Include="../../.cache/guard/linux-arm64/libwasm2cs_guard.*" Pack="true" PackagePath="runtimes/linux-arm64/native/" />
+    <None Include="buildTransitive/LinuxWasm2Cs.targets" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">

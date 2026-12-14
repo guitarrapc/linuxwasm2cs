@@ -44,6 +44,11 @@ jobs:
           key: unkernel-${{ hashFiles('scripts/gen-kernel.sh') }}-${{ hashFiles('.gitmodules') }}
       - name: Generate kernel
         run: scripts/gen-kernel.sh
+      - name: Build the guard helper
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q gcc-aarch64-linux-gnu
+          scripts/build-guard.sh
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
       - name: Pack
@@ -52,8 +57,10 @@ jobs:
         run: |
           ls -la artifacts
           unzip -l artifacts/*.nupkg
-          for f in LinuxWasm2Cs.dll Wasm2Cs.Runtime.dll; do
-            unzip -l artifacts/*.nupkg | grep -q "lib/net11.0/$f" || { echo "::error::$f is not in the package"; exit 1; }
+          for f in lib/net11.0/LinuxWasm2Cs.dll lib/net11.0/Wasm2Cs.Runtime.dll buildTransitive/LinuxWasm2Cs.targets \
+              runtimes/linux-x64/native/libwasm2cs_guard.so runtimes/linux-x64/native/libwasm2cs_guard.a \
+              runtimes/linux-arm64/native/libwasm2cs_guard.so runtimes/linux-arm64/native/libwasm2cs_guard.a; do
+            unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
       - uses: actions/upload-artifact@v7.0.2
         with:
