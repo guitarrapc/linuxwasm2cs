@@ -47,7 +47,7 @@ dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=$PWD/.cache/r2r # build the package
 ```
 
-Pushing the tag `v<Version>` publishes the package to GitHub Packages and a
+Pushing the tag `v<Version>` publishes the package to nuget.org and a
 GitHub release, which also carries `linuxwasm2cs.sha256`.
 
 ## Verifying

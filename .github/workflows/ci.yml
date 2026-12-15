@@ -142,7 +142,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
     steps:
       - uses: actions/download-artifact@v8.0.2
         with:
@@ -161,13 +160,18 @@ jobs:
             ls artifacts
             exit 1
           fi
-      - name: Publish to GitHub Packages
+      # nuget.org: an API key scoped to push LinuxWasm2Cs, kept in the repository secret NUGET_API_KEY.
+      - name: Publish to nuget.org
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "::error::the repository secret NUGET_API_KEY (a nuget.org API key that can push LinuxWasm2Cs) is not set"
+            exit 1
+          fi
           dotnet nuget push "artifacts/*.nupkg" \
-            --source "https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json" \
-            --api-key "$GITHUB_TOKEN" --skip-duplicate
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" --skip-duplicate
       - name: GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
