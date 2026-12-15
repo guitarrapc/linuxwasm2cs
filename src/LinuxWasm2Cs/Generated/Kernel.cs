@@ -263,8 +263,11 @@ public sealed unsafe partial class Kernel
     /// <summary>Has the code trap with "interrupted" within the next 65536 steps it takes. Callable from any thread.</summary>
     public void Interrupt() => __steps.Interrupt();
 
+    /// <summary>The imports the instance was made with, for the instances of more threads (wasi-threads).</summary>
+    internal readonly Imports imports_;
+
     /// <summary>Instantiates the module: initializes globals, tables and memories and runs the start function.</summary>
-    public Kernel(Imports imports) : this(imports, InstanceInit.Full)
+    public Kernel(Imports imports) : this(imports, null, InstanceInit.Full)
     {
     }
 
@@ -273,9 +276,15 @@ public sealed unsafe partial class Kernel
     /// data segments, which are not written again. With <see cref="InstanceInit.Resume"/>, they hold saved
     /// contents: no data segment is written and the start function does not run; call <c>RestoreGlobals</c> next.
     /// </summary>
-    public Kernel(Imports imports, InstanceInit init)
+    public Kernel(Imports imports, InstanceInit init) : this(imports, null, init)
+    {
+    }
+
+    /// <summary>An instance that uses the shared memories of <paramref name="shareMemoriesOf"/> in place of the ones the module defines (wasi-threads).</summary>
+    internal Kernel(Imports imports, Kernel? shareMemoriesOf, InstanceInit init = InstanceInit.Full, Kernel? forkOf = null)
     {
         ArgumentNullException.ThrowIfNull(imports);
+        imports_ = imports;
         imp_Unkernel = imports.Unkernel ?? throw new ArgumentException("missing import module \"unkernel\"", nameof(imports));
         imp_WasiSnapshotPreview1 = imports.WasiSnapshotPreview1 ?? throw new ArgumentException("missing import module \"wasi_snapshot_preview1\"", nameof(imports));
         Mem0 = imports.Env_Memory ?? throw new ArgumentException("missing memory import env.memory", nameof(imports));

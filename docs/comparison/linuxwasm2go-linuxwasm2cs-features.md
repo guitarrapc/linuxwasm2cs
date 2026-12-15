@@ -8,18 +8,18 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | --- | --- | --- |
 | What it is | the Go module `github.com/goccy/linuxwasm2go`: the generated source, committed | the NuGet package `LinuxWasm2Cs`: the compiled assembly; the generated source is not committed |
 | Where it is fetched from | the Go module proxy (public) | GitHub Packages (private; needs a token with `read:packages`) |
-| Size | about 480 MB of source in the repository: p0–p6 hold 190 MB of pure Go, 140 MB of amd64 assembly and 141 MB of arm64 assembly; `base` 1.2 MB, `data.bin` 1.5 MB, `initrd.cpio` 1.6 MB | the package 5.4 MB (`LinuxWasm2Cs.dll` 15.5 MB of IL, `Wasm2Cs.Runtime.dll` 45 KB, the guard helper per RID); the C# it is built from 53.7 MB |
+| Size | about 480 MB of source in the repository: p0–p6 hold 190 MB of pure Go, 140 MB of amd64 assembly and 141 MB of arm64 assembly; `base` 1.2 MB, `data.bin` 1.5 MB, `initrd.cpio` 1.6 MB | the package 5.4 MB (`LinuxWasm2Cs.dll` 15.5 MB of IL, `Wasm2Cs.Runtime.dll` 45 KB, `Wasm2Cs.Wasi.dll` (since v0.6.0), the guard helper per RID); the C# it is built from 53.7 MB |
 | What a consumer builds | the module itself: on amd64 (v2) and arm64 the kernel's functions go through the Go assembler (only their declarations through the compiler); elsewhere the Go compiler compiles the pure-Go fallback | nothing of the kernel: the assembly is compiled once in this repository, with a ReadyToRun image for linux-x64 (`runtimes/linux-x64/lib`) since v0.5.0. NativeAOT (or the consumer's own ReadyToRun for another RID) compiles the IL to native code at publish time |
 | What it carries besides the kernel | `Initrd`, `Cmdline`, `KernelDigest` | `KernelBundle.Initrd`, `KernelBundle.Cmdline`, `KernelBundle.KernelDigest` |
 | The guest CPU's replaceable slots | constants `KWSlotsStart`, `KWRunSlot`, `KWSetPgdSlot`, `KWFlushTLBAllSlot`, `KWFlushTLBRangeSlot` (`kwslots.go`) | ✅ constants `TableCallSlotsStart`, `KwRunSlot`, `KwSetPgdSlot`, `KwFlushTlbAllSlot`, `KwFlushTlbRangeSlot` (slots 8622–8625 of table 0) |
-| A WASI implementation | ✅ in `base` (preview1, host access denied unless configured: `NewWASI(WASIConfig{})`, `HostWASIConfig()`) | ❌ the host implements `IWasiSnapshotPreview1` (cs-linux does) |
+| A WASI implementation | ✅ in `base` (preview1, host access denied unless configured: `NewWASI(WASIConfig{})`, `HostWASIConfig()`) | ✅ v0.6.0: Wasm2Cs.Wasi's `WasiPreview1` in the package, which `Kernel.WasiImports` forwards to (preview1, host access denied unless configured: `new WasiPreview1(new WasiConfig())`, `WasiConfig.FromHost(args)`); `KernelWasi.Config()` and `KernelWasi.HostConfig()` add what the kernel boots from (`vmlinux` and the command line as its arguments, the initramfs as the file `initrd` of a preopened `/`). A host can still implement `IWasiSnapshotPreview1` itself (cs-linux does, to deliver its devices' interrupts) |
 | License | GPL-2.0-only | GPL-2.0-only |
 
 ## Instantiating and running
 
 | Item | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
-| Constructor | `New`, `NewWithWASI`, `NewWithWASIReserve` (pre-sized reservation) | `new Kernel(Imports)` |
+| Constructor | `New`, `NewWithWASI`, `NewWithWASIReserve` (pre-sized reservation) | `new Kernel(Imports)`; with the built-in WASI, `Imports.WasiSnapshotPreview1 = new Kernel.WasiImports(wasi)` |
 | Who owns the memory | the module: the constructor reserves and maps it (or takes one: `NewWithMemory`) | the host: it passes a guarded `LinearMemory` as the import `env.memory`; the constructor refuses one that is not guarded |
 | Data segments into a memory of one's own | ✅ `InstallDataSegments(memory)` | ✅ `Kernel.InstallDataSegments(memory)`, then `new Kernel(imports, InstanceInit.DataInstalled)` |
 | Resuming from a saved memory | ✅ `NewFromSnapshot(…, memory, memSize, globals)` restores the globals too | ✅ `new Kernel(imports, InstanceInit.Resume)` on the saved memory, then `RestoreGlobals(words)` (`SaveGlobals()` gives them) |

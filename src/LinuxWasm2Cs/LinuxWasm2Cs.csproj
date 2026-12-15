@@ -15,9 +15,9 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>LinuxWasm2Cs</PackageId>
-    <Version>0.5.4</Version>
+    <Version>0.6.0</Version>
     <Authors>guitarrapc</Authors>
-    <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on.</Description>
+    <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on and a WASI preview1 implementation (Wasm2Cs.Wasi) that gives the kernel nothing of the host unless configured.</Description>
     <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/guitarrapc/linuxwasm2cs</RepositoryUrl>
@@ -29,10 +29,12 @@
 
   <ItemGroup>
     <!--
-      wasm2cs is not a package: its runtime ships inside this one, so a consumer references
-      LinuxWasm2Cs alone and gets the runtime the kernel was generated against.
+      wasm2cs is not a package: its runtime and WASI implementation ship inside this one, so a
+      consumer references LinuxWasm2Cs alone and gets the runtime the kernel was generated against
+      and the WasiPreview1 that Kernel.WasiImports (made by gen-kernel.sh with wasm2cs's wasi option) forwards to.
     -->
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" PrivateAssets="all" />
+    <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Wasi/Wasm2Cs.Wasi.csproj" PrivateAssets="all" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Generated/Kernel.data.bin" LogicalName="Kernel.data.bin" />
@@ -62,10 +64,10 @@
   -->
   <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
     <!-- A RID's lib folder replaces lib/ whole, so the runtime goes there too. -->
-    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
+    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll;$(ReadyToRunDir)/Wasm2Cs.Wasi.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
   </ItemGroup>
   <Target Name="CheckReadyToRunKernel" BeforeTargets="GenerateNuspec" Condition="'$(ReadyToRunDir)' != ''">
-    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
+    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
   </Target>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">
