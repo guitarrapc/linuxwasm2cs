@@ -2,8 +2,9 @@ namespace LinuxWasm2Cs;
 
 /// <summary>
 /// What the kernel modules carry besides their code (<see cref="Kernel"/>, and the SMP kernel
-/// <see cref="KernelSmp"/>): the base initramfs, the command line, and the digests of the wasm
-/// they were translated from. Both kernels carry the same initramfs and command line.
+/// <see cref="KernelSmp"/>): the base initramfs, the command line, the data disk template, and
+/// the digests of the wasm they were translated from. Both kernels carry the same initramfs and
+/// command line; the data disk template is taken from <see cref="Kernel"/>'s module.
 /// </summary>
 public static class KernelBundle
 {
@@ -17,6 +18,17 @@ public static class KernelBundle
     public static string KernelDigest => s_digest.Value;
 
     private static readonly Lazy<string> s_digest = new(() => System.Text.Encoding.ASCII.GetString(Read("kernel.sha256")).Trim());
+
+    /// <summary>
+    /// The template of a persistent data disk (the module's <c>unkernel.datadisk</c> section): an
+    /// empty ext4 file system labelled <c>kwdata</c>, 4 GiB, as a gzip-compressed kwsparse image
+    /// ("KWSPARS1", u64 size, u32 block size, u32 count, the block indices as u64, then the
+    /// blocks; every block not listed is zeros). Attached as a disk, the base system mounts it at
+    /// <c>/data</c> and keeps each distribution's changes in <c>/data/distros/&lt;name&gt;/</c>.
+    /// </summary>
+    public static byte[] DataDisk => s_datadisk.Value;
+
+    private static readonly Lazy<byte[]> s_datadisk = new(() => Read("datadisk.kwsparse.gz"));
 
     /// <summary>The SHA-256 of the SMP kernel's wasm (<see cref="KernelSmp"/>), from the same release.</summary>
     public static string SmpKernelDigest => s_smpDigest.Value;

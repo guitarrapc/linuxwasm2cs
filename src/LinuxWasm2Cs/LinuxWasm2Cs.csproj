@@ -40,6 +40,7 @@
     <EmbeddedResource Include="Generated/Kernel.data.bin" LogicalName="Kernel.data.bin" />
     <EmbeddedResource Include="Generated/initrd.cpio" LogicalName="initrd.cpio" />
     <EmbeddedResource Include="Generated/cmdline" LogicalName="cmdline" />
+    <EmbeddedResource Include="Generated/datadisk.kwsparse.gz" LogicalName="datadisk.kwsparse.gz" />
     <EmbeddedResource Include="Generated/kernel.sha256" LogicalName="kernel.sha256" />
     <EmbeddedResource Include="Generated/KernelSmp.data.bin" LogicalName="KernelSmp.data.bin" />
     <EmbeddedResource Include="Generated/kernel-smp.sha256" LogicalName="kernel-smp.sha256" />
