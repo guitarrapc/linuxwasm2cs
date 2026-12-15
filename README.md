@@ -5,8 +5,9 @@ for WebAssembly, translated into C# by
 [wasm2cs](https://github.com/guitarrapc/wasm2cs): the NuGet package
 `LinuxWasm2Cs`.
 
-`scripts/gen-kernel.sh` downloads the kernel module (`unkernel-up.wasm`) of an
-unkernel release, checks its SHA-256, and translates it with wasm2cs at the
+`scripts/gen-kernel.sh` downloads the kernel modules (`unkernel-up.wasm` and
+`unkernel-smp.wasm`) of an unkernel release, checks their SHA-256, and
+translates them with wasm2cs at the
 commit the `external/wasm2cs` submodule points at, into
 `src/LinuxWasm2Cs/Generated`, which is committed so that the translated kernel
 can be read and diffed in the repository. The package carries the
@@ -59,6 +60,17 @@ The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
 `InstallDataSegments`), and its memory can be shared copy-on-write between
 instances with Wasm2Cs.Runtime's `MemoryImage` and `LinearMemory.Fork()`. The
 table-call slots have constants (`KwRunSlot` and the rest).
+
+`KernelSmp` is the SMP kernel of the same release (`CONFIG_SMP`, up to 16
+CPUs): one instance per CPU, each on threads of its own, on one shared
+`LinearMemory` (`shared: true`). CPU 0's instance initialises the memory and
+boots; the kernel starts each other CPU through the import `wasm_cpu_start`,
+whose host makes a new instance on that memory and calls `kw_secondary_entry`.
+The CPUs signal each other with wasm's atomic wait and notify, which
+Wasm2Cs.Runtime's `Atomics` implements across threads. Its kwemu's run loop is
+inlined into the kernel, so it has no `KwRunSlot`; `KernelBundle.SmpKernelDigest`
+is its wasm's SHA-256. The host contract is unkernel's
+`.agents/kernel/smp.md`.
 
 ## Updating
 
