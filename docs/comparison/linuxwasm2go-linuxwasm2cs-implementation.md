@@ -7,7 +7,7 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 
 | Step | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
-| Where the kernel is translated | in goccy/linux-wasm's CI (`release.yml` on a `v*` tag); this repository only vendors the result | in this repository: `scripts/gen-kernel.sh`, run locally and in CI |
+| Where the kernel is translated | in goccy/linux-wasm's CI (`release.yml` on a `v*` tag); this repository only vendors the result | in this repository: `scripts/gen-kernel.sh`, run locally, its output committed (`src/LinuxWasm2Cs/Generated`), and run again in CI to check the committed code |
 | The converter | wasm2go v0.7.0, chosen by linux-wasm | wasm2cs at the commit of the `external/wasm2cs` submodule, built from source by `gen-kernel.sh` |
 | Preprocessing the wasm | linux-wasm's `kwslots` rewrites the module so that `kw_run` and the TLB flushes go through table slots 8622–8625, and writes `kwslots.go` | none: wasm2cs's `--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range` does the same while translating (same slots) |
 | Translation options | the gcasm backend (assembly for amd64 v2 and arm64 next to a pure-Go fallback), a step budget, guarded memory | `--no-bounds-checks --data resource --step-budget --outline 0 --table-calls …`, two custom sections extracted |
@@ -15,7 +15,7 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | Compiling | by the consumer's `go build` | here, by Roslyn: `dotnet build` of the kernel took 1 min 42 s (cs-linux noted about 75 s) |
 | Packing | `make bundle`: download the release's tarball and manifest, replace the bundle in place, verify, commit | `scripts/build-guard.sh` (the guard helper for linux-x64 and linux-arm64, and on a macOS runner for osx-arm64 and osx-x64), then `dotnet pack`, with `Wasm2Cs.Runtime.dll` bundled inside |
 | Release | a commit of the new bundle and a module tag (`v0.2.0`) | a `v*` tag runs CI, which packs, pushes to GitHub Packages and makes a GitHub release with the `.nupkg`. The tag is pushed by the maintainer |
-| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the private wasm2cs submodule with `WASM2CS_TOKEN`, `build-guard.sh` for the osx RIDs on macOS, `gen-kernel.sh`, `verify-generated.sh` (manifest, completeness), `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
+| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the private wasm2cs submodule with `WASM2CS_TOKEN`, `build-guard.sh` for the osx RIDs on macOS, `gen-kernel.sh`, `verify-generated.sh` (manifest, completeness), the generated code against the committed code (`git status`), `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
 
 ## The generated code
 
@@ -68,4 +68,4 @@ Where linuxwasm2cs gives less than linuxwasm2go because of what wasm2cs generate
 
 Where linuxwasm2cs is ahead because of wasm2cs: a single assembly for every platform (no per-architecture source, no linkname aliases), 54 MB of source against 480 MB, the memory's base loaded once per function, a refusal to run unchecked code on an unguarded memory instead of running it, and a single-file NativeAOT binary with the guard helper linked in.
 
-Gaps that do not come from wasm2cs but from how linuxwasm2cs is published: no build-provenance attestation of the output (a private repository needs GitHub Enterprise Cloud for one), the generated code not committed (its manifest `linuxwasm2cs.sha256` is, so a change shows file by file, but the code is not diffable without regenerating), and a private registry that needs a token.
+Gaps that do not come from wasm2cs but from how linuxwasm2cs is published: no build-provenance attestation of the output (a private repository needs GitHub Enterprise Cloud for one) and a private registry that needs a token.
