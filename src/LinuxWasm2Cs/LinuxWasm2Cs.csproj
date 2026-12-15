@@ -15,7 +15,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>LinuxWasm2Cs</PackageId>
-    <Version>0.6.0</Version>
+    <Version>0.7.0</Version>
     <Authors>guitarrapc</Authors>
     <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on and a WASI preview1 implementation (Wasm2Cs.Wasi) that gives the kernel nothing of the host unless configured.</Description>
     <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
@@ -42,6 +42,8 @@
     <EmbeddedResource Include="Generated/cmdline" LogicalName="cmdline" />
     <EmbeddedResource Include="Generated/datadisk.kwsparse.gz" LogicalName="datadisk.kwsparse.gz" />
     <EmbeddedResource Include="Generated/kernel.sha256" LogicalName="kernel.sha256" />
+    <EmbeddedResource Include="Generated/KernelSmp.data.bin" LogicalName="KernelSmp.data.bin" />
+    <EmbeddedResource Include="Generated/kernel-smp.sha256" LogicalName="kernel-smp.sha256" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />

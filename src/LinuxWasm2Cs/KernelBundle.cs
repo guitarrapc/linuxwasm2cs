@@ -1,8 +1,10 @@
 namespace LinuxWasm2Cs;
 
 /// <summary>
-/// What the kernel module carries besides its code (<see cref="Kernel"/>): the base initramfs,
-/// the command line, the data disk template, and the digest of the wasm it was translated from.
+/// What the kernel modules carry besides their code (<see cref="Kernel"/>, and the SMP kernel
+/// <see cref="KernelSmp"/>): the base initramfs, the command line, the data disk template, and
+/// the digests of the wasm they were translated from. Both kernels carry the same initramfs and
+/// command line; the data disk template is taken from <see cref="Kernel"/>'s module.
 /// </summary>
 public static class KernelBundle
 {
@@ -27,6 +29,11 @@ public static class KernelBundle
     public static byte[] DataDisk => s_datadisk.Value;
 
     private static readonly Lazy<byte[]> s_datadisk = new(() => Read("datadisk.kwsparse.gz"));
+
+    /// <summary>The SHA-256 of the SMP kernel's wasm (<see cref="KernelSmp"/>), from the same release.</summary>
+    public static string SmpKernelDigest => s_smpDigest.Value;
+
+    private static readonly Lazy<string> s_smpDigest = new(() => System.Text.Encoding.ASCII.GetString(Read("kernel-smp.sha256")).Trim());
 
     /// <summary>The kernel command line the module was built with.</summary>
     public static string Cmdline => s_cmdline.Value;

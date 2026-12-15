@@ -27,7 +27,7 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | Growing and releasing the memory from the host | ✅ `GrowMemory`, `ReleaseMemory`, `Memory` | ✅ through `LinearMemory` (`Grow`, `Dispose`, `Base`) |
 | Exports | `KwResume`, `RetFromFork`, `Start`, `WasmHostIrqs` and the other exported globals | `kw_resume()`, `ret_from_fork()`, `_start()`, `kw_abi_version()`, properties for the exported globals, `ExportedFunction(name)` / `ExportedGlobal(name)` |
 | Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ✅ compiled in (`SetStepLimit`, `Steps`, `Interrupt()`) |
-| Threads (wasm threads in the kernel) | `ThreadPool` and a memory lock are set up | ― (the kernel is single-core: `unkernel-up`) |
+| Threads (wasm threads in the kernel) | `ThreadPool` and a memory lock are set up | ✅ v0.7.0: `KernelSmp`, the SMP kernel (`unkernel-smp`), one instance per CPU on a shared memory; `Kernel` stays single-core (`unkernel-up`) |
 
 ## Safety
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Downloads unkernel's Linux kernel module (WebAssembly), checks its digest, and translates it
-# into C# with wasm2cs into src/LinuxWasm2Cs/Generated, with the initramfs and command line
-# the module carries in its custom sections. WASM2CS_OUTLINE=16000 outlines large blocks and loops
+# Downloads unkernel's Linux kernel modules (WebAssembly), checks their digests, and translates
+# them into C# with wasm2cs into src/LinuxWasm2Cs/Generated: the UP kernel (class Kernel), with
+# the initramfs and command line the module carries in its custom sections, and the SMP kernel of
+# the same release (class KernelSmp: one instance per CPU on one shared memory). WASM2CS_OUTLINE=16000 outlines large blocks and loops
 # (faster under the JIT, e.g. `dotnet run`; slower in a published ReadyToRun build).
 set -euo pipefail
 
@@ -9,24 +10,34 @@ UNKERNEL_REPO=${UNKERNEL_REPO:-pithings/unkernel}
 UNKERNEL_RELEASE=${UNKERNEL_RELEASE:-v0.3.0-261207-8a09fc1}
 UNKERNEL_ASSET=${UNKERNEL_ASSET:-unkernel-up.wasm}
 UNKERNEL_SHA256=${UNKERNEL_SHA256:-74d63419e054458a1a7934b220f74afa78958db161644be58e8f6fed4da418e9}
+UNKERNEL_SMP_ASSET=${UNKERNEL_SMP_ASSET:-unkernel-smp.wasm}
+UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-5a7bdf1689c61ebce6d48ebcb56bc5c91b8a63f7035690cfb870ae89bb0ccd48}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="$root/.cache"
 wasm="$cache/$UNKERNEL_RELEASE/$UNKERNEL_ASSET"
 out="$root/src/LinuxWasm2Cs/Generated"
 
-if [ ! -f "$wasm" ]; then
-	mkdir -p "$(dirname "$wasm")"
-	curl -fSL --proto '=https' --tlsv1.2 -o "$wasm.download" \
-		"https://github.com/$UNKERNEL_REPO/releases/download/$UNKERNEL_RELEASE/$UNKERNEL_ASSET"
-	mv "$wasm.download" "$wasm"
-fi
 digest() { (command -v sha256sum >/dev/null && sha256sum "$1" || shasum -a 256 "$1") | cut -d' ' -f1; }
-sum=$(digest "$wasm")
-if [ "$sum" != "$UNKERNEL_SHA256" ]; then
-	echo "gen-kernel: $wasm has digest $sum, expected $UNKERNEL_SHA256" >&2
-	exit 1
-fi
+# fetch ASSET SHA256: downloads a release asset into the cache once and checks its digest.
+fetch() {
+	local file="$cache/$UNKERNEL_RELEASE/$1"
+	if [ ! -f "$file" ]; then
+		mkdir -p "$(dirname "$file")"
+		curl -fSL --proto '=https' --tlsv1.2 -o "$file.download" \
+			"https://github.com/$UNKERNEL_REPO/releases/download/$UNKERNEL_RELEASE/$1"
+		mv "$file.download" "$file"
+	fi
+	local sum
+	sum=$(digest "$file")
+	if [ "$sum" != "$2" ]; then
+		echo "gen-kernel: $file has digest $sum, expected $2" >&2
+		exit 1
+	fi
+}
+fetch "$UNKERNEL_ASSET" "$UNKERNEL_SHA256"
+fetch "$UNKERNEL_SMP_ASSET" "$UNKERNEL_SMP_SHA256"
+smp="$cache/$UNKERNEL_RELEASE/$UNKERNEL_SMP_ASSET"
 
 wasm2cs="$root/external/wasm2cs"
 if [ ! -f "$wasm2cs/src/Wasm2Cs.Cli/Wasm2Cs.Cli.csproj" ]; then
@@ -46,3 +57,12 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--custom-section unkernel.cmdline="$out/cmdline" \
 	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
 echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
+# The SMP kernel carries the same initramfs and command line; its kw_run is inlined into the
+# kernel's user-mode loop, so only the TLB hooks have slots.
+dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
+	-i "$smp" -o "$out" \
+	-n LinuxWasm2Cs -c KernelSmp \
+	--no-bounds-checks --data resource --step-budget \
+	--outline "${WASM2CS_OUTLINE:-0}" \
+	--table-calls kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
+echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
