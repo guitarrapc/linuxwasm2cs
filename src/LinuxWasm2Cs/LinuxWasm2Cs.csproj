@@ -35,6 +35,9 @@
     -->
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" PrivateAssets="all" />
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Wasi/Wasm2Cs.Wasi.csproj" PrivateAssets="all" />
+    <!-- The SMP kernel, an assembly of its own (LinuxWasm2Cs.Smp.dll) in this package. -->
+    <ProjectReference Include="../LinuxWasm2Cs.Smp/LinuxWasm2Cs.Smp.csproj" PrivateAssets="all" />
+    <Compile Remove="Generated/KernelSmp*.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Generated/Kernel.data.bin" LogicalName="Kernel.data.bin" />
@@ -42,8 +45,6 @@
     <EmbeddedResource Include="Generated/cmdline" LogicalName="cmdline" />
     <EmbeddedResource Include="Generated/datadisk.kwsparse.gz" LogicalName="datadisk.kwsparse.gz" />
     <EmbeddedResource Include="Generated/kernel.sha256" LogicalName="kernel.sha256" />
-    <EmbeddedResource Include="Generated/KernelSmp.data.bin" LogicalName="KernelSmp.data.bin" />
-    <EmbeddedResource Include="Generated/kernel-smp.sha256" LogicalName="kernel-smp.sha256" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
@@ -67,10 +68,10 @@
   -->
   <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
     <!-- A RID's lib folder replaces lib/ whole, so the runtime goes there too. -->
-    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll;$(ReadyToRunDir)/Wasm2Cs.Wasi.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
+    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/LinuxWasm2Cs.Smp.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll;$(ReadyToRunDir)/Wasm2Cs.Wasi.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
   </ItemGroup>
   <Target Name="CheckReadyToRunKernel" BeforeTargets="GenerateNuspec" Condition="'$(ReadyToRunDir)' != ''">
-    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
+    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/LinuxWasm2Cs.Smp.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
   </Target>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">

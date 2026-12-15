@@ -46,4 +46,23 @@ public class KernelBundleTests
         Assert.NotNull(typeof(Kernel).GetMethod(nameof(Kernel.SetStepLimit)));
         Assert.NotNull(typeof(Kernel).GetMethod(nameof(Kernel.Interrupt)));
     }
+
+    [Fact]
+    public void TheSmpKernelIsAnAssemblyOfItsOwn()
+    {
+        Assert.Equal("LinuxWasm2Cs.Smp", typeof(KernelSmp).Assembly.GetName().Name);
+        Assert.Equal("LinuxWasm2Cs", typeof(KernelSmp).Namespace);
+        Assert.Matches("^[0-9a-f]{64}$", KernelBundle.SmpKernelDigest);
+        Assert.NotEqual(KernelBundle.KernelDigest, KernelBundle.SmpKernelDigest);
+    }
+
+    [Fact]
+    public void TheDataDiskTemplateIsKwsparse()
+    {
+        using var gz = new System.IO.Compression.GZipStream(new MemoryStream(KernelBundle.DataDisk), System.IO.Compression.CompressionMode.Decompress);
+        var head = new byte[16];
+        gz.ReadExactly(head);
+        Assert.Equal("KWSPARS1"u8.ToArray(), head[..8]);
+        Assert.Equal(4UL << 30, BitConverter.ToUInt64(head, 8));
+    }
 }

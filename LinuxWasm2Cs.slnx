@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/LinuxWasm2Cs/LinuxWasm2Cs.csproj" />
+    <Project Path="src/LinuxWasm2Cs.Smp/LinuxWasm2Cs.Smp.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/LinuxWasm2Cs.Tests/LinuxWasm2Cs.Tests.csproj" />

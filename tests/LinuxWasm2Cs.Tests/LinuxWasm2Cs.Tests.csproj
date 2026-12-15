@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/LinuxWasm2Cs/LinuxWasm2Cs.csproj" />
+    <ProjectReference Include="../../src/LinuxWasm2Cs.Smp/LinuxWasm2Cs.Smp.csproj" />
     <!-- The package carries these inside it; a project reference keeps them private, so name them. -->
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" />
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Wasi/Wasm2Cs.Wasi.csproj" />
