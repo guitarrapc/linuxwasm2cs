@@ -1,0 +1,66 @@
+name: tmp-regen
+on:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: "11.0.x"
+      - run: scripts/gen-kernel.sh
+      - run: |
+          scripts/verify-generated.sh --update
+          git diff --stat linuxwasm2cs.sha256
+          echo "MANIFEST_B64=$(base64 -w0 linuxwasm2cs.sha256)"
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gcc-aarch64-linux-gnu
+          scripts/build-guard.sh
+      - run: dotnet pack src/LinuxWasm2Cs -c Release -o /tmp/feed -p:Version=0.5.3-regen.1
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: guitarrapc/cs-linux
+          path: cs-linux
+          persist-credentials: false
+      - name: Build cslinux against the regenerated kernel
+        working-directory: cs-linux
+        run: |
+          cat > nuget.config <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources><clear /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /><add key="local" value="/tmp/feed" /></packageSources>
+            <packageSourceMapping>
+              <packageSource key="nuget.org"><package pattern="*" /></packageSource>
+              <packageSource key="local"><package pattern="LinuxWasm2Cs" /></packageSource>
+            </packageSourceMapping>
+          </configuration>
+          X
+          sed -i 's|Include="LinuxWasm2Cs" Version="[^"]*"|Include="LinuxWasm2Cs" Version="0.5.3-regen.1"|' src/CsLinux.Core/CsLinux.Core.csproj
+          grep LinuxWasm2Cs src/CsLinux.Core/CsLinux.Core.csproj
+          dotnet publish src/CsLinux.Cli -c Release -r linux-x64 -o out
+      - name: Verify
+        working-directory: cs-linux
+        run: |
+          set -x
+          c=out/cslinux
+          n=$(head -c 1048576 /dev/urandom | $c --timeout 300 -c 'wc -c' | tr -d ' \r')
+          [ "$n" = 1048576 ] || { echo "::error::1 MiB stdin: $n"; exit 1; }
+          head -c 8388608 /dev/urandom > /tmp/r8
+          want=$(sha256sum < /tmp/r8 | cut -d' ' -f1)
+          got=$($c --timeout 300 -- sha256sum < /tmp/r8 | cut -d' ' -f1)
+          [ "$want" = "$got" ] || { echo "::error::8 MiB sha256 $got != $want"; exit 1; }
+          got=$($c --jit=block --timeout 300 -- sha256sum < /tmp/r8 | cut -d' ' -f1)
+          [ "$want" = "$got" ] || { echo "::error::8 MiB sha256 jit=block $got != $want"; exit 1; }
+          out=$($c --timeout 300 -c 'i=0; s=0; while [ $i -lt 20000 ]; do s=$((s+i)); i=$((i+1)); done; echo $s')
+          [ "$(echo "$out" | tr -d '\r')" = 199990000 ] || { echo "::error::shell loop: $out"; exit 1; }
+          scripts/smoke-test.sh $c
+          echo VERIFY_OK
