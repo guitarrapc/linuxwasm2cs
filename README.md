@@ -8,8 +8,34 @@ for WebAssembly, translated into C# by
 `scripts/gen-kernel.sh` downloads the kernel module (`unkernel-up.wasm`) of an
 unkernel release, checks its SHA-256, and translates it with wasm2cs at the
 commit the `external/wasm2cs` submodule points at. The package carries the
-translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line) and
-the `Wasm2Cs.Runtime.dll` it was generated against.
+translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line),
+the `Wasm2Cs.Runtime.dll` it was generated against, and wasm2cs's WASI preview1
+implementation, `Wasm2Cs.Wasi.dll`.
+
+The kernel's `wasi_snapshot_preview1` imports can be given by the package's WASI
+(`Kernel.WasiImports`, which forwards to a `WasiPreview1`) or implemented by the
+host. The guest gets nothing of the host unless the configuration names it:
+
+```csharp
+using Wasm2Cs.Wasi;
+
+// new WasiConfig(): nothing of the host. KernelWasi.Config(): the kernel's arguments and
+// initramfs only. KernelWasi.HostConfig(): those and the host's stdio and environment.
+using var wasi = new WasiPreview1(KernelWasi.HostConfig());
+var kernel = new Kernel(new Kernel.Imports
+{
+    WasiSnapshotPreview1 = new Kernel.WasiImports(wasi),
+    Unkernel = unkernel,   // the host's IUnkernel
+    Env_Memory = memory,   // a guarded LinearMemory
+});
+```
+
+`KernelWasi.Config(cmdline, initrd)` gives the kernel `vmlinux` and the command
+line as its arguments and the initramfs as the file `initrd` of a preopened `/`,
+in memory; `HostConfig` adds the host process's standard streams (the console)
+and environment through `WasiConfig.FromHost`, and still no host file, socket
+or command. The rest of `WasiConfig` is in wasm2cs's
+[docs/wasi.md](https://github.com/guitarrapc/wasm2cs/blob/main/docs/wasi.md).
 
 The kernel's memory is a guarded reservation, so its accesses carry no bounds
 check. wasm2cs's guard helper, which turns a fault there into a trap, is in the
@@ -63,13 +89,15 @@ dotnet test tests/LinuxWasm2Cs.Tests
   translation is deterministic, so the manifest names the output of the pinned
   kernel and wasm2cs commit).
 - `LinuxWasm2Cs.Tests` — the initramfs, command line, wasm digest and kernel
-  class are in the assembly.
+  class are in the assembly, and the kernel's WASI imports, called on an
+  instance, give nothing by default and the arguments and initramfs with
+  `KernelWasi.Config()`.
 
 CI builds the guard helper for the osx RIDs on a macOS runner, then runs
 `scripts/gen-kernel.sh`, `scripts/verify-generated.sh`, the tests and
 `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies (IL in
-`lib/`, ReadyToRun for linux-x64), the guard helper for each RID and its
+`lib/`, ReadyToRun for linux-x64, and Wasm2Cs.Wasi), the guard helper for each RID and its
 targets.
 The workflows and how their actions are locked: [docs/github-actions.md](docs/github-actions.md).
 How the package compares with linuxwasm2go, feature by feature and in its generated code:
