@@ -39,6 +39,12 @@ and environment through `WasiConfig.FromHost`, and still no host file, socket
 or command. The rest of `WasiConfig` is in wasm2cs's
 [docs/wasi.md](https://github.com/guitarrapc/wasm2cs/blob/main/docs/wasi.md).
 
+`KernelBundle` holds what the module carries besides its code: `Initrd`, `Cmdline`,
+`KernelDigest`, and `DataDisk`, the template of a persistent data disk (an empty
+4 GiB ext4 file system labelled `kwdata`, as a gzip-compressed kwsparse image).
+Written out as a disk and attached, the base system keeps each distribution's
+changes on it.
+
 The kernel's memory is a guarded reservation, so its accesses carry no bounds
 check. wasm2cs's guard helper, which turns a fault there into a trap, is in the
 package for linux-x64, linux-arm64, osx-arm64 and osx-x64:

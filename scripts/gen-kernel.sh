@@ -43,5 +43,6 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \
-	--custom-section unkernel.cmdline="$out/cmdline"
+	--custom-section unkernel.cmdline="$out/cmdline" \
+	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
 echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
