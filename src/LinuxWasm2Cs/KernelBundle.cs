@@ -33,14 +33,14 @@ public static class KernelBundle
     /// <summary>The SHA-256 of the SMP kernel's wasm (<see cref="KernelSmp"/>), from the same release.</summary>
     public static string SmpKernelDigest => s_smpDigest.Value;
 
-    private static readonly Lazy<string> s_smpDigest = new(() => System.Text.Encoding.ASCII.GetString(Read("kernel-smp.sha256")).Trim());
+    private static readonly Lazy<string> s_smpDigest = new(() => System.Text.Encoding.ASCII.GetString(Read("kernel-smp.sha256", typeof(KernelSmp).Assembly)).Trim());
 
     /// <summary>The kernel command line the module was built with.</summary>
     public static string Cmdline => s_cmdline.Value;
 
-    private static byte[] Read(string name)
+    private static byte[] Read(string name, System.Reflection.Assembly assembly = null)
     {
-        using var s = typeof(KernelBundle).Assembly.GetManifestResourceStream(name)
+        using var s = (assembly ?? typeof(KernelBundle).Assembly).GetManifestResourceStream(name)
             ?? throw new InvalidOperationException($"embedded resource {name} is missing");
         var b = new byte[s.Length];
         s.ReadExactly(b);

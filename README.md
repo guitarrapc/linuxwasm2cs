@@ -76,7 +76,9 @@ The CPUs signal each other with wasm's atomic wait and notify, which
 Wasm2Cs.Runtime's `Atomics` implements across threads. Its kwemu's run loop is
 inlined into the kernel, so it has no `KwRunSlot`; `KernelBundle.SmpKernelDigest`
 is its wasm's SHA-256. The host contract is unkernel's
-`.agents/kernel/smp.md`.
+`.agents/kernel/smp.md`. It is compiled into an assembly of its own,
+`LinuxWasm2Cs.Smp.dll`, in the same package and namespace, so that neither
+compilation needs the memory of both kernels at once.
 
 ## Updating
 

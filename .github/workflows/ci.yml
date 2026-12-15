@@ -116,7 +116,7 @@ jobs:
         run: |
           ls -la artifacts
           unzip -l artifacts/*.nupkg
-          files="lib/net11.0/LinuxWasm2Cs.dll lib/net11.0/Wasm2Cs.Runtime.dll lib/net11.0/Wasm2Cs.Wasi.dll buildTransitive/LinuxWasm2Cs.targets
+          files="lib/net11.0/LinuxWasm2Cs.dll lib/net11.0/LinuxWasm2Cs.Smp.dll lib/net11.0/Wasm2Cs.Runtime.dll lib/net11.0/Wasm2Cs.Wasi.dll buildTransitive/LinuxWasm2Cs.targets
               runtimes/linux-x64/native/libwasm2cs_guard.so runtimes/linux-x64/native/libwasm2cs_guard.a
               runtimes/linux-arm64/native/libwasm2cs_guard.so runtimes/linux-arm64/native/libwasm2cs_guard.a"
           if [ "$WITH_OSX" = true ]; then
@@ -129,7 +129,7 @@ jobs:
             unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
           # lib/ holds the IL (every platform); runtimes/linux-x64/lib the ReadyToRun image, larger than its IL.
-          for f in runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Runtime.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Wasi.dll; do
+          for f in runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.dll runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.Smp.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Runtime.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Wasi.dll; do
             unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
           il=$(stat -c %s src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.dll)

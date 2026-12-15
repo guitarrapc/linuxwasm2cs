@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    unkernel's SMP kernel (KernelSmp), translated by wasm2cs like Kernel but compiled into an
+    assembly of its own: the two kernels in one assembly need about 11 GB for csc. It ships inside
+    the LinuxWasm2Cs package (which references this project), in the same namespace.
+  -->
+  <PropertyGroup>
+    <RootNamespace>LinuxWasm2Cs</RootNamespace>
+    <Nullable>disable</Nullable>
+    <NoWarn>$(NoWarn);CS0162;CS0164;CS0168;CS0219;CS8981</NoWarn>
+    <Optimize>true</Optimize>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../LinuxWasm2Cs/Generated/KernelSmp*.cs" />
+    <EmbeddedResource Include="../LinuxWasm2Cs/Generated/KernelSmp.data.bin" LogicalName="KernelSmp.data.bin" />
+    <EmbeddedResource Include="../LinuxWasm2Cs/Generated/kernel-smp.sha256" LogicalName="kernel-smp.sha256" />
+    <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
