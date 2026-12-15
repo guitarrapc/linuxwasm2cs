@@ -1,2 +1,7 @@
 # Generated digests (linuxwasm2cs.sha256) and scripts must keep LF in a Windows checkout.
 * text=auto eol=lf
+# The translated kernel (scripts/gen-kernel.sh) is committed: GitHub collapses it in diffs and
+# leaves it out of the language statistics; its data segment and initramfs are binary.
+src/LinuxWasm2Cs/Generated/** linguist-generated=true
+src/LinuxWasm2Cs/Generated/*.bin binary
+src/LinuxWasm2Cs/Generated/*.cpio binary

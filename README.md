@@ -7,7 +7,9 @@ for WebAssembly, translated into C# by
 
 `scripts/gen-kernel.sh` downloads the kernel module (`unkernel-up.wasm`) of an
 unkernel release, checks its SHA-256, and translates it with wasm2cs at the
-commit the `external/wasm2cs` submodule points at. The package carries the
+commit the `external/wasm2cs` submodule points at, into
+`src/LinuxWasm2Cs/Generated`, which is committed so that the translated kernel
+can be read and diffed in the repository. The package carries the
 translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line),
 the `Wasm2Cs.Runtime.dll` it was generated against, and wasm2cs's WASI preview1
 implementation, `Wasm2Cs.Wasi.dll`.
@@ -73,6 +75,9 @@ dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=$PWD/.cache/r2r # build the package
 ```
 
+Commit `src/LinuxWasm2Cs/Generated` and `linuxwasm2cs.sha256` with the change
+that moved the kernel or the submodule.
+
 Pushing the tag `v<Version>` stages the package on nuget.org (trusted
 publishing; a person promotes it there) and publishes it to GitHub Packages
 and a GitHub release, which also carries `linuxwasm2cs.sha256`.
@@ -88,13 +93,16 @@ dotnet test tests/LinuxWasm2Cs.Tests
   `linuxwasm2cs.sha256`, file by file, and no file is outside it (the
   translation is deterministic, so the manifest names the output of the pinned
   kernel and wasm2cs commit).
+- CI also checks that `scripts/gen-kernel.sh` gives the committed
+  `src/LinuxWasm2Cs/Generated`, byte for byte.
 - `LinuxWasm2Cs.Tests` — the initramfs, command line, wasm digest and kernel
   class are in the assembly, and the kernel's WASI imports, called on an
   instance, give nothing by default and the arguments and initramfs with
   `KernelWasi.Config()`.
 
 CI builds the guard helper for the osx RIDs on a macOS runner, then runs
-`scripts/gen-kernel.sh`, `scripts/verify-generated.sh`, the tests and
+`scripts/gen-kernel.sh`, `scripts/verify-generated.sh`, the check against the
+committed code, the tests and
 `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies (IL in
 `lib/`, ReadyToRun for linux-x64, and Wasm2Cs.Wasi), the guard helper for each RID and its

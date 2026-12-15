@@ -82,6 +82,18 @@ jobs:
         run: scripts/gen-kernel.sh
       - name: Check the generated code against the manifest
         run: scripts/verify-generated.sh
+      # The translation is deterministic: generating it again from the pinned kernel and the
+      # wasm2cs submodule commit must give the committed code, byte for byte.
+      - name: Check the generated code is the committed code
+        run: |
+          changed=$(git status --porcelain --untracked-files=all -- src/LinuxWasm2Cs/Generated)
+          if [ -n "$changed" ]; then
+            echo "::error::scripts/gen-kernel.sh gave code other than the committed src/LinuxWasm2Cs/Generated: run it, then scripts/verify-generated.sh --update, and commit both"
+            echo "$changed"
+            git diff --stat -- src/LinuxWasm2Cs/Generated
+            exit 1
+          fi
+          echo "the generated code is the committed code ($(git ls-files src/LinuxWasm2Cs/Generated | wc -l) files)"
       - name: Build the guard helper
         run: |
           sudo apt-get update -q

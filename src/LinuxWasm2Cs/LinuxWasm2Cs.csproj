@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
     The Linux kernel of unkernel (an arm64 Linux with an emulated CPU, built for WebAssembly),
-    translated into C# by wasm2cs. Generated/ is made by scripts/gen-kernel.sh and not committed.
+    translated into C# by wasm2cs. Generated/ is made by scripts/gen-kernel.sh and committed.
   -->
   <PropertyGroup>
     <RootNamespace>LinuxWasm2Cs</RootNamespace>
