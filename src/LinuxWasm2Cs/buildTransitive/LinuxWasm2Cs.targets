@@ -2,9 +2,10 @@
   <!--
     NativeAOT: link wasm2cs's guard helper into the binary, so that a fault in the kernel's guarded
     memory becomes a trap in a single file. The JIT loads runtimes/<rid>/native/libwasm2cs_guard.so
-    (Linux) or libwasm2cs_guard.dylib (macOS).
+    (Linux) or libwasm2cs_guard.dylib (macOS). Windows needs no helper: Wasm2Cs.Runtime installs a
+    vectored exception handler of its own.
   -->
-  <Target Name="LinuxWasm2CsLinkGuard" BeforeTargets="SetupProperties;SetupOSSpecificProps" Condition="'$(PublishAot)' == 'true'">
+  <Target Name="LinuxWasm2CsLinkGuard" BeforeTargets="SetupProperties;SetupOSSpecificProps" Condition="'$(PublishAot)' == 'true' And !$(RuntimeIdentifier.StartsWith('win'))">
     <PropertyGroup>
       <LinuxWasm2CsGuardLib>$(MSBuildThisFileDirectory)../runtimes/$(RuntimeIdentifier)/native/libwasm2cs_guard.a</LinuxWasm2CsGuardLib>
     </PropertyGroup>
