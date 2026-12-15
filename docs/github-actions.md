@@ -9,8 +9,16 @@ cannot change what runs here.
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `ci.yml` | push, pull request | Generates the kernel, runs the tests and packs the `.nupkg`; a `v*` tag also publishes it to GitHub Packages and a GitHub release |
+| `ci.yml` | push, pull request | Generates the kernel, runs the tests and packs the `.nupkg`; a `v*` tag also publishes it to GitHub Packages and a GitHub release. While the repository is private, the macOS job (the osx guard helper) runs only for a `v*` tag, and other runs pack without the osx RIDs |
 | `actions-lock.yml` | push to main, pull request | `gh actions-lock --verify`: fails when `actions.lock` is stale or does not match upstream |
+
+## macOS while the repository is private
+
+macOS runner minutes count ten times against a private repository's Actions
+quota, so `guard-osx` runs on pushes and pull requests only when the
+repository is public; a `v*` tag always runs it, so a release carries every
+RID. Until then, check the osx guard helper on a Mac with
+`scripts/build-guard.sh`.
 
 ## Updating an action
 
