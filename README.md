@@ -17,7 +17,8 @@ package for linux-x64, linux-arm64, osx-arm64 and osx-x64:
 `runtimes/<rid>/native/libwasm2cs_guard.so` (Linux) or `libwasm2cs_guard.dylib`
 (macOS) for the JIT, and `libwasm2cs_guard.a`, which
 `buildTransitive/LinuxWasm2Cs.targets` links into a NativeAOT binary, so that
-`PublishAot` gives one file.
+`PublishAot` gives one file. On Windows (win-x64, win-arm64) the trap needs
+no helper: Wasm2Cs.Runtime installs a vectored exception handler of its own.
 
 For linux-x64 the package also carries the assemblies ReadyToRun-compiled
 (`runtimes/linux-x64/lib/net11.0`), so the kernel runs from native code under
