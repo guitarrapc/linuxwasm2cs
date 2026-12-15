@@ -40,13 +40,14 @@ in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 ```sh
 git submodule update --init                          # fetch wasm2cs
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
+scripts/verify-generated.sh --update                 # record the generated code's digests in linuxwasm2cs.sha256
 scripts/build-guard.sh                               # the guard helper per RID: Linux RIDs on Linux (linux-arm64 needs aarch64-linux-gnu-gcc), osx RIDs on macOS
 dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o .cache/r2r
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=$PWD/.cache/r2r # build the package
 ```
 
 Pushing the tag `v<Version>` publishes the package to GitHub Packages and a
-GitHub release.
+GitHub release, which also carries `linuxwasm2cs.sha256`.
 
 ## Verifying
 
@@ -55,11 +56,16 @@ dotnet test tests/LinuxWasm2Cs.Tests
 ```
 
 - `scripts/gen-kernel.sh` — the kernel module matches its pinned SHA-256.
+- `scripts/verify-generated.sh` — the generated code matches
+  `linuxwasm2cs.sha256`, file by file, and no file is outside it (the
+  translation is deterministic, so the manifest names the output of the pinned
+  kernel and wasm2cs commit).
 - `LinuxWasm2Cs.Tests` — the initramfs, command line, wasm digest and kernel
   class are in the assembly.
 
 CI builds the guard helper for the osx RIDs on a macOS runner, then runs
-`scripts/gen-kernel.sh`, the tests and `dotnet pack` on every push and
+`scripts/gen-kernel.sh`, `scripts/verify-generated.sh`, the tests and
+`dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies (IL in
 `lib/`, ReadyToRun for linux-x64), the guard helper for each RID and its
 targets.

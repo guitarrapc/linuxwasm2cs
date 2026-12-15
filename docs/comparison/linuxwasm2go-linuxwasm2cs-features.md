@@ -44,9 +44,9 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | Item | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
 | The input kernel is pinned | ✅ (by linux-wasm, which builds the bundle) | ✅ SHA-256 in `scripts/gen-kernel.sh` |
-| The output can be checked against a manifest | ✅ `make verify-release` (`linux_wasm2go.sha256`) and `make verify-complete` (no file outside the manifest) | ❌ the generated code is not committed; the package is not checked against a manifest |
-| Build provenance | ✅ SLSA build-provenance attestation of linux-wasm's `release.yml`, checked offline per file with `gh attestation verify` (`make verify-attestation`) | ❌ none; the package is built by this repository's CI from a tag |
-| The generated code can be read and diffed | ✅ in the repository | 🟡 only by running `scripts/gen-kernel.sh` (deterministic: wasm2cs at the submodule commit, the pinned wasm) |
+| The output can be checked against a manifest | ✅ `make verify-release` (`linux_wasm2go.sha256`) and `make verify-complete` (no file outside the manifest) | ✅ `scripts/verify-generated.sh` checks the generated code against `linuxwasm2cs.sha256` (each file's digest, and no file outside it) in CI; the manifest is committed and attached to each release. The compiled package itself is not in the manifest |
+| Build provenance | ✅ SLSA build-provenance attestation of linux-wasm's `release.yml`, checked offline per file with `gh attestation verify` (`make verify-attestation`) | ❌ none; the package is built by this repository's CI from a tag (artifact attestations of a private repository need GitHub Enterprise Cloud) |
+| The generated code can be read and diffed | ✅ in the repository | 🟡 only by running `scripts/gen-kernel.sh` (deterministic: wasm2cs at the submodule commit, the pinned wasm); a change shows in `linuxwasm2cs.sha256` file by file |
 | A test of the package | `go build ./...` | the bundle's resources and the kernel class are in the assembly (`LinuxWasm2Cs.Tests`), and the package's files are checked; the boot test is in cs-linux |
 
 ## Using it from the host project
