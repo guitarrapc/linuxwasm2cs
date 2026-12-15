@@ -168,6 +168,16 @@ jobs:
           dotnet nuget push "artifacts/*.nupkg" \
             --source "https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json" \
             --api-key "$GITHUB_TOKEN" --skip-duplicate
+      # nuget.org, with the API key in the NUGET_API_KEY secret (no secret, no push), so that
+      # consumers (cs-linux's CsLinux package) restore it without a GitHub sign-in.
+      - name: Publish to nuget.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then echo "::warning::NUGET_API_KEY is not set: nothing pushed to nuget.org"; exit 0; fi
+          dotnet nuget push "artifacts/*.nupkg" \
+            --source https://api.nuget.org/v3/index.json \
+            --api-key "$NUGET_API_KEY" --skip-duplicate
       - name: GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
