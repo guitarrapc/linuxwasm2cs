@@ -10,11 +10,11 @@
 set -euo pipefail
 
 UNKERNEL_REPO=${UNKERNEL_REPO:-pithings/unkernel}
-UNKERNEL_RELEASE=${UNKERNEL_RELEASE:-v0.3.0-261208-e33fa0c}
+UNKERNEL_RELEASE=${UNKERNEL_RELEASE:-v0.3.0-261211-8c60aa6}
 UNKERNEL_ASSET=${UNKERNEL_ASSET:-unkernel-up.wasm}
-UNKERNEL_SHA256=${UNKERNEL_SHA256:-e0e3869c8a863001a3d6e109f4e42127c25a67064d7213d0402fd5321b7ac881}
+UNKERNEL_SHA256=${UNKERNEL_SHA256:-00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69}
 UNKERNEL_SMP_ASSET=${UNKERNEL_SMP_ASSET:-unkernel-smp.wasm}
-UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-eb96c54d2a0bc77cf40681dd35ba35fab7f95b76a37b3678c8702f0ef27b05ea}
+UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-39989e29104ca630eeeecc370f903150cbed52e8d14d886deb19db63293f3c49}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="$root/.cache"
@@ -68,7 +68,7 @@ echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
 # that the stretch takes only cpu and regs and gives only the event), so a host can put its own
 # guest CPU in kw_run's slot as on the UP kernel.
 python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
-	--func user_mode_loop --start 0x21923 --end 0x2a2ec --params 3,0 --result 60 --name kw_run
+	--func user_mode_loop --start 0x2192f --end 0x2a329 --params 3,0 --result 60 --name kw_run
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
