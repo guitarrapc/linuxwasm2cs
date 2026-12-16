@@ -210,41 +210,41 @@ public sealed unsafe partial class Kernel
     internal long G3;
     internal long G4;
     internal long G5;
-    internal byte[]? D0;
-    internal byte[]? D1;
-    internal byte[]? D2;
-    internal byte[]? D3;
-    internal byte[]? D4;
-    internal byte[]? D5;
-    internal byte[]? D6;
-    internal byte[]? D7;
-    internal byte[]? D8;
-    internal byte[]? D9;
-    internal byte[]? D10;
-    internal byte[]? D11;
-    internal byte[]? D12;
-    internal byte[]? D13;
-    internal byte[]? D14;
-    internal byte[]? D15;
-    internal byte[]? D16;
-    internal byte[]? D17;
-    internal byte[]? D18;
-    internal byte[]? D19;
-    internal byte[]? D20;
-    internal byte[]? D21;
-    internal byte[]? D22;
-    internal byte[]? D23;
-    internal byte[]? D24;
-    internal byte[]? D25;
-    internal byte[]? D26;
-    internal byte[]? D27;
-    internal byte[]? D28;
-    internal byte[]? D29;
-    internal byte[]? D30;
-    internal byte[]? D31;
-    internal byte[]? D32;
-    internal byte[]? D33;
-    internal byte[]? D34;
+    internal ReadOnlyMemory<byte> D0;
+    internal ReadOnlyMemory<byte> D1;
+    internal ReadOnlyMemory<byte> D2;
+    internal ReadOnlyMemory<byte> D3;
+    internal ReadOnlyMemory<byte> D4;
+    internal ReadOnlyMemory<byte> D5;
+    internal ReadOnlyMemory<byte> D6;
+    internal ReadOnlyMemory<byte> D7;
+    internal ReadOnlyMemory<byte> D8;
+    internal ReadOnlyMemory<byte> D9;
+    internal ReadOnlyMemory<byte> D10;
+    internal ReadOnlyMemory<byte> D11;
+    internal ReadOnlyMemory<byte> D12;
+    internal ReadOnlyMemory<byte> D13;
+    internal ReadOnlyMemory<byte> D14;
+    internal ReadOnlyMemory<byte> D15;
+    internal ReadOnlyMemory<byte> D16;
+    internal ReadOnlyMemory<byte> D17;
+    internal ReadOnlyMemory<byte> D18;
+    internal ReadOnlyMemory<byte> D19;
+    internal ReadOnlyMemory<byte> D20;
+    internal ReadOnlyMemory<byte> D21;
+    internal ReadOnlyMemory<byte> D22;
+    internal ReadOnlyMemory<byte> D23;
+    internal ReadOnlyMemory<byte> D24;
+    internal ReadOnlyMemory<byte> D25;
+    internal ReadOnlyMemory<byte> D26;
+    internal ReadOnlyMemory<byte> D27;
+    internal ReadOnlyMemory<byte> D28;
+    internal ReadOnlyMemory<byte> D29;
+    internal ReadOnlyMemory<byte> D30;
+    internal ReadOnlyMemory<byte> D31;
+    internal ReadOnlyMemory<byte> D32;
+    internal ReadOnlyMemory<byte> D33;
+    internal ReadOnlyMemory<byte> D34;
     internal object?[]? E0;
     internal object?[]? E1;
     private readonly FuncRef?[] _refs = new FuncRef?[15478];
@@ -297,7 +297,7 @@ public sealed unsafe partial class Kernel
         G3 = unchecked((long)1634048L);
         G4 = unchecked((long)982400L);
         G5 = unchecked((long)11394612L);
-        byte[] data = __Data();
+        byte[] data = init == InstanceInit.Full ? __Data() : null!;
         W.TableInitActive(Tab0, unchecked((uint)(unchecked((int)1))), Refs([92, 94, 95, 676, 102, 84, 85, 86, 87, 88, 90, 91, 97, 99, 103, 104,
             105, 106, 107, 108, 109, 110, 111, 115, 116, 117, 118, 119, 121, 122, 129, 130,
             131, 132, 133, 134, 137, 139, 140, 125, 126, 128, 4599, 414, 141, 142, 143, 144,
@@ -965,11 +965,25 @@ public sealed unsafe partial class Kernel
     /// <summary>The slot of table 0 that direct calls to <c>kw_flush_tlb_range</c> go through.</summary>
     public const uint KwFlushTlbRangeSlot = 8625U;
 
+    private static readonly WeakReference<byte[]?> __data = new(null);
+
     private static byte[] __Data()
     {
-        using var s = typeof(Kernel).Assembly.GetManifestResourceStream("Kernel.data.bin") ?? throw new InvalidOperationException("embedded resource Kernel.data.bin is missing");
-        var b = new byte[s.Length];
-        s.ReadExactly(b);
+        lock (__data)
+        {
+            if (__data.TryGetTarget(out var cached) && cached != null) return cached;
+            var b = __LoadData();
+            __data.SetTarget(b);
+            return b;
+        }
+    }
+
+    private static byte[] __LoadData()
+    {
+        using var s = typeof(Kernel).Assembly.GetManifestResourceStream("Kernel.data.deflate") ?? throw new InvalidOperationException("embedded resource Kernel.data.deflate is missing");
+        using var z = new System.IO.Compression.DeflateStream(s, System.IO.Compression.CompressionMode.Decompress);
+        var b = new byte[1544396];
+        z.ReadExactly(b);
         return b;
     }
 

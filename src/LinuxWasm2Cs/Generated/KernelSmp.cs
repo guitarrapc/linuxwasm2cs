@@ -221,43 +221,43 @@ public sealed unsafe partial class KernelSmp
     internal long G6;
     internal long G7;
     internal long G8;
-    internal byte[]? D0;
-    internal byte[]? D1;
-    internal byte[]? D2;
-    internal byte[]? D3;
-    internal byte[]? D4;
-    internal byte[]? D5;
-    internal byte[]? D6;
-    internal byte[]? D7;
-    internal byte[]? D8;
-    internal byte[]? D9;
-    internal byte[]? D10;
-    internal byte[]? D11;
-    internal byte[]? D12;
-    internal byte[]? D13;
-    internal byte[]? D14;
-    internal byte[]? D15;
-    internal byte[]? D16;
-    internal byte[]? D17;
-    internal byte[]? D18;
-    internal byte[]? D19;
-    internal byte[]? D20;
-    internal byte[]? D21;
-    internal byte[]? D22;
-    internal byte[]? D23;
-    internal byte[]? D24;
-    internal byte[]? D25;
-    internal byte[]? D26;
-    internal byte[]? D27;
-    internal byte[]? D28;
-    internal byte[]? D29;
-    internal byte[]? D30;
-    internal byte[]? D31;
-    internal byte[]? D32;
-    internal byte[]? D33;
-    internal byte[]? D34;
-    internal byte[]? D35;
-    internal byte[]? D36;
+    internal ReadOnlyMemory<byte> D0;
+    internal ReadOnlyMemory<byte> D1;
+    internal ReadOnlyMemory<byte> D2;
+    internal ReadOnlyMemory<byte> D3;
+    internal ReadOnlyMemory<byte> D4;
+    internal ReadOnlyMemory<byte> D5;
+    internal ReadOnlyMemory<byte> D6;
+    internal ReadOnlyMemory<byte> D7;
+    internal ReadOnlyMemory<byte> D8;
+    internal ReadOnlyMemory<byte> D9;
+    internal ReadOnlyMemory<byte> D10;
+    internal ReadOnlyMemory<byte> D11;
+    internal ReadOnlyMemory<byte> D12;
+    internal ReadOnlyMemory<byte> D13;
+    internal ReadOnlyMemory<byte> D14;
+    internal ReadOnlyMemory<byte> D15;
+    internal ReadOnlyMemory<byte> D16;
+    internal ReadOnlyMemory<byte> D17;
+    internal ReadOnlyMemory<byte> D18;
+    internal ReadOnlyMemory<byte> D19;
+    internal ReadOnlyMemory<byte> D20;
+    internal ReadOnlyMemory<byte> D21;
+    internal ReadOnlyMemory<byte> D22;
+    internal ReadOnlyMemory<byte> D23;
+    internal ReadOnlyMemory<byte> D24;
+    internal ReadOnlyMemory<byte> D25;
+    internal ReadOnlyMemory<byte> D26;
+    internal ReadOnlyMemory<byte> D27;
+    internal ReadOnlyMemory<byte> D28;
+    internal ReadOnlyMemory<byte> D29;
+    internal ReadOnlyMemory<byte> D30;
+    internal ReadOnlyMemory<byte> D31;
+    internal ReadOnlyMemory<byte> D32;
+    internal ReadOnlyMemory<byte> D33;
+    internal ReadOnlyMemory<byte> D34;
+    internal ReadOnlyMemory<byte> D35;
+    internal ReadOnlyMemory<byte> D36;
     internal object?[]? E0;
     internal object?[]? E1;
     private readonly FuncRef?[] _refs = new FuncRef?[16666];
@@ -876,43 +876,43 @@ public sealed unsafe partial class KernelSmp
             15416, 15415, 15414, 15413, 15412, 15411, 15410, 15409, 15408, 15407, 15406, 15405, 15404, 15403, 15402, 15401,
             15400, 15399, 15398, 15397, 15396, 15395, 15394, 15393, 15392, 15391, 15390, 15389, 15388, 15387, 15386, 15385]));
         W.TableInitActive(Tab0, unchecked((uint)(unchecked((int)9121))), Refs([16665, 16505, 16504, 16503]));
-        D0 = data.AsSpan(0, 13004).ToArray();
-        D1 = data.AsSpan(13004, 4844).ToArray();
-        D2 = data.AsSpan(17848, 2784).ToArray();
-        D3 = data.AsSpan(20632, 144).ToArray();
-        D4 = data.AsSpan(20776, 48).ToArray();
-        D5 = data.AsSpan(20824, 160).ToArray();
-        D6 = data.AsSpan(20984, 64).ToArray();
-        D7 = data.AsSpan(21048, 32).ToArray();
-        D8 = data.AsSpan(21080, 392).ToArray();
-        D9 = data.AsSpan(21472, 328).ToArray();
-        D10 = data.AsSpan(21800, 8).ToArray();
-        D11 = data.AsSpan(21808, 1048).ToArray();
-        D12 = data.AsSpan(22856, 248).ToArray();
-        D13 = data.AsSpan(23104, 8).ToArray();
-        D14 = data.AsSpan(23112, 16).ToArray();
-        D15 = data.AsSpan(23128, 512).ToArray();
-        D16 = data.AsSpan(23640, 8).ToArray();
-        D17 = data.AsSpan(23648, 25312).ToArray();
-        D18 = data.AsSpan(48960, 8728).ToArray();
-        D19 = data.AsSpan(57688, 883936).ToArray();
-        D20 = data.AsSpan(941624, 232).ToArray();
-        D21 = data.AsSpan(941856, 232).ToArray();
-        D22 = data.AsSpan(942088, 232).ToArray();
-        D23 = data.AsSpan(942320, 232).ToArray();
-        D24 = data.AsSpan(942552, 232).ToArray();
-        D25 = data.AsSpan(942784, 3741).ToArray();
-        D26 = data.AsSpan(946525, 6080).ToArray();
-        D27 = data.AsSpan(952605, 432).ToArray();
-        D28 = data.AsSpan(953037, 48).ToArray();
-        D29 = data.AsSpan(953085, 30852).ToArray();
-        D30 = data.AsSpan(983937, 1136128).ToArray();
-        D31 = data.AsSpan(2120065, 3712).ToArray();
-        D32 = data.AsSpan(2123777, 2007).ToArray();
-        D33 = data.AsSpan(2125784, 19).ToArray();
-        D34 = data.AsSpan(2125803, 56).ToArray();
-        D35 = data.AsSpan(2125859, 140).ToArray();
-        D36 = data.AsSpan(2125999, 0).ToArray();
+        D0 = data.AsMemory(0, 13004);
+        D1 = data.AsMemory(13004, 4844);
+        D2 = data.AsMemory(17848, 2784);
+        D3 = data.AsMemory(20632, 144);
+        D4 = data.AsMemory(20776, 48);
+        D5 = data.AsMemory(20824, 160);
+        D6 = data.AsMemory(20984, 64);
+        D7 = data.AsMemory(21048, 32);
+        D8 = data.AsMemory(21080, 392);
+        D9 = data.AsMemory(21472, 328);
+        D10 = data.AsMemory(21800, 8);
+        D11 = data.AsMemory(21808, 1048);
+        D12 = data.AsMemory(22856, 248);
+        D13 = data.AsMemory(23104, 8);
+        D14 = data.AsMemory(23112, 16);
+        D15 = data.AsMemory(23128, 512);
+        D16 = data.AsMemory(23640, 8);
+        D17 = data.AsMemory(23648, 25312);
+        D18 = data.AsMemory(48960, 8728);
+        D19 = data.AsMemory(57688, 883936);
+        D20 = data.AsMemory(941624, 232);
+        D21 = data.AsMemory(941856, 232);
+        D22 = data.AsMemory(942088, 232);
+        D23 = data.AsMemory(942320, 232);
+        D24 = data.AsMemory(942552, 232);
+        D25 = data.AsMemory(942784, 3741);
+        D26 = data.AsMemory(946525, 6080);
+        D27 = data.AsMemory(952605, 432);
+        D28 = data.AsMemory(953037, 48);
+        D29 = data.AsMemory(953085, 30852);
+        D30 = data.AsMemory(983937, 1136128);
+        D31 = data.AsMemory(2120065, 3712);
+        D32 = data.AsMemory(2123777, 2007);
+        D33 = data.AsMemory(2125784, 19);
+        D34 = data.AsMemory(2125803, 56);
+        D35 = data.AsMemory(2125859, 140);
+        D36 = data.AsMemory(2125999, 0);
         if (init != InstanceInit.Resume) F88___wasm_init_memory(this);
     }
 
@@ -973,11 +973,25 @@ public sealed unsafe partial class KernelSmp
     /// <summary>The slot of table 0 that direct calls to <c>kw_flush_tlb_range</c> go through.</summary>
     public const uint KwFlushTlbRangeSlot = 9124U;
 
+    private static readonly WeakReference<byte[]?> __data = new(null);
+
     private static byte[] __Data()
     {
-        using var s = typeof(KernelSmp).Assembly.GetManifestResourceStream("KernelSmp.data.bin") ?? throw new InvalidOperationException("embedded resource KernelSmp.data.bin is missing");
-        var b = new byte[s.Length];
-        s.ReadExactly(b);
+        lock (__data)
+        {
+            if (__data.TryGetTarget(out var cached) && cached != null) return cached;
+            var b = __LoadData();
+            __data.SetTarget(b);
+            return b;
+        }
+    }
+
+    private static byte[] __LoadData()
+    {
+        using var s = typeof(KernelSmp).Assembly.GetManifestResourceStream("KernelSmp.data.deflate") ?? throw new InvalidOperationException("embedded resource KernelSmp.data.deflate is missing");
+        using var z = new System.IO.Compression.DeflateStream(s, System.IO.Compression.CompressionMode.Decompress);
+        var b = new byte[2125999];
+        z.ReadExactly(b);
         return b;
     }
 
