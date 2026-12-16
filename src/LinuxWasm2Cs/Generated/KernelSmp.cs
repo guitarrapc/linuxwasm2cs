@@ -260,7 +260,7 @@ public sealed unsafe partial class KernelSmp
     internal byte[]? D36;
     internal object?[]? E0;
     internal object?[]? E1;
-    private readonly FuncRef?[] _refs = new FuncRef?[16665];
+    private readonly FuncRef?[] _refs = new FuncRef?[16666];
 
     // ---------------------------------------------------------------- step budget
 
@@ -294,7 +294,7 @@ public sealed unsafe partial class KernelSmp
         Mem0 = imports.Env_Memory ?? throw new ArgumentException("missing memory import env.memory", nameof(imports));
         if (!Mem0.Guarded) throw new ArgumentException("the module was translated without bounds checks and needs a guarded LinearMemory", nameof(imports));
         if (Mem0.Pages < 184UL || Mem0.MaxPages > 65536UL || Mem0.Is64 != false || Mem0.Shared != true) throw new ArgumentException("incompatible memory import env.memory", nameof(imports));
-        Tab0 = new Table(9124U, 9124U, true);
+        Tab0 = new Table(9125U, 9125U, true);
         G0 = unchecked((long)0L);
         G1 = unchecked((long)0L);
         G2 = unchecked((int)0);
@@ -875,7 +875,7 @@ public sealed unsafe partial class KernelSmp
             15432, 15431, 15430, 15429, 15428, 15427, 15426, 15425, 15424, 15423, 15422, 15421, 15420, 15419, 15418, 15417,
             15416, 15415, 15414, 15413, 15412, 15411, 15410, 15409, 15408, 15407, 15406, 15405, 15404, 15403, 15402, 15401,
             15400, 15399, 15398, 15397, 15396, 15395, 15394, 15393, 15392, 15391, 15390, 15389, 15388, 15387, 15386, 15385]));
-        W.TableInitActive(Tab0, unchecked((uint)(unchecked((int)9121))), Refs([16505, 16504, 16503]));
+        W.TableInitActive(Tab0, unchecked((uint)(unchecked((int)9121))), Refs([16665, 16505, 16504, 16503]));
         D0 = data.AsSpan(0, 13004).ToArray();
         D1 = data.AsSpan(13004, 4844).ToArray();
         D2 = data.AsSpan(17848, 2784).ToArray();
@@ -961,14 +961,17 @@ public sealed unsafe partial class KernelSmp
     /// <summary>The first slot of table 0 that <c>--table-calls</c> added.</summary>
     public const uint TableCallSlotsStart = 9121U;
 
+    /// <summary>The slot of table 0 that direct calls to <c>kw_run</c> go through.</summary>
+    public const uint KwRunSlot = 9121U;
+
     /// <summary>The slot of table 0 that direct calls to <c>kw_set_pgd</c> go through.</summary>
-    public const uint KwSetPgdSlot = 9121U;
+    public const uint KwSetPgdSlot = 9122U;
 
     /// <summary>The slot of table 0 that direct calls to <c>kw_flush_tlb_all</c> go through.</summary>
-    public const uint KwFlushTlbAllSlot = 9122U;
+    public const uint KwFlushTlbAllSlot = 9123U;
 
     /// <summary>The slot of table 0 that direct calls to <c>kw_flush_tlb_range</c> go through.</summary>
-    public const uint KwFlushTlbRangeSlot = 9123U;
+    public const uint KwFlushTlbRangeSlot = 9124U;
 
     private static byte[] __Data()
     {
@@ -10025,6 +10028,7 @@ public sealed unsafe partial class KernelSmp
             case 16505: return new FuncRef((nint)(delegate*<KernelSmp, long, long, void>)&F16505_kw_set_pgd, this, Tll_, "kw_set_pgd");
             case 16571: return new FuncRef((nint)(delegate*<KernelSmp, long, long, long, long, long>)&F16571__La64_opexec_jitFp, this, Tllll_l, ".La64.opexec.jitFp");
             case 16572: return new FuncRef((nint)(delegate*<KernelSmp, long, long, long, long, long>)&F16572__La64_opexec_jitGeneric, this, Tllll_l, ".La64.opexec.jitGeneric");
+            case 16665: return new FuncRef((nint)(delegate*<KernelSmp, long, long, int>)&F16665_kw_run, this, Tll_i, "kw_run");
             default: throw new InvalidOperationException("function " + index + " has no reference");
         }
     }
