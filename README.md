@@ -138,4 +138,6 @@ How the package compares with linuxwasm2go, feature by feature and in its genera
 
 GPL-2.0-only (`LICENSE`), as the Linux kernel it is translated from; the
 initramfs it carries (`initrd.cpio.gz`) holds software under the licenses listed
-in unkernel's `THIRD-PARTY.md`.
+in unkernel's `THIRD-PARTY.md`. [THIRD-PARTY.md](THIRD-PARTY.md) names what the
+package holds and where its complete source is, at the revisions built; the
+package carries it with the license texts (`LICENSE`, `licenses/`).
