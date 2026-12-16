@@ -1,0 +1,9 @@
+{
+  "upstreams": [
+    {
+      "repository": "goccy/linuxwasm2go",
+      "branch": "main",
+      "commit": "079bc8c7bd3e2a81f6618ae6699b637add5c0eb6"
+    }
+  ]
+}

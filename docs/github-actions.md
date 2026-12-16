@@ -11,6 +11,7 @@ cannot change what runs here.
 |---|---|---|
 | `ci.yml` | push, pull request | Verifies the unkernel release's build provenance (`scripts/verify-attestation.sh`), generates the kernel, runs the tests and packs the `.nupkg`; a `v*` tag also stages it on nuget.org (trusted publishing with OIDC and the `SYNCED_NUGET_USER` secret; a person promotes it there) and publishes a GitHub release with a SLSA build-provenance attestation of the `.nupkg` and `linuxwasm2cs.sha256`. While the repository is private, the macOS job (the osx guard helper) runs only for a `v*` tag, and other runs pack without the osx RIDs |
 | `actions-lock.yml` | push to main, pull request | `gh actions-lock --verify`: fails when `actions.lock` is stale or does not match upstream |
+| `upstream-sync.yml` | every 6 hours, `workflow_dispatch`; pull request changing it, `scripts/upstream-sync.sh` or `docs/comparison/upstream.json` (dry run) | `scripts/upstream-sync.sh`: compares the upstream commits recorded in `docs/comparison/upstream.json` with upstream's branch and, when upstream has moved, opens or updates one issue per upstream labelled `upstream-sync` listing the new commits, tags and changed files (see [Following upstream](#following-upstream)). It uses no actions, so its `actions.lock` entry is empty; it needs only `GITHUB_TOKEN` (`issues: write`) |
 
 ## macOS while the repository is private
 
@@ -19,6 +20,24 @@ quota, so `guard-osx` runs on pushes and pull requests only when the
 repository is public; a `v*` tag always runs it, so a release carries every
 RID. Until then, check the osx guard helper on a Mac with
 `scripts/build-guard.sh`.
+
+## Following upstream
+
+Each repository follows a goccy project: wasm2cs follows
+[goccy/wasm2go](https://github.com/goccy/wasm2go), linuxwasm2cs follows
+[goccy/linuxwasm2go](https://github.com/goccy/linuxwasm2go), and cs-linux
+follows [goccy/go-linux](https://github.com/goccy/go-linux).
+`docs/comparison/upstream.json` records the upstream commit the comparison
+documents were last checked against. `upstream-sync.yml` checks upstream every
+6 hours; when it has new commits, it opens an issue labelled `upstream-sync`
+(or updates the open one in place) that lists them. The issue is the work item:
+port what applies, update the rows in `docs/comparison/` the commits affect,
+then move `commit` in `upstream.json` and "Versions compared" in
+`docs/comparison/README.md` to the reviewed upstream commit in the pull request
+that closes the issue.
+
+To check by hand without touching issues: `scripts/upstream-sync.sh --dry-run`
+(needs `gh` signed in and `jq`).
 
 ## Updating an action
 
