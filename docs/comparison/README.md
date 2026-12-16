@@ -31,3 +31,4 @@ They are updated together with the code.
 
 - A change that adds or changes a feature updates its rows in the same PR.
 - A new release of either package, or a move of the `external/wasm2cs` submodule, updates "Versions compared" above and the measured numbers.
+- `upstream.json` records the upstream commit these documents were last checked against. When upstream moves, the `upstream-sync` workflow opens an issue labelled `upstream-sync` with the new commits; the pull request that closes it updates the rows they affect, `upstream.json` and "Versions compared" (see [docs/github-actions.md](../github-actions.md#following-upstream)).
