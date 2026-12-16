@@ -14207,9 +14207,7 @@ public sealed unsafe partial class KernelSmp
             l20 = (l24 - (long)(uint)l21);
             L21:;
             i1 = *(int*)(M + (uint)(int)l6);
-            m.__stepsLeft = __sl;
-            l21 = (int)BitOperations.RotateLeft((uint)l27, 24);
-            __sl = m.__stepsLeft;
+            l21 = (int)(((uint)l27 << 24) | ((uint)l27 >> (32 - 24)));
             l21 = (((l21 >>> 4) & 251662080) | ((l21 & 251662080) << 4));
             l21 = (((l21 >>> 2) & 855651072) | ((l21 & 855651072) << 2));
             *(int*)(M + (uint)(int)l6) = (i1 | ((((l21 >>> 1) & 1342177280) | ((l21 & 1409286144) << 1)) >>> 27));
@@ -14955,9 +14953,7 @@ public sealed unsafe partial class KernelSmp
             l20 = (l21 - l20);
             L21:;
             i1 = *(int*)(M + (uint)(int)l6);
-            m.__stepsLeft = __sl;
-            l21 = (int)BitOperations.RotateLeft((uint)l24, 24);
-            __sl = m.__stepsLeft;
+            l21 = (int)(((uint)l24 << 24) | ((uint)l24 >> (32 - 24)));
             l21 = (((l21 >>> 4) & 251662080) | ((l21 & 251662080) << 4));
             l21 = (((l21 >>> 2) & 855651072) | ((l21 & 855651072) << 2));
             *(int*)(M + (uint)(int)l6) = (i1 | ((((l21 >>> 1) & 1342177280) | ((l21 & 1409286144) << 1)) >>> 27));
@@ -19623,7 +19619,7 @@ public sealed unsafe partial class KernelSmp
             l0 = (l1 - l0);
             L5:;
             i1 = *(int*)(M + (uint)(int)l2);
-            l1 = (int)BitOperations.RotateLeft((uint)l4, 24);
+            l1 = (int)(((uint)l4 << 24) | ((uint)l4 >> (32 - 24)));
             l1 = (((l1 >>> 4) & 251662080) | ((l1 & 251662080) << 4));
             l1 = (((l1 >>> 2) & 855651072) | ((l1 & 855651072) << 2));
             *(int*)(M + (uint)(int)l2) = (i1 | ((((l1 >>> 1) & 1342177280) | ((l1 & 1409286144) << 1)) >>> 27));
@@ -21896,7 +21892,7 @@ public sealed unsafe partial class KernelSmp
             l0 = (l5 - (long)(uint)l1);
             L5:;
             i1 = *(int*)(M + (uint)(int)l2);
-            l1 = (int)BitOperations.RotateLeft((uint)l8, 24);
+            l1 = (int)(((uint)l8 << 24) | ((uint)l8 >> (32 - 24)));
             l1 = (((l1 >>> 4) & 251662080) | ((l1 & 251662080) << 4));
             l1 = (((l1 >>> 2) & 855651072) | ((l1 & 855651072) << 2));
             *(int*)(M + (uint)(int)l2) = (i1 | ((((l1 >>> 1) & 1342177280) | ((l1 & 1409286144) << 1)) >>> 27));
@@ -57400,9 +57396,7 @@ public sealed unsafe partial class KernelSmp
             *(long*)(M + (uint)(int)(l0 + 8L)) = j1;
             l34 = (1 << l28);
             l26 = ((l26 == 22) ? 1 : 0);
-            m.__stepsLeft = __sl;
-            i0 = (((l26 ^ l30) != 0) ? (l34 | l25) : (l25 & (int)BitOperations.RotateLeft((uint)(-2), l28)));
-            __sl = m.__stepsLeft;
+            i0 = (((l26 ^ l30) != 0) ? (l34 | l25) : (l25 & (int)(((uint)(-2) << l28) | ((uint)(-2) >> (32 - l28)))));
             l25 = i0;
             l28 = (l31 & (l27 ^ (-1)));
             i0 = ((l30 != 0) ? 0 : l28);
@@ -59068,9 +59062,7 @@ public sealed unsafe partial class KernelSmp
             L1053:;
             *(byte*)(M + (uint)(int)l6 + 136UL) = (byte)0;
             L1001:;
-            m.__stepsLeft = __sl;
-            l27 = (l27 & (int)BitOperations.RotateLeft((uint)(-2), l5));
-            __sl = m.__stepsLeft;
+            l27 = (l27 & (int)(((uint)(-2) << l5) | ((uint)(-2) >> (32 - l5))));
             if (l27 != 0) goto L1000;
             j0 = *(long*)(M + (uint)(int)l6 + 8UL);
             l2 = j0;

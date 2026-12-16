@@ -5283,9 +5283,7 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)(l0 + 8L)) = j1;
             l34 = (1 << l28);
             l27 = ((l27 == 22) ? 1 : 0);
-            m.__stepsLeft = __sl;
-            i0 = (((l27 ^ l30) != 0) ? (l34 | l25) : (l25 & (int)BitOperations.RotateLeft((uint)(-2), l28)));
-            __sl = m.__stepsLeft;
+            i0 = (((l27 ^ l30) != 0) ? (l34 | l25) : (l25 & (int)(((uint)(-2) << l28) | ((uint)(-2) >> (32 - l28)))));
             l25 = i0;
             l28 = (l31 & (l26 ^ (-1)));
             i0 = ((l30 != 0) ? 0 : l28);
@@ -6951,9 +6949,7 @@ public sealed unsafe partial class Kernel
             L1052:;
             *(byte*)(M + (uint)(int)l6 + 136UL) = (byte)0;
             L1000:;
-            m.__stepsLeft = __sl;
-            l26 = (l26 & (int)BitOperations.RotateLeft((uint)(-2), l5));
-            __sl = m.__stepsLeft;
+            l26 = (l26 & (int)(((uint)(-2) << l5) | ((uint)(-2) >> (32 - l5))));
             if (l26 != 0) goto L999;
             j0 = *(long*)(M + (uint)(int)l6 + 8UL);
             l2 = j0;

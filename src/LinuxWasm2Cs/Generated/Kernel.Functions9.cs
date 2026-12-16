@@ -25104,9 +25104,8 @@ public sealed unsafe partial class Kernel
             L13:;
             if (l4 != 0) goto L11;
             L12:;
-            m.__stepsLeft = __sl;
-            l7 = (int)BitOperations.RotateLeft((uint)(l6 - 251658240), 16);
-            __sl = m.__stepsLeft;
+            i0 = (l6 - 251658240);
+            l7 = (int)(((uint)i0 << 16) | ((uint)i0 >> (32 - 16)));
             l9 = (((uint)l7 < (uint)4) ? 1 : 0);
             l6 = 0;
             L17:;
@@ -92801,7 +92800,7 @@ public sealed unsafe partial class Kernel
             i1 = *(int*)(M + (uint)(int)l4);
             i2 = F10546_skb_checksum(m, l0, l1, (l3 - l1), 0);
             l2 = (i2 ^ (-1));
-            i2 = (((l1 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l2, 24) : l2);
+            i2 = (((l1 & 1) != 0) ? (int)(((uint)l2 << 24) | ((uint)l2 >> (32 - 24))) : l2);
             l2 = i2;
             l3 = (i1 + l2);
             *(int*)(M + (uint)(int)l4) = (l3 + (((uint)l2 > (uint)l3) ? 1 : 0));
@@ -92990,9 +92989,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l20);
             l17 = (l17 + i1);
             L28:;
-            m.__stepsLeft = __sl;
-            l17 = (((int)BitOperations.RotateLeft((uint)l17, 16) + l17) >>> 16);
-            __sl = m.__stepsLeft;
+            l17 = (((int)(((uint)l17 << 16) | ((uint)l17 >> (32 - 16))) + l17) >>> 16);
             if (l19 != 0)
             {
                 i0 = l17;
@@ -93005,9 +93002,7 @@ public sealed unsafe partial class Kernel
             l4 = i0;
             i1 = *(int*)(M + (uint)(int)l9);
             *(int*)(M + (uint)(int)l9) = (i1 - 1);
-            m.__stepsLeft = __sl;
-            i0 = (((l6 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l4, 24) : l4);
-            __sl = m.__stepsLeft;
+            i0 = (((l6 & 1) != 0) ? (int)(((uint)l4 << 24) | ((uint)l4 >> (32 - 24))) : l4);
             l4 = i0;
             l7 = (l4 + l3);
             l3 = (l7 + (((uint)l4 > (uint)l7) ? 1 : 0));
@@ -93053,9 +93048,7 @@ public sealed unsafe partial class Kernel
             i0 = F10546_skb_checksum(m, l0, i1, l4, 0);
             __sl = m.__stepsLeft;
             l5 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l6 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l5, 24) : l5);
-            __sl = m.__stepsLeft;
+            i0 = (((l6 & 1) != 0) ? (int)(((uint)l5 << 24) | ((uint)l5 >> (32 - 24))) : l5);
             l5 = i0;
             l7 = (l5 + l3);
             l3 = (l7 + (((uint)l5 > (uint)l7) ? 1 : 0));
@@ -93936,9 +93929,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l22);
             l19 = (l19 + i1);
             L34:;
-            m.__stepsLeft = __sl;
-            l19 = (((int)BitOperations.RotateLeft((uint)l19, 16) + l19) >>> 16);
-            __sl = m.__stepsLeft;
+            l19 = (((int)(((uint)l19 << 16) | ((uint)l19 >> (32 - 16))) + l19) >>> 16);
             if (l21 != 0)
             {
                 i0 = l19;
@@ -93951,9 +93942,7 @@ public sealed unsafe partial class Kernel
             l5 = i0;
             i1 = *(int*)(M + (uint)(int)l10);
             *(int*)(M + (uint)(int)l10) = (i1 - 1);
-            m.__stepsLeft = __sl;
-            i0 = (((l8 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l5, 24) : l5);
-            __sl = m.__stepsLeft;
+            i0 = (((l8 & 1) != 0) ? (int)(((uint)l5 << 24) | ((uint)l5 >> (32 - 24))) : l5);
             l5 = i0;
             l7 = (l5 + l7);
             l7 = (l7 + (((uint)l5 > (uint)l7) ? 1 : 0));
@@ -93997,9 +93986,7 @@ public sealed unsafe partial class Kernel
             i0 = F10554_skb_copy_and_csum_bits(m, l0, i1, l2, l6);
             __sl = m.__stepsLeft;
             l4 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l8 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l4, 24) : l4);
-            __sl = m.__stepsLeft;
+            i0 = (((l8 & 1) != 0) ? (int)(((uint)l4 << 24) | ((uint)l4 >> (32 - 24))) : l4);
             l4 = i0;
             l7 = (l4 + l7);
             l7 = (l7 + (((uint)l4 > (uint)l7) ? 1 : 0));
@@ -94278,7 +94265,7 @@ public sealed unsafe partial class Kernel
             l1 = i1;
             l3 = (l2 + l1);
             l1 = (l3 + (((uint)l1 > (uint)l3) ? 1 : 0));
-            l1 = (((l1 ^ (-1)) - (int)BitOperations.RotateLeft((uint)l1, 16)) >>> 16);
+            l1 = (((l1 ^ (-1)) - (int)(((uint)l1 << 16) | ((uint)l1 >> (32 - 16)))) >>> 16);
             if (l1 != 0) goto L0;
             i0 = (int)*(byte*)(M + (uint)(int)(l0 + 128L));
             if ((i0 & 96) != 64) goto L0;
@@ -98789,9 +98776,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l19);
             l16 = (l16 + i2);
             L25:;
-            m.__stepsLeft = __sl;
-            l16 = (((int)BitOperations.RotateLeft((uint)l16, 16) + l16) >>> 16);
-            __sl = m.__stepsLeft;
+            l16 = (((int)(((uint)l16 << 16) | ((uint)l16 >> (32 - 16))) + l16) >>> 16);
             if (l18 != 0)
             {
                 i1 = l16;
@@ -98802,9 +98787,7 @@ public sealed unsafe partial class Kernel
             l16 = (i1 & 65535);
             i1 = (l16 + (((uint)0 > (uint)l16) ? 1 : 0));
             l11 = i1;
-            m.__stepsLeft = __sl;
-            i1 = ((((l12 + (int)l7) & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l11, 24) : l11);
-            __sl = m.__stepsLeft;
+            i1 = ((((l12 + (int)l7) & 1) != 0) ? (int)(((uint)l11 << 24) | ((uint)l11 >> (32 - 24))) : l11);
             l12 = i1;
             i2 = *(int*)(M + (uint)(int)(l0 + 132L));
             l11 = (l12 + i2);
@@ -98898,9 +98881,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l19);
             l16 = (l16 + i2);
             L44:;
-            m.__stepsLeft = __sl;
-            l16 = (((int)BitOperations.RotateLeft((uint)l16, 16) + l16) >>> 16);
-            __sl = m.__stepsLeft;
+            l16 = (((int)(((uint)l16 << 16) | ((uint)l16 >> (32 - 16))) + l16) >>> 16);
             if (l18 != 0)
             {
                 i1 = l16;
@@ -98911,9 +98892,7 @@ public sealed unsafe partial class Kernel
             l16 = (i1 & 65535);
             i1 = (l16 + (((uint)0 > (uint)l16) ? 1 : 0));
             l13 = i1;
-            m.__stepsLeft = __sl;
-            i1 = ((((l11 + (int)l7) & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l13, 24) : l13);
-            __sl = m.__stepsLeft;
+            i1 = ((((l11 + (int)l7) & 1) != 0) ? (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))) : l13);
             l11 = i1;
             i2 = *(int*)(M + (uint)(int)(l0 + 132L));
             l13 = (l11 + i2);
@@ -99223,9 +99202,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l23);
             l20 = (l20 + i2);
             L49:;
-            m.__stepsLeft = __sl;
-            l20 = (((int)BitOperations.RotateLeft((uint)l20, 16) + l20) >>> 16);
-            __sl = m.__stepsLeft;
+            l20 = (((int)(((uint)l20 << 16) | ((uint)l20 >> (32 - 16))) + l20) >>> 16);
             if (l22 != 0)
             {
                 i1 = l20;
@@ -99237,9 +99214,7 @@ public sealed unsafe partial class Kernel
             i0 = (l20 + (((uint)(-1) > (uint)l20) ? 1 : 0));
             l15 = i0;
             L33:;
-            m.__stepsLeft = __sl;
-            i1 = (((l6 & 1L) == 0L) ? l15 : (int)BitOperations.RotateLeft((uint)l15, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l6 & 1L) == 0L) ? l15 : (int)(((uint)l15 << 24) | ((uint)l15 >> (32 - 24))));
             l16 = i1;
             i2 = *(int*)(M + (uint)(int)l2);
             l17 = (l16 + i2);
@@ -99352,9 +99327,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l23);
             l20 = (l20 + i2);
             L66:;
-            m.__stepsLeft = __sl;
-            l20 = (((int)BitOperations.RotateLeft((uint)l20, 16) + l20) >>> 16);
-            __sl = m.__stepsLeft;
+            l20 = (((int)(((uint)l20 << 16) | ((uint)l20 >> (32 - 16))) + l20) >>> 16);
             if (l22 != 0)
             {
                 i1 = l20;
@@ -99365,9 +99338,7 @@ public sealed unsafe partial class Kernel
             l20 = (i1 & 65535);
             i1 = (l20 + (((uint)0 > (uint)l20) ? 1 : 0));
             l15 = i1;
-            m.__stepsLeft = __sl;
-            i1 = (((l6 & 1L) == 0L) ? l15 : (int)BitOperations.RotateLeft((uint)l15, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l6 & 1L) == 0L) ? l15 : (int)(((uint)l15 << 24) | ((uint)l15 >> (32 - 24))));
             l15 = i1;
             i2 = *(int*)(M + (uint)(int)l2);
             l16 = (l15 + i2);
@@ -99522,9 +99493,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l23);
             l20 = (l20 + i2);
             L93:;
-            m.__stepsLeft = __sl;
-            l20 = (((int)BitOperations.RotateLeft((uint)l20, 16) + l20) >>> 16);
-            __sl = m.__stepsLeft;
+            l20 = (((int)(((uint)l20 << 16) | ((uint)l20 >> (32 - 16))) + l20) >>> 16);
             if (l22 != 0)
             {
                 i1 = l20;
@@ -99535,9 +99504,7 @@ public sealed unsafe partial class Kernel
             l20 = (i1 & 65535);
             i1 = (l20 + (((uint)0 > (uint)l20) ? 1 : 0));
             l16 = i1;
-            m.__stepsLeft = __sl;
-            i1 = (((l6 & 1L) == 0L) ? l16 : (int)BitOperations.RotateLeft((uint)l16, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l6 & 1L) == 0L) ? l16 : (int)(((uint)l16 << 24) | ((uint)l16 >> (32 - 24))));
             l16 = i1;
             i2 = *(int*)(M + (uint)(int)l2);
             l17 = (l16 + i2);
@@ -99705,9 +99672,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l23);
             l20 = (l20 + i2);
             L122:;
-            m.__stepsLeft = __sl;
-            l20 = (((int)BitOperations.RotateLeft((uint)l20, 16) + l20) >>> 16);
-            __sl = m.__stepsLeft;
+            l20 = (((int)(((uint)l20 << 16) | ((uint)l20 >> (32 - 16))) + l20) >>> 16);
             if (l22 != 0)
             {
                 i1 = l20;
@@ -99718,9 +99683,7 @@ public sealed unsafe partial class Kernel
             l20 = (i1 & 65535);
             i1 = (l20 + (((uint)0 > (uint)l20) ? 1 : 0));
             l15 = i1;
-            m.__stepsLeft = __sl;
-            i1 = (((l6 & 1L) == 0L) ? l15 : (int)BitOperations.RotateLeft((uint)l15, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l6 & 1L) == 0L) ? l15 : (int)(((uint)l15 << 24) | ((uint)l15 >> (32 - 24))));
             l15 = i1;
             i2 = *(int*)(M + (uint)(int)l2);
             l16 = (l15 + i2);
@@ -99824,9 +99787,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l23);
             l20 = (l20 + i2);
             L141:;
-            m.__stepsLeft = __sl;
-            l20 = (((int)BitOperations.RotateLeft((uint)l20, 16) + l20) >>> 16);
-            __sl = m.__stepsLeft;
+            l20 = (((int)(((uint)l20 << 16) | ((uint)l20 >> (32 - 16))) + l20) >>> 16);
             if (l22 != 0)
             {
                 i1 = l20;
@@ -99837,9 +99798,7 @@ public sealed unsafe partial class Kernel
             l20 = (i1 & 65535);
             i1 = (l20 + (((uint)0 > (uint)l20) ? 1 : 0));
             l15 = i1;
-            m.__stepsLeft = __sl;
-            i1 = (((l6 & 1L) == 0L) ? l15 : (int)BitOperations.RotateLeft((uint)l15, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l6 & 1L) == 0L) ? l15 : (int)(((uint)l15 << 24) | ((uint)l15 >> (32 - 24))));
             l15 = i1;
             i2 = *(int*)(M + (uint)(int)l2);
             l16 = (l15 + i2);
@@ -100981,9 +100940,7 @@ public sealed unsafe partial class Kernel
             i0 = (int)l3;
             l3 = j1;
             *(long*)(M + (uint)i0) = (l3 + l1);
-            m.__stepsLeft = __sl;
-            i1 = (((l3 & 1L) == 0L) ? l13 : (int)BitOperations.RotateLeft((uint)l13, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l3 & 1L) == 0L) ? l13 : (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))));
             l13 = i1;
             l14 = (l13 + l14);
             *(int*)(M + (uint)(int)l2) = (l14 + (((uint)l13 > (uint)l14) ? 1 : 0));
@@ -100991,9 +100948,7 @@ public sealed unsafe partial class Kernel
             goto L0;
             L4:;
             i2 = (int)*(byte*)(M + (uint)(int)(l2 + 8L));
-            m.__stepsLeft = __sl;
-            i0 = (((i2 & 1) != 0) ? (int)BitOperations.RotateLeft((uint)l14, 24) : l14);
-            __sl = m.__stepsLeft;
+            i0 = (((i2 & 1) != 0) ? (int)(((uint)l14 << 24) | ((uint)l14 >> (32 - 24))) : l14);
             l14 = i0;
             j1 = *(long*)(M + (uint)(int)(l3 + 24L));
             l5 = j1;
@@ -101218,9 +101173,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l21);
             l18 = (l18 + i1);
             L46:;
-            m.__stepsLeft = __sl;
-            l18 = (((int)BitOperations.RotateLeft((uint)l18, 16) + l18) >>> 16);
-            __sl = m.__stepsLeft;
+            l18 = (((int)(((uint)l18 << 16) | ((uint)l18 >> (32 - 16))) + l18) >>> 16);
             if (l20 != 0)
             {
                 i0 = l18;
@@ -101231,9 +101184,7 @@ public sealed unsafe partial class Kernel
             l18 = (i0 & 65535);
             i0 = (l18 + (((uint)0 > (uint)l18) ? 1 : 0));
             l13 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l5 & 1L) == 0L) ? l13 : (int)BitOperations.RotateLeft((uint)l13, 24));
-            __sl = m.__stepsLeft;
+            i0 = (((l5 & 1L) == 0L) ? l13 : (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))));
             l13 = i0;
             l14 = (l13 + l14);
             l14 = (l14 + (((uint)l13 > (uint)l14) ? 1 : 0));
@@ -101385,9 +101336,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l21);
             l18 = (l18 + i1);
             L73:;
-            m.__stepsLeft = __sl;
-            l18 = (((int)BitOperations.RotateLeft((uint)l18, 16) + l18) >>> 16);
-            __sl = m.__stepsLeft;
+            l18 = (((int)(((uint)l18 << 16) | ((uint)l18 >> (32 - 16))) + l18) >>> 16);
             if (l20 != 0)
             {
                 i0 = l18;
@@ -101398,9 +101347,7 @@ public sealed unsafe partial class Kernel
             l18 = (i0 & 65535);
             i0 = (l18 + (((uint)0 > (uint)l18) ? 1 : 0));
             l15 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l5 & 1L) == 0L) ? l15 : (int)BitOperations.RotateLeft((uint)l15, 24));
-            __sl = m.__stepsLeft;
+            i0 = (((l5 & 1L) == 0L) ? l15 : (int)(((uint)l15 << 24) | ((uint)l15 >> (32 - 24))));
             l15 = i0;
             l14 = (l15 + l14);
             l14 = (l14 + (((uint)l14 < (uint)l15) ? 1 : 0));
@@ -101565,9 +101512,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l21);
             l18 = (l18 + i1);
             L102:;
-            m.__stepsLeft = __sl;
-            l18 = (((int)BitOperations.RotateLeft((uint)l18, 16) + l18) >>> 16);
-            __sl = m.__stepsLeft;
+            l18 = (((int)(((uint)l18 << 16) | ((uint)l18 >> (32 - 16))) + l18) >>> 16);
             if (l20 != 0)
             {
                 i0 = l18;
@@ -101578,9 +101523,7 @@ public sealed unsafe partial class Kernel
             l18 = (i0 & 65535);
             i0 = (l18 + (((uint)0 > (uint)l18) ? 1 : 0));
             l13 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l5 & 1L) == 0L) ? l13 : (int)BitOperations.RotateLeft((uint)l13, 24));
-            __sl = m.__stepsLeft;
+            i0 = (((l5 & 1L) == 0L) ? l13 : (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))));
             l13 = i0;
             l14 = (l13 + l14);
             l14 = (l14 + (((uint)l13 > (uint)l14) ? 1 : 0));
@@ -101682,9 +101625,7 @@ public sealed unsafe partial class Kernel
             i1 = (int)*(byte*)(M + (uint)(int)l21);
             l18 = (l18 + i1);
             L121:;
-            m.__stepsLeft = __sl;
-            l18 = (((int)BitOperations.RotateLeft((uint)l18, 16) + l18) >>> 16);
-            __sl = m.__stepsLeft;
+            l18 = (((int)(((uint)l18 << 16) | ((uint)l18 >> (32 - 16))) + l18) >>> 16);
             if (l20 != 0)
             {
                 i0 = l18;
@@ -101695,9 +101636,7 @@ public sealed unsafe partial class Kernel
             l18 = (i0 & 65535);
             i0 = (l18 + (((uint)0 > (uint)l18) ? 1 : 0));
             l13 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (((l5 & 1L) == 0L) ? l13 : (int)BitOperations.RotateLeft((uint)l13, 24));
-            __sl = m.__stepsLeft;
+            i0 = (((l5 & 1L) == 0L) ? l13 : (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))));
             l13 = i0;
             l14 = (l13 + l14);
             l14 = (l14 + (((uint)l13 > (uint)l14) ? 1 : 0));
@@ -101792,9 +101731,7 @@ public sealed unsafe partial class Kernel
             i2 = (int)*(byte*)(M + (uint)(int)l21);
             l18 = (l18 + i2);
             L138:;
-            m.__stepsLeft = __sl;
-            l18 = (((int)BitOperations.RotateLeft((uint)l18, 16) + l18) >>> 16);
-            __sl = m.__stepsLeft;
+            l18 = (((int)(((uint)l18 << 16) | ((uint)l18 >> (32 - 16))) + l18) >>> 16);
             if (l20 != 0)
             {
                 i1 = l18;
@@ -101822,9 +101759,7 @@ public sealed unsafe partial class Kernel
             i0 = ((j2 == 0L) ? l13 : 0);
             l13 = i0;
             L139:;
-            m.__stepsLeft = __sl;
-            i0 = (((l5 & 1L) == 0L) ? l13 : (int)BitOperations.RotateLeft((uint)l13, 24));
-            __sl = m.__stepsLeft;
+            i0 = (((l5 & 1L) == 0L) ? l13 : (int)(((uint)l13 << 24) | ((uint)l13 >> (32 - 24))));
             l15 = i0;
             l14 = (l15 + l14);
             l14 = (l14 + (((uint)l14 < (uint)l15) ? 1 : 0));
@@ -101856,9 +101791,7 @@ public sealed unsafe partial class Kernel
             i0 = (int)l3;
             l3 = j1;
             *(long*)(M + (uint)i0) = (l3 + l5);
-            m.__stepsLeft = __sl;
-            i1 = (((l3 & 1L) == 0L) ? l14 : (int)BitOperations.RotateLeft((uint)l14, 24));
-            __sl = m.__stepsLeft;
+            i1 = (((l3 & 1L) == 0L) ? l14 : (int)(((uint)l14 << 24) | ((uint)l14 >> (32 - 24))));
             *(int*)(M + (uint)(int)l2) = i1;
             L0:;
             m.G0 = (l10 - (-64L));
@@ -106176,9 +106109,8 @@ public sealed unsafe partial class Kernel
             j1 = (long)*(ushort*)(M + (uint)(int)(l2 + 30L));
             i1 = *(int*)(M + (uint)(int)l9 + 92UL);
             l8 = i1;
-            m.__stepsLeft = __sl;
-            *(int*)(M + (uint)(int)(l3 + j1)) = ((int)BitOperations.RotateRight((uint)(l8 & 16711935), 8) | ((int)BitOperations.RotateRight((uint)l8, 24) & 16711935));
-            __sl = m.__stepsLeft;
+            i1 = (l8 & 16711935);
+            *(int*)(M + (uint)(int)(l3 + j1)) = ((int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))) | ((int)(((uint)l8 >> 24) | ((uint)l8 << (32 - 24))) & 16711935));
             L37:;
             l23 = ((l28 == 0) ? 1 : 0);
             goto L2;
@@ -106711,9 +106643,8 @@ public sealed unsafe partial class Kernel
             if (l8 == 0) goto L135;
             if (!(l12 != 0L)) goto L137;
             j1 = (long)*(ushort*)(M + (uint)(int)(l2 + 30L));
-            m.__stepsLeft = __sl;
-            *(int*)(M + (uint)(int)(l3 + j1)) = (((int)BitOperations.RotateRight((uint)l8, 24) & 16711935) | (int)BitOperations.RotateRight((uint)(l8 & 16711935), 8));
-            __sl = m.__stepsLeft;
+            i2 = (l8 & 16711935);
+            *(int*)(M + (uint)(int)(l3 + j1)) = (((int)(((uint)l8 >> 24) | ((uint)l8 << (32 - 24))) & 16711935) | (int)(((uint)i2 >> 8) | ((uint)i2 << (32 - 8))));
             L137:;
             if (!(l34 != 0)) goto L139;
             l8 = 0;
@@ -106760,9 +106691,8 @@ public sealed unsafe partial class Kernel
             L142:;
             i0 = *(int*)(M + (uint)(int)l11);
             l8 = i0;
-            m.__stepsLeft = __sl;
-            l8 = ((int)BitOperations.RotateRight((uint)(l8 & 16711935), 8) | ((int)BitOperations.RotateRight((uint)l8, 24) & 16711935));
-            __sl = m.__stepsLeft;
+            i0 = (l8 & 16711935);
+            l8 = ((int)(((uint)i0 >> 8) | ((uint)i0 << (32 - 8))) | ((int)(((uint)l8 >> 24) | ((uint)l8 << (32 - 24))) & 16711935));
             if (!((l10 & 524288L) != 0L)) goto L146;
             j1 = (long)*(ushort*)(M + (uint)(int)(l2 + 46L));
             l10 = (l3 + j1);
@@ -106776,9 +106706,8 @@ public sealed unsafe partial class Kernel
             i0 = (int)*(byte*)(M + (uint)(int)l2 + 1UL);
             if ((i0 & 32) == 0) goto L147;
             j1 = (long)*(ushort*)(M + (uint)(int)(l2 + 34L));
-            m.__stepsLeft = __sl;
-            *(int*)(M + (uint)(int)(l3 + j1)) = (((l23 << 8) & 16711680) | (int)BitOperations.RotateRight((uint)(l23 & 983295), 8));
-            __sl = m.__stepsLeft;
+            i2 = (l23 & 983295);
+            *(int*)(M + (uint)(int)(l3 + j1)) = (((l23 << 8) & 16711680) | (int)(((uint)i2 >> 8) | ((uint)i2 << (32 - 8))));
             L147:;
             l36 = ((l23 == 7) ? 1 : 0);
             l8 = (((l8 ^ (-1)) >>> 7) & 2);
@@ -112672,7 +112601,7 @@ public sealed unsafe partial class Kernel
             l1 = i0;
             if (l1 != 0) goto L0;
             j0 = *(long*)(M + (uint)(int)(l0 + 200L));
-            l1 = (((l2 ^ (-1)) - (int)BitOperations.RotateLeft((uint)l2, 16)) >>> 16);
+            l1 = (((l2 ^ (-1)) - (int)(((uint)l2 << 16) | ((uint)l2 >> (32 - 16)))) >>> 16);
             i1 = ((l1 != 0) ? l1 : (-1));
             *(short*)(M + (uint)(int)(j0 + l9)) = (short)i1;
             i0 = (int)*(byte*)(M + (uint)(int)(l0 + 128L));
