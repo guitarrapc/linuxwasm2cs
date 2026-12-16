@@ -50,12 +50,14 @@ mkdir -p "$out"
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$wasm" -o "$out" \
 	-n LinuxWasm2Cs -c Kernel \
-	--no-bounds-checks --data resource --step-budget --wasi \
+	--no-bounds-checks --data resource-deflate --step-budget --wasi \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \
 	--custom-section unkernel.cmdline="$out/cmdline" \
 	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
+# The package embeds the initramfs gzip-compressed (1.6 MB -> 0.9 MB); -n leaves out the name and time.
+gzip -9nf "$out/initrd.cpio"
 echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
 # The SMP kernel carries the same initramfs and command line. Its build inlines kw_run into the
 # kernel's user-mode loop; outline-call.py moves it back into a function of its own (and checks
@@ -66,7 +68,7 @@ python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
-	--no-bounds-checks --data resource --step-budget \
+	--no-bounds-checks --data resource-deflate --step-budget \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
 echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"

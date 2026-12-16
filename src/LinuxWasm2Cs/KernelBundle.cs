@@ -8,7 +8,21 @@ namespace LinuxWasm2Cs;
 /// </summary>
 public static class KernelBundle
 {
-    private static readonly Lazy<byte[]> s_initrd = new(() => Read("initrd.cpio"));
+    private static readonly Lazy<byte[]> s_initrd = new(() =>
+    {
+        // Embedded gzip-compressed (initrd.cpio.gz); decompressed once, on first use.
+        using var s = typeof(KernelBundle).Assembly.GetManifestResourceStream("initrd.cpio.gz")
+            ?? throw new InvalidOperationException("embedded resource initrd.cpio.gz is missing");
+        // The gzip trailer's last 4 bytes are the size (mod 2^32; the initramfs is far smaller).
+        Span<byte> size = stackalloc byte[4];
+        s.Seek(-4, SeekOrigin.End);
+        s.ReadExactly(size);
+        s.Seek(0, SeekOrigin.Begin);
+        var b = new byte[System.Buffers.Binary.BinaryPrimitives.ReadInt32LittleEndian(size)];
+        using var z = new System.IO.Compression.GZipStream(s, System.IO.Compression.CompressionMode.Decompress);
+        z.ReadExactly(b);
+        return b;
+    });
     private static readonly Lazy<string> s_cmdline = new(() => System.Text.Encoding.UTF8.GetString(Read("cmdline")).Trim('\0', '\n', ' '));
 
     /// <summary>The base initramfs (busybox and unkernel's init scripts), a cpio archive.</summary>
