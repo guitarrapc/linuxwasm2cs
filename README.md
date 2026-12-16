@@ -92,6 +92,7 @@ in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 
 ```sh
 git submodule update --init                          # fetch wasm2cs
+scripts/verify-attestation.sh                        # check the release's build provenance (needs gh, jq)
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
 scripts/verify-generated.sh --update                 # record the generated code's digests in linuxwasm2cs.sha256
 scripts/build-guard.sh                               # the guard helper per RID: Linux RIDs on Linux (linux-arm64 needs aarch64-linux-gnu-gcc), osx RIDs on macOS
@@ -104,6 +105,16 @@ that moved the kernel or the submodule.
 
 Pushing the tag `v<Version>` stages the package on nuget.org (trusted
 publishing; a person promotes it there) and publishes a GitHub release, which also carries `linuxwasm2cs.sha256`.
+The release job signs a SLSA build-provenance attestation of the `.nupkg` and
+`linuxwasm2cs.sha256`; check a downloaded release asset with
+
+```sh
+gh attestation verify LinuxWasm2Cs.<version>.nupkg -R guitarrapc/linuxwasm2cs \
+  --signer-workflow guitarrapc/linuxwasm2cs/.github/workflows/ci.yml --source-ref refs/tags/v<version>
+```
+
+nuget.org adds its repository signature to the package it serves, which changes
+the file, so verify the GitHub release's copy.
 
 ## Verifying
 
@@ -111,6 +122,17 @@ publishing; a person promotes it there) and publishes a GitHub release, which al
 dotnet test tests/LinuxWasm2Cs.Tests
 ```
 
+- `scripts/verify-attestation.sh` — the unkernel release's kernels were built by
+  unkernel's `release.yml` on a GitHub-hosted runner. unkernel attests only its
+  npm package (`unkernel.tgz`, also a release asset), whose `dist/unkernel.wasm`
+  is the bundle both kernels are split from. The script fetches that
+  attestation once, anonymously, from the npm registry, verifies `unkernel.tgz`
+  against it offline with `gh attestation verify --bundle` (signer workflow,
+  no self-hosted runner, the release's version and commit; no GitHub token),
+  then `scripts/kernel-split.py` checks that `unkernel-up.wasm` is the bundle
+  without its SMP patch section, byte for byte, and that `unkernel-smp.wasm` is
+  the module the patch makes (by the SHA-256 in the patch's header). CI runs it
+  before generating the kernel.
 - `scripts/gen-kernel.sh` — the kernel module matches its pinned SHA-256.
 - `scripts/verify-generated.sh` — the generated code matches
   `linuxwasm2cs.sha256`, file by file, and no file is outside it (the
