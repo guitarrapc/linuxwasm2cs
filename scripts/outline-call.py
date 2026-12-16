@@ -4,7 +4,7 @@
 The SMP kernel's build inlines kw_run into user_mode_loop, so it has no kw_run a
 host can put its own guest CPU in place of. This takes the inlined body back out:
 
-  outline-call.py IN OUT --func user_mode_loop --start 0x21923 --end 0x2a2ec \
+  outline-call.py IN OUT --func user_mode_loop --start 0x2192f --end 0x2a329 \
       --params 3,0 --result 60 --name kw_run
 
 replaces the code from file offset START up to END (both at instruction
