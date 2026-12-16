@@ -73,9 +73,13 @@ CPUs): one instance per CPU, each on threads of its own, on one shared
 boots; the kernel starts each other CPU through the import `wasm_cpu_start`,
 whose host makes a new instance on that memory and calls `kw_secondary_entry`.
 The CPUs signal each other with wasm's atomic wait and notify, which
-Wasm2Cs.Runtime's `Atomics` implements across threads. Its kwemu's run loop is
-inlined into the kernel, so it has no `KwRunSlot`; `KernelBundle.SmpKernelDigest`
-is its wasm's SHA-256. The host contract is unkernel's
+Wasm2Cs.Runtime's `Atomics` implements across threads. Its build inlines
+kwemu's run loop (`kw_run`) into the kernel's user-mode loop;
+`scripts/outline-call.py` moves it back into a function of its own before
+translating, after checking by liveness that the stretch takes only `cpu` and
+`regs` and gives only the event, so `KernelSmp` has the same four table-call
+slots as `Kernel` (`KernelSmp.KwRunSlot` and the rest, at other numbers).
+`KernelBundle.SmpKernelDigest` is the released wasm's SHA-256. The host contract is unkernel's
 `.agents/kernel/smp.md`. It is compiled into an assembly of its own,
 `LinuxWasm2Cs.Smp.dll`, in the same package and namespace, so that neither
 compilation needs the memory of both kernels at once.

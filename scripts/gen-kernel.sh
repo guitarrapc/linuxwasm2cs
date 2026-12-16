@@ -57,12 +57,16 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--custom-section unkernel.cmdline="$out/cmdline" \
 	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
 echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
-# The SMP kernel carries the same initramfs and command line; its kw_run is inlined into the
-# kernel's user-mode loop, so only the TLB hooks have slots.
+# The SMP kernel carries the same initramfs and command line. Its build inlines kw_run into the
+# kernel's user-mode loop; outline-call.py moves it back into a function of its own (and checks
+# that the stretch takes only cpu and regs and gives only the event), so a host can put its own
+# guest CPU in kw_run's slot as on the UP kernel.
+python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
+	--func user_mode_loop --start 0x206d0 --end 0x2909b --params 3,0 --result 61 --name kw_run
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
-	-i "$smp" -o "$out" \
+	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
 	--no-bounds-checks --data resource --step-budget \
 	--outline "${WASM2CS_OUTLINE:-0}" \
-	--table-calls kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
+	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
 echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"

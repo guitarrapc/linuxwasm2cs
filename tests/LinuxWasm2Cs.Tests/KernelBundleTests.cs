@@ -57,6 +57,16 @@ public class KernelBundleTests
     }
 
     [Fact]
+    public void TheSmpKernelHasTheSameTableCallSlots()
+    {
+        // kw_run is outlined back out of user_mode_loop (scripts/outline-call.py).
+        Assert.Equal(KernelSmp.TableCallSlotsStart, KernelSmp.KwRunSlot);
+        Assert.Equal(KernelSmp.KwRunSlot + 1, KernelSmp.KwSetPgdSlot);
+        Assert.Equal(KernelSmp.KwRunSlot + 2, KernelSmp.KwFlushTlbAllSlot);
+        Assert.Equal(KernelSmp.KwRunSlot + 3, KernelSmp.KwFlushTlbRangeSlot);
+    }
+
+    [Fact]
     public void TheDataDiskTemplateIsKwsparse()
     {
         using var gz = new System.IO.Compression.GZipStream(new MemoryStream(KernelBundle.DataDisk), System.IO.Compression.CompressionMode.Decompress);

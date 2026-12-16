@@ -11,9452 +11,6 @@ namespace LinuxWasm2Cs;
 
 public sealed unsafe partial class KernelSmp
 {
-    internal static int F7098_newary(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            int l9 = 0;
-            int l10 = 0;
-            int l11 = 0;
-            int l12 = 0;
-            int l13 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)(l1 + 8L));
-            l9 = i0;
-            if (!(l9 == 0)) goto L1;
-            m.__stepsLeft = __sl;
-            return (-22);
-            L1:;
-            i0 = *(int*)(M + (uint)(int)(l0 + 724L));
-            i1 = *(int*)(M + (uint)(int)(l0 + 736L));
-            if (!(i0 < (i1 + l9))) goto L3;
-            m.__stepsLeft = __sl;
-            return (-28);
-            L3:;
-            l10 = (-12);
-            if ((uint)l9 > (uint)33554427) goto L4;
-            i0 = *(int*)(M + (uint)(int)(l1 + 4L));
-            l11 = i0;
-            i0 = *(int*)(M + (uint)(int)l1);
-            l12 = i0;
-            m.__stepsLeft = __sl;
-            j0 = F3243___kvmalloc_node_noprof(m, (long)(uint)((l9 << 6) + 256), 4197824, (-1));
-            __sl = m.__stepsLeft;
-            l3 = j0;
-            if (l3 == 0L) goto L4;
-            *(long*)(M + (uint)(int)(l3 + 48L)) = 0L;
-            *(int*)(M + (uint)(int)(l3 + 12L)) = l12;
-            *(short*)(M + (uint)(int)(l3 + 32L)) = (short)(l11 & 511);
-            l1 = (long)(uint)l9;
-            l5 = (l1 & 3L);
-            if (!((uint)l9 >= (uint)4)) goto L7;
-            l8 = (l1 & 4294967292L);
-            l7 = ((l1 << (int)6L) & 274877906688L);
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l1 = (l3 + l4);
-            l2 = (l1 + 280L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 288L)) = l2;
-            l2 = (l1 + 296L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 304L)) = l2;
-            l2 = (l1 + 344L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 352L)) = l2;
-            l2 = (l1 + 360L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 368L)) = l2;
-            l2 = (l1 + 408L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 416L)) = l2;
-            l2 = (l1 + 424L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 432L)) = l2;
-            l2 = (l1 + 472L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 480L)) = l2;
-            *(int*)(M + (uint)(int)(l1 + 272L)) = 0;
-            *(int*)(M + (uint)(int)(l1 + 336L)) = 0;
-            *(int*)(M + (uint)(int)(l1 + 400L)) = 0;
-            l2 = (l1 + 488L);
-            *(long*)(M + (uint)(int)l2) = l2;
-            *(long*)(M + (uint)(int)(l1 + 496L)) = l2;
-            *(int*)(M + (uint)(int)(l1 + 464L)) = 0;
-            l4 = (l4 + 256L);
-            if (l7 != l4) goto L8;
-            if (l5 == 0L) goto L5;
-            L7:;
-            l2 = (l5 << (int)6L);
-            l7 = (l3 + (l8 << (int)6L));
-            L9:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l1 = (l6 + l7);
-            l4 = (l1 + 280L);
-            *(long*)(M + (uint)(int)l4) = l4;
-            *(long*)(M + (uint)(int)(l1 + 288L)) = l4;
-            *(int*)(M + (uint)(int)(l1 + 272L)) = 0;
-            l4 = (l1 + 296L);
-            *(long*)(M + (uint)(int)l4) = l4;
-            *(long*)(M + (uint)(int)(l1 + 304L)) = l4;
-            l6 = (l6 - (-64L));
-            if (l2 != l6) goto L9;
-            L5:;
-            l5 = (l3 + 136L);
-            *(long*)(M + (uint)(int)l5) = l5;
-            *(long*)(M + (uint)(int)(l3 + 144L)) = l5;
-            l1 = (l3 + 152L);
-            *(long*)(M + (uint)(int)l1) = l1;
-            *(long*)(M + (uint)(int)(l3 + 160L)) = l1;
-            l6 = (l3 + 188L);
-            *(long*)(M + (uint)(int)l6) = 42949672960L;
-            *(int*)(M + (uint)(int)(l3 + 184L)) = l9;
-            l1 = (l3 + 168L);
-            *(long*)(M + (uint)(int)l1) = l1;
-            *(long*)(M + (uint)(int)(l3 + 176L)) = l1;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l3 + 128L)) = j1;
-            i2 = *(int*)(M + (uint)(int)(l0 + 732L));
-            m.__stepsLeft = __sl;
-            i0 = F7063_ipc_addid(m, l0, l3, i2);
-            __sl = m.__stepsLeft;
-            l10 = i0;
-            if (!(l10 < 0)) goto L11;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l3, 3295L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return l10;
-            L11:;
-            l1 = (l0 + 736L);
-            i1 = *(int*)(M + (uint)(int)l1);
-            *(int*)(M + (uint)(int)l1) = (i1 + l9);
-            i0 = *(int*)(M + (uint)(int)l6);
-            if (i0 != 0) goto L12;
-            j1 = *(long*)(M + (uint)(int)l5);
-            l1 = j1;
-            if (!(l5 != l1)) goto L14;
-            L15:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l1 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l2 = (l3 + (j1 << (int)6L));
-            l7 = (l2 + 288L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l4 = j0;
-            *(long*)(M + (uint)(int)l7) = l1;
-            *(long*)(M + (uint)(int)(l1 + 8L)) = l6;
-            *(long*)(M + (uint)(int)l1) = (l2 + 280L);
-            *(long*)(M + (uint)(int)l6) = l1;
-            l1 = l4;
-            if (l1 != l5) goto L15;
-            L14:;
-            l1 = (l3 + 136L);
-            *(long*)(M + (uint)(int)l1) = l1;
-            *(long*)(M + (uint)(int)(l3 + 144L)) = l5;
-            i0 = *(int*)(M + (uint)(int)(l3 + 188L));
-            if (i0 != 0) goto L12;
-            l13 = (int)(l3 + 192L);
-            i1 = *(int*)(M + (uint)(int)(l3 + 192L));
-            l9 = i1;
-            i0 = l13;
-            if (!(l9 == 1)) goto L17;
-            i1 = 0;
-            goto L16;
-            L17:;
-            i1 = (l9 - 1);
-            L16:;
-            *(int*)(M + (uint)i0) = i1;
-            L12:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L19;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L19:;
-            i0 = *(int*)(M + (uint)(int)(l3 + 8L));
-            l10 = i0;
-            L4:;
-            m.__stepsLeft = __sl;
-            return l10;
-        }
-    }
-
-    internal static int F7099_sem_more_checks(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int i2 = 0, i3 = 0;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i2 = *(int*)(M + (uint)(int)(l1 + 8L));
-            i3 = *(int*)(M + (uint)(int)(l0 + 184L));
-            return ((i2 > i3) ? (-22) : 0);
-        }
-    }
-
-    internal static long F7100___wasm_sys_semget_11133(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int l3 = 0;
-            int l4 = 0;
-            int l5 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 16L);
-            m.G0 = l1;
-            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
-            l4 = i0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l5 = i0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 8L));
-            l3 = i0;
-            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
-            j0 = m.G1;
-            l2 = j0;
-            l0 = (-22L);
-            if (l3 < 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l2 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l2 = j0;
-            i0 = *(int*)(M + (uint)(int)(l2 + 720L));
-            if (i0 < l3) goto L0;
-            *(int*)(M + (uint)(int)l1 + 8UL) = l3;
-            *(int*)(M + (uint)(int)l1 + 4UL) = l4;
-            *(int*)(M + (uint)(int)l1) = l5;
-            i0 = F7073_ipcget(m, l2, l2, 465528L, l1);
-            l0 = (long)i0;
-            L0:;
-            m.G0 = (l1 + 16L);
-            return l0;
-        }
-    }
-
-    internal static long F7101___wasm_sys_semctl_11134(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            int l13 = 0;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int l17 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l5 = (j0 - 624L);
-            m.G0 = l5;
-            l1 = (-22L);
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l13 = i0;
-            if (l13 < 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l2 = j0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
-            l14 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l6 = j0;
-            l16 = (int)l6;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l5 + 8L), 0, (uint)88);
-            __sl = m.__stepsLeft;
-            j0 = m.G1;
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l4 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l0 = j0;
-            switch (l14)
-            {
-            case 0:
-            {
-                goto L7;
-            }
-            case 1:
-            {
-                goto L8;
-            }
-            case 2: case 18: case 20:
-            {
-                goto L10;
-            }
-            case 3: case 19:
-            {
-                goto L11;
-            }
-            case 11: case 12: case 13: case 14: case 15: case 17:
-            {
-                goto L9;
-            }
-            case 16:
-            {
-                goto L6;
-            }
-            default:
-            {
-                goto L0;
-            }
-            }
-            L11:;
-            i1 = *(int*)(M + (uint)(int)(l0 + 732L));
-            *(int*)(M + (uint)(int)l5 + 116UL) = i1;
-            i1 = *(int*)(M + (uint)(int)(l0 + 724L));
-            *(int*)(M + (uint)(int)l5 + 120UL) = i1;
-            i1 = *(int*)(M + (uint)(int)(l0 + 720L));
-            *(int*)(M + (uint)(int)l5 + 128UL) = i1;
-            i0 = *(int*)(M + (uint)(int)(l0 + 728L));
-            l16 = i0;
-            l13 = 32767;
-            *(int*)(M + (uint)(int)l5 + 144UL) = 32767;
-            *(int*)(M + (uint)(int)l5 + 132UL) = l16;
-            *(int*)(M + (uint)(int)l5 + 124UL) = 1024000000;
-            *(int*)(M + (uint)(int)l5 + 136UL) = 500;
-            *(int*)(M + (uint)(int)l5 + 112UL) = 1024000000;
-            l1 = (l0 + 8L);
-            m.__stepsLeft = __sl;
-            F1332_down_read(m, l1);
-            __sl = m.__stepsLeft;
-            if (!(l14 == 19)) goto L14;
-            i0 = *(int*)(M + (uint)(int)(l0 + 736L));
-            l13 = i0;
-            i0 = *(int*)(M + (uint)(int)l0);
-            l14 = i0;
-            i0 = l14;
-            goto L12;
-            L14:;
-            i0 = *(int*)(M + (uint)(int)l0);
-            l14 = i0;
-            i0 = 20;
-            L12:;
-            l16 = i0;
-            *(int*)(M + (uint)(int)l5 + 148UL) = l13;
-            *(int*)(M + (uint)(int)l5 + 140UL) = l16;
-            if (l14 == 0)
-            {
-                i0 = (-1);
-                goto L15;
-            }
-            i1 = *(int*)(M + (uint)2143808);
-            if (i1 == l14)
-            {
-                i0 = (l14 - 1);
-                goto L15;
-            }
-            i0 = *(int*)(M + (uint)(int)(l0 - (-64L)));
-            L15:;
-            l14 = i0;
-            m.__stepsLeft = __sl;
-            F1341_up_read(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l2, (l5 + 112L), 40L);
-            __sl = m.__stepsLeft;
-            l1 = ((j2 == 0L) ? (long)(uint)((l14 > 0) ? l14 : 0) : (-14L));
-            goto L0;
-            L10:;
-            switch ((l14 - 18))
-            {
-            case 0: case 2:
-            {
-                goto L19;
-            }
-            default:
-            {
-                goto L18;
-            }
-            }
-            L19:;
-            m.__stepsLeft = __sl;
-            j0 = F7071_ipc_obtain_object_idr(m, l0, l13);
-            __sl = m.__stepsLeft;
-            l3 = j0;
-            if ((ulong)l3 < (ulong)(-4095L)) goto L17;
-            l13 = (int)l3;
-            goto L16;
-            L18:;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l0, l13);
-            __sl = m.__stepsLeft;
-            l3 = j0;
-            if ((ulong)l3 < (ulong)(-4095L)) goto L17;
-            l13 = (int)l3;
-            goto L16;
-            L17:;
-            if (!(l14 != 20)) goto L23;
-            m.__stepsLeft = __sl;
-            i1 = F7069_ipcperms(m, l0, l3, 292);
-            __sl = m.__stepsLeft;
-            if (i1 != 0)
-            {
-                i0 = (-13);
-                goto L21;
-            }
-            L23:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l3);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l3 + 4L));
-            if (i0 != 1) goto L20;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L25;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L25:;
-            i0 = (-43);
-            L21:;
-            l1 = (long)i0;
-            goto L0;
-            L20:;
-            m.__stepsLeft = __sl;
-            F7070_kernel_to_ipc64_perm(m, l3, (l5 + 8L));
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)(l3 + 312L));
-            l0 = j0;
-            l10 = (l3 + 184L);
-            i0 = *(int*)(M + (uint)(int)l10);
-            l13 = i0;
-            if (l13 < 2) goto L26;
-            l6 = ((long)(uint)l13 - 1L);
-            l4 = (l6 & 3L);
-            if (!((uint)(l13 - 2) >= (uint)3)) goto L28;
-            l1 = (l3 + 568L);
-            l11 = (l6 & (-4L));
-            l6 = 0L;
-            L29:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l7 = j0;
-            j1 = *(long*)(M + (uint)(int)(l1 + (-64L)));
-            l8 = j1;
-            j2 = *(long*)(M + (uint)(int)(l1 - 128L));
-            l9 = j2;
-            j3 = *(long*)(M + (uint)(int)(l1 - 192L));
-            l12 = j3;
-            l0 = ((l0 < l12) ? l12 : l0);
-            l0 = ((l0 < l9) ? l9 : l0);
-            l0 = ((l0 < l8) ? l8 : l0);
-            l0 = ((l0 < l7) ? l7 : l0);
-            l1 = (l1 + 256L);
-            l6 = (l6 + 4L);
-            if (l11 != l6) goto L29;
-            if (l4 == 0L) goto L26;
-            j0 = (l6 + 1L);
-            goto L27;
-            L28:;
-            j0 = 1L;
-            L27:;
-            l1 = (((j0 << (int)6L) + l3) + 312L);
-            L30:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l6 = j0;
-            l0 = ((l0 < l6) ? l6 : l0);
-            l1 = (l1 - (-64L));
-            l4 = (l4 - 1L);
-            if (l4 != 0L) goto L30;
-            L26:;
-            *(long*)(M + (uint)(int)l5 + 56UL) = l0;
-            j1 = *(long*)(M + (uint)(int)(l3 + 128L));
-            *(long*)(M + (uint)(int)l5 + 64UL) = j1;
-            j1 = (long)*(int*)(M + (uint)(int)l10);
-            *(long*)(M + (uint)(int)l5 + 72UL) = j1;
-            l13 = 0;
-            if (!(l14 != 2)) goto L32;
-            i0 = *(int*)(M + (uint)(int)(l3 + 8L));
-            l13 = i0;
-            L32:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L34;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L34:;
-            L16:;
-            if (!(l13 < 0)) goto L36;
-            l1 = (long)l13;
-            goto L0;
-            L36:;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l2, (l5 + 8L), 88L);
-            __sl = m.__stepsLeft;
-            l1 = ((j2 == 0L) ? (long)(uint)l13 : (-14L));
-            goto L0;
-            L9:;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l5 + 112L), 0, (uint)512);
-            __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l5 + 96UL) = 1L;
-            *(long*)(M + (uint)(int)l5 + 104UL) = (l5 + 96L);
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l0, l13);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L38;
-            l1 = (long)(int)l1;
-            goto L0;
-            L38:;
-            i0 = *(int*)(M + (uint)(int)(l1 + 184L));
-            l15 = i0;
-            l3 = (l5 + 112L);
-            m.__stepsLeft = __sl;
-            i0 = F7069_ipcperms(m, l0, l1, ((l14 == 17) ? 146 : 292));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L40;
-            l13 = (-13);
-            goto L3;
-            L40:;
-            switch ((l14 - 13))
-            {
-            case 0:
-            {
-                goto L42;
-            }
-            case 4:
-            {
-                goto L41;
-            }
-            default:
-            {
-                goto L5;
-            }
-            }
-            L42:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            l0 = (l1 + 192L);
-            i0 = *(int*)(M + (uint)(int)l0);
-            l14 = i0;
-            *(int*)(M + (uint)(int)l0) = 10;
-            if (l14 != 0) goto L43;
-            l6 = (l1 + 184L);
-            i0 = *(int*)(M + (uint)(int)l6);
-            if (i0 <= 0) goto L43;
-            l0 = (l1 + 272L);
-            l4 = 0L;
-            L44:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L46;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L46:;
-            l0 = (l0 - (-64L));
-            l4 = (l4 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l6);
-            if (l4 < j1) goto L44;
-            L43:;
-            l13 = (-43);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (!(i0 != 0)) goto L48;
-            l3 = (l5 + 112L);
-            goto L4;
-            L48:;
-            l3 = (l5 + 112L);
-            if (!(l15 >= 257)) goto L50;
-            m.__stepsLeft = __sl;
-            i0 = F7067_ipc_rcu_getref(m, l1);
-            __sl = m.__stepsLeft;
-            if (!(i0 == 0)) goto L52;
-            l3 = (l5 + 112L);
-            goto L4;
-            L52:;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, (-1));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F3243___kvmalloc_node_noprof(m, (long)(uint)(l15 << 1), 3264, (-1));
-            __sl = m.__stepsLeft;
-            l3 = j0;
-            if (!(l3 == 0L)) goto L54;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3295L);
-            __sl = m.__stepsLeft;
-            l1 = (-12L);
-            goto L0;
-            L54:;
-            m.__stepsLeft = __sl;
-            F7103_sem_lock_and_putref(m, l1);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (i0 != 0) goto L4;
-            L50:;
-            i0 = *(int*)(M + (uint)(int)(l1 + 184L));
-            l14 = i0;
-            if (l14 <= 0) goto L55;
-            l0 = (long)(uint)l14;
-            l6 = (l0 & 3L);
-            if (!((uint)l14 >= (uint)4)) goto L57;
-            l0 = ((l0 >>> (int)2L) & 536870911L);
-            l9 = (l0 << (int)2L);
-            l8 = (l0 << (int)8L);
-            l0 = l3;
-            L58:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l4 = (l1 + l7);
-            i1 = *(int*)(M + (uint)(int)(l4 + 256L));
-            *(short*)(M + (uint)(int)l0) = (short)i1;
-            i1 = *(int*)(M + (uint)(int)(l4 + 320L));
-            *(short*)(M + (uint)(int)(l0 + 2L)) = (short)i1;
-            i1 = *(int*)(M + (uint)(int)(l4 + 384L));
-            *(short*)(M + (uint)(int)(l0 + 4L)) = (short)i1;
-            i1 = *(int*)(M + (uint)(int)(l4 + 448L));
-            *(short*)(M + (uint)(int)(l0 + 6L)) = (short)i1;
-            l0 = (l0 + 8L);
-            l7 = (l7 + 256L);
-            if (l8 != l7) goto L58;
-            if (l6 == 0L) goto L55;
-            L57:;
-            l0 = (l3 + (l9 << (int)1L));
-            l4 = (((l9 << (int)6L) + l1) + 256L);
-            L59:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i1 = *(int*)(M + (uint)(int)l4);
-            *(short*)(M + (uint)(int)l0) = (short)i1;
-            l4 = (l4 - (-64L));
-            l0 = (l0 + 2L);
-            l6 = (l6 - 1L);
-            if (l6 != 0L) goto L59;
-            L55:;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, (-1));
-            __sl = m.__stepsLeft;
-            l0 = ((long)l15 << (int)1L);
-            if (!((ulong)l0 >= (ulong)2147483648L)) goto L61;
-            l13 = (-14);
-            i0 = (int)*(byte*)(M + (uint)2220566);
-            if (i0 != 0) goto L1;
-            *(byte*)(M + (uint)2220566) = (byte)1;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 465562L, 57, 0L, 0L);
-            __sl = m.__stepsLeft;
-            goto L1;
-            L61:;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l2, l3, l0);
-            __sl = m.__stepsLeft;
-            l13 = ((j2 == 0L) ? 0 : (-14));
-            goto L1;
-            L41:;
-            m.__stepsLeft = __sl;
-            i0 = F7067_ipc_rcu_getref(m, l1);
-            __sl = m.__stepsLeft;
-            if (!(i0 == 0)) goto L63;
-            l13 = (-43);
-            goto L3;
-            L63:;
-            l3 = (l5 + 112L);
-            if (l15 < 257) goto L64;
-            m.__stepsLeft = __sl;
-            j0 = F3243___kvmalloc_node_noprof(m, (long)(uint)(l15 << 1), 3264, (-1));
-            __sl = m.__stepsLeft;
-            l3 = j0;
-            if (l3 != 0L) goto L64;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3295L);
-            __sl = m.__stepsLeft;
-            l1 = (-12L);
-            goto L0;
-            L64:;
-            l0 = ((long)l15 << (int)1L);
-            if (!((ulong)l0 >= (ulong)2147483648L)) goto L66;
-            i0 = (int)*(byte*)(M + (uint)2220566);
-            if (i0 != 0) goto L2;
-            *(byte*)(M + (uint)2220566) = (byte)1;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 465562L, 57, 0L, 0L);
-            __sl = m.__stepsLeft;
-            goto L2;
-            L66:;
-            m.__stepsLeft = __sl;
-            j0 = F7902__copy_from_user(m, l3, l2, l0);
-            __sl = m.__stepsLeft;
-            if (j0 != 0L) goto L2;
-            if (l15 <= 0) goto L67;
-            l2 = ((long)(uint)l15 << (int)1L);
-            l0 = 0L;
-            L68:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = (int)*(short*)(M + (uint)(int)(l0 + l3));
-            if (!(i0 >= 0)) goto L70;
-            l0 = (l0 + 2L);
-            if (l0 != l2) goto L68;
-            goto L67;
-            L70:;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3295L);
-            __sl = m.__stepsLeft;
-            l13 = (-34);
-            goto L1;
-            L67:;
-            m.__stepsLeft = __sl;
-            F7103_sem_lock_and_putref(m, l1);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (!(i0 != 0)) goto L72;
-            l13 = (-43);
-            goto L4;
-            L72:;
-            if (!(l15 > 0)) goto L74;
-            l0 = (l1 + 264L);
-            l6 = (long)(uint)l15;
-            l8 = (l4 + 1608L);
-            l4 = l3;
-            L75:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i1 = (int)*(ushort*)(M + (uint)(int)l4);
-            *(int*)(M + (uint)(int)(l0 - 8L)) = i1;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l7 = j0;
-            j1 = *(long*)(M + (uint)(int)l8);
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            l2 = j1;
-            if (!(l7 != l2)) goto L77;
-            if (l2 == 0L) goto L78;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l2), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l14 = i0;
-            if (!(l14 == 0)) goto L81;
-            l13 = 2;
-            goto L79;
-            L81:;
-            l13 = 1;
-            if (((l14 + 1) | l14) >= 0) goto L78;
-            L79:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l2, l13);
-            __sl = m.__stepsLeft;
-            L78:;
-            *(long*)(M + (uint)(int)l0) = l2;
-            m.__stepsLeft = __sl;
-            F669_put_pid(m, l7);
-            __sl = m.__stepsLeft;
-            L77:;
-            l4 = (l4 + 2L);
-            l0 = (l0 - (-64L));
-            l6 = (l6 - 1L);
-            if (l6 != 0L) goto L75;
-            L74:;
-            m.__stepsLeft = __sl;
-            F7104_ipc_assert_locked_object(m, l1);
-            __sl = m.__stepsLeft;
-            l7 = (l1 + 168L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l2 = j0;
-            if (!(l2 != l7)) goto L83;
-            l0 = (long)(uint)l15;
-            l8 = (l0 & 7L);
-            l0 = ((l0 >>> (int)3L) & 268435455L);
-            l9 = (l0 << (int)3L);
-            l6 = (l0 << (int)4L);
-            l14 = ((l15 <= 0) ? 1 : 0);
-            l13 = (((uint)l15 < (uint)8) ? 1 : 0);
-            L84:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (l14 != 0) goto L85;
-            l0 = 0L;
-            if (!(l13 == 0)) goto L87;
-            L88:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l4 = (l0 + l2);
-            *(long*)(M + (uint)(int)(l4 + 28L)) = 0L;
-            *(long*)(M + (uint)(int)(l4 + 20L)) = 0L;
-            l0 = (l0 + 16L);
-            if (l6 != l0) goto L88;
-            l0 = l9;
-            if (l8 == 0L) goto L85;
-            L87:;
-            l0 = ((l2 + (l0 << (int)1L)) + 20L);
-            l4 = l8;
-            L89:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            *(short*)(M + (uint)(int)l0) = (short)0;
-            l0 = (l0 + 2L);
-            l4 = (l4 - 1L);
-            if (l4 != 0L) goto L89;
-            L85:;
-            j0 = *(long*)(M + (uint)(int)l2);
-            l2 = j0;
-            if (l2 != l7) goto L84;
-            L83:;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l1 + 128L)) = j1;
-            l13 = 0;
-            m.__stepsLeft = __sl;
-            F7105_do_smart_update(m, l1, 0L, 0, 0, (l5 + 96L));
-            __sl = m.__stepsLeft;
-            goto L4;
-            L8:;
-            l1 = (-14L);
-            m.__stepsLeft = __sl;
-            j0 = F7902__copy_from_user(m, (l5 + 8L), l2, 88L);
-            __sl = m.__stepsLeft;
-            if (j0 != 0L) goto L0;
-            L7:;
-            l8 = (l0 + 8L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l8);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F7075_ipcctl_obtain_check(m, l0, l0, l13);
-            __sl = m.__stepsLeft;
-            l2 = j0;
-            if (!((ulong)l2 >= (ulong)(-4095L))) goto L93;
-            l14 = (int)l2;
-            goto L91;
-            L93:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l2);
-            __sl = m.__stepsLeft;
-            l1 = (l2 + 192L);
-            i0 = *(int*)(M + (uint)(int)l1);
-            l13 = i0;
-            *(int*)(M + (uint)(int)l1) = 10;
-            if (!(l14 == 0)) goto L95;
-            if (l13 != 0) goto L96;
-            l6 = (l2 + 184L);
-            i0 = *(int*)(M + (uint)(int)l6);
-            if (i0 <= 0) goto L96;
-            l1 = (l2 + 272L);
-            l4 = 0L;
-            L97:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L99;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L99:;
-            l1 = (l1 - (-64L));
-            l4 = (l4 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l6);
-            if (l4 < j1) goto L97;
-            L96:;
-            m.__stepsLeft = __sl;
-            F7096_freeary(m, l0, l2);
-            __sl = m.__stepsLeft;
-            j0 = 0L;
-            goto L90;
-            L95:;
-            if (l13 != 0) goto L100;
-            l4 = (l2 + 184L);
-            i0 = *(int*)(M + (uint)(int)l4);
-            if (i0 <= 0) goto L100;
-            l0 = (l2 + 272L);
-            l1 = 0L;
-            L101:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L103;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L103:;
-            l0 = (l0 - (-64L));
-            l1 = (l1 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l4);
-            if (l1 < j1) goto L101;
-            L100:;
-            m.__stepsLeft = __sl;
-            i0 = F7074_ipc_update_perm(m, (l5 + 8L), l2);
-            __sl = m.__stepsLeft;
-            l14 = i0;
-            if (!(l14 == 0)) goto L105;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l2 + 128L)) = j1;
-            L105:;
-            i0 = *(int*)(M + (uint)(int)(l2 + 188L));
-            if (i0 != 0) goto L106;
-            l7 = (l2 + 136L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l0 = j0;
-            if (!(l0 != l7)) goto L108;
-            L109:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l0 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l6 = (l2 + (j1 << (int)6L));
-            l3 = (l6 + 288L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l4 = j0;
-            *(long*)(M + (uint)(int)l3) = l0;
-            *(long*)(M + (uint)(int)(l0 + 8L)) = l1;
-            *(long*)(M + (uint)(int)l0) = (l6 + 280L);
-            *(long*)(M + (uint)(int)l1) = l0;
-            l0 = l4;
-            if (l7 != l0) goto L109;
-            L108:;
-            *(long*)(M + (uint)(int)l7) = l7;
-            *(long*)(M + (uint)(int)(l2 + 144L)) = l7;
-            i0 = *(int*)(M + (uint)(int)(l2 + 188L));
-            if (i0 != 0) goto L106;
-            l17 = (int)(l2 + 192L);
-            i1 = *(int*)(M + (uint)(int)(l2 + 192L));
-            l13 = i1;
-            i0 = l17;
-            if (!(l13 == 1)) goto L111;
-            i1 = 0;
-            goto L110;
-            L111:;
-            i1 = (l13 - 1);
-            L110:;
-            *(int*)(M + (uint)i0) = i1;
-            L106:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l2), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L113;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l2);
-            __sl = m.__stepsLeft;
-            L113:;
-            L91:;
-            j0 = (long)l14;
-            L90:;
-            l1 = j0;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l8);
-            __sl = m.__stepsLeft;
-            goto L0;
-            L6:;
-            *(long*)(M + (uint)(int)l5 + 112UL) = 1L;
-            *(long*)(M + (uint)(int)l5 + 120UL) = (l5 + 112L);
-            l1 = (-34L);
-            l14 = (int)l2;
-            if ((uint)l14 > (uint)32767) goto L0;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l0, l13);
-            __sl = m.__stepsLeft;
-            l2 = j0;
-            if (!((ulong)l2 >= (ulong)(-4095L))) goto L115;
-            l1 = (long)(int)l2;
-            goto L0;
-            L115:;
-            if (!(l16 >= 0)) goto L118;
-            i0 = *(int*)(M + (uint)(int)(l2 + 184L));
-            if (i0 > l16) goto L116;
-            L118:;
-            l1 = (-22L);
-            goto L0;
-            L116:;
-            m.__stepsLeft = __sl;
-            i0 = F7069_ipcperms(m, l0, l2, 146);
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L120;
-            l1 = (-13L);
-            goto L0;
-            L120:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l2);
-            __sl = m.__stepsLeft;
-            l0 = (l2 + 192L);
-            i0 = *(int*)(M + (uint)(int)l0);
-            l13 = i0;
-            *(int*)(M + (uint)(int)l0) = 10;
-            if (l13 != 0) goto L121;
-            l3 = (l2 + 184L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 <= 0) goto L121;
-            l0 = (l2 + 272L);
-            l1 = 0L;
-            L122:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L124;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L124:;
-            l0 = (l0 - (-64L));
-            l1 = (l1 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l3);
-            if (l1 < j1) goto L122;
-            L121:;
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 4L));
-            if (!(i0 == 1)) goto L126;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l2, (-1));
-            __sl = m.__stepsLeft;
-            l1 = (-43L);
-            goto L0;
-            L126:;
-            j0 = (long)*(int*)(M + (uint)(int)(l2 + 184L));
-            l3 = j0;
-            m.__stepsLeft = __sl;
-            F7104_ipc_assert_locked_object(m, l2);
-            __sl = m.__stepsLeft;
-            l6 = (l6 & 2147483647L);
-            l0 = l6;
-            l1 = 0L;
-            l3 = ((((l3 + (l0 ^ (-1L))) | l0) >= 0L) ? l6 : 0L);
-            l7 = ((l2 + (l3 << (int)6L)) + 256L);
-            l6 = (l2 + 168L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l0 = j0;
-            if (!(l0 != l6)) goto L128;
-            l3 = (l3 << (int)1L);
-            L129:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            *(short*)(M + (uint)(int)((l0 + l3) + 20L)) = (short)0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l0 = j0;
-            if (l0 != l6) goto L129;
-            L128:;
-            *(int*)(M + (uint)(int)l7) = l14;
-            l3 = (l7 + 8L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l8 = j0;
-            j1 = *(long*)(M + (uint)(int)(l4 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            l0 = j1;
-            if (!(l8 != l0)) goto L131;
-            if (l0 == 0L) goto L132;
-            l13 = 1;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l14 = i0;
-            if (!(l14 == 0)) goto L135;
-            l13 = 2;
-            goto L133;
-            L135:;
-            if (((l14 + 1) | l14) >= 0) goto L132;
-            L133:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l0, l13);
-            __sl = m.__stepsLeft;
-            L132:;
-            *(long*)(M + (uint)(int)l3) = l0;
-            m.__stepsLeft = __sl;
-            F669_put_pid(m, l8);
-            __sl = m.__stepsLeft;
-            L131:;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l2 + 128L)) = j1;
-            m.__stepsLeft = __sl;
-            F7105_do_smart_update(m, l2, 0L, 0, 0, (l5 + 112L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l2, (-1));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F886_wake_up_q(m, (l5 + 112L));
-            __sl = m.__stepsLeft;
-            goto L0;
-            L5:;
-            l13 = (-22);
-            if (l16 < 0) goto L3;
-            if (l15 <= l16) goto L3;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            l0 = (l1 + 192L);
-            i0 = *(int*)(M + (uint)(int)l0);
-            l13 = i0;
-            *(int*)(M + (uint)(int)l0) = 10;
-            if (l13 != 0) goto L136;
-            l2 = (l1 + 184L);
-            i0 = *(int*)(M + (uint)(int)l2);
-            if (i0 <= 0) goto L136;
-            l0 = (l1 + 272L);
-            l4 = 0L;
-            L137:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L139;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L139:;
-            l0 = (l0 - (-64L));
-            l4 = (l4 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l2);
-            if (l4 < j1) goto L137;
-            L136:;
-            l3 = (l5 + 112L);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (!(i0 != 0)) goto L141;
-            l13 = (-43);
-            goto L4;
-            L141:;
-            l0 = (l6 & 2147483647L);
-            l16 = (((l0 | ((long)(uint)l15 + (l0 ^ (-1L)))) >= 0L) ? l16 : 0);
-            l0 = ((l1 + ((long)(uint)l16 << (int)6L)) + 256L);
-            l13 = (-22);
-            switch ((l14 - 11))
-            {
-            case 0:
-            {
-                goto L144;
-            }
-            case 1:
-            {
-                goto L145;
-            }
-            case 3:
-            {
-                goto L143;
-            }
-            case 4:
-            {
-                goto L142;
-            }
-            default:
-            {
-                goto L4;
-            }
-            }
-            L145:;
-            i0 = *(int*)(M + (uint)(int)l0);
-            l13 = i0;
-            goto L4;
-            L144:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            m.__stepsLeft = __sl;
-            i0 = F688_pid_vnr(m, j0);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            goto L4;
-            L143:;
-            m.__stepsLeft = __sl;
-            i0 = F7106_count_semcnt(m, l1, (l16 & 65535), 0);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            goto L4;
-            L142:;
-            m.__stepsLeft = __sl;
-            i0 = F7106_count_semcnt(m, l1, (l16 & 65535), 1);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            L4:;
-            i0 = *(int*)(M + (uint)(int)(l1 + 188L));
-            if (i0 != 0) goto L146;
-            l8 = (l1 + 136L);
-            j0 = *(long*)(M + (uint)(int)l8);
-            l0 = j0;
-            if (!(l0 != l8)) goto L148;
-            L149:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l0 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l6 = (l1 + (j1 << (int)6L));
-            l7 = (l6 + 288L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l2 = j0;
-            *(long*)(M + (uint)(int)l7) = l0;
-            *(long*)(M + (uint)(int)(l0 + 8L)) = l4;
-            *(long*)(M + (uint)(int)l0) = (l6 + 280L);
-            *(long*)(M + (uint)(int)l4) = l0;
-            l0 = l2;
-            if (l8 != l0) goto L149;
-            L148:;
-            *(long*)(M + (uint)(int)l8) = l8;
-            *(long*)(M + (uint)(int)(l1 + 144L)) = l8;
-            i0 = *(int*)(M + (uint)(int)(l1 + 188L));
-            if (i0 != 0) goto L146;
-            l17 = (int)(l1 + 192L);
-            i1 = *(int*)(M + (uint)(int)(l1 + 192L));
-            l14 = i1;
-            i0 = l17;
-            if (!(l14 == 1)) goto L151;
-            i1 = 0;
-            goto L150;
-            L151:;
-            i1 = (l14 - 1);
-            L150:;
-            *(int*)(M + (uint)i0) = i1;
-            L146:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L153;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L153:;
-            L3:;
-            m.__stepsLeft = __sl;
-            F886_wake_up_q(m, (l5 + 96L));
-            __sl = m.__stepsLeft;
-            goto L1;
-            L2:;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3295L);
-            __sl = m.__stepsLeft;
-            l13 = (-14);
-            L1:;
-            if (!((l5 + 112L) != l3)) goto L155;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l3);
-            __sl = m.__stepsLeft;
-            L155:;
-            l1 = (long)l13;
-            L0:;
-            m.G0 = (l5 + 624L);
-            m.__stepsLeft = __sl;
-            return l1;
-        }
-    }
-
-    internal static void F7102_sem_unlock(KernelSmp m, long l0, int l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int l8 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l1 == (-1))) goto L1;
-            i0 = *(int*)(M + (uint)(int)(l0 + 188L));
-            if (i0 != 0) goto L2;
-            l3 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l2 = j0;
-            if (!(l2 != l3)) goto L4;
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l2 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l5 = (l0 + (j1 << (int)6L));
-            l6 = (l5 + 288L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)l2);
-            l7 = j0;
-            *(long*)(M + (uint)(int)l6) = l2;
-            *(long*)(M + (uint)(int)(l2 + 8L)) = l4;
-            *(long*)(M + (uint)(int)l2) = (l5 + 280L);
-            *(long*)(M + (uint)(int)l4) = l2;
-            l2 = l7;
-            if (l2 != l3) goto L5;
-            L4:;
-            *(long*)(M + (uint)(int)l3) = l3;
-            *(long*)(M + (uint)(int)(l0 + 144L)) = l3;
-            i0 = *(int*)(M + (uint)(int)(l0 + 188L));
-            if (i0 != 0) goto L2;
-            l8 = (int)(l0 + 192L);
-            i1 = *(int*)(M + (uint)(int)(l0 + 192L));
-            l1 = i1;
-            i0 = l8;
-            if (!(l1 == 1)) goto L7;
-            i1 = 0;
-            goto L6;
-            L7:;
-            i1 = (l1 - 1);
-            L6:;
-            *(int*)(M + (uint)i0) = i1;
-            L2:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L9;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L9:;
-            m.__stepsLeft = __sl;
-            return;
-            L1:;
-            l2 = ((l0 + ((long)(uint)l1 << (int)6L)) + 272L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l2), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L11;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l2);
-            __sl = m.__stepsLeft;
-            L11:;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static void F7103_sem_lock_and_putref(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            int l4 = 0;
-            int i0 = 0;
-            long j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            l1 = (l0 + 192L);
-            i0 = *(int*)(M + (uint)(int)l1);
-            l4 = i0;
-            *(int*)(M + (uint)(int)l1) = 10;
-            if (l4 != 0) goto L0;
-            l3 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 <= 0) goto L0;
-            l1 = (l0 + 272L);
-            L1:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L3;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L3:;
-            l1 = (l1 - (-64L));
-            l2 = (l2 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l3);
-            if (l2 < j1) goto L1;
-            L0:;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l0, 3295L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static void F7104_ipc_assert_locked_object(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            int l2 = 0;
-            int i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 32L);
-            m.G0 = l1;
-            i1 = *(int*)(M + (uint)(int)l0);
-            l2 = i1;
-            *(int*)(M + (uint)(int)l1 + 28UL) = l2;
-            if (!((l2 & 65535) == (l2 >>> 16))) goto L1;
-            *(long*)(M + (uint)(int)(l1 + 16L)) = 465805L;
-            *(int*)(M + (uint)(int)l1 + 8UL) = 220;
-            *(long*)(M + (uint)(int)l1) = 465794L;
-            F1392__printk(m, 465732L, l1);
-            F315_panic(m, 465777L, 0L);
-            throw W.Unreachable();
-            L1:;
-            m.G0 = (l1 + 32L);
-            return;
-        }
-    }
-
-    internal static void F7105_do_smart_update(KernelSmp m, long l0, long l1, int l2, int l3, long l4)
-    {
-        unchecked
-        {
-            long l5 = 0L;
-            long l6 = 0L;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            i0 = F7109_do_smart_wakeup_zero(m, l0, l1, l2, l4);
-            __sl = m.__stepsLeft;
-            l3 = (i0 | l3);
-            l5 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            if (!(j0 != l5)) goto L2;
-            m.__stepsLeft = __sl;
-            i0 = F7110_update_queue(m, l0, (-1), l4);
-            __sl = m.__stepsLeft;
-            l3 = (i0 | l3);
-            goto L0;
-            L2:;
-            if (!(l1 != 0L)) goto L4;
-            if (l2 <= 0) goto L0;
-            l6 = (long)(uint)l2;
-            l5 = l1;
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = (int)*(short*)(M + (uint)(int)(l5 + 2L));
-            if (!(i0 > 0)) goto L7;
-            i1 = (int)*(ushort*)(M + (uint)(int)l5);
-            m.__stepsLeft = __sl;
-            i0 = F7110_update_queue(m, l0, i1, l4);
-            __sl = m.__stepsLeft;
-            l3 = (i0 | l3);
-            L7:;
-            l5 = (l5 + 6L);
-            l6 = (l6 - 1L);
-            if (l6 != 0L) goto L5;
-            goto L0;
-            L4:;
-            l5 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l5);
-            if (i0 <= 0) goto L0;
-            l2 = 0;
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            i0 = F7110_update_queue(m, l0, l2, l4);
-            __sl = m.__stepsLeft;
-            l3 = (i0 | l3);
-            l2 = (l2 + 1);
-            i1 = *(int*)(M + (uint)(int)l5);
-            if (l2 < i1) goto L8;
-            L0:;
-            if (!(l3 != 0)) goto L10;
-            j0 = *(long*)(M + (uint)11910720);
-            l5 = j0;
-            if (!(l1 != 0L)) goto L12;
-            j1 = (long)*(ushort*)(M + (uint)(int)l1);
-            j0 = (l0 + (j1 << (int)6L));
-            goto L11;
-            L12:;
-            j0 = l0;
-            L11:;
-            *(long*)(M + (uint)(int)(j0 + 312L)) = l5;
-            L10:;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static int F7106_count_semcnt(KernelSmp m, long l0, int l1, int l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int l8 = 0;
-            int l9 = 0;
-            int l10 = 0;
-            int l11 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l4 = (j0 - 32L);
-            m.G0 = l4;
-            l10 = (-1);
-            l5 = ((l0 + ((long)(uint)l1 << (int)6L)) + ((l2 != 0) ? 296L : 280L));
-            l3 = l5;
-            L0:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l10 = (l10 + 1);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l3 = j0;
-            if (l3 != l5) goto L0;
-            l6 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l3 = j0;
-            if (!(l3 != l6)) goto L2;
-            i0 = (int)*(byte*)(M + (uint)2220567);
-            l8 = i0;
-            L3:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l9 = (l8 & 1);
-            j0 = *(long*)(M + (uint)(int)(l3 + 56L));
-            l5 = j0;
-            l8 = 1;
-            if (!(l9 == 0)) goto L5;
-            *(byte*)(M + (uint)2220567) = (byte)1;
-            j1 = m.G1;
-            l7 = j1;
-            i1 = *(int*)(M + (uint)(int)(l7 + 1104L));
-            *(int*)(M + (uint)(int)l4 + 24UL) = i1;
-            *(long*)(M + (uint)(int)l4 + 16UL) = (l7 + 1528L);
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465588L, (l4 + 16L));
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)2220567);
-            l8 = i0;
-            L5:;
-            l9 = 0;
-            i1 = (int)*(ushort*)(M + (uint)(int)l5);
-            if (l1 != i1) goto L6;
-            i0 = (int)*(short*)(M + (uint)(int)(l5 + 2L));
-            l11 = i0;
-            if (!(l2 != 0)) goto L9;
-            if (l11 == 0) goto L7;
-            goto L6;
-            L9:;
-            if (l11 >= 0) goto L6;
-            L7:;
-            l9 = 1;
-            L6:;
-            l10 = (l9 + l10);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l3 = j0;
-            if (l3 != l6) goto L3;
-            L2:;
-            if (l2 == 0) goto L10;
-            l6 = (l0 + 152L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l3 = j0;
-            if (l3 == l6) goto L10;
-            i0 = (int)*(byte*)(M + (uint)2220567);
-            l8 = i0;
-            L11:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l9 = (l8 & 1);
-            j0 = *(long*)(M + (uint)(int)(l3 + 56L));
-            l5 = j0;
-            l8 = 1;
-            if (!(l9 == 0)) goto L13;
-            *(byte*)(M + (uint)2220567) = (byte)1;
-            j1 = m.G1;
-            l0 = j1;
-            i1 = *(int*)(M + (uint)(int)(l0 + 1104L));
-            *(int*)(M + (uint)(int)l4 + 8UL) = i1;
-            *(long*)(M + (uint)(int)l4) = (l0 + 1528L);
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465588L, l4);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)2220567);
-            l8 = i0;
-            L13:;
-            l9 = 0;
-            i0 = (int)*(ushort*)(M + (uint)(int)l5);
-            if (!(i0 == l1)) goto L15;
-            i0 = (int)*(ushort*)(M + (uint)(int)(l5 + 2L));
-            i0 = ((i0 == 0) ? 1 : 0);
-            goto L14;
-            L15:;
-            i0 = 0;
-            L14:;
-            l10 = (i0 + l10);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l3 = j0;
-            if (l3 != l6) goto L11;
-            L10:;
-            m.G0 = (l4 + 32L);
-            m.__stepsLeft = __sl;
-            return l10;
-        }
-    }
-
-    internal static int F7107_sem_lock(KernelSmp m, long l0, long l1, int l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            int l6 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j3 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l2 != 1)) goto L2;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            l3 = (l0 + 192L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            l6 = i0;
-            *(int*)(M + (uint)(int)l3) = 10;
-            l2 = (-1);
-            if (l6 != 0) goto L0;
-            l1 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l1);
-            if (i0 <= 0) goto L0;
-            l0 = (l0 + 272L);
-            l3 = 0L;
-            L3:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L5;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L5:;
-            l0 = (l0 - (-64L));
-            l3 = (l3 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l1);
-            if (l3 < j1) goto L3;
-            goto L0;
-            L2:;
-            j0 = (long)*(ushort*)(M + (uint)(int)l1);
-            l4 = j0;
-            l3 = l4;
-            j3 = (long)*(int*)(M + (uint)(int)(l0 + 184L));
-            l4 = ((l0 + (((((j3 + (l3 ^ (-1L))) | l3) >= 0L) ? l4 : 0L) << (int)6L)) + 256L);
-            l3 = (l0 + 192L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (!(i0 == 0)) goto L8;
-            l5 = (l4 + 16L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l5);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 == 0) goto L6;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l5), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L10;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l5);
-            __sl = m.__stepsLeft;
-            L10:;
-            L8:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            l2 = (-1);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 != 0) goto L0;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, (l4 + 16L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L12;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L12:;
-            L6:;
-            i0 = (int)*(ushort*)(M + (uint)(int)l1);
-            l2 = i0;
-            L0:;
-            m.__stepsLeft = __sl;
-            return l2;
-        }
-    }
-
-    internal static int F7108_perform_atomic_semop(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            int l11 = 0;
-            int l12 = 0;
-            int l13 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L, j5 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 69L));
-            if (!(i0 == 0)) goto L2;
-            j0 = *(long*)(M + (uint)(int)(l1 + 48L));
-            l3 = j0;
-            j2 = (long)*(int*)(M + (uint)(int)(l1 - (-64L)));
-            l8 = (l3 + (j2 * 6L));
-            if ((ulong)l3 < (ulong)l8) goto L0;
-            m.__stepsLeft = __sl;
-            return 0;
-            L2:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 48L));
-            l5 = j0;
-            l2 = l5;
-            j1 = (long)*(int*)(M + (uint)(int)(l1 - (-64L)));
-            l9 = (l5 + (j1 * 6L));
-            if (!((ulong)l9 > (ulong)l5)) goto L7;
-            l6 = (l0 + 256L);
-            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
-            l7 = (j0 + 60L);
-            l8 = (l0 + 184L);
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = (long)*(ushort*)(M + (uint)(int)l2);
-            l4 = j0;
-            l3 = l4;
-            i0 = (int)*(short*)(M + (uint)(int)(l2 + 2L));
-            l12 = i0;
-            j5 = (long)*(int*)(M + (uint)(int)l8);
-            l3 = (l6 + (((((j5 + (l3 ^ (-1L))) | l3) >= 0L) ? l4 : 0L) << (int)6L));
-            i2 = *(int*)(M + (uint)(int)l3);
-            l11 = i2;
-            if (((l11 != 0) ? l12 : 1) == 0) goto L5;
-            l11 = (l11 + l12);
-            if (l11 < 0) goto L5;
-            l13 = (-34);
-            if ((uint)l11 > (uint)32767) goto L4;
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 5L));
-            if (!((i0 & 16) != 0)) goto L10;
-            l4 = (l7 + (l4 << (int)1L));
-            i0 = (int)*(short*)(M + (uint)(int)l4);
-            l12 = (i0 - l12);
-            if ((uint)(l12 + 32768) > (uint)65535) goto L4;
-            *(short*)(M + (uint)(int)l4) = (short)l12;
-            L10:;
-            *(int*)(M + (uint)(int)l3) = l11;
-            l2 = (l2 + 6L);
-            if ((ulong)l2 < (ulong)l9) goto L8;
-            L7:;
-            l13 = 0;
-            l2 = (l2 - 6L);
-            if ((ulong)l2 < (ulong)l5) goto L3;
-            j0 = *(long*)(M + (uint)(int)(l1 + 32L));
-            l3 = j0;
-            L11:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j2 = (long)*(ushort*)(M + (uint)(int)l2);
-            l6 = ((l0 + (j2 << (int)6L)) + 264L);
-            j1 = *(long*)(M + (uint)(int)l6);
-            l4 = j1;
-            if (!(l3 != l4)) goto L13;
-            if (l3 == 0L) goto L14;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l3), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l11 = i0;
-            if (!(l11 == 0)) goto L17;
-            l12 = 2;
-            goto L15;
-            L17:;
-            l12 = 1;
-            if (((l11 + 1) | l11) >= 0) goto L14;
-            L15:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l3, l12);
-            __sl = m.__stepsLeft;
-            L14:;
-            *(long*)(M + (uint)(int)l6) = l3;
-            m.__stepsLeft = __sl;
-            F669_put_pid(m, l4);
-            __sl = m.__stepsLeft;
-            L13:;
-            l2 = (l2 - 6L);
-            if ((ulong)l2 >= (ulong)l5) goto L11;
-            goto L3;
-            L5:;
-            *(long*)(M + (uint)(int)(l1 + 56L)) = l2;
-            i2 = (int)*(byte*)(M + (uint)(int)(l2 + 5L));
-            l13 = (((i2 & 8) != 0) ? (-11) : 1);
-            L4:;
-            l2 = (l2 - 6L);
-            if ((ulong)l2 < (ulong)l5) goto L3;
-            L18:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(ushort*)(M + (uint)(int)l2);
-            l3 = (l6 + (j1 << (int)6L));
-            i1 = *(int*)(M + (uint)(int)l3);
-            i2 = (int)*(short*)(M + (uint)(int)(l2 + 2L));
-            l11 = i2;
-            *(int*)(M + (uint)(int)l3) = (i1 - l11);
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 5L));
-            if (!((i0 & 16) != 0)) goto L20;
-            j1 = (long)*(ushort*)(M + (uint)(int)l2);
-            l3 = (l7 + (j1 << (int)1L));
-            i1 = (int)*(ushort*)(M + (uint)(int)l3);
-            *(short*)(M + (uint)(int)l3) = (short)(i1 + l11);
-            L20:;
-            l2 = (l2 - 6L);
-            if ((ulong)l2 >= (ulong)l5) goto L18;
-            L3:;
-            m.__stepsLeft = __sl;
-            return l13;
-            L0:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
-            l9 = j0;
-            l10 = (l9 + 60L);
-            l6 = (l0 + 256L);
-            j0 = (long)*(int*)(M + (uint)(int)(l0 + 184L));
-            l7 = j0;
-            l2 = l3;
-            L23:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = (long)*(ushort*)(M + (uint)(int)l2);
-            l5 = j0;
-            l4 = l5;
-            i0 = (int)*(short*)(M + (uint)(int)(l2 + 2L));
-            l12 = i0;
-            i2 = *(int*)(M + (uint)(int)(l6 + (((((l7 + (l4 ^ (-1L))) | l4) >= 0L) ? l5 : 0L) << (int)6L)));
-            l11 = i2;
-            if (((l11 != 0) ? l12 : 1) == 0) goto L22;
-            l11 = (l11 + l12);
-            if (l11 < 0) goto L22;
-            l13 = (-34);
-            if ((uint)l11 > (uint)32767) goto L21;
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 5L));
-            if (!((i0 & 16) != 0)) goto L25;
-            i0 = (int)*(short*)(M + (uint)(int)(l10 + (l5 << (int)1L)));
-            if ((uint)((i0 - l12) + 32768) > (uint)65535) goto L21;
-            L25:;
-            l2 = (l2 + 6L);
-            if ((ulong)l2 < (ulong)l8) goto L23;
-            l7 = (l9 + 60L);
-            l6 = (l0 + 256L);
-            l1 = (l1 + 32L);
-            L26:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(ushort*)(M + (uint)(int)l3);
-            l2 = j1;
-            l4 = (l6 + (l2 << (int)6L));
-            i0 = (int)*(short*)(M + (uint)(int)(l3 + 2L));
-            l11 = i0;
-            i0 = (int)*(byte*)(M + (uint)(int)(l3 + 5L));
-            if (!((i0 & 16) != 0)) goto L28;
-            l2 = (l7 + (l2 << (int)1L));
-            i1 = (int)*(ushort*)(M + (uint)(int)l2);
-            *(short*)(M + (uint)(int)l2) = (short)(i1 - l11);
-            L28:;
-            i1 = *(int*)(M + (uint)(int)l4);
-            *(int*)(M + (uint)(int)l4) = (i1 + l11);
-            l2 = (l4 + 8L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l5 = j0;
-            j1 = *(long*)(M + (uint)(int)l1);
-            l4 = j1;
-            if (!(l5 != l4)) goto L30;
-            if (l4 == 0L) goto L31;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l4), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l11 = i0;
-            if (!(l11 == 0)) goto L34;
-            l12 = 2;
-            goto L32;
-            L34:;
-            l12 = 1;
-            if (((l11 + 1) | l11) >= 0) goto L31;
-            L32:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l4, l12);
-            __sl = m.__stepsLeft;
-            L31:;
-            *(long*)(M + (uint)(int)l2) = l4;
-            m.__stepsLeft = __sl;
-            F669_put_pid(m, l5);
-            __sl = m.__stepsLeft;
-            L30:;
-            l3 = (l3 + 6L);
-            if ((ulong)l3 < (ulong)l8) goto L26;
-            m.__stepsLeft = __sl;
-            return 0;
-            L22:;
-            *(long*)(M + (uint)(int)(l1 + 56L)) = l2;
-            i2 = (int)*(byte*)(M + (uint)(int)(l2 + 5L));
-            l13 = (((i2 & 8) != 0) ? (-11) : 1);
-            L21:;
-            m.__stepsLeft = __sl;
-            return l13;
-        }
-    }
-
-    internal static int F7109_do_smart_wakeup_zero(KernelSmp m, long l0, long l1, int l2, long l3)
-    {
-        unchecked
-        {
-            int l4 = 0;
-            int l5 = 0;
-            int l6 = 0;
-            long l7 = 0L;
-            long l8 = 0L;
-            int i0 = 0, i1 = 0;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l1 != 0L)) goto L4;
-            if (l2 > 0) goto L2;
-            m.__stepsLeft = __sl;
-            return 0;
-            L4:;
-            l8 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l8);
-            l6 = i0;
-            if (l6 > 0) goto L1;
-            m.__stepsLeft = __sl;
-            return 0;
-            L2:;
-            l8 = (l0 + 256L);
-            l7 = (long)(uint)l2;
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i1 = (int)*(ushort*)(M + (uint)(int)l1);
-            l2 = i1;
-            i0 = *(int*)(M + (uint)(int)(l8 + ((long)(uint)l2 << (int)6L)));
-            if (!(i0 == 0)) goto L7;
-            l5 = 1;
-            m.__stepsLeft = __sl;
-            i0 = F7115_wake_const_ops(m, l0, l2, l3);
-            __sl = m.__stepsLeft;
-            l4 = (i0 | l4);
-            L7:;
-            l1 = (l1 + 6L);
-            l7 = (l7 - 1L);
-            if (l7 != 0L) goto L5;
-            goto L0;
-            L1:;
-            l1 = (l0 + 256L);
-            l2 = 0;
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)l1);
-            if (!(i0 == 0)) goto L10;
-            m.__stepsLeft = __sl;
-            i0 = F7115_wake_const_ops(m, l0, l2, l3);
-            __sl = m.__stepsLeft;
-            l4 = (i0 | l4);
-            i0 = *(int*)(M + (uint)(int)l8);
-            l6 = i0;
-            l5 = 1;
-            L10:;
-            l1 = (l1 - (-64L));
-            l2 = (l2 + 1);
-            l7 = (l7 + 1L);
-            if (l7 < (long)l6) goto L8;
-            L0:;
-            if (!(l5 != 0)) goto L12;
-            m.__stepsLeft = __sl;
-            i0 = F7115_wake_const_ops(m, l0, (-1), l3);
-            __sl = m.__stepsLeft;
-            i0 = (i0 | l4);
-            goto L11;
-            L12:;
-            i0 = l4;
-            L11:;
-            m.__stepsLeft = __sl;
-            return i0;
-        }
-    }
-
-    internal static int F7110_update_queue(KernelSmp m, long l0, int l1, long l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            int l12 = 0;
-            int l13 = 0;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l8 = (l0 + 136L);
-            l6 = (l0 + ((long)l1 << (int)6L));
-            l15 = ((l1 == (-1)) ? 1 : 0);
-            l5 = ((l15 != 0) ? l8 : (l6 + 280L));
-            j0 = *(long*)(M + (uint)(int)l5);
-            l3 = j0;
-            if (!(l3 == l5)) goto L1;
-            m.__stepsLeft = __sl;
-            return 0;
-            L1:;
-            l10 = (l6 + 256L);
-            l9 = (l0 + 188L);
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l6 = j0;
-            if (!(l15 == 0)) goto L5;
-            i0 = *(int*)(M + (uint)(int)l10);
-            if (i0 == 0) goto L3;
-            L5:;
-            m.__stepsLeft = __sl;
-            i0 = F7108_perform_atomic_semop(m, l0, l3);
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            if (l1 > 0) goto L6;
-            j0 = *(long*)(M + (uint)(int)l3);
-            l4 = j0;
-            l7 = (l3 + 8L);
-            j1 = *(long*)(M + (uint)(int)l7);
-            l11 = j1;
-            *(long*)(M + (uint)(int)(l4 + 8L)) = l11;
-            *(long*)(M + (uint)(int)l11) = l4;
-            *(long*)(M + (uint)(int)l7) = 290L;
-            *(long*)(M + (uint)(int)l3) = 256L;
-            l4 = (l3 - (-64L));
-            i0 = *(int*)(M + (uint)(int)l4);
-            if (!(i0 >= 2)) goto L8;
-            i1 = *(int*)(M + (uint)(int)l9);
-            *(int*)(M + (uint)(int)l9) = (i1 - 1);
-            L8:;
-            if (l1 != 0)
-            {
-                i0 = 1;
-                goto L9;
-            }
-            j1 = *(long*)(M + (uint)(int)(l3 + 48L));
-            i2 = *(int*)(M + (uint)(int)l4);
-            m.__stepsLeft = __sl;
-            i0 = F7109_do_smart_wakeup_zero(m, l0, j1, i2, l2);
-            __sl = m.__stepsLeft;
-            l12 = 1;
-            j2 = *(long*)(M + (uint)(int)l8);
-            if (l8 != j2)
-            {
-                i0 = 0;
-                goto L9;
-            }
-            i0 = *(int*)(M + (uint)(int)l4);
-            i0 = ((i0 < 2) ? 1 : 0);
-            L9:;
-            l16 = i0;
-            j0 = *(long*)(M + (uint)(int)(l3 + 16L));
-            l4 = j0;
-            l7 = (l4 + 40L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l7), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            if (!(l13 == 0)) goto L13;
-            l14 = 2;
-            goto L11;
-            L13:;
-            l14 = 1;
-            if (((l13 + 1) | l13) >= 0) goto L10;
-            L11:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l7, l14);
-            __sl = m.__stepsLeft;
-            L10:;
-            *(int*)(M + (uint)(int)(l3 + 40L)) = l1;
-            m.__stepsLeft = __sl;
-            F885_wake_q_add_safe(m, l2, l4);
-            __sl = m.__stepsLeft;
-            if (l16 != 0) goto L6;
-            j0 = *(long*)(M + (uint)(int)l5);
-            l3 = j0;
-            if (l3 == l5) goto L3;
-            goto L2;
-            L6:;
-            l3 = l6;
-            if (l5 != l3) goto L2;
-            L3:;
-            m.__stepsLeft = __sl;
-            return l12;
-        }
-    }
-
-    internal static long F7111_do_semtimedop(KernelSmp m, int l0, long l1, int l2, long l3)
-    {
-        unchecked
-        {
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            long l13 = 0L;
-            long l14 = 0L;
-            long l15 = 0L;
-            long l16 = 0L;
-            long l17 = 0L;
-            int l18 = 0;
-            int l19 = 0;
-            int l20 = 0;
-            int l21 = 0;
-            int l22 = 0;
-            int l23 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L, j4 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l15 = (j0 - 384L);
-            m.G0 = l15;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)l15, 0, (uint)384);
-            __sl = m.__stepsLeft;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l8 = j0;
-            i0 = *(int*)(M + (uint)(int)(l8 + 728L));
-            if (!((uint)i0 < (uint)l2)) goto L2;
-            l6 = (-7L);
-            goto L0;
-            L2:;
-            if (!(l2 == 0)) goto L4;
-            l6 = (-22L);
-            goto L0;
-            L4:;
-            if (!((uint)l2 <= (uint)64)) goto L7;
-            l7 = (long)(uint)(l2 * 6);
-            l9 = l15;
-            goto L5;
-            L7:;
-            l7 = ((long)(uint)l2 * 6L);
-            m.__stepsLeft = __sl;
-            j0 = F3243___kvmalloc_node_noprof(m, l7, 3264, (-1));
-            __sl = m.__stepsLeft;
-            l9 = j0;
-            if (l9 != 0L) goto L5;
-            l6 = (-12L);
-            goto L0;
-            L5:;
-            if (!((uint)l2 >= (uint)357913942)) goto L10;
-            l6 = (-14L);
-            i0 = (int)*(byte*)(M + (uint)2220566);
-            if (i0 != 0) goto L8;
-            *(byte*)(M + (uint)2220566) = (byte)1;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 465562L, 57, 0L, 0L);
-            __sl = m.__stepsLeft;
-            goto L8;
-            L10:;
-            l6 = (-14L);
-            m.__stepsLeft = __sl;
-            j0 = F7902__copy_from_user(m, l9, l1, l7);
-            __sl = m.__stepsLeft;
-            if (j0 != 0L) goto L8;
-            l6 = l3;
-            j0 = m.G0;
-            l4 = (j0 - 160L);
-            m.G0 = l4;
-            if (l0 < 0)
-            {
-                j0 = (-22L);
-                goto L14;
-            }
-            if (l2 == 0)
-            {
-                j0 = (-22L);
-                goto L14;
-            }
-            i2 = *(int*)(M + (uint)(int)(l8 + 728L));
-            if ((uint)l2 > (uint)i2)
-            {
-                j0 = (-7L);
-                goto L14;
-            }
-            *(long*)(M + (uint)(int)l4 + 80UL) = 0L;
-            if (!(l3 != 0L)) goto L16;
-            j1 = *(long*)(M + (uint)(int)l3);
-            if (j1 < 0L)
-            {
-                j0 = (-22L);
-                goto L14;
-            }
-            l3 = (l3 + 8L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            if ((ulong)j1 > (ulong)999999999L)
-            {
-                j0 = (-22L);
-                goto L14;
-            }
-            m.__stepsLeft = __sl;
-            j1 = F1776_ktime_get(m);
-            __sl = m.__stepsLeft;
-            j3 = *(long*)(M + (uint)(int)l3);
-            j4 = *(long*)(M + (uint)(int)l6);
-            l1 = j4;
-            m.__stepsLeft = __sl;
-            j1 = F1731_ktime_add_safe(m, j1, ((l1 > 9223372035L) ? 9223372036854775807L : (j3 + (l1 * 1000000000L))));
-            __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l4 + 80UL) = j1;
-            l16 = (l4 + 80L);
-            L16:;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l4 + 88L), 0, (uint)72);
-            __sl = m.__stepsLeft;
-            l5 = (l9 + ((long)(uint)l2 * 6L));
-            if ((ulong)l9 >= (ulong)l5) goto L19;
-            l1 = l9;
-            l6 = 0L;
-            L20:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i1 = (int)*(ushort*)(M + (uint)(int)l1);
-            l19 = i1;
-            l18 = (((uint)l18 > (uint)l19) ? l18 : l19);
-            i0 = (int)*(ushort*)(M + (uint)(int)(l1 + 2L));
-            l23 = i0;
-            l20 = (((l23 != 0) ? 1 : 0) | l20);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 5L));
-            l22 = (((i0 & 16) >>> 4) | l22);
-            l3 = (1L << (int)(long)(uint)l19);
-            l21 = ((((l3 & l6) != 0L) ? 1 : 0) | l21);
-            l6 = (((l23 != 0) ? l3 : 0L) | l6);
-            l1 = (l1 + 6L);
-            if ((ulong)l1 < (ulong)l5) goto L20;
-            if ((l22 & 1) == 0) goto L19;
-            j0 = m.G1;
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 1552L));
-            l5 = j0;
-            if (!(l5 == 0L)) goto L22;
-            j0 = *(long*)(M + (uint)1013128);
-            m.__stepsLeft = __sl;
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 4197824, 24L);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            if (!(l5 == 0L)) goto L24;
-            l18 = (-12);
-            goto L17;
-            L24:;
-            *(int*)(M + (uint)(int)l5) = 1;
-            *(int*)(M + (uint)(int)(l5 + 4L)) = 0;
-            l6 = (l5 + 8L);
-            *(long*)(M + (uint)(int)l6) = l6;
-            *(long*)(M + (uint)(int)(l5 + 16L)) = l6;
-            *(long*)(M + (uint)(int)(l1 + 1552L)) = l5;
-            L22:;
-            l10 = (l5 + 4L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l10);
-            __sl = m.__stepsLeft;
-            i1 = *(int*)(M + (uint)(int)l10);
-            l19 = i1;
-            *(int*)(M + (uint)(int)l4 + 64UL) = l19;
-            if ((l19 & 65535) == (l19 >>> 16)) goto L13;
-            l6 = (l5 + 8L);
-            l1 = l6;
-            L26:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j2 = *(long*)(M + (uint)(int)l1);
-            l1 = j2;
-            if (l6 == l1)
-            {
-                j0 = 0L;
-                goto L25;
-            }
-            i0 = *(int*)(M + (uint)(int)(l1 + 56L));
-            if (i0 != l0) goto L26;
-            if (l1 == 0L)
-            {
-                j0 = 0L;
-                goto L25;
-            }
-            j0 = *(long*)(M + (uint)(int)l1);
-            l7 = j0;
-            l3 = (l1 + 8L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            l11 = j1;
-            *(long*)(M + (uint)(int)(l7 + 8L)) = l11;
-            *(long*)(M + (uint)(int)l11) = l7;
-            *(long*)(M + (uint)(int)l3) = 290L;
-            j0 = *(long*)(M + (uint)(int)l6);
-            l7 = j0;
-            *(long*)(M + (uint)(int)l3) = l6;
-            *(long*)(M + (uint)(int)l1) = l7;
-            *(long*)(M + (uint)(int)l6) = l1;
-            *(long*)(M + (uint)(int)(l7 + 8L)) = l1;
-            j0 = l1;
-            L25:;
-            l3 = j0;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l10), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L28;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l10);
-            __sl = m.__stepsLeft;
-            L28:;
-            if (l3 != 0L) goto L30;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l8, l0);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L32;
-            l3 = l1;
-            goto L30;
-            L32:;
-            i0 = *(int*)(M + (uint)(int)(l1 + 184L));
-            l19 = i0;
-            l3 = (-43L);
-            m.__stepsLeft = __sl;
-            i0 = F7067_ipc_rcu_getref(m, l1);
-            __sl = m.__stepsLeft;
-            if (i0 == 0) goto L29;
-            l3 = ((long)l19 << (int)1L);
-            l7 = (l3 - (-64L));
-            m.__stepsLeft = __sl;
-            j0 = F3243___kvmalloc_node_noprof(m, ((l19 < 0) ? (-1L) : (((ulong)l3 > (ulong)l7) ? (-1L) : l7)), 4197824, (-1));
-            __sl = m.__stepsLeft;
-            l7 = j0;
-            if (!(l7 == 0L)) goto L34;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3295L);
-            __sl = m.__stepsLeft;
-            l18 = (-12);
-            goto L17;
-            L34:;
-            m.__stepsLeft = __sl;
-            F7103_sem_lock_and_putref(m, l1);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (!(i0 == 1)) goto L36;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, (-1));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l7);
-            __sl = m.__stepsLeft;
-            l18 = (-43);
-            goto L17;
-            L36:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l10);
-            __sl = m.__stepsLeft;
-            l11 = 0L;
-            j0 = m.G0;
-            l12 = (j0 - 32L);
-            m.G0 = l12;
-            i1 = *(int*)(M + (uint)(int)(l5 + 4L));
-            l19 = i1;
-            *(int*)(M + (uint)(int)l12 + 28UL) = l19;
-            if (!((l19 & 65535) != (l19 >>> 16))) goto L40;
-            l13 = (l5 + 8L);
-            l3 = l13;
-            L42:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l3 = j0;
-            if (l3 == l13) goto L41;
-            i0 = *(int*)(M + (uint)(int)(l3 + 56L));
-            if (i0 != l0) goto L42;
-            if (l3 == 0L) goto L41;
-            j0 = *(long*)(M + (uint)(int)l3);
-            l14 = j0;
-            l11 = (l3 + 8L);
-            j1 = *(long*)(M + (uint)(int)l11);
-            l17 = j1;
-            *(long*)(M + (uint)(int)(l14 + 8L)) = l17;
-            *(long*)(M + (uint)(int)l17) = l14;
-            *(long*)(M + (uint)(int)l11) = 290L;
-            j0 = *(long*)(M + (uint)(int)l13);
-            l14 = j0;
-            *(long*)(M + (uint)(int)l11) = l13;
-            *(long*)(M + (uint)(int)l3) = l14;
-            *(long*)(M + (uint)(int)l13) = l3;
-            *(long*)(M + (uint)(int)(l14 + 8L)) = l3;
-            l11 = l3;
-            L41:;
-            m.G0 = (l12 + 32L);
-            j0 = l11;
-            goto L38;
-            L40:;
-            *(long*)(M + (uint)(int)(l12 + 16L)) = 465782L;
-            *(int*)(M + (uint)(int)l12 + 8UL) = 1885;
-            *(long*)(M + (uint)(int)l12) = 465552L;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465732L, l12);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F315_panic(m, 465777L, 0L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            throw W.Unreachable();
-            L38:;
-            l3 = j0;
-            if (!(l3 != 0L)) goto L44;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l10), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L46;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l10);
-            __sl = m.__stepsLeft;
-            L46:;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l7);
-            __sl = m.__stepsLeft;
-            goto L37;
-            L44:;
-            *(int*)(M + (uint)(int)(l7 + 56L)) = l0;
-            *(long*)(M + (uint)(int)(l7 + 32L)) = l5;
-            i1 = *(int*)(M + (uint)(int)(l5 + 4L));
-            l19 = i1;
-            *(int*)(M + (uint)(int)l4 + 64UL) = l19;
-            if ((l19 & 65535) == (l19 >>> 16)) goto L12;
-            j0 = *(long*)(M + (uint)(int)l6);
-            l3 = j0;
-            *(long*)(M + (uint)(int)(l7 + 8L)) = l6;
-            *(long*)(M + (uint)(int)l7) = l3;
-            *(long*)(M + (uint)(int)l6) = l7;
-            *(long*)(M + (uint)(int)(l3 + 8L)) = l7;
-            m.__stepsLeft = __sl;
-            F7104_ipc_assert_locked_object(m, l1);
-            __sl = m.__stepsLeft;
-            l6 = (l1 + 168L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l5 = j0;
-            l3 = (l7 + 40L);
-            *(long*)(M + (uint)(int)(l5 + 8L)) = l3;
-            *(long*)(M + (uint)(int)(l7 + 48L)) = l6;
-            *(long*)(M + (uint)(int)l3) = l5;
-            *(long*)(M + (uint)(int)l6) = l3;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l10), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L48;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l10);
-            __sl = m.__stepsLeft;
-            L48:;
-            l3 = l7;
-            L37:;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, (-1));
-            __sl = m.__stepsLeft;
-            L30:;
-            if ((ulong)l3 < (ulong)(-4095L)) goto L18;
-            L29:;
-            l18 = (int)l3;
-            goto L17;
-            L19:;
-            l3 = 0L;
-            L18:;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l8, l0);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L50;
-            l18 = (int)l1;
-            goto L17;
-            L50:;
-            i0 = *(int*)(M + (uint)(int)(l1 + 184L));
-            if (!(i0 <= l18)) goto L52;
-            l18 = (-27);
-            goto L17;
-            L52:;
-            m.__stepsLeft = __sl;
-            i0 = F7069_ipcperms(m, l8, l1, (((l20 & 1) != 0) ? 146 : 292));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L54;
-            l18 = (-13);
-            goto L17;
-            L54:;
-            m.__stepsLeft = __sl;
-            i0 = F7107_sem_lock(m, l1, l9, l2);
-            __sl = m.__stepsLeft;
-            l19 = i0;
-            l18 = (-43);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (i0 != 0) goto L55;
-            if (!(l3 != 0L)) goto L57;
-            i0 = *(int*)(M + (uint)(int)(l3 + 56L));
-            if (i0 == (-1)) goto L55;
-            L57:;
-            *(int*)(M + (uint)(int)l4 + 152UL) = l2;
-            *(long*)(M + (uint)(int)l4 + 136UL) = l9;
-            *(long*)(M + (uint)(int)l4 + 112UL) = l3;
-            j0 = m.G1;
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)(l6 + 1608L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 384L));
-            l3 = j0;
-            *(byte*)(M + (uint)(int)l4 + 157UL) = (byte)(l21 & 1);
-            l21 = (l20 & 1);
-            *(byte*)(M + (uint)(int)l4 + 156UL) = (byte)l21;
-            *(long*)(M + (uint)(int)l4 + 120UL) = l3;
-            m.__stepsLeft = __sl;
-            i0 = F7108_perform_atomic_semop(m, l1, (l4 + 88L));
-            __sl = m.__stepsLeft;
-            l18 = i0;
-            if (!(l18 == 0)) goto L59;
-            *(long*)(M + (uint)(int)l4 + 64UL) = 1L;
-            *(long*)(M + (uint)(int)l4 + 72UL) = (l4 - (-64L));
-            if (!(l21 != 0)) goto L62;
-            m.__stepsLeft = __sl;
-            F7105_do_smart_update(m, l1, l9, l2, 1, (l4 - (-64L)));
-            __sl = m.__stepsLeft;
-            goto L60;
-            L62:;
-            j0 = *(long*)(M + (uint)11910720);
-            l3 = j0;
-            l6 = l1;
-            if (!(l9 != 0L)) goto L64;
-            j1 = (long)*(ushort*)(M + (uint)(int)l9);
-            j0 = (l1 + (j1 << (int)6L));
-            goto L63;
-            L64:;
-            j0 = l1;
-            L63:;
-            *(long*)(M + (uint)(int)(j0 + 312L)) = l3;
-            L60:;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, l19);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F886_wake_up_q(m, (l4 - (-64L)));
-            __sl = m.__stepsLeft;
-            l18 = 0;
-            goto L17;
-            L59:;
-            if (l18 < 0) goto L55;
-            if (!(l2 == 1)) goto L67;
-            j0 = (long)*(ushort*)(M + (uint)(int)l9);
-            l5 = j0;
-            l3 = l5;
-            j3 = (long)*(int*)(M + (uint)(int)(l1 + 184L));
-            l3 = ((l1 + (((((j3 + (l3 ^ (-1L))) | l3) >= 0L) ? l5 : 0L) << (int)6L)) + 256L);
-            if (!((l20 & 1) != 0)) goto L69;
-            i0 = *(int*)(M + (uint)(int)(l1 + 188L));
-            if (!(i0 != 0)) goto L71;
-            l5 = (l1 + 144L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l3 = j0;
-            *(long*)(M + (uint)(int)l5) = (l4 + 88L);
-            *(long*)(M + (uint)(int)l4 + 96UL) = l3;
-            *(long*)(M + (uint)(int)l4 + 88UL) = (l1 + 136L);
-            *(long*)(M + (uint)(int)l3) = (l4 + 88L);
-            goto L65;
-            L71:;
-            l8 = (l3 + 32L);
-            j0 = *(long*)(M + (uint)(int)l8);
-            l5 = j0;
-            *(long*)(M + (uint)(int)l8) = (l4 + 88L);
-            *(long*)(M + (uint)(int)l4 + 96UL) = l5;
-            *(long*)(M + (uint)(int)l4 + 88UL) = (l3 + 24L);
-            *(long*)(M + (uint)(int)l5) = (l4 + 88L);
-            goto L65;
-            L69:;
-            l8 = (l3 + 48L);
-            j0 = *(long*)(M + (uint)(int)l8);
-            l5 = j0;
-            *(long*)(M + (uint)(int)l8) = (l4 + 88L);
-            *(long*)(M + (uint)(int)l4 + 96UL) = l5;
-            *(long*)(M + (uint)(int)l4 + 88UL) = (l3 + 40L);
-            *(long*)(M + (uint)(int)l5) = (l4 + 88L);
-            goto L65;
-            L67:;
-            l3 = (l1 + 188L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (!(i0 == 0)) goto L73;
-            l12 = 0L;
-            l14 = (l1 + 184L);
-            i0 = *(int*)(M + (uint)(int)l14);
-            l0 = i0;
-            if (!(l0 > 0)) goto L75;
-            l5 = (l1 + 280L);
-            l7 = (l1 + 136L);
-            L76:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l8 = j0;
-            if (!(l8 != l5)) goto L78;
-            l13 = (l5 + 8L);
-            j0 = *(long*)(M + (uint)(int)l13);
-            l11 = j0;
-            j0 = *(long*)(M + (uint)(int)l7);
-            l10 = j0;
-            *(long*)(M + (uint)(int)(l8 + 8L)) = l7;
-            *(long*)(M + (uint)(int)l7) = l8;
-            *(long*)(M + (uint)(int)l11) = l10;
-            *(long*)(M + (uint)(int)(l10 + 8L)) = l11;
-            *(long*)(M + (uint)(int)l5) = l5;
-            *(long*)(M + (uint)(int)l13) = l5;
-            i0 = *(int*)(M + (uint)(int)l14);
-            l0 = i0;
-            L78:;
-            l5 = (l5 - (-64L));
-            l12 = (l12 + 1L);
-            if (l12 < (long)l0) goto L76;
-            L75:;
-            L73:;
-            l18 = (l20 & 1);
-            l8 = (l1 + ((l18 != 0) ? 144L : 160L));
-            j0 = *(long*)(M + (uint)(int)l8);
-            l5 = j0;
-            *(long*)(M + (uint)(int)l8) = (l4 + 88L);
-            *(long*)(M + (uint)(int)l4 + 96UL) = l5;
-            *(long*)(M + (uint)(int)l4 + 88UL) = (l1 + ((l18 != 0) ? 136L : 152L));
-            *(long*)(M + (uint)(int)l5) = (l4 + 88L);
-            i1 = *(int*)(M + (uint)(int)l3);
-            *(int*)(M + (uint)(int)l3) = (i1 + 1);
-            L65:;
-            l3 = (l6 + 24L);
-            l5 = (l6 + 2136L);
-            l8 = (l1 + 4L);
-            l10 = (l6 + 44L);
-            L80:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            *(long*)(M + (uint)(int)l4 + 104UL) = l6;
-            *(int*)(M + (uint)(int)l4 + 128UL) = (-4);
-            *(int*)(M + (uint)(int)l3) = 1;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, l19);
-            __sl = m.__stepsLeft;
-            j1 = *(long*)(M + (uint)(int)l5);
-            m.__stepsLeft = __sl;
-            i0 = F1768_schedule_hrtimeout_range(m, l16, j1, 0);
-            __sl = m.__stepsLeft;
-            l20 = i0;
-            i0 = *(int*)(M + (uint)(int)l4 + 128UL);
-            l18 = i0;
-            if (l18 != (-4)) goto L17;
-            m.__stepsLeft = __sl;
-            i0 = F7107_sem_lock(m, l1, l9, l2);
-            __sl = m.__stepsLeft;
-            l19 = i0;
-            i0 = (int)*(byte*)(M + (uint)(int)l8);
-            if (!(i0 != 0)) goto L82;
-            l18 = (-4);
-            goto L55;
-            L82:;
-            i0 = *(int*)(M + (uint)(int)l4 + 128UL);
-            l18 = i0;
-            if (l18 != (-4)) goto L55;
-            if (l20 == 0)
-            {
-                i0 = (-11);
-                goto L79;
-            }
-            j0 = *(long*)(M + (uint)(int)l6);
-            if (!((j0 & 4L) != 0L)) goto L85;
-            i0 = *(int*)(M + (uint)(int)l10);
-            if ((i0 & 8388608) == 0) goto L83;
-            L85:;
-            j0 = *(long*)(M + (uint)(int)l6);
-            if ((j0 & 2L) == 0L) goto L80;
-            L83:;
-            i0 = (-4);
-            L79:;
-            l18 = i0;
-            j0 = *(long*)(M + (uint)(int)l4 + 88UL);
-            l6 = j0;
-            j1 = *(long*)(M + (uint)(int)l4 + 96UL);
-            l3 = j1;
-            *(long*)(M + (uint)(int)(l6 + 8L)) = l3;
-            *(long*)(M + (uint)(int)l3) = l6;
-            *(long*)(M + (uint)(int)l4 + 96UL) = 290L;
-            *(long*)(M + (uint)(int)l4 + 88UL) = 256L;
-            i0 = *(int*)(M + (uint)(int)l4 + 152UL);
-            if (i0 < 2) goto L55;
-            l6 = (l1 + 188L);
-            i1 = *(int*)(M + (uint)(int)l6);
-            *(int*)(M + (uint)(int)l6) = (i1 - 1);
-            L55:;
-            m.__stepsLeft = __sl;
-            F7102_sem_unlock(m, l1, l19);
-            __sl = m.__stepsLeft;
-            L17:;
-            j0 = (long)l18;
-            L14:;
-            l1 = j0;
-            m.G0 = (l4 + 160L);
-            j0 = l1;
-            goto L11;
-            L13:;
-            *(long*)(M + (uint)(int)(l4 + 16L)) = 465782L;
-            *(int*)(M + (uint)(int)l4 + 8UL) = 1885;
-            *(long*)(M + (uint)(int)l4) = 465552L;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465732L, l4);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F315_panic(m, 465777L, 0L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            throw W.Unreachable();
-            L12:;
-            *(long*)(M + (uint)(int)(l4 + 48L)) = 465761L;
-            *(int*)(M + (uint)(int)l4 + 40UL) = 1971;
-            *(long*)(M + (uint)(int)l4 + 32UL) = 465552L;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465732L, (l4 + 32L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F315_panic(m, 465777L, 0L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            throw W.Unreachable();
-            L11:;
-            l6 = j0;
-            L8:;
-            if (l9 == l15) goto L0;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l9);
-            __sl = m.__stepsLeft;
-            L0:;
-            m.G0 = (l15 + 384L);
-            m.__stepsLeft = __sl;
-            return l6;
-        }
-    }
-
-    internal static long F7112___wasm_sys_semtimedop_11151(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 16L);
-            m.G0 = l1;
-            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
-            l3 = i0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l4 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l0 = j0;
-            if (!(l0 != 0L)) goto L2;
-            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l1) = 0L;
-            i1 = F1699_get_timespec64(m, l1, l0);
-            if (i1 != 0)
-            {
-                j0 = (-14L);
-                goto L0;
-            }
-            j0 = F7111_do_semtimedop(m, l4, l2, l3, l1);
-            goto L0;
-            L2:;
-            j0 = F7111_do_semtimedop(m, l4, l2, l3, 0L);
-            L0:;
-            l0 = j0;
-            m.G0 = (l1 + 16L);
-            return l0;
-        }
-    }
-
-    internal static long F7113___wasm_sys_semop_11152(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            int i0 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            j1 = *(long*)(M + (uint)(int)(l0 + 8L));
-            i2 = *(int*)(M + (uint)(int)(l0 + 16L));
-            j0 = F7111_do_semtimedop(m, i0, j1, i2, 0L);
-            return j0;
-        }
-    }
-
-    internal static void F7114_exit_sem(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            long l13 = 0L;
-            long l14 = 0L;
-            int l15 = 0;
-            int l16 = 0;
-            int l17 = 0;
-            int l18 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l4 = (j0 - 48L);
-            m.G0 = l4;
-            l1 = (l0 + 1552L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l11 = j0;
-            if (l11 == 0L) goto L0;
-            *(long*)(M + (uint)(int)l1) = 0L;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l11), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l15 = i0;
-            if (!(l15 != 1)) goto L2;
-            if (l15 > 0) goto L0;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l11, 3);
-            __sl = m.__stepsLeft;
-            goto L0;
-            L2:;
-            *(long*)(M + (uint)(int)l4 + 24UL) = 1L;
-            *(long*)(M + (uint)(int)l4 + 32UL) = (l4 + 24L);
-            m.__stepsLeft = __sl;
-            i0 = F938___cond_resched(m);
-            __sl = m.__stepsLeft;
-            l13 = (l11 + 8L);
-            j0 = *(long*)(M + (uint)(int)l13);
-            l1 = j0;
-            if (!(l1 != l13)) goto L4;
-            l12 = (l11 + 4L);
-            l14 = (l0 + 1600L);
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l12);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)(l1 + 56L));
-            l15 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l12), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L7;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l12);
-            __sl = m.__stepsLeft;
-            L7:;
-            if (l15 == (-1)) goto L8;
-            j0 = *(long*)(M + (uint)(int)l14);
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, j0, l15);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if ((ulong)l0 >= (ulong)(-4095L)) goto L8;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            l9 = (l0 + 192L);
-            i0 = *(int*)(M + (uint)(int)l9);
-            l16 = i0;
-            *(int*)(M + (uint)(int)l9) = 10;
-            if (l16 != 0) goto L9;
-            l3 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 <= 0) goto L9;
-            l1 = (l0 + 272L);
-            l2 = 0L;
-            L10:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L12;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L12:;
-            l1 = (l1 - (-64L));
-            l2 = (l2 + 1L);
-            j1 = (long)*(int*)(M + (uint)(int)l3);
-            if (l2 < j1) goto L10;
-            L9:;
-            l1 = l13;
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 4L));
-            if (!(i0 != 0)) goto L14;
-            l8 = (l0 + 188L);
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L15;
-            l6 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l1 = j0;
-            if (!(l1 != l6)) goto L17;
-            L18:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l1 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l7 = (l0 + (j1 << (int)6L));
-            l5 = (l7 + 288L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l3 = j0;
-            *(long*)(M + (uint)(int)l5) = l1;
-            *(long*)(M + (uint)(int)(l1 + 8L)) = l2;
-            *(long*)(M + (uint)(int)l1) = (l7 + 280L);
-            *(long*)(M + (uint)(int)l2) = l1;
-            l1 = l3;
-            if (l6 != l1) goto L18;
-            L17:;
-            *(long*)(M + (uint)(int)l6) = l6;
-            *(long*)(M + (uint)(int)(l0 + 144L)) = l6;
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L15;
-            l18 = (int)l9;
-            i1 = *(int*)(M + (uint)(int)l9);
-            l15 = i1;
-            i0 = l18;
-            if (!(l15 == 1)) goto L20;
-            i1 = 0;
-            goto L19;
-            L20:;
-            i1 = (l15 - 1);
-            L19:;
-            *(int*)(M + (uint)i0) = i1;
-            L15:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L22;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L22:;
-            goto L8;
-            L14:;
-            L25:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l1 = j0;
-            if (l1 == l13) goto L24;
-            i0 = *(int*)(M + (uint)(int)(l1 + 56L));
-            if (i0 != l15) goto L25;
-            if (l1 != 0L) goto L23;
-            L24:;
-            l8 = (l0 + 188L);
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L26;
-            l6 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l1 = j0;
-            if (!(l1 != l6)) goto L28;
-            L29:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l1 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l7 = (l0 + (j1 << (int)6L));
-            l5 = (l7 + 288L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l3 = j0;
-            *(long*)(M + (uint)(int)l5) = l1;
-            *(long*)(M + (uint)(int)(l1 + 8L)) = l2;
-            *(long*)(M + (uint)(int)l1) = (l7 + 280L);
-            *(long*)(M + (uint)(int)l2) = l1;
-            l1 = l3;
-            if (l6 != l1) goto L29;
-            L28:;
-            *(long*)(M + (uint)(int)l6) = l6;
-            *(long*)(M + (uint)(int)(l0 + 144L)) = l6;
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L26;
-            l18 = (int)l9;
-            i1 = *(int*)(M + (uint)(int)l9);
-            l15 = i1;
-            i0 = l18;
-            if (!(l15 == 1)) goto L31;
-            i1 = 0;
-            goto L30;
-            L31:;
-            i1 = (l15 - 1);
-            L30:;
-            *(int*)(M + (uint)i0) = i1;
-            L26:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L33;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L33:;
-            goto L8;
-            L23:;
-            i1 = *(int*)(M + (uint)(int)l0);
-            l15 = i1;
-            *(int*)(M + (uint)(int)l4 + 44UL) = l15;
-            if (!((l15 & 65535) != (l15 >>> 16))) goto L37;
-            l2 = (l1 + 40L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l3 = j0;
-            l7 = (l1 + 48L);
-            j1 = *(long*)(M + (uint)(int)l7);
-            l5 = j1;
-            *(long*)(M + (uint)(int)(l3 + 8L)) = l5;
-            *(long*)(M + (uint)(int)l5) = l3;
-            *(long*)(M + (uint)(int)l7) = 290L;
-            *(long*)(M + (uint)(int)l2) = 256L;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l12);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l2 = j0;
-            l3 = (l1 + 8L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            l7 = j1;
-            *(long*)(M + (uint)(int)(l2 + 8L)) = l7;
-            *(long*)(M + (uint)(int)l7) = l2;
-            *(long*)(M + (uint)(int)l3) = 290L;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l12), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L39;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l12);
-            __sl = m.__stepsLeft;
-            L39:;
-            l8 = (l0 + 184L);
-            i0 = *(int*)(M + (uint)(int)l8);
-            l16 = i0;
-            if (l16 <= 0) goto L34;
-            l2 = (l0 + 264L);
-            l3 = (l1 + 60L);
-            l7 = 0L;
-            L40:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = (int)*(short*)(M + (uint)(int)l3);
-            l15 = i0;
-            if (l15 == 0) goto L41;
-            l5 = (l2 - 8L);
-            i2 = *(int*)(M + (uint)(int)l5);
-            l15 = (i2 + l15);
-            l15 = ((l15 > 0) ? l15 : 0);
-            *(int*)(M + (uint)(int)l5) = ((l15 >= 32767) ? 32767 : l15);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l6 = j0;
-            j1 = m.G1;
-            j1 = *(long*)(M + (uint)(int)(j1 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            l5 = j1;
-            if (l6 == l5) goto L41;
-            if (l5 == 0L) goto L42;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l15 = i0;
-            if (!(l15 == 0)) goto L45;
-            l16 = 2;
-            goto L43;
-            L45:;
-            l16 = 1;
-            if (((l15 + 1) | l15) >= 0) goto L42;
-            L43:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l5, l16);
-            __sl = m.__stepsLeft;
-            L42:;
-            *(long*)(M + (uint)(int)l2) = l5;
-            m.__stepsLeft = __sl;
-            F669_put_pid(m, l6);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)l8);
-            l16 = i0;
-            L41:;
-            l2 = (l2 - (-64L));
-            l3 = (l3 + 2L);
-            l7 = (l7 + 1L);
-            if (l7 < (long)l16) goto L40;
-            if (l16 <= 0) goto L34;
-            l5 = (l0 + 256L);
-            l17 = 1;
-            l3 = 0L;
-            L46:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l2 = (l5 + (l3 << (int)6L));
-            l15 = (int)l3;
-            l7 = (long)l16;
-            L48:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)l2);
-            if (i0 == 0) goto L47;
-            l2 = (l2 - (-64L));
-            l15 = (l15 + 1);
-            l3 = (l3 + 1L);
-            if (l3 < l7) goto L48;
-            if (l17 != 0) goto L34;
-            goto L35;
-            L47:;
-            m.__stepsLeft = __sl;
-            i0 = F7115_wake_const_ops(m, l0, l15, (l4 + 24L));
-            __sl = m.__stepsLeft;
-            l17 = 0;
-            l3 = (l3 + 1L);
-            i1 = *(int*)(M + (uint)(int)l8);
-            l16 = i1;
-            if (l3 < (long)l16) goto L46;
-            goto L35;
-            L37:;
-            *(long*)(M + (uint)(int)(l4 + 16L)) = 465805L;
-            *(int*)(M + (uint)(int)l4 + 8UL) = 220;
-            *(long*)(M + (uint)(int)l4) = 465794L;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 465732L, l4);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F315_panic(m, 465777L, 0L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            throw W.Unreachable();
-            L35:;
-            m.__stepsLeft = __sl;
-            i0 = F7115_wake_const_ops(m, l0, (-1), (l4 + 24L));
-            __sl = m.__stepsLeft;
-            L34:;
-            l10 = (l0 + 136L);
-            j0 = *(long*)(M + (uint)(int)l10);
-            if (!(j0 != l10)) goto L51;
-            m.__stepsLeft = __sl;
-            i0 = F7110_update_queue(m, l0, (-1), (l4 + 24L));
-            __sl = m.__stepsLeft;
-            goto L49;
-            L51:;
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 <= 0) goto L49;
-            l15 = 0;
-            L52:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            i0 = F7110_update_queue(m, l0, l15, (l4 + 24L));
-            __sl = m.__stepsLeft;
-            l15 = (l15 + 1);
-            i1 = *(int*)(M + (uint)(int)l8);
-            if (l15 < i1) goto L52;
-            L49:;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l0 + 312L)) = j1;
-            l8 = (l0 + 188L);
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L53;
-            j1 = *(long*)(M + (uint)(int)l10);
-            l2 = j1;
-            if (!(l10 != l2)) goto L55;
-            L56:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l2 + 48L));
-            j1 = (long)*(ushort*)(M + (uint)(int)j1);
-            l5 = (l0 + (j1 << (int)6L));
-            l6 = (l5 + 288L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)l2);
-            l7 = j0;
-            *(long*)(M + (uint)(int)l6) = l2;
-            *(long*)(M + (uint)(int)(l2 + 8L)) = l3;
-            *(long*)(M + (uint)(int)l2) = (l5 + 280L);
-            *(long*)(M + (uint)(int)l3) = l2;
-            l2 = l7;
-            if (l10 != l2) goto L56;
-            L55:;
-            *(long*)(M + (uint)(int)l10) = l10;
-            *(long*)(M + (uint)(int)(l0 + 144L)) = l10;
-            i0 = *(int*)(M + (uint)(int)l8);
-            if (i0 != 0) goto L53;
-            l18 = (int)l9;
-            i1 = *(int*)(M + (uint)(int)l9);
-            l15 = i1;
-            i0 = l18;
-            if (!(l15 == 1)) goto L58;
-            i1 = 0;
-            goto L57;
-            L58:;
-            i1 = (l15 - 1);
-            L57:;
-            *(int*)(M + (uint)i0) = i1;
-            L53:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L60;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L60:;
-            m.__stepsLeft = __sl;
-            F886_wake_up_q(m, (l4 + 24L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F2854_kvfree_call_rcu(m, (l1 + 16L), l1);
-            __sl = m.__stepsLeft;
-            L8:;
-            *(long*)(M + (uint)(int)l4 + 24UL) = 1L;
-            *(long*)(M + (uint)(int)l4 + 32UL) = (l4 + 24L);
-            m.__stepsLeft = __sl;
-            i0 = F938___cond_resched(m);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)l13);
-            l1 = j0;
-            if (l1 != l13) goto L5;
-            L4:;
-            l1 = (l11 + 4L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L62;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L62:;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l11);
-            __sl = m.__stepsLeft;
-            L0:;
-            m.G0 = (l4 + 48L);
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static int F7115_wake_const_ops(KernelSmp m, long l0, int l1, long l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            int l10 = 0;
-            int l11 = 0;
-            int l12 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l6 = ((l1 == (-1)) ? (l0 + 152L) : ((l0 + ((long)l1 << (int)6L)) + 296L));
-            j0 = *(long*)(M + (uint)(int)l6);
-            l3 = j0;
-            if (!(l3 == l6)) goto L1;
-            m.__stepsLeft = __sl;
-            return 0;
-            L1:;
-            l7 = (l0 + 188L);
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l8 = j0;
-            m.__stepsLeft = __sl;
-            i0 = F7108_perform_atomic_semop(m, l0, l3);
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            if (!(l1 <= 0)) goto L4;
-            j0 = *(long*)(M + (uint)(int)l3);
-            l4 = j0;
-            l5 = (l3 + 8L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            l9 = j1;
-            *(long*)(M + (uint)(int)(l4 + 8L)) = l9;
-            *(long*)(M + (uint)(int)l9) = l4;
-            *(long*)(M + (uint)(int)l5) = 290L;
-            *(long*)(M + (uint)(int)l3) = 256L;
-            i0 = *(int*)(M + (uint)(int)(l3 - (-64L)));
-            if (!(i0 >= 2)) goto L6;
-            i1 = *(int*)(M + (uint)(int)l7);
-            *(int*)(M + (uint)(int)l7) = (i1 - 1);
-            L6:;
-            j0 = *(long*)(M + (uint)(int)(l3 + 16L));
-            l4 = j0;
-            l5 = (l4 + 40L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l11 = i0;
-            if (!(l11 == 0)) goto L10;
-            l12 = 2;
-            goto L8;
-            L10:;
-            l12 = 1;
-            if (((l11 + 1) | l11) >= 0) goto L7;
-            L8:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l5, l12);
-            __sl = m.__stepsLeft;
-            L7:;
-            *(int*)(M + (uint)(int)(l3 + 40L)) = l1;
-            m.__stepsLeft = __sl;
-            F885_wake_q_add_safe(m, l2, l4);
-            __sl = m.__stepsLeft;
-            l10 = ((l1 != 0) ? l10 : 1);
-            L4:;
-            l3 = l8;
-            if (l3 != l6) goto L2;
-            m.__stepsLeft = __sl;
-            return l10;
-        }
-    }
-
-    internal static void F7116_do_shm_rmid(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l1 + 224L));
-            if (!(j0 != l0)) goto L1;
-            F318_warn_slowpath_fmt(m, 466064L, 128, 0L, 0L);
-            L1:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 136L));
-            if (!(j0 != 0L)) goto L3;
-            l2 = (l1 + 32L);
-            i1 = (int)*(ushort*)(M + (uint)(int)l2);
-            *(short*)(M + (uint)(int)l2) = (short)(i1 | 512);
-            F7066_ipc_set_key_private(m, (l0 + 480L), l1);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L5;
-            F215_kw_ticket_kick(m, l1);
-            L5:;
-            return;
-            L3:;
-            F7117_shm_destroy(m, l0, l1);
-            return;
-        }
-    }
-
-    internal static void F7117_shm_destroy(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l3 = (l1 + 128L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l2 = j0;
-            *(long*)(M + (uint)(int)l3) = 0L;
-            l0 = (l0 + 816L);
-            j1 = *(long*)(M + (uint)(int)l0);
-            j2 = *(long*)(M + (uint)(int)(l1 + 144L));
-            *(long*)(M + (uint)(int)l0) = (j1 - ((j2 + 4095L) >>> (int)12L));
-            l0 = (l1 + 208L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            if (!(j0 != l0)) goto L1;
-            j0 = *(long*)(M + (uint)(int)(l1 + 200L));
-            l3 = (j0 + 1736L);
-            F1356__raw_spin_lock(m, l3);
-            j0 = *(long*)(M + (uint)(int)l0);
-            l4 = j0;
-            l5 = (l1 + 216L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            l6 = j1;
-            *(long*)(M + (uint)(int)(l4 + 8L)) = l6;
-            *(long*)(M + (uint)(int)l6) = l4;
-            *(long*)(M + (uint)(int)l0) = l0;
-            *(long*)(M + (uint)(int)l5) = l0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L3;
-            F215_kw_ticket_kick(m, l3);
-            L3:;
-            L1:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 224L));
-            F7064_ipc_rmid(m, (j0 + 480L), l1);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L5;
-            F215_kw_ticket_kick(m, l1);
-            L5:;
-            j2 = *(long*)(M + (uint)(int)(l1 + 192L));
-            i0 = F2662_shmem_lock(m, l2, 0, j2);
-            F3566_fput(m, l2);
-            l0 = (l1 + 176L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            l2 = j0;
-            if (!(l2 != 0L)) goto L7;
-            *(long*)(M + (uint)(int)l0) = 0L;
-            F669_put_pid(m, l2);
-            L7:;
-            l0 = (l1 + 184L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            l2 = j0;
-            if (!(l2 != 0L)) goto L9;
-            *(long*)(M + (uint)(int)l0) = 0L;
-            F669_put_pid(m, l2);
-            L9:;
-            F7068_ipc_rcu_putref(m, l1, 3301L);
-            return;
-        }
-    }
-
-    internal static int F7118_ipc_ns_init(KernelSmp m)
-    {
-        unchecked
-        {
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            *(long*)(M + (uint)2143160) = 4096L;
-            *(long*)(M + (uint)2143144) = (-16777217L);
-            *(long*)(M + (uint)2143136) = (-16777217L);
-            *(long*)(M + (uint)2143152) = 0L;
-            F7061_ipc_init_ids(m, 2142816L);
-            return 0;
-        }
-    }
-
-    internal static int F7119_sysvipc_shm_proc_show(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            int l10 = 0;
-            int l11 = 0;
-            int l12 = 0;
-            int l13 = 0;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l2 = (j0 - 96L);
-            m.G0 = l2;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 104L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 96L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 48L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 136L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 128L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 32L));
-            l5 = j0;
-            j0 = *(long*)(M + (uint)(int)(l5 + 48L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 80L));
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)(l5 - 88L));
-            l5 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
-            l7 = j0;
-            i0 = (int)*(ushort*)(M + (uint)(int)(l1 + 32L));
-            l10 = i0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 144L));
-            l8 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 176L));
-            m.__stepsLeft = __sl;
-            i0 = F687_pid_nr_ns(m, j0, l4);
-            __sl = m.__stepsLeft;
-            l11 = i0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 184L));
-            m.__stepsLeft = __sl;
-            i0 = F687_pid_nr_ns(m, j0, l4);
-            __sl = m.__stepsLeft;
-            l12 = i0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 136L));
-            l4 = j0;
-            i1 = *(int*)(M + (uint)(int)(l1 + 16L));
-            m.__stepsLeft = __sl;
-            i0 = F2319_from_kuid_munged(m, l3, i1);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            i1 = *(int*)(M + (uint)(int)(l1 + 20L));
-            m.__stepsLeft = __sl;
-            i0 = F2322_from_kgid_munged(m, l3, i1);
-            __sl = m.__stepsLeft;
-            l14 = i0;
-            i1 = *(int*)(M + (uint)(int)(l1 + 24L));
-            m.__stepsLeft = __sl;
-            i0 = F2319_from_kuid_munged(m, l3, i1);
-            __sl = m.__stepsLeft;
-            l15 = i0;
-            i1 = *(int*)(M + (uint)(int)(l1 + 28L));
-            m.__stepsLeft = __sl;
-            i0 = F2322_from_kgid_munged(m, l3, i1);
-            __sl = m.__stepsLeft;
-            l16 = i0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 152L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 160L));
-            l9 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 168L));
-            l1 = j0;
-            *(long*)(M + (uint)(int)(l2 + 88L)) = (l5 << (int)12L);
-            *(long*)(M + (uint)(int)(l2 + 80L)) = (l6 << (int)12L);
-            *(long*)(M + (uint)(int)(l2 + 72L)) = l1;
-            *(long*)(M + (uint)(int)(l2 - (-64L))) = l9;
-            *(long*)(M + (uint)(int)(l2 + 56L)) = l3;
-            *(int*)(M + (uint)(int)(l2 + 52L)) = l16;
-            *(int*)(M + (uint)(int)(l2 + 48L)) = l15;
-            *(int*)(M + (uint)(int)(l2 + 44L)) = l14;
-            *(int*)(M + (uint)(int)(l2 + 40L)) = l13;
-            *(long*)(M + (uint)(int)(l2 + 32L)) = l4;
-            *(int*)(M + (uint)(int)(l2 + 28L)) = l12;
-            *(int*)(M + (uint)(int)(l2 + 24L)) = l11;
-            *(long*)(M + (uint)(int)(l2 + 16L)) = l8;
-            *(int*)(M + (uint)(int)l2 + 8UL) = l10;
-            m.__stepsLeft = __sl;
-            *(long*)(M + (uint)(int)l2) = (long)BitOperations.RotateLeft((ulong)l7, (int)32L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F4140_seq_printf(m, l0, 466598L, l2);
-            __sl = m.__stepsLeft;
-            m.G0 = (l2 + 96L);
-            m.__stepsLeft = __sl;
-            return 0;
-        }
-    }
-
-    internal static int F7120_shm_try_destroy_orphaned(KernelSmp m, int l0, long l1, long l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l3 = (l1 + 208L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            if (!(j0 == l3)) goto L1;
-            F1356__raw_spin_lock(m, l1);
-            j0 = *(long*)(M + (uint)(int)(l1 + 136L));
-            if (j0 != 0L) goto L2;
-            j0 = *(long*)(M + (uint)(int)(l1 + 224L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 828L));
-            if (!(i0 == 0)) goto L4;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 33L));
-            if ((i0 & 2) == 0) goto L2;
-            L4:;
-            F7117_shm_destroy(m, l2, l1);
-            return 0;
-            L2:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L6;
-            F215_kw_ticket_kick(m, l1);
-            L6:;
-            L1:;
-            return 0;
-        }
-    }
-
-    internal static void F7121_exit_shm(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            int l9 = 0;
-            int l10 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l3 = (l0 + 1736L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l3);
-            __sl = m.__stepsLeft;
-            l4 = (l0 + 1560L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            l0 = j0;
-            if (!(l0 != l4)) goto L1;
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l5 = (l0 + 16L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l2 = j0;
-            if (l2 == 0L) goto L5;
-            i0 = *(int*)(M + (uint)(int)(l2 + 828L));
-            if (i0 == 0) goto L5;
-            j0 = *(long*)(M + (uint)(int)(l2 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L4;
-            l1 = (l2 + 1152L);
-            i0 = *(int*)(M + (uint)(int)l1);
-            l9 = i0;
-            if (!(l9 != 0)) goto L8;
-            L9:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Cmpxchg32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)l9, (uint)(l9 + 1));
-            __sl = m.__stepsLeft;
-            l10 = i0;
-            if (l10 == l9) goto L6;
-            l9 = l10;
-            if (l9 != 0) goto L9;
-            L8:;
-            l9 = 0;
-            L6:;
-            if (!(((l9 + 1) | l9) < 0)) goto L11;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l1, 0);
-            __sl = m.__stepsLeft;
-            L11:;
-            if (l9 != 0) goto L4;
-            L5:;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l2 = j0;
-            l1 = (l0 + 8L);
-            j1 = *(long*)(M + (uint)(int)l1);
-            l5 = j1;
-            *(long*)(M + (uint)(int)(l2 + 8L)) = l5;
-            *(long*)(M + (uint)(int)l5) = l2;
-            *(long*)(M + (uint)(int)l0) = l0;
-            *(long*)(M + (uint)(int)l1) = l0;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L13;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L13:;
-            goto L3;
-            L4:;
-            l1 = (l0 - 208L);
-            m.__stepsLeft = __sl;
-            i0 = F7067_ipc_rcu_getref(m, l1);
-            __sl = m.__stepsLeft;
-            if (!(i0 == 0)) goto L15;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 466064L, 496, 0L, 0L);
-            __sl = m.__stepsLeft;
-            L15:;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l6 = j0;
-            l7 = (l0 + 8L);
-            j1 = *(long*)(M + (uint)(int)l7);
-            l8 = j1;
-            *(long*)(M + (uint)(int)(l6 + 8L)) = l8;
-            *(long*)(M + (uint)(int)l8) = l6;
-            *(long*)(M + (uint)(int)l0) = l0;
-            *(long*)(M + (uint)(int)l7) = l0;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L17;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L17:;
-            l6 = (l2 + 488L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7068_ipc_rcu_putref(m, l1, 3301L);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 - 204L));
-            if (!(i0 == 0)) goto L20;
-            j0 = *(long*)(M + (uint)(int)(l0 - 72L));
-            if (j0 != 0L) goto L21;
-            j0 = *(long*)(M + (uint)(int)l5);
-            i0 = *(int*)(M + (uint)(int)(j0 + 828L));
-            if (!(i0 == 0)) goto L23;
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 - 175L));
-            if ((i0 & 2) == 0) goto L21;
-            L23:;
-            m.__stepsLeft = __sl;
-            F7117_shm_destroy(m, l2, l1);
-            __sl = m.__stepsLeft;
-            goto L18;
-            L21:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L25;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L25:;
-            goto L18;
-            L20:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L27;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L27:;
-            L18:;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7178_put_ipc_ns(m, l2);
-            __sl = m.__stepsLeft;
-            L3:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l3);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)l4);
-            l0 = j0;
-            if (l0 != l4) goto L2;
-            L1:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L29;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L29:;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static int F7122_newseg(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            int l9 = 0;
-            int l10 = 0;
-            int i0 = 0, i2 = 0, i5 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l5 = (j0 - 32L);
-            m.G0 = l5;
-            l9 = (-22);
-            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
-            l2 = j0;
-            if (l2 == 0L) goto L0;
-            j1 = *(long*)(M + (uint)(int)(l0 + 800L));
-            if ((ulong)l2 > (ulong)j1) goto L0;
-            l9 = (-28);
-            l3 = (l2 + 4095L);
-            if ((ulong)(l3 & (-4096L)) < (ulong)l2) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 816L));
-            l4 = j0;
-            l8 = (l3 >>> (int)12L);
-            l3 = (l4 + l8);
-            if ((ulong)l3 < (ulong)l4) goto L0;
-            j1 = *(long*)(M + (uint)(int)(l0 + 808L));
-            if ((ulong)l3 > (ulong)j1) goto L0;
-            i0 = *(int*)(M + (uint)(int)(l1 + 4L));
-            l10 = i0;
-            i0 = *(int*)(M + (uint)(int)l1);
-            l9 = i0;
-            j0 = *(long*)(M + (uint)1013152);
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 4197568, 256L);
-            l1 = j0;
-            if (!(l1 == 0L)) goto L2;
-            l9 = (-12);
-            goto L0;
-            L2:;
-            *(long*)(M + (uint)(int)(l1 + 192L)) = 0L;
-            *(short*)(M + (uint)(int)(l1 + 32L)) = (short)(l10 & 511);
-            *(int*)(M + (uint)(int)(l1 + 12L)) = l9;
-            *(long*)(M + (uint)(int)(l1 + 48L)) = 0L;
-            *(long*)(M + (uint)(int)l5 + 21UL) = 0L;
-            *(long*)(M + (uint)(int)l5 + 16UL) = 0L;
-            *(int*)(M + (uint)(int)l5) = l9;
-            i0 = F15344_sprintf(m, (l5 + 16L), 466224L, l5);
-            l9 = (-22);
-            if (!((l10 & 2048) == 0)) goto L5;
-            j0 = *(long*)(M + (uint)1012704);
-            i5 = *(int*)(M + (uint)11915520);
-            j0 = F2665___shmem_file_setup(m, j0, (l5 + 16L), l2, (((l10 & 4096) != 0) ? ((i5 != 2) ? 2097152L : 0L) : 0L), 512);
-            l3 = j0;
-            if ((ulong)l3 <= (ulong)(-4096L)) goto L3;
-            l9 = (int)l3;
-            L5:;
-            F1582_call_rcu(m, (l1 - (-64L)), 3301L);
-            goto L0;
-            L3:;
-            j0 = m.G1;
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l4 + 1608L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 384L));
-            j0 = F288_tty_kref_get(m, j0);
-            l6 = j0;
-            *(long*)(M + (uint)(int)(l1 + 184L)) = 0L;
-            l7 = (l1 + 176L);
-            *(long*)(M + (uint)(int)l7) = l6;
-            *(long*)(M + (uint)(int)(l1 + 160L)) = 0L;
-            *(long*)(M + (uint)(int)(l1 + 152L)) = 0L;
-            j0 = *(long*)(M + (uint)11910720);
-            l6 = j0;
-            *(long*)(M + (uint)(int)(l1 + 144L)) = l2;
-            *(long*)(M + (uint)(int)(l1 + 168L)) = l6;
-            *(long*)(M + (uint)(int)(l1 + 136L)) = 0L;
-            *(long*)(M + (uint)(int)(l1 + 200L)) = l4;
-            *(long*)(M + (uint)(int)(l1 + 128L)) = l3;
-            i2 = *(int*)(M + (uint)(int)(l0 + 824L));
-            i0 = F7063_ipc_addid(m, (l0 + 480L), l1, i2);
-            l9 = i0;
-            if (!(l9 >= 0)) goto L7;
-            *(long*)(M + (uint)(int)(l1 + 224L)) = l0;
-            l6 = (l4 + 1736L);
-            F1356__raw_spin_lock(m, l6);
-            l2 = (l4 + 1560L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l7 = j0;
-            l4 = (l1 + 208L);
-            *(long*)(M + (uint)(int)(l7 + 8L)) = l4;
-            *(long*)(M + (uint)(int)(l1 + 216L)) = l2;
-            *(long*)(M + (uint)(int)l4) = l7;
-            *(long*)(M + (uint)(int)l2) = l4;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l6), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L9;
-            F215_kw_ticket_kick(m, l6);
-            L9:;
-            j0 = *(long*)(M + (uint)(int)(l3 + 32L));
-            l2 = (l1 + 8L);
-            j1 = (long)*(int*)(M + (uint)(int)l2);
-            *(long*)(M + (uint)(int)(j0 + 56L)) = j1;
-            l0 = (l0 + 816L);
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)l0) = (j1 + l8);
-            i0 = *(int*)(M + (uint)(int)l2);
-            l9 = i0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L11;
-            F215_kw_ticket_kick(m, l1);
-            L11:;
-            goto L0;
-            L7:;
-            j0 = *(long*)(M + (uint)(int)l7);
-            l2 = j0;
-            if (!(l2 != 0L)) goto L13;
-            *(long*)(M + (uint)(int)(l1 + 176L)) = 0L;
-            F669_put_pid(m, l2);
-            L13:;
-            l2 = (l1 + 184L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l0 = j0;
-            if (!(l0 != 0L)) goto L15;
-            *(long*)(M + (uint)(int)l2) = 0L;
-            F669_put_pid(m, l0);
-            L15:;
-            F3566_fput(m, l3);
-            F7068_ipc_rcu_putref(m, l1, 3301L);
-            L0:;
-            m.G0 = (l5 + 32L);
-            return l9;
-        }
-    }
-
-    internal static int F7123_shm_more_checks(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long j2 = 0L, j3 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j2 = *(long*)(M + (uint)(int)(l0 + 144L));
-            j3 = *(long*)(M + (uint)(int)(l1 + 8L));
-            return (((ulong)j2 < (ulong)j3) ? (-22) : 0);
-        }
-    }
-
-    internal static long F7124___wasm_sys_shmget_11172(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            int l5 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 16L);
-            m.G0 = l1;
-            j0 = *(long*)(M + (uint)(int)(l0 + 800L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l4 = j0;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l2 = j0;
-            j1 = *(long*)(M + (uint)(int)(l0 + 8L));
-            *(long*)(M + (uint)(int)l1 + 8UL) = j1;
-            *(int*)(M + (uint)(int)l1 + 4UL) = (int)l4;
-            *(int*)(M + (uint)(int)l1) = (int)l3;
-            i0 = F7073_ipcget(m, l2, (l2 + 480L), 466080L, l1);
-            l5 = i0;
-            m.G0 = (l1 + 16L);
-            return (long)l5;
-        }
-    }
-
-    internal static long F7125___wasm_sys_shmctl_11173(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int l8 = 0;
-            int l9 = 0;
-            int l10 = 0;
-            long l11 = 0L;
-            long l12 = 0L;
-            long l13 = 0L;
-            long l14 = 0L;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l2 = (j0 - 192L);
-            m.G0 = l2;
-            l1 = (-22L);
-            i0 = *(int*)(M + (uint)(int)(l0 + 8L));
-            l8 = i0;
-            i1 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l9 = i1;
-            if ((l8 | l9) < 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l5 = j0;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l2 + 80L), 0, (uint)112);
-            __sl = m.__stepsLeft;
-            j0 = m.G1;
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l3 = j0;
-            switch (l8)
-            {
-            case 0:
-            {
-                goto L2;
-            }
-            case 1:
-            {
-                goto L3;
-            }
-            case 2: case 13: case 15:
-            {
-                goto L4;
-            }
-            case 3:
-            {
-                goto L6;
-            }
-            case 11: case 12:
-            {
-                goto L1;
-            }
-            case 14:
-            {
-                goto L5;
-            }
-            default:
-            {
-                goto L0;
-            }
-            }
-            L6:;
-            *(long*)(M + (uint)(int)l2 + 72UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 64UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 56UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 48UL) = 0L;
-            j1 = (long)*(int*)(M + (uint)(int)(l3 + 824L));
-            l0 = j1;
-            *(long*)(M + (uint)(int)l2 + 24UL) = l0;
-            *(long*)(M + (uint)(int)l2 + 32UL) = l0;
-            j1 = *(long*)(M + (uint)(int)(l3 + 800L));
-            *(long*)(M + (uint)(int)l2 + 8UL) = j1;
-            j0 = *(long*)(M + (uint)(int)(l3 + 808L));
-            l0 = j0;
-            *(long*)(M + (uint)(int)l2 + 16UL) = 1L;
-            *(long*)(M + (uint)(int)l2 + 40UL) = l0;
-            l0 = (l3 + 488L);
-            m.__stepsLeft = __sl;
-            F1332_down_read(m, l0);
-            __sl = m.__stepsLeft;
-            i1 = *(int*)(M + (uint)(int)(l3 + 480L));
-            l8 = i1;
-            if (l8 == 0)
-            {
-                i0 = (-1);
-                goto L7;
-            }
-            i1 = *(int*)(M + (uint)2143808);
-            if (i1 == l8)
-            {
-                i0 = (l8 - 1);
-                goto L7;
-            }
-            i0 = *(int*)(M + (uint)(int)(l3 + 544L));
-            L7:;
-            l8 = i0;
-            m.__stepsLeft = __sl;
-            F1341_up_read(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l5, (l2 + 8L), 72L);
-            __sl = m.__stepsLeft;
-            l1 = ((j2 == 0L) ? (long)(uint)((l8 > 0) ? l8 : 0) : (-14L));
-            goto L0;
-            L5:;
-            *(long*)(M + (uint)(int)l2 + 8UL) = 0L;
-            l6 = (l3 + 488L);
-            m.__stepsLeft = __sl;
-            F1332_down_read(m, l6);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)(l3 + 480L));
-            l10 = i0;
-            *(long*)(M + (uint)(int)l2 + 32UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 24UL) = 0L;
-            *(int*)(M + (uint)(int)l2 + 8UL) = l10;
-            if (!(l10 > 0)) goto L9;
-            l7 = (l3 + 520L);
-            l8 = 0;
-            l1 = 0L;
-            l9 = 0;
-            L10:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l11 = l7;
-            l12 = (long)l8;
-            l13 = 0L;
-            l14 = 0L;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(uint*)(M + (uint)(int)(l7 + 16L));
-            l12 = (l12 - j1);
-            l13 = (l7 + 8L);
-            j0 = *(long*)(M + (uint)(int)l13);
-            l11 = j0;
-            if (!((l11 & 3L) == 2L)) goto L15;
-            L16:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j2 = (long)*(byte*)(M + (uint)(int)(l11 & (-4L)));
-            if ((ulong)((64L << (int)j2) - 1L) < (ulong)l12)
-            {
-                j0 = 0L;
-                goto L12;
-            }
-            L17:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l11 = (l11 & (-4L));
-            j2 = (long)*(byte*)(M + (uint)(int)l11);
-            l14 = j2;
-            j0 = *(long*)(M + (uint)(int)((l11 + (((l12 >>> (int)l14) & 63L) << (int)3L)) + 40L));
-            l11 = j0;
-            if ((((l14 == 0L) ? 1 : 0) & ((l11 != 1026L) ? 1 : 0)) != 0) goto L13;
-            if (!(l11 != 1026L)) goto L19;
-            if ((l11 & 3L) != 2L) goto L13;
-            goto L17;
-            L19:;
-            j0 = *(long*)(M + (uint)(int)l13);
-            l11 = j0;
-            if ((l11 & 3L) == 2L) goto L16;
-            L15:;
-            l11 = ((l12 == 0L) ? l11 : 0L);
-            L13:;
-            j0 = l11;
-            L12:;
-            l0 = j0;
-            if (!(l0 != 0L)) goto L21;
-            j1 = *(long*)(M + (uint)(int)(l0 + 128L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 32L));
-            l0 = j1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 48L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 80L));
-            l4 = (j1 + l4);
-            *(long*)(M + (uint)(int)l2 + 24UL) = l4;
-            j1 = *(long*)(M + (uint)(int)(l0 - 88L));
-            l1 = (j1 + l1);
-            *(long*)(M + (uint)(int)l2 + 32UL) = l1;
-            l9 = (l9 + 1);
-            L21:;
-            l8 = (l8 + 1);
-            if (l9 < l10) goto L10;
-            i0 = *(int*)(M + (uint)(int)(l3 + 480L));
-            l10 = i0;
-            L9:;
-            j0 = *(long*)(M + (uint)(int)(l3 + 816L));
-            l0 = j0;
-            *(long*)(M + (uint)(int)l2 + 48UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 16UL) = l0;
-            if (l10 == 0)
-            {
-                i0 = (-1);
-                goto L22;
-            }
-            i1 = *(int*)(M + (uint)2143808);
-            if (i1 == l10)
-            {
-                i0 = (l10 - 1);
-                goto L22;
-            }
-            i0 = *(int*)(M + (uint)(int)(l3 + 544L));
-            L22:;
-            l8 = i0;
-            m.__stepsLeft = __sl;
-            F1341_up_read(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l5, (l2 + 8L), 48L);
-            __sl = m.__stepsLeft;
-            l1 = ((j2 == 0L) ? (long)(uint)((l8 > 0) ? l8 : 0) : (-14L));
-            goto L0;
-            L4:;
-            l0 = (l3 + 480L);
-            switch ((l8 - 13))
-            {
-            case 0: case 2:
-            {
-                goto L26;
-            }
-            default:
-            {
-                goto L25;
-            }
-            }
-            L26:;
-            m.__stepsLeft = __sl;
-            j0 = F7071_ipc_obtain_object_idr(m, l0, l9);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if ((ulong)l0 < (ulong)(-4095L)) goto L24;
-            l9 = (int)l0;
-            goto L23;
-            L25:;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, l0, l9);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if ((ulong)l0 < (ulong)(-4095L)) goto L24;
-            l9 = (int)l0;
-            goto L23;
-            L24:;
-            if (!(l8 != 15)) goto L30;
-            m.__stepsLeft = __sl;
-            i1 = F7069_ipcperms(m, l3, l0, 292);
-            __sl = m.__stepsLeft;
-            if (i1 != 0)
-            {
-                i0 = (-13);
-                goto L28;
-            }
-            L30:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 4L));
-            if (i0 != 1) goto L27;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L32;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L32:;
-            i0 = (-43);
-            L28:;
-            l1 = (long)i0;
-            goto L0;
-            L27:;
-            m.__stepsLeft = __sl;
-            F7070_kernel_to_ipc64_perm(m, l0, (l2 + 80L));
-            __sl = m.__stepsLeft;
-            j1 = *(long*)(M + (uint)(int)(l0 + 144L));
-            *(long*)(M + (uint)(int)l2 + 128UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 152L));
-            *(long*)(M + (uint)(int)l2 + 136UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 160L));
-            *(long*)(M + (uint)(int)l2 + 144UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 168L));
-            *(long*)(M + (uint)(int)l2 + 152UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 176L));
-            m.__stepsLeft = __sl;
-            i1 = F688_pid_vnr(m, j1);
-            __sl = m.__stepsLeft;
-            *(int*)(M + (uint)(int)l2 + 160UL) = i1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 184L));
-            m.__stepsLeft = __sl;
-            i1 = F688_pid_vnr(m, j1);
-            __sl = m.__stepsLeft;
-            *(int*)(M + (uint)(int)l2 + 164UL) = i1;
-            j1 = *(long*)(M + (uint)(int)(l0 + 136L));
-            *(long*)(M + (uint)(int)l2 + 168UL) = j1;
-            l9 = 0;
-            if (!(l8 != 2)) goto L34;
-            i0 = *(int*)(M + (uint)(int)(l0 + 8L));
-            l9 = i0;
-            L34:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L36;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L36:;
-            L23:;
-            if (!(l9 < 0)) goto L38;
-            l1 = (long)l9;
-            goto L0;
-            L38:;
-            m.__stepsLeft = __sl;
-            j2 = F7903__copy_to_user(m, l5, (l2 + 80L), 112L);
-            __sl = m.__stepsLeft;
-            l1 = ((j2 == 0L) ? (long)(uint)l9 : (-14L));
-            goto L0;
-            L3:;
-            l1 = (-14L);
-            m.__stepsLeft = __sl;
-            j0 = F7902__copy_from_user(m, (l2 + 80L), l5, 112L);
-            __sl = m.__stepsLeft;
-            if (j0 != 0L) goto L0;
-            L2:;
-            l4 = (l3 + 488L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l4);
-            __sl = m.__stepsLeft;
-            l1 = (l3 + 480L);
-            m.__stepsLeft = __sl;
-            j0 = F7075_ipcctl_obtain_check(m, l3, l1, l9);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L41;
-            l8 = (int)l0;
-            goto L39;
-            L41:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            if (!(l8 == 0)) goto L43;
-            j0 = *(long*)(M + (uint)(int)(l0 + 224L));
-            if (!(j0 != l3)) goto L45;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 466064L, 128, 0L, 0L);
-            __sl = m.__stepsLeft;
-            L45:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 136L));
-            if (!(j0 != 0L)) goto L47;
-            l3 = (l0 + 32L);
-            i1 = (int)*(ushort*)(M + (uint)(int)l3);
-            *(short*)(M + (uint)(int)l3) = (short)(i1 | 512);
-            m.__stepsLeft = __sl;
-            F7066_ipc_set_key_private(m, l1, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            l1 = 0L;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L49;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L49:;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l4);
-            __sl = m.__stepsLeft;
-            goto L0;
-            L47:;
-            m.__stepsLeft = __sl;
-            F7117_shm_destroy(m, l3, l0);
-            __sl = m.__stepsLeft;
-            l1 = 0L;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l4);
-            __sl = m.__stepsLeft;
-            goto L0;
-            L43:;
-            m.__stepsLeft = __sl;
-            i0 = F7074_ipc_update_perm(m, (l2 + 80L), l0);
-            __sl = m.__stepsLeft;
-            l8 = i0;
-            if (!(l8 == 0)) goto L51;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l0 + 168L)) = j1;
-            L51:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L53;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L53:;
-            L39:;
-            l1 = (long)l8;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l4);
-            __sl = m.__stepsLeft;
-            goto L0;
-            L1:;
-            m.__stepsLeft = __sl;
-            j0 = F7072_ipc_obtain_object_check(m, (l3 + 480L), l9);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L57;
-            l8 = (int)l1;
-            goto L55;
-            L57:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (!(i0 != 0)) goto L60;
-            l8 = (-43);
-            goto L58;
-            L60:;
-            j0 = *(long*)(M + (uint)(int)(l3 + 1112L));
-            m.__stepsLeft = __sl;
-            i0 = F418_ns_capable(m, j0, 14);
-            __sl = m.__stepsLeft;
-            if (!(i0 == 0)) goto L64;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1512L));
-            l4 = j0;
-            i0 = *(int*)(M + (uint)(int)(l4 + 24L));
-            l9 = i0;
-            i1 = *(int*)(M + (uint)(int)(l1 + 16L));
-            if (l9 == i1) goto L65;
-            i1 = *(int*)(M + (uint)(int)(l1 + 24L));
-            if (l9 == i1) goto L65;
-            l8 = (-1);
-            goto L58;
-            L65:;
-            if (!(l8 != 11)) goto L67;
-            j0 = *(long*)(M + (uint)(int)(l1 + 128L));
-            l3 = j0;
-            goto L61;
-            L67:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1608L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 816L));
-            if (!(j0 == 0L)) goto L69;
-            l8 = (-1);
-            goto L58;
-            L69:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 128L));
-            l3 = j0;
-            goto L62;
-            L64:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 128L));
-            l3 = j0;
-            if (l8 != 11) goto L61;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1512L));
-            l4 = j0;
-            L62:;
-            j2 = *(long*)(M + (uint)(int)(l4 + 144L));
-            l0 = j2;
-            m.__stepsLeft = __sl;
-            i0 = F2662_shmem_lock(m, l3, 1, l0);
-            __sl = m.__stepsLeft;
-            l8 = i0;
-            if (l8 != 0) goto L58;
-            l8 = 0;
-            l3 = (l1 + 32L);
-            i0 = (int)*(ushort*)(M + (uint)(int)l3);
-            l9 = i0;
-            if ((l9 & 1024) != 0) goto L58;
-            *(long*)(M + (uint)(int)(l1 + 192L)) = l0;
-            *(short*)(M + (uint)(int)l3) = (short)(l9 | 1024);
-            goto L58;
-            L61:;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 33L));
-            if ((i0 & 4) != 0) goto L54;
-            l8 = 0;
-            L58:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L71;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L71:;
-            L55:;
-            l1 = (long)l8;
-            goto L0;
-            L54:;
-            l0 = (l1 + 192L);
-            j2 = *(long*)(M + (uint)(int)l0);
-            m.__stepsLeft = __sl;
-            i0 = F2662_shmem_lock(m, l3, 0, j2);
-            __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l0) = 0L;
-            l0 = (l1 + 32L);
-            i1 = (int)*(ushort*)(M + (uint)(int)l0);
-            *(short*)(M + (uint)(int)l0) = (short)(i1 & 64511);
-            m.__stepsLeft = __sl;
-            j0 = (long)Atomics.Add64(Atomics.Aligned((M + (uint)(int)(l3 + 160L)), 8), (ulong)1L);
-            __sl = m.__stepsLeft;
-            if (j0 >= 0L) goto L72;
-            i0 = (int)*(byte*)(M + (uint)2220568);
-            if (i0 != 0) goto L72;
-            *(byte*)(M + (uint)2220568) = (byte)1;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 466233L, 121, 466258L, 0L);
-            __sl = m.__stepsLeft;
-            L72:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L74;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l1);
-            __sl = m.__stepsLeft;
-            L74:;
-            j0 = *(long*)(M + (uint)(int)(l3 + 16L));
-            l1 = j0;
-            j0 = m.G0;
-            l0 = (j0 - 272L);
-            m.G0 = l0;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l0 + 16L), 0, (uint)256);
-            __sl = m.__stepsLeft;
-            *(byte*)(M + (uint)(int)l0 + 18UL) = (byte)0;
-            *(short*)(M + (uint)(int)l0 + 16UL) = (short)0;
-            *(long*)(M + (uint)(int)l0 + 8UL) = 0L;
-            l8 = ((l1 == 0L) ? 1 : 0);
-            l4 = (l1 + 104L);
-            L75:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l8 == 0)) goto L78;
-            j0 = *(long*)(M + (uint)(int)l4);
-            if ((j0 & 8L) != 0L) goto L76;
-            L78:;
-            m.__stepsLeft = __sl;
-            i0 = F2480_filemap_get_folios(m, l1, (l0 + 8L), (-1L), (l0 + 16L));
-            __sl = m.__stepsLeft;
-            if (i0 == 0) goto L76;
-            m.__stepsLeft = __sl;
-            F2640_check_move_unevictable_folios(m, (l0 + 16L));
-            __sl = m.__stepsLeft;
-            i0 = (int)*(byte*)(M + (uint)(int)l0 + 16UL);
-            if (!(i0 != 0)) goto L80;
-            m.__stepsLeft = __sl;
-            F2600___folio_batch_release(m, (l0 + 16L));
-            __sl = m.__stepsLeft;
-            L80:;
-            m.__stepsLeft = __sl;
-            i0 = F938___cond_resched(m);
-            __sl = m.__stepsLeft;
-            goto L75;
-            L76:;
-            m.G0 = (l0 + 272L);
-            m.__stepsLeft = __sl;
-            F3566_fput(m, l3);
-            __sl = m.__stepsLeft;
-            l1 = 0L;
-            L0:;
-            m.G0 = (l2 + 192L);
-            m.__stepsLeft = __sl;
-            return l1;
-        }
-    }
-
-    internal static long F7126___wasm_sys_shmat_11177(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            int l13 = 0;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int l17 = 0;
-            int l18 = 0;
-            int l19 = 0;
-            int i0 = 0, i1 = 0, i3 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l7 = (j0 - 16L);
-            m.G0 = l7;
-            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
-            l13 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l2 = j0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l14 = i0;
-            *(long*)(M + (uint)(int)l7 + 8UL) = 0L;
-            l0 = l2;
-            l6 = (l7 + 8L);
-            l2 = 0L;
-            j0 = m.G0;
-            l8 = (j0 - 16L);
-            m.G0 = l8;
-            *(long*)(M + (uint)(int)l8 + 8UL) = 0L;
-            l1 = (-22L);
-            if (l14 < 0) goto L0;
-            if (!(l0 != 0L)) goto L3;
-            l11 = 17L;
-            if (!((l0 & 4095L) == 0L)) goto L5;
-            l2 = l0;
-            goto L1;
-            L5:;
-            if (!((l13 & 8192) != 0)) goto L7;
-            l0 = (l0 & (-4096L));
-            if (!(l0 != 0L)) goto L9;
-            l2 = l0;
-            goto L1;
-            L9:;
-            if ((l13 & 16384) == 0) goto L1;
-            goto L0;
-            L7:;
-            if ((l0 & 4095L) != 0L) goto L0;
-            l2 = l0;
-            goto L1;
-            L3:;
-            if ((l13 & 16384) != 0) goto L0;
-            l11 = 1L;
-            L1:;
-            j0 = m.G1;
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l4 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l5 = j0;
-            l12 = (l5 + 480L);
-            j0 = F7072_ipc_obtain_object_check(m, l12, l14);
-            l0 = j0;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L11;
-            l1 = (long)(int)l0;
-            goto L0;
-            L11:;
-            l1 = (-13L);
-            l16 = (l13 & 4096);
-            l15 = ((l16 != 0) ? 292 : 438);
-            l19 = (l15 | 73);
-            i3 = l15;
-            l15 = (l13 & 32768);
-            i0 = F7069_ipcperms(m, l5, l0, ((l15 != 0) ? l19 : i3));
-            if (i0 != 0) goto L0;
-            F1356__raw_spin_lock(m, l0);
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 4L));
-            if (!(i0 == 1)) goto L13;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L15;
-            F215_kw_ticket_kick(m, l0);
-            L15:;
-            l1 = (-43L);
-            goto L0;
-            L13:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
-            l1 = j0;
-            j0 = (long)Atomics.Add64(Atomics.Aligned((M + (uint)(int)(l1 + 160L)), 8), (ulong)1L);
-            if (j0 >= 0L) goto L16;
-            i0 = (int)*(byte*)(M + (uint)2220568);
-            if (i0 != 0) goto L16;
-            *(byte*)(M + (uint)2220568) = (byte)1;
-            F318_warn_slowpath_fmt(m, 466233L, 121, 466258L, 0L);
-            L16:;
-            l3 = (l0 + 136L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            *(long*)(M + (uint)(int)l3) = (j1 + 1L);
-            j0 = *(long*)(M + (uint)(int)(l1 + 32L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 72L));
-            l10 = j0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L18;
-            F215_kw_ticket_kick(m, l0);
-            L18:;
-            j0 = *(long*)(M + (uint)1012904);
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 3520, 32L);
-            l3 = j0;
-            if (!(l3 == 0L)) goto L21;
-            F3566_fput(m, l1);
-            l0 = (-12L);
-            goto L19;
-            L21:;
-            j0 = F3569_alloc_file_clone(m, l1, ((l16 != 0) ? 0 : 2), 466304L);
-            l9 = j0;
-            if (!((ulong)l9 >= (ulong)(-4095L))) goto L23;
-            F3210_kfree(m, l3);
-            F3566_fput(m, l1);
-            l0 = l9;
-            goto L19;
-            L23:;
-            i1 = *(int*)(M + (uint)(int)(l0 + 8L));
-            *(int*)(M + (uint)(int)l3) = i1;
-            if (l5 == 0L) goto L24;
-            j0 = *(long*)(M + (uint)(int)(l5 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L24;
-            l17 = 1;
-            l0 = (l5 + 1152L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
-            l18 = i0;
-            if (!(l18 == 0)) goto L27;
-            l17 = 2;
-            goto L25;
-            L27:;
-            if (((l18 + 1) | l18) >= 0) goto L24;
-            L25:;
-            F7896_refcount_warn_saturate(m, l0, l17);
-            L24:;
-            *(long*)(M + (uint)(int)(l3 + 24L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 16L)) = l1;
-            *(long*)(M + (uint)(int)(l3 + 8L)) = l5;
-            *(long*)(M + (uint)(int)(l9 + 24L)) = l3;
-            l0 = (-4L);
-            j0 = *(long*)(M + (uint)(int)(l4 + 976L));
-            i0 = F1339_down_write_killable(m, (j0 + 144L));
-            if (i0 != 0) goto L28;
-            if ((l13 & 16384) != 0) goto L30;
-            if (l2 == 0L) goto L30;
-            l0 = (-22L);
-            l1 = (l2 + l10);
-            if ((ulong)l1 < (ulong)l10) goto L29;
-            j0 = *(long*)(M + (uint)(int)(l4 + 976L));
-            j0 = F3002_find_vma_intersection(m, j0, l2, l1);
-            if (j0 != 0L) goto L29;
-            L30:;
-            l0 = 0L;
-            l1 = ((l16 != 0) ? 1L : 3L);
-            j1 = F2998_do_mmap(m, l9, l2, l10, ((l15 != 0) ? (l1 | 4L) : l1), l11, 0L, (l8 + 8L), 0L);
-            l2 = j1;
-            *(long*)(M + (uint)(int)l6) = l2;
-            if ((ulong)l2 < (ulong)(-4095L)) goto L29;
-            l0 = l2;
-            L29:;
-            j0 = *(long*)(M + (uint)(int)(l4 + 976L));
-            l6 = (j0 + 144L);
-            j0 = *(long*)(M + (uint)(int)l6);
-            if (!(((int)j0 & 1) == 0)) goto L32;
-            F318_warn_slowpath_fmt(m, 466576L, 87, 0L, 0L);
-            L32:;
-            F1343_up_write(m, l6);
-            j0 = *(long*)(M + (uint)(int)l8 + 8UL);
-            l1 = j0;
-            if (l1 == 0L) goto L28;
-            i0 = F2923___mm_populate(m, l2, l1, 1);
-            L28:;
-            F3566_fput(m, l9);
-            L19:;
-            l6 = (l5 + 488L);
-            F1337_down_write(m, l6);
-            j0 = F7071_ipc_obtain_object_idr(m, l12, l14);
-            l1 = j0;
-            if ((ulong)l1 > (ulong)(-4096L)) goto L33;
-            F1356__raw_spin_lock(m, l1);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (i0 != 1) goto L33;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L35;
-            F215_kw_ticket_kick(m, l1);
-            L35:;
-            l1 = (-43L);
-            L33:;
-            l4 = (l1 + 136L);
-            j1 = *(long*)(M + (uint)(int)l4);
-            i0 = (int)l4;
-            l4 = (j1 - 1L);
-            *(long*)(M + (uint)i0) = l4;
-            if (l4 != 0L) goto L37;
-            j0 = *(long*)(M + (uint)(int)(l1 + 224L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 828L));
-            if (!(i0 == 0)) goto L39;
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 33L));
-            if ((i0 & 2) == 0) goto L37;
-            L39:;
-            F7117_shm_destroy(m, l5, l1);
-            goto L36;
-            L37:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L41;
-            F215_kw_ticket_kick(m, l1);
-            L41:;
-            L36:;
-            F1343_up_write(m, l6);
-            l1 = (long)(int)l0;
-            L0:;
-            m.G0 = (l8 + 16L);
-            j0 = *(long*)(M + (uint)(int)l7 + 8UL);
-            l2 = j0;
-            m.G0 = (l7 + 16L);
-            return ((l1 == 0L) ? l2 : l1);
-        }
-    }
-
-    internal static long F7127___wasm_sys_shmdt_11179(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 800L));
-            l3 = j0;
-            j0 = m.G0;
-            l1 = (j0 - 96L);
-            m.G0 = l1;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 976L));
-            l0 = j0;
-            m.__stepsLeft = __sl;
-            W.Fill(m.Mem0, (uint)(int)(l1 + 24L), 0, (uint)72);
-            __sl = m.__stepsLeft;
-            *(int*)(M + (uint)(int)l1 + 80UL) = 1;
-            *(long*)(M + (uint)(int)l1 + 16UL) = l3;
-            *(long*)(M + (uint)(int)l1 + 8UL) = (l0 - (-64L));
-            if (!((l3 & 4095L) != 0L)) goto L2;
-            l2 = (-22L);
-            goto L0;
-            L2:;
-            l5 = (l0 + 144L);
-            m.__stepsLeft = __sl;
-            i0 = F1339_down_write_killable(m, l5);
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L4;
-            l2 = (-4L);
-            goto L0;
-            L4:;
-            l2 = (-22L);
-            m.__stepsLeft = __sl;
-            j0 = F15255_mas_find(m, (l1 + 8L), (-1L));
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (l0 == 0L) goto L5;
-            L6:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 72L));
-            if (!(j0 == 466104L)) goto L9;
-            j0 = *(long*)(M + (uint)(int)(l0 + 80L));
-            j1 = *(long*)(M + (uint)(int)l0);
-            if (j0 == ((j1 - l3) >>> (int)12L)) goto L7;
-            L9:;
-            m.__stepsLeft = __sl;
-            j0 = F15255_mas_find(m, (l1 + 8L), (-1L));
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (l0 != 0L) goto L6;
-            goto L5;
-            L7:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)(l6 + 32L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 72L));
-            l4 = j0;
-            l2 = 0L;
-            j2 = *(long*)(M + (uint)(int)l0);
-            j3 = *(long*)(M + (uint)(int)(l0 + 8L));
-            m.__stepsLeft = __sl;
-            i0 = F3087_do_vmi_align_munmap(m, (l1 + 8L), l0, j2, j3, 0L, 0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F15255_mas_find(m, (l1 + 8L), (-1L));
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (l0 == 0L) goto L5;
-            l4 = ((l4 + 4095L) & (-4096L));
-            L10:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l2 = j1;
-            if (!(l4 < (l2 - l3))) goto L12;
-            l2 = 0L;
-            goto L5;
-            L12:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 72L));
-            if (j0 != 466104L) goto L13;
-            j0 = *(long*)(M + (uint)(int)(l0 + 80L));
-            j1 = *(long*)(M + (uint)(int)l0);
-            l7 = j1;
-            if (j0 != ((l7 - l3) >>> (int)12L)) goto L13;
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            if (j0 != l6) goto L13;
-            m.__stepsLeft = __sl;
-            i0 = F3087_do_vmi_align_munmap(m, (l1 + 8L), l0, l7, l2, 0L, 0);
-            __sl = m.__stepsLeft;
-            L13:;
-            l2 = 0L;
-            m.__stepsLeft = __sl;
-            j0 = F15255_mas_find(m, (l1 + 8L), (-1L));
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (l0 != 0L) goto L10;
-            L5:;
-            j0 = *(long*)(M + (uint)(int)l5);
-            if (!(((int)j0 & 1) == 0)) goto L15;
-            m.__stepsLeft = __sl;
-            F318_warn_slowpath_fmt(m, 466576L, 87, 0L, 0L);
-            __sl = m.__stepsLeft;
-            L15:;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l5);
-            __sl = m.__stepsLeft;
-            L0:;
-            m.G0 = (l1 + 96L);
-            m.__stepsLeft = __sl;
-            return l2;
-        }
-    }
-
-    internal static int F7128_shm_mmap(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int l2 = 0;
-            long l3 = 0L;
-            long l4 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l0 = j0;
-            i0 = F7129___shm_open(m, l0);
-            l2 = i0;
-            if (!(l2 != 0)) goto L1;
-            i0 = l2;
-            goto L0;
-            L1:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l3 + 8L));
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l4 + 264L));
-            if (!(j0 != 0L)) goto L4;
-            i0 = F2744_compat_vma_mmap(m, l3, l1);
-            goto L2;
-            L4:;
-            j2 = *(long*)(M + (uint)(int)(l4 + 96L));
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l3, l1); }
-            L2:;
-            l2 = i0;
-            if (!(l2 != 0)) goto L6;
-            F7130___shm_close(m, l0);
-            return l2;
-            L6:;
-            i0 = (int)(l0 + 24L);
-            l0 = (l1 + 72L);
-            j1 = *(long*)(M + (uint)(int)l0);
-            l1 = j1;
-            *(long*)(M + (uint)i0) = l1;
-            j0 = *(long*)(M + (uint)(int)(l1 + 48L));
-            if (!(j0 == 0L)) goto L8;
-            F318_warn_slowpath_fmt(m, 466064L, 614, 0L, 0L);
-            L8:;
-            *(long*)(M + (uint)(int)l0) = 466104L;
-            i0 = 0;
-            L0:;
-            return i0;
-        }
-    }
-
-    internal static int F7129___shm_open(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            i1 = *(int*)(M + (uint)(int)l0);
-            j0 = F7071_ipc_obtain_object_idr(m, (j0 + 480L), i1);
-            l1 = j0;
-            if ((ulong)l1 > (ulong)(-4096L)) goto L0;
-            F1356__raw_spin_lock(m, l1);
-            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 4L));
-            if (i0 != 1) goto L0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L2;
-            F215_kw_ticket_kick(m, l1);
-            L2:;
-            l1 = (-43L);
-            L0:;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L4;
-            return (int)l1;
-            L4:;
-            j0 = *(long*)(M + (uint)(int)(l1 + 128L));
-            j1 = *(long*)(M + (uint)(int)(l0 + 16L));
-            if (!(j0 != j1)) goto L6;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L8;
-            F215_kw_ticket_kick(m, l1);
-            L8:;
-            return (-22);
-            L6:;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l1 + 152L)) = j1;
-            j0 = *(long*)(M + (uint)(int)(l1 + 184L));
-            l2 = j0;
-            j1 = m.G1;
-            j1 = *(long*)(M + (uint)(int)(j1 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            l0 = j1;
-            if (!(l2 != l0)) goto L10;
-            if (l0 == 0L) goto L11;
-            l3 = 1;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 == 0)) goto L14;
-            l3 = 2;
-            goto L12;
-            L14:;
-            if (((l4 + 1) | l4) >= 0) goto L11;
-            L12:;
-            F7896_refcount_warn_saturate(m, l0, l3);
-            L11:;
-            *(long*)(M + (uint)(int)(l1 + 184L)) = l0;
-            F669_put_pid(m, l2);
-            L10:;
-            l0 = (l1 + 136L);
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)l0) = (j1 + 1L);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L16;
-            F215_kw_ticket_kick(m, l1);
-            L16:;
-            return 0;
-        }
-    }
-
-    internal static void F7130___shm_close(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            int l5 = 0;
-            int l6 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l3 = j0;
-            l2 = (l3 + 488L);
-            F1337_down_write(m, l2);
-            i1 = *(int*)(M + (uint)(int)l0);
-            j0 = F7071_ipc_obtain_object_idr(m, (l3 + 480L), i1);
-            l0 = j0;
-            if ((ulong)l0 > (ulong)(-4096L)) goto L0;
-            F1356__raw_spin_lock(m, l0);
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 4L));
-            if (i0 != 1) goto L0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L2;
-            F215_kw_ticket_kick(m, l0);
-            L2:;
-            l0 = (-43L);
-            L0:;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L5;
-            i0 = (int)*(byte*)(M + (uint)2220569);
-            if (i0 != 0) goto L3;
-            *(byte*)(M + (uint)2220569) = (byte)1;
-            F318_warn_slowpath_fmt(m, 466064L, 382, 0L, 0L);
-            F1343_up_write(m, l2);
-            return;
-            L5:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 184L));
-            l4 = j0;
-            j1 = m.G1;
-            j1 = *(long*)(M + (uint)(int)(j1 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            l1 = j1;
-            if (!(l4 != l1)) goto L7;
-            if (l1 == 0L) goto L8;
-            l5 = 1;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
-            l6 = i0;
-            if (!(l6 == 0)) goto L11;
-            l5 = 2;
-            goto L9;
-            L11:;
-            if (((l6 + 1) | l6) >= 0) goto L8;
-            L9:;
-            F7896_refcount_warn_saturate(m, l1, l5);
-            L8:;
-            *(long*)(M + (uint)(int)(l0 + 184L)) = l1;
-            F669_put_pid(m, l4);
-            L7:;
-            j1 = *(long*)(M + (uint)11910720);
-            *(long*)(M + (uint)(int)(l0 + 160L)) = j1;
-            l1 = (l0 + 136L);
-            j1 = *(long*)(M + (uint)(int)l1);
-            i0 = (int)l1;
-            l1 = (j1 - 1L);
-            *(long*)(M + (uint)i0) = l1;
-            if (l1 != 0L) goto L12;
-            j0 = *(long*)(M + (uint)(int)(l0 + 224L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 828L));
-            if (!(i0 == 0)) goto L14;
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 33L));
-            if ((i0 & 2) == 0) goto L12;
-            L14:;
-            F7117_shm_destroy(m, l3, l0);
-            F1343_up_write(m, l2);
-            return;
-            L12:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L16;
-            F215_kw_ticket_kick(m, l0);
-            L16:;
-            L3:;
-            F1343_up_write(m, l2);
-            return;
-        }
-    }
-
-    internal static int F7131_shm_release(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l0 = (l1 + 24L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
-            F7178_put_ipc_ns(m, j0);
-            j0 = *(long*)(M + (uint)(int)(l1 + 16L));
-            F3566_fput(m, j0);
-            *(long*)(M + (uint)(int)l0) = 0L;
-            F3210_kfree(m, l1);
-            return 0;
-        }
-    }
-
-    internal static int F7132_shm_fsync(KernelSmp m, long l0, long l1, long l2, int l3)
-    {
-        unchecked
-        {
-            long l4 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 128L));
-            l4 = j0;
-            if (!(l4 == 0L)) goto L1;
-            return (-22);
-            L1:;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l4, Tllli_i); i0 = ((delegate*<object, long, long, long, int, int>)ce.Fn)(ce.Instance, l0, l1, l2, l3); }
-            return i0;
-        }
-    }
-
-    internal static long F7133_shm_get_unmapped_area(KernelSmp m, long l0, long l1, long l2, long l3, long l4)
-    {
-        unchecked
-        {
-            long j0 = 0L, j5 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l0 = j0;
-            j5 = *(long*)(M + (uint)(int)(l0 + 8L));
-            j5 = *(long*)(M + (uint)(int)(j5 + 152L));
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j5, Tlllll_l); j0 = ((delegate*<object, long, long, long, long, long, long>)ce.Fn)(ce.Instance, l0, l1, l2, l3, l4); }
-            return j0;
-        }
-    }
-
-    internal static long F7134_shm_fallocate(KernelSmp m, long l0, int l1, long l2, long l3)
-    {
-        unchecked
-        {
-            long l4 = 0L;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 208L));
-            l4 = j0;
-            if (!(l4 == 0L)) goto L1;
-            return (-95L);
-            L1:;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l4, Tlill_l); j0 = ((delegate*<object, long, int, long, long, long>)ce.Fn)(ce.Instance, l0, l1, l2, l3); }
-            return j0;
-        }
-    }
-
-    internal static void F7135_shm_open(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
-            j0 = *(long*)(M + (uint)(int)j0);
-            l2 = j0;
-            if (!(l2 != 0L)) goto L1;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
-            L1:;
-            i0 = F7129___shm_open(m, l1);
-            if (i0 == 0) goto L2;
-            i0 = (int)*(byte*)(M + (uint)2220570);
-            if (i0 != 0) goto L2;
-            *(byte*)(M + (uint)2220570) = (byte)1;
-            F318_warn_slowpath_fmt(m, 466064L, 317, 0L, 0L);
-            L2:;
-            return;
-        }
-    }
-
-    internal static void F7136_shm_close(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
-            l2 = j0;
-            if (!(l2 != 0L)) goto L1;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
-            L1:;
-            F7130___shm_close(m, l1);
-            return;
-        }
-    }
-
-    internal static int F7137_shm_may_split(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            l2 = j0;
-            if (!(l2 == 0L)) goto L1;
-            return 0;
-            L1:;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l0, l1); }
-            return i0;
-        }
-    }
-
-    internal static int F7138_shm_fault(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)l0);
-            j1 = *(long*)(M + (uint)(int)(j1 + 88L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 24L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 24L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 48L));
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l0); }
-            return i0;
-        }
-    }
-
-    internal static long F7139_shm_pagesize(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 88L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 72L));
-            l1 = j0;
-            if (!(l1 == 0L)) goto L1;
-            return 4096L;
-            L1:;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_l); j0 = ((delegate*<object, long, long>)ce.Fn)(ce.Instance, l0); }
-            return j0;
-        }
-    }
-
-    internal static int F7140_setup_ipc_sysctls(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            long l13 = 0L;
-            long l14 = 0L;
-            long l15 = 0L;
-            long l16 = 0L;
-            int l17 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l4 = (l0 + 1000L);
-            m.__stepsLeft = __sl;
-            F5148_setup_sysctl_set(m, l4, 2143824L, 3318L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F2726_kmemdup_noprof(m, 466800L, 672L, 3264);
-            __sl = m.__stepsLeft;
-            l2 = j0;
-            if (!(l2 == 0L)) goto L2;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1104L));
-            l1 = j0;
-            goto L0;
-            L2:;
-            l5 = (l0 + 800L);
-            l6 = (l0 + 808L);
-            l7 = (l0 + 824L);
-            l8 = (l0 + 828L);
-            l9 = (l0 + 740L);
-            l10 = (l0 + 748L);
-            l11 = (l0 + 744L);
-            l12 = (l0 + 720L);
-            l13 = (l0 + 72L);
-            l14 = (l0 + 312L);
-            l15 = (l0 + 552L);
-            l3 = 8L;
-            L3:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l16 = (l2 + l3);
-            j1 = *(long*)(M + (uint)(int)l16);
-            l1 = j1;
-            if (l1 == 2143136L)
-            {
-                j0 = l5;
-                goto L4;
-            }
-            if (l1 == 2143144L)
-            {
-                j0 = l6;
-                goto L4;
-            }
-            if (l1 == 2143160L)
-            {
-                j0 = l7;
-                goto L4;
-            }
-            if (l1 == 2143164L)
-            {
-                j0 = l8;
-                goto L4;
-            }
-            if (l1 == 2143076L)
-            {
-                j0 = l9;
-                goto L4;
-            }
-            if (l1 == 2143084L)
-            {
-                j0 = l10;
-                goto L4;
-            }
-            if (l1 == 2143080L)
-            {
-                j0 = l11;
-                goto L4;
-            }
-            if (l1 == 2143056L)
-            {
-                j0 = l12;
-                goto L4;
-            }
-            if (l1 == 2142408L)
-            {
-                j0 = l13;
-                goto L4;
-            }
-            if (l1 == 2142648L)
-            {
-                j0 = l14;
-                goto L4;
-            }
-            j0 = ((l1 == 2142888L) ? l15 : 0L);
-            L4:;
-            l1 = j0;
-            *(long*)(M + (uint)(int)l16) = l1;
-            l3 = (l3 + 56L);
-            if (l3 != 680L) goto L3;
-            m.__stepsLeft = __sl;
-            j1 = F5136___register_sysctl_table(m, l4, 466683L, l2, 12L);
-            __sl = m.__stepsLeft;
-            l1 = j1;
-            *(long*)(M + (uint)(int)(l0 + 1104L)) = l1;
-            L0:;
-            l17 = ((l1 != 0L) ? 1 : 0);
-            if (!(l17 == 0)) goto L6;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l2);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F5149_retire_sysctl_set(m, l4);
-            __sl = m.__stepsLeft;
-            L6:;
-            m.__stepsLeft = __sl;
-            return l17;
-        }
-    }
-
-    internal static int F7141_set_is_seen_11193(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            return (((j0 + 1000L) == l0) ? 1 : 0);
-        }
-    }
-
-    internal static void F7142_retire_ipc_sysctls(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 1104L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 32L));
-            l2 = j0;
-            F5147_unregister_sysctl_table(m, l1);
-            F5149_retire_sysctl_set(m, (l0 + 1000L));
-            F3210_kfree(m, l2);
-            return;
-        }
-    }
-
-    internal static int F7143_ipc_sysctl_init(KernelSmp m)
-    {
-        unchecked
-        {
-            int l0 = 0;
-            int i0 = 0;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i0 = F7140_setup_ipc_sysctls(m, 2142336L);
-            if (!(i0 != 0)) goto L1;
-            i0 = l0;
-            goto L0;
-            L1:;
-            F1392__printk(m, 467511L, 0L);
-            i0 = (-12);
-            L0:;
-            return i0;
-        }
-    }
-
-    internal static int F7144_ipc_mni_extend(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l0 = (j0 - 16L);
-            m.G0 = l0;
-            *(int*)(M + (uint)2143812) = 24;
-            *(int*)(M + (uint)2143808) = 16777216;
-            *(int*)(M + (uint)2143816) = 4096;
-            *(int*)(M + (uint)(int)l0) = 16777216;
-            F1392__printk(m, 467545L, l0);
-            m.G0 = (l0 + 16L);
-            return 0;
-        }
-    }
-
-    internal static long F7145_set_lookup_11197(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            return (j0 + 1000L);
-        }
-    }
-
-    internal static void F7146_ipc_set_ownership(KernelSmp m, long l0, long l1, long l2)
-    {
-        unchecked
-        {
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 48L));
-            l0 = (j0 + 112L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            i0 = F2317_map_id_down(m, j0, 0);
-            l3 = i0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            i0 = F2320_make_kgid(m, j0, 0);
-            l4 = i0;
-            *(int*)(M + (uint)(int)l1) = ((l3 != (-1)) ? l3 : 0);
-            *(int*)(M + (uint)(int)l2) = ((l4 != (-1)) ? l4 : 0);
-            return;
-        }
-    }
-
-    internal static int F7147_ipc_permissions(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int l2 = 0;
-            int l3 = 0;
-            int l4 = 0;
-            long l5 = 0L;
-            int i0 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i0 = (int)*(ushort*)(M + (uint)(int)(l1 + 20L));
-            l3 = i0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
-            l5 = j0;
-            j1 = *(long*)(M + (uint)(int)(l0 + 48L));
-            l1 = j1;
-            if (l5 == (l1 - 448L)) goto L2;
-            if (l5 == (l1 - 928L)) goto L2;
-            if (l5 != (l1 - 688L)) goto L1;
-            L2:;
-            l2 = 438;
-            j0 = *(long*)(M + (uint)(int)(l1 + 112L));
-            l1 = j0;
-            i0 = F418_ns_capable(m, l1, 40);
-            if (i0 != 0) goto L0;
-            i0 = F418_ns_capable(m, l1, 21);
-            if (i0 != 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 48L));
-            l1 = j0;
-            L1:;
-            l1 = (l1 + 112L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            i0 = F2317_map_id_down(m, j0, 0);
-            l2 = i0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            i0 = F2320_make_kgid(m, j0, 0);
-            l4 = i0;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1512L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 24L));
-            if (!(i0 == ((l2 != (-1)) ? l2 : 0))) goto L4;
-            i0 = (l3 >>> 6);
-            goto L3;
-            L4:;
-            i2 = F876_in_egroup_p(m, ((l4 != (-1)) ? l4 : 0));
-            i0 = ((i2 != 0) ? (l3 >>> 3) : l3);
-            L3:;
-            l2 = ((i0 & 7) * 73);
-            L0:;
-            return l2;
-        }
-    }
-
-    internal static int F7148_proc_ipc_dointvec_minmax_orphans(KernelSmp m, long l0, int l1, long l2, long l3, long l4)
-    {
-        unchecked
-        {
-            long l5 = 0L;
-            int l6 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l5 = j0;
-            i0 = F403_proc_dointvec_minmax(m, l0, l1, l2, l3, l4);
-            l6 = i0;
-            if (l1 == 0) goto L0;
-            if (l6 < 0) goto L0;
-            i0 = *(int*)(M + (uint)(int)l5);
-            if (i0 == 0) goto L0;
-            l0 = (l5 - 828L);
-            l2 = (l0 + 488L);
-            F1337_down_write(m, l2);
-            i0 = *(int*)(M + (uint)(int)(l0 + 480L));
-            if (!(i0 != 0)) goto L2;
-            i0 = F15173_idr_for_each(m, (l0 + 520L), 3303L, l0);
-            L2:;
-            F1343_up_write(m, l2);
-            L0:;
-            return l6;
-        }
-    }
-
-    internal static int F7149_proc_ipc_auto_msgmni(KernelSmp m, long l0, int l1, long l2, long l3, long l4)
-    {
-        unchecked
-        {
-            long l5 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l5 = (j0 + (-64L));
-            m.G0 = l5;
-            *(int*)(M + (uint)(int)l5 + 4UL) = 0;
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)l5 + 8UL) = j1;
-            j1 = *(long*)(M + (uint)(int)l0 + 16UL);
-            *(long*)(M + (uint)(int)l5 + 24UL) = j1;
-            j1 = *(long*)(M + (uint)(int)l0 + 24UL);
-            *(long*)(M + (uint)(int)l5 + 32UL) = j1;
-            j1 = *(long*)(M + (uint)(int)l0 + 32UL);
-            *(long*)(M + (uint)(int)l5 + 40UL) = j1;
-            j1 = *(long*)(M + (uint)(int)l0 + 40UL);
-            *(long*)(M + (uint)(int)l5 + 48UL) = j1;
-            j1 = *(long*)(M + (uint)(int)l0 + 48UL);
-            *(long*)(M + (uint)(int)l5 + 56UL) = j1;
-            *(long*)(M + (uint)(int)l5 + 16UL) = (l5 + 4L);
-            if (l1 == 0) goto L0;
-            i0 = (int)*(byte*)(M + (uint)2220571);
-            if (i0 != 0) goto L0;
-            *(byte*)(M + (uint)2220571) = (byte)1;
-            F1392__printk(m, 467472L, 0L);
-            L0:;
-            i0 = F403_proc_dointvec_minmax(m, (l5 + 8L), l1, l2, l3, l4);
-            l1 = i0;
-            m.G0 = (l5 - (-64L));
-            return l1;
-        }
-    }
-
-    internal static int F7150_proc_ipc_sem_dointvec(KernelSmp m, long l0, int l1, long l2, long l3, long l4)
-    {
-        unchecked
-        {
-            long l5 = 0L;
-            int l6 = 0;
-            int l7 = 0;
-            int l8 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l5 = (j0 + 12L);
-            i0 = *(int*)(M + (uint)(int)l5);
-            l7 = i0;
-            i0 = F401_proc_dointvec(m, l0, l1, l2, l3, l4);
-            l1 = i0;
-            if (l1 != 0) goto L1;
-            l1 = (-34);
-            i0 = *(int*)(M + (uint)(int)l5);
-            l8 = i0;
-            if (l8 < 0) goto L1;
-            i1 = *(int*)(M + (uint)2143808);
-            if (l8 <= i1) goto L0;
-            L1:;
-            *(int*)(M + (uint)(int)l5) = l7;
-            l6 = l1;
-            L0:;
-            return l6;
-        }
-    }
-
-    internal static long F7151___wasm_sys_mq_open_11203(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            int l12 = 0;
-            int l13 = 0;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int l17 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l3 = (j0 - 96L);
-            m.G0 = l3;
-            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 16L));
-            l14 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 800L));
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l5 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l10 = j0;
-            *(long*)(M + (uint)(int)l3 + 56UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 48UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 32UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 24UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 16UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l3) = 0L;
-            if (!(l5 != 0L)) goto L2;
-            m.__stepsLeft = __sl;
-            j1 = F7902__copy_from_user(m, l3, l5, 64L);
-            __sl = m.__stepsLeft;
-            if (j1 != 0L)
-            {
-                j0 = (-14L);
-                goto L0;
-            }
-            l9 = l3;
-            L2:;
-            j0 = m.G1;
-            l11 = j0;
-            j0 = *(long*)(M + (uint)(int)(l11 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 856L));
-            l5 = j0;
-            m.__stepsLeft = __sl;
-            j0 = F3710_getname_flags(m, l2, 0);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L5;
-            l15 = (int)l0;
-            goto L3;
-            L5:;
-            m.__stepsLeft = __sl;
-            i0 = F4042_mnt_want_write(m, l5);
-            __sl = m.__stepsLeft;
-            l16 = i0;
-            m.__stepsLeft = __sl;
-            i0 = F4004_get_unused_fd_flags(m, 524288);
-            __sl = m.__stepsLeft;
-            l15 = i0;
-            if (l15 < 0) goto L6;
-            j0 = *(long*)(M + (uint)(int)l5);
-            l2 = j0;
-            *(int*)(M + (uint)(int)l3 + 80UL) = 0;
-            j1 = *(long*)(M + (uint)(int)l0);
-            m.__stepsLeft = __sl;
-            j1 = F15305_strlen(m, j1);
-            __sl = m.__stepsLeft;
-            *(int*)(M + (uint)(int)l3 + 84UL) = (int)j1;
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)l3 + 88UL) = j1;
-            l8 = (l3 + 80L);
-            i0 = *(int*)(M + (uint)(int)(l8 + 4L));
-            l13 = i0;
-            if (!(l13 != 0)) goto L13;
-            j0 = *(long*)(M + (uint)(int)(l8 + 8L));
-            l7 = j0;
-            l17 = (l13 & 3);
-            if (!(l17 == 0)) goto L16;
-            l4 = l2;
-            l12 = l13;
-            l1 = l7;
-            goto L14;
-            L16:;
-            l4 = l2;
-            l12 = l13;
-            l1 = l7;
-            L17:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = (long)*(byte*)(M + (uint)(int)l1);
-            l6 = j0;
-            l6 = (((l6 << (int)4L) + l4) + (l6 >>> (int)4L));
-            l4 = (l6 * 11L);
-            l1 = (l1 + 1L);
-            l12 = (l12 - 1);
-            l17 = (l17 - 1);
-            if (l17 != 0) goto L17;
-            L14:;
-            if (!((uint)l13 >= (uint)4)) goto L19;
-            L20:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(byte*)(M + (uint)(int)l1);
-            j0 = l4;
-            l4 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l1 + 1L));
-            j0 = (((j0 + (l4 << (int)4L)) + (l4 >>> (int)4L)) * 11L);
-            l4 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l1 + 2L));
-            j0 = (((j0 + (l4 << (int)4L)) + (l4 >>> (int)4L)) * 11L);
-            l4 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l1 + 3L));
-            l6 = j1;
-            l6 = (((((j0 + (l4 << (int)4L)) + (l4 >>> (int)4L)) * 11L) + (l6 << (int)4L)) + (l6 >>> (int)4L));
-            l4 = (l6 * 11L);
-            l1 = (l1 + 4L);
-            l12 = (l12 - 4);
-            if (l12 != 0) goto L20;
-            L19:;
-            *(int*)(M + (uint)(int)l8) = (int)((l6 * 3719345503411677977L) >>> (int)32L);
-            i0 = (int)*(byte*)(M + (uint)(int)l7);
-            if (i0 != 46) goto L21;
-            l12 = (-13);
-            switch ((l13 - 1))
-            {
-            case 0:
-            {
-                goto L10;
-            }
-            case 1:
-            {
-                goto L22;
-            }
-            default:
-            {
-                goto L21;
-            }
-            }
-            L22:;
-            i0 = (int)*(byte*)(M + (uint)(int)(l7 + 1L));
-            if (i0 == 46) goto L10;
-            L21:;
-            L23:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l13 != 0)) goto L25;
-            i0 = (int)*(byte*)(M + (uint)(int)l7);
-            l12 = i0;
-            if (l12 == 0) goto L11;
-            l7 = (l7 + 1L);
-            l13 = (l13 - 1);
-            if (l12 != 47) goto L23;
-            goto L11;
-            L25:;
-            i0 = (int)*(byte*)(M + (uint)(int)l2);
-            if (!((i0 & 1) != 0)) goto L27;
-            j2 = *(long*)(M + (uint)(int)(l2 + 96L));
-            j2 = *(long*)(M + (uint)(int)(j2 + 16L));
-            m.__stepsLeft = __sl;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l2, l8); }
-            __sl = m.__stepsLeft;
-            l12 = i0;
-            if (l12 < 0) goto L10;
-            L27:;
-            j0 = *(long*)(M + (uint)(int)(l2 + 48L));
-            l4 = (j0 + 144L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l4);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F3738_lookup_one_qstr_excl(m, l8, l2, 131072);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if ((ulong)l1 < (ulong)(-4095L)) goto L9;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l4);
-            __sl = m.__stepsLeft;
-            j0 = l1;
-            goto L8;
-            L13:;
-            *(int*)(M + (uint)(int)l8) = (int)((l2 * 7046029254386353131L) >>> (int)32L);
-            L11:;
-            l12 = (-13);
-            L10:;
-            l1 = (long)l12;
-            L9:;
-            j0 = l1;
-            L8:;
-            l1 = j0;
-            if (!((ulong)l1 > (ulong)(-4096L))) goto L29;
-            l2 = l1;
-            goto L7;
-            L29:;
-            l12 = (int)l10;
-            j0 = *(long*)(M + (uint)(int)(l1 + 48L));
-            l2 = j0;
-            if (!(l2 == 0L)) goto L35;
-            if ((l12 & 64) == 0)
-            {
-                j0 = (-2L);
-                goto L30;
-            }
-            if (l16 != 0)
-            {
-                i0 = l16;
-                goto L33;
-            }
-            j1 = *(long*)(M + (uint)(int)(l11 + 1584L));
-            i1 = (int)*(ushort*)(M + (uint)(int)(j1 + 12L));
-            l14 = (l14 & (i1 ^ 65535));
-            j1 = *(long*)(M + (uint)(int)(l1 + 24L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 48L));
-            l2 = j1;
-            m.__stepsLeft = __sl;
-            i0 = F3757_may_create_dentry(m, 2131888L, l2, l1);
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            if (l13 != 0) goto L36;
-            m.__stepsLeft = __sl;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)3327, Tlil_i); i0 = ((delegate*<object, long, int, long, int>)ce.Fn)(ce.Instance, l1, ((l14 | 32768) & 36863), l9); }
-            __sl = m.__stepsLeft;
-            l13 = i0;
-            if (l13 != 0) goto L36;
-            l13 = 0;
-            j0 = *(long*)(M + (uint)(int)(l2 + 40L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 936L));
-            l9 = j0;
-            if (l9 == 0L) goto L36;
-            j0 = *(long*)(M + (uint)(int)(l9 + 32L));
-            if (j0 == 0L) goto L36;
-            m.__stepsLeft = __sl;
-            F4554_fsnotify(m, 256, l1, 4, l2, (l1 + 32L), 0L, 0);
-            __sl = m.__stepsLeft;
-            L36:;
-            i0 = l13;
-            goto L31;
-            L35:;
-            if ((l12 & 192) == 192)
-            {
-                j0 = (-17L);
-                goto L30;
-            }
-            if ((l12 & 3) != 3) goto L32;
-            i0 = (-22);
-            L33:;
-            j0 = (long)i0;
-            goto L30;
-            L32:;
-            i2 = *(int*)(M + (uint)(int)(((l10 & 3L) << (int)2L) + 467572L));
-            m.__stepsLeft = __sl;
-            i0 = F3717_inode_permission(m, 2131888L, l2, i2);
-            __sl = m.__stepsLeft;
-            L31:;
-            l14 = i0;
-            if (!(l14 != 0)) goto L38;
-            j0 = (long)l14;
-            goto L30;
-            L38:;
-            *(long*)(M + (uint)(int)l3 + 72UL) = l1;
-            *(long*)(M + (uint)(int)l3 + 64UL) = l5;
-            j2 = *(long*)(M + (uint)(int)(l11 + 1512L));
-            m.__stepsLeft = __sl;
-            j0 = F3505_dentry_open(m, (l3 - (-64L)), l12, j2);
-            __sl = m.__stepsLeft;
-            L30:;
-            l2 = j0;
-            m.__stepsLeft = __sl;
-            F3739_end_dirop(m, l1);
-            __sl = m.__stepsLeft;
-            L7:;
-            if (!((ulong)l2 <= (ulong)(-4096L))) goto L42;
-            if (l2 != 0L) goto L40;
-            l14 = (-12);
-            goto L39;
-            L42:;
-            l14 = (int)l2;
-            if (l14 != 0) goto L39;
-            L40:;
-            m.__stepsLeft = __sl;
-            F4006_fd_install(m, l15, l2);
-            __sl = m.__stepsLeft;
-            goto L6;
-            L39:;
-            m.__stepsLeft = __sl;
-            F4005_put_unused_fd(m, l15);
-            __sl = m.__stepsLeft;
-            l15 = l14;
-            L6:;
-            if (l16 != 0) goto L3;
-            m.__stepsLeft = __sl;
-            F4045_mnt_drop_write(m, l5);
-            __sl = m.__stepsLeft;
-            L3:;
-            m.__stepsLeft = __sl;
-            F3715_putname(m, l0);
-            __sl = m.__stepsLeft;
-            j0 = (long)l15;
-            L0:;
-            l0 = j0;
-            m.G0 = (l3 + 96L);
-            m.__stepsLeft = __sl;
-            return l0;
-        }
-    }
-
-    internal static int F7152_mqueue_create_attr(KernelSmp m, long l0, int l1, long l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            long l12 = 0L;
-            long l13 = 0L;
-            int l14 = 0;
-            int l15 = 0;
-            int l16 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l10 = (j0 - 16L);
-            m.G0 = l10;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 48L));
-            l8 = j0;
-            F1356__raw_spin_lock(m, 11955736L);
-            j1 = *(long*)(M + (uint)(int)(l8 + 40L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 896L));
-            l6 = j1;
-            l16 = ((l6 == 0L) ? 1 : 0);
-            if (l16 != 0)
-            {
-                i0 = (-13);
-                goto L2;
-            }
-            j0 = *(long*)(M + (uint)(int)(l6 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L3;
-            l14 = 1;
-            l5 = (l6 + 1152L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            l15 = i0;
-            if (!(l15 == 0)) goto L6;
-            l14 = 2;
-            goto L4;
-            L6:;
-            if (((l15 + 1) | l15) >= 0) goto L3;
-            L4:;
-            F7896_refcount_warn_saturate(m, l5, l14);
-            L3:;
-            l5 = (l6 + 864L);
-            i0 = *(int*)(M + (uint)(int)l5);
-            l15 = i0;
-            i1 = *(int*)(M + (uint)(int)(l6 + 868L));
-            if (!((uint)l15 >= (uint)i1)) goto L8;
-            i1 = F419_capable(m, 24);
-            if (i1 == 0)
-            {
-                i0 = (-28);
-                goto L2;
-            }
-            i0 = *(int*)(M + (uint)(int)(l6 + 864L));
-            l15 = i0;
-            L8:;
-            *(int*)(M + (uint)(int)l5) = (l15 + 1);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L10;
-            F215_kw_ticket_kick(m, 11955736L);
-            L10:;
-            j0 = *(long*)(M + (uint)(int)(l8 + 40L));
-            l3 = j0;
-            l5 = l6;
-            j0 = m.G0;
-            l9 = (j0 - 32L);
-            m.G0 = l9;
-            j0 = F3932_new_inode(m, l3);
-            l3 = j0;
-            if (!(l3 == 0L)) goto L13;
-            l3 = (-12L);
-            goto L11;
-            L13:;
-            i0 = F3931_get_next_ino(m);
-            l14 = i0;
-            *(short*)(M + (uint)(int)l3) = (short)l1;
-            *(long*)(M + (uint)(int)(l3 + 56L)) = (long)(uint)l14;
-            j1 = m.G1;
-            l11 = j1;
-            l4 = (l11 + 1512L);
-            j1 = *(long*)(M + (uint)(int)l4);
-            i1 = *(int*)(M + (uint)(int)(j1 + 32L));
-            *(int*)(M + (uint)(int)(l3 + 24L)) = i1;
-            j1 = *(long*)(M + (uint)(int)l4);
-            i1 = *(int*)(M + (uint)(int)(j1 + 36L));
-            *(int*)(M + (uint)(int)(l3 + 28L)) = i1;
-            F4238_simple_inode_init_ts(m, (l9 + 16L), l3);
-            if (!((int)(short)l1 <= (-28673))) goto L16;
-            *(long*)(M + (uint)(int)(l3 + 72L)) = 80L;
-            *(long*)(M + (uint)(int)(l3 + 320L)) = 467904L;
-            *(int*)(M + (uint)(int)(l3 - 8L)) = 0;
-            F1207___init_swait_queue_head(m, (l3 + 536L));
-            l4 = (l3 + 768L);
-            *(long*)(M + (uint)(int)l4) = l4;
-            *(long*)(M + (uint)(int)(l3 + 776L)) = l4;
-            *(long*)(M + (uint)(int)(l3 + 840L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 728L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 712L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 736L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 584L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 576L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 568L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 560L)) = 0L;
-            l7 = (l3 + 592L);
-            *(long*)(M + (uint)(int)l7) = 0L;
-            l12 = (l3 + 600L);
-            *(long*)(M + (uint)(int)l12) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 608L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 616L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 624L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 632L)) = 0L;
-            *(long*)(M + (uint)(int)(l3 + 640L)) = 0L;
-            l4 = (l3 + 808L);
-            *(long*)(M + (uint)(int)l4) = l4;
-            *(long*)(M + (uint)(int)(l3 + 816L)) = l4;
-            i1 = *(int*)(M + (uint)(int)(l6 + 872L));
-            l1 = i1;
-            i2 = *(int*)(M + (uint)(int)(l6 + 880L));
-            l14 = i2;
-            l4 = (long)(uint)(((uint)l1 < (uint)l14) ? l1 : l14);
-            *(long*)(M + (uint)(int)l7) = l4;
-            i1 = *(int*)(M + (uint)(int)(l6 + 876L));
-            l1 = i1;
-            i2 = *(int*)(M + (uint)(int)(l6 + 884L));
-            l14 = i2;
-            l13 = (long)(uint)(((uint)l1 < (uint)l14) ? l1 : l14);
-            *(long*)(M + (uint)(int)l12) = l13;
-            if (!(l2 != 0L)) goto L18;
-            j1 = *(long*)(M + (uint)(int)(l2 + 8L));
-            l4 = j1;
-            *(long*)(M + (uint)(int)l7) = l4;
-            j1 = *(long*)(M + (uint)(int)(l2 + 16L));
-            l13 = j1;
-            *(long*)(M + (uint)(int)l12) = l13;
-            L18:;
-            l2 = (-22L);
-            if (l4 <= 0L) goto L14;
-            if (l13 <= 0L) goto L14;
-            i0 = F419_capable(m, 24);
-            l1 = i0;
-            j0 = *(long*)(M + (uint)(int)(l3 + 592L));
-            l4 = j0;
-            if (!(l1 != 0)) goto L21;
-            if (l4 > 65536L) goto L14;
-            j0 = *(long*)(M + (uint)(int)(l3 + 600L));
-            l7 = j0;
-            if (l7 <= 16777216L) goto L19;
-            goto L14;
-            L21:;
-            j1 = (long)*(uint*)(M + (uint)(int)(l6 + 872L));
-            if (l4 > j1) goto L14;
-            j0 = *(long*)(M + (uint)(int)(l3 + 600L));
-            l7 = j0;
-            j1 = (long)*(uint*)(M + (uint)(int)(l6 + 876L));
-            if (l7 > j1) goto L14;
-            L19:;
-            F15382___multi3(m, l9, l4, 0L, l7, 0L);
-            l2 = (-75L);
-            j0 = *(long*)(M + (uint)(int)l9 + 8UL);
-            if (j0 != 0L) goto L14;
-            l1 = (int)l4;
-            l5 = ((long)(uint)((((uint)l1 >= (uint)32768) ? 32768 : l1) * 48) + (l4 * (l7 + 48L)));
-            if ((ulong)l5 < (ulong)(l4 * l7)) goto L14;
-            j0 = *(long*)(M + (uint)(int)(l11 + 1512L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 144L));
-            l2 = j0;
-            l4 = (l2 + 48L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l4), 4), (uint)1);
-            if ((i0 + 1) >= 0) goto L22;
-            i0 = F7900_rcuref_get_slowpath(m, l4);
-            if (i0 != 0) goto L22;
-            *(long*)(M + (uint)(int)(l3 + 736L)) = 0L;
-            goto L11;
-            L22:;
-            l4 = (l3 + 736L);
-            *(long*)(M + (uint)(int)l4) = l2;
-            if (l2 == 0L) goto L11;
-            F1356__raw_spin_lock(m, 11955736L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            j0 = F864_inc_rlimit_ucounts(m, j0, 1, l5);
-            l2 = j0;
-            if (!(l2 != 9223372036854775807L)) goto L25;
-            j1 = *(long*)(M + (uint)(int)(l11 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 880L));
-            if ((ulong)l2 <= (ulong)j1) goto L23;
-            L25:;
-            l2 = (l3 + 736L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            F865_dec_rlimit_ucounts(m, j0, 1, l5);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L27;
-            F215_kw_ticket_kick(m, 11955736L);
-            L27:;
-            j0 = *(long*)(M + (uint)(int)l2);
-            F861_put_ucounts(m, j0);
-            *(long*)(M + (uint)(int)l2) = 0L;
-            l2 = (-24L);
-            goto L14;
-            L23:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L29;
-            F215_kw_ticket_kick(m, 11955736L);
-            L29:;
-            goto L11;
-            L16:;
-            if ((l1 & 61440) != 16384) goto L11;
-            F3919_inc_nlink(m, l3);
-            *(long*)(M + (uint)(int)(l3 + 320L)) = 265320L;
-            *(long*)(M + (uint)(int)(l3 + 32L)) = 467648L;
-            *(long*)(M + (uint)(int)(l3 + 72L)) = 40L;
-            goto L11;
-            L14:;
-            F3934_iput(m, l3);
-            l3 = l2;
-            L11:;
-            m.G0 = (l9 + 32L);
-            l2 = l3;
-            if ((ulong)l2 < (ulong)(-4095L)) goto L1;
-            F1356__raw_spin_lock(m, 11955736L);
-            l8 = (l6 + 864L);
-            i1 = *(int*)(M + (uint)(int)l8);
-            *(int*)(M + (uint)(int)l8) = (i1 - 1);
-            i0 = (int)l3;
-            L2:;
-            l1 = i0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L31;
-            F215_kw_ticket_kick(m, 11955736L);
-            L31:;
-            if (l16 != 0) goto L0;
-            F7178_put_ipc_ns(m, l6);
-            goto L0;
-            L1:;
-            F7178_put_ipc_ns(m, l6);
-            l6 = (l8 + 72L);
-            j1 = *(long*)(M + (uint)(int)l6);
-            *(long*)(M + (uint)(int)l6) = (j1 + 20L);
-            F4238_simple_inode_init_ts(m, l10, l8);
-            F3899_d_make_persistent(m, l0, l3);
-            l1 = 0;
-            L0:;
-            m.G0 = (l10 + 16L);
-            return l1;
-        }
-    }
-
-    internal static long F7153___wasm_sys_mq_unlink_11205(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            int l1 = 0;
-            int l2 = 0;
-            int l3 = 0;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l7 = (j0 - 16L);
-            m.G0 = l7;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 856L));
-            l10 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 800L));
-            m.__stepsLeft = __sl;
-            j0 = F3710_getname_flags(m, j0, 0);
-            __sl = m.__stepsLeft;
-            l0 = j0;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L2;
-            j0 = l0;
-            goto L0;
-            L2:;
-            m.__stepsLeft = __sl;
-            i0 = F4042_mnt_want_write(m, l10);
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            if (!(l1 != 0)) goto L4;
-            j0 = (long)l1;
-            goto L0;
-            L4:;
-            j0 = *(long*)(M + (uint)(int)l10);
-            l5 = j0;
-            *(int*)(M + (uint)(int)l7) = 0;
-            j1 = *(long*)(M + (uint)(int)l0);
-            m.__stepsLeft = __sl;
-            j1 = F15305_strlen(m, j1);
-            __sl = m.__stepsLeft;
-            *(int*)(M + (uint)(int)l7 + 4UL) = (int)j1;
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)l7 + 8UL) = j1;
-            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
-            l2 = i0;
-            if (!(l2 != 0)) goto L11;
-            j0 = *(long*)(M + (uint)(int)(l7 + 8L));
-            l9 = j0;
-            l3 = (l2 & 3);
-            if (!(l3 == 0)) goto L14;
-            l6 = l5;
-            l1 = l2;
-            l4 = l9;
-            goto L12;
-            L14:;
-            l6 = l5;
-            l1 = l2;
-            l4 = l9;
-            L15:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = (long)*(byte*)(M + (uint)(int)l4);
-            l8 = j0;
-            l8 = (((l8 << (int)4L) + l6) + (l8 >>> (int)4L));
-            l6 = (l8 * 11L);
-            l4 = (l4 + 1L);
-            l1 = (l1 - 1);
-            l3 = (l3 - 1);
-            if (l3 != 0) goto L15;
-            L12:;
-            if (!((uint)l2 >= (uint)4)) goto L17;
-            L18:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(byte*)(M + (uint)(int)l4);
-            j0 = l6;
-            l6 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l4 + 1L));
-            j0 = (((j0 + (l6 << (int)4L)) + (l6 >>> (int)4L)) * 11L);
-            l6 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l4 + 2L));
-            j0 = (((j0 + (l6 << (int)4L)) + (l6 >>> (int)4L)) * 11L);
-            l6 = j1;
-            j1 = (long)*(byte*)(M + (uint)(int)(l4 + 3L));
-            l8 = j1;
-            l8 = (((((j0 + (l6 << (int)4L)) + (l6 >>> (int)4L)) * 11L) + (l8 << (int)4L)) + (l8 >>> (int)4L));
-            l6 = (l8 * 11L);
-            l4 = (l4 + 4L);
-            l1 = (l1 - 4);
-            if (l1 != 0) goto L18;
-            L17:;
-            *(int*)(M + (uint)(int)l7) = (int)((l8 * 3719345503411677977L) >>> (int)32L);
-            i0 = (int)*(byte*)(M + (uint)(int)l9);
-            if (i0 != 46) goto L19;
-            l1 = (-13);
-            switch ((l2 - 1))
-            {
-            case 0:
-            {
-                goto L8;
-            }
-            case 1:
-            {
-                goto L20;
-            }
-            default:
-            {
-                goto L19;
-            }
-            }
-            L20:;
-            i0 = (int)*(byte*)(M + (uint)(int)(l9 + 1L));
-            if (i0 == 46) goto L8;
-            L19:;
-            L21:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (!(l2 != 0)) goto L23;
-            i0 = (int)*(byte*)(M + (uint)(int)l9);
-            l1 = i0;
-            if (l1 == 0) goto L9;
-            l9 = (l9 + 1L);
-            l2 = (l2 - 1);
-            if (l1 != 47) goto L21;
-            goto L9;
-            L23:;
-            i0 = (int)*(byte*)(M + (uint)(int)l5);
-            if (!((i0 & 1) != 0)) goto L25;
-            j2 = *(long*)(M + (uint)(int)(l5 + 96L));
-            j2 = *(long*)(M + (uint)(int)(j2 + 16L));
-            m.__stepsLeft = __sl;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l5, l7); }
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            if (l1 < 0) goto L8;
-            L25:;
-            j0 = *(long*)(M + (uint)(int)(l5 + 48L));
-            l6 = (j0 + 144L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F3738_lookup_one_qstr_excl(m, l7, l5, 0);
-            __sl = m.__stepsLeft;
-            l4 = j0;
-            if ((ulong)l4 < (ulong)(-4095L)) goto L7;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l6);
-            __sl = m.__stepsLeft;
-            j0 = l4;
-            goto L6;
-            L11:;
-            *(int*)(M + (uint)(int)l7) = (int)((l5 * 7046029254386353131L) >>> (int)32L);
-            L9:;
-            l1 = (-13);
-            L8:;
-            l4 = (long)l1;
-            L7:;
-            j0 = l4;
-            L6:;
-            l5 = j0;
-            if (!((ulong)l5 >= (ulong)(-4095L))) goto L27;
-            l1 = (int)l5;
-            goto L5;
-            L27:;
-            j0 = *(long*)(M + (uint)(int)(l5 + 48L));
-            l4 = j0;
-            m.__stepsLeft = __sl;
-            F3945_ihold(m, l4);
-            __sl = m.__stepsLeft;
-            j1 = *(long*)(M + (uint)(int)l10);
-            j1 = *(long*)(M + (uint)(int)(j1 + 48L));
-            m.__stepsLeft = __sl;
-            i0 = F3785_vfs_unlink(m, 2131888L, j1, l5, 0L);
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            m.__stepsLeft = __sl;
-            F3739_end_dirop(m, l5);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F3934_iput(m, l4);
-            __sl = m.__stepsLeft;
-            L5:;
-            m.__stepsLeft = __sl;
-            F4045_mnt_drop_write(m, l10);
-            __sl = m.__stepsLeft;
-            j0 = (long)l1;
-            L0:;
-            l10 = j0;
-            m.__stepsLeft = __sl;
-            F3715_putname(m, l0);
-            __sl = m.__stepsLeft;
-            m.G0 = (l7 + 16L);
-            m.__stepsLeft = __sl;
-            return l10;
-        }
-    }
-
-    internal static long F7154___wasm_sys_mq_timedsend_11206(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            int l11 = 0;
-            int l12 = 0;
-            int l13 = 0;
-            long l14 = 0L;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L, j4 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l2 = (j0 - 96L);
-            m.G0 = l2;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l6 = j0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l12 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
-            l7 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l1 = j0;
-            l0 = 0L;
-            *(long*)(M + (uint)(int)l2 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l2) = 0L;
-            l11 = (int)l1;
-            if (!(l7 != 0L)) goto L5;
-            l0 = (-14L);
-            i0 = F1699_get_timespec64(m, l2, l7);
-            if (i0 != 0) goto L0;
-            l0 = (-22L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l7 = j0;
-            if (l7 < 0L) goto L0;
-            j0 = *(long*)(M + (uint)(int)l2 + 8UL);
-            l8 = j0;
-            if ((ulong)l8 > (ulong)999999999L) goto L0;
-            *(long*)(M + (uint)(int)l2 + 32UL) = 1L;
-            *(long*)(M + (uint)(int)l2 + 40UL) = (l2 + 32L);
-            if ((uint)l11 <= (uint)32767) goto L3;
-            l11 = (-22);
-            goto L1;
-            L5:;
-            *(long*)(M + (uint)(int)l2 + 32UL) = 1L;
-            *(long*)(M + (uint)(int)l2 + 40UL) = (l2 + 32L);
-            if ((uint)l11 <= (uint)32767)
-            {
-                j0 = 0L;
-                goto L2;
-            }
-            l11 = (-22);
-            goto L1;
-            L3:;
-            l0 = (((ulong)l7 > (ulong)9223372035L) ? 9223372036854775807L : (l8 + (l7 * 1000000000L)));
-            j0 = (l2 + 48L);
-            L2:;
-            l5 = j0;
-            *(long*)(M + (uint)(int)l2 + 56UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 48UL) = l0;
-            *(long*)(M + (uint)(int)l2 + 64UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 72UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 80UL) = 0L;
-            *(long*)(M + (uint)(int)l2 + 88UL) = 0L;
-            j0 = F4016_fdget(m, l12);
-            l7 = j0;
-            if (!(l7 == 0L)) goto L7;
-            l11 = (-9);
-            goto L1;
-            L7:;
-            l11 = (-9);
-            l8 = (l7 & (-4L));
-            j0 = *(long*)(M + (uint)(int)(l8 + 8L));
-            if (j0 != 467904L) goto L8;
-            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 4L));
-            if ((i0 & 2) == 0) goto L8;
-            j0 = *(long*)(M + (uint)(int)(l8 + 32L));
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 600L));
-            if (!((ulong)j0 < (ulong)l3)) goto L10;
-            l11 = (-90);
-            goto L8;
-            L10:;
-            j0 = F7084_load_msg(m, l6, l3);
-            l6 = j0;
-            if (!((ulong)l6 >= (ulong)(-4095L))) goto L12;
-            l11 = (int)l6;
-            goto L8;
-            L12:;
-            *(long*)(M + (uint)(int)(l6 + 16L)) = (l1 & 4294967295L);
-            *(long*)(M + (uint)(int)(l6 + 24L)) = l3;
-            l1 = 0L;
-            l3 = (l0 + 576L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            if (!(j0 == 0L)) goto L14;
-            j0 = *(long*)(M + (uint)1012912);
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 3264, 48L);
-            l1 = j0;
-            L14:;
-            l4 = (l0 - 8L);
-            F1356__raw_spin_lock(m, l4);
-            if (l1 == 0L) goto L16;
-            j0 = *(long*)(M + (uint)(int)l3);
-            if (j0 != 0L) goto L16;
-            l3 = (l1 + 24L);
-            *(long*)(M + (uint)(int)l3) = l3;
-            *(long*)(M + (uint)(int)(l1 + 32L)) = l3;
-            *(long*)(M + (uint)(int)(l0 + 576L)) = l1;
-            goto L15;
-            L16:;
-            F3210_kfree(m, l1);
-            L15:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 608L));
-            j1 = *(long*)(M + (uint)(int)(l0 + 592L));
-            if (!(j0 == j1)) goto L20;
-            l11 = (-11);
-            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 41L));
-            if ((i0 & 8) != 0) goto L18;
-            *(int*)(M + (uint)(int)l2 + 88UL) = 0;
-            *(long*)(M + (uint)(int)l2 + 80UL) = l6;
-            j1 = m.G1;
-            *(long*)(M + (uint)(int)l2 + 56UL) = j1;
-            i0 = F7155_wq_sleep(m, l4, 0, l5, (l2 + 56L));
-            l11 = i0;
-            goto L17;
-            L20:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 816L));
-            l1 = j0;
-            if (l1 == (l0 + 808L)) goto L22;
-            l3 = (l1 - 8L);
-            if (l3 == 0L) goto L22;
-            *(long*)(M + (uint)(int)(l1 + 16L)) = l6;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l5 = j0;
-            l9 = (l1 + 8L);
-            j1 = *(long*)(M + (uint)(int)l9);
-            l10 = j1;
-            *(long*)(M + (uint)(int)(l5 + 8L)) = l10;
-            *(long*)(M + (uint)(int)l10) = l5;
-            *(long*)(M + (uint)(int)l9) = 290L;
-            *(long*)(M + (uint)(int)l1) = 256L;
-            l12 = 1;
-            j0 = *(long*)(M + (uint)(int)l3);
-            l3 = j0;
-            l5 = (l3 + 40L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            l11 = i0;
-            if (!(l11 == 0)) goto L26;
-            l12 = 2;
-            goto L24;
-            L26:;
-            if (((l11 + 1) | l11) >= 0) goto L23;
-            L24:;
-            F7896_refcount_warn_saturate(m, l5, l12);
-            L23:;
-            *(int*)(M + (uint)(int)(l1 + 24L)) = 1;
-            F885_wake_q_add_safe(m, (l2 + 32L), l3);
-            goto L21;
-            L22:;
-            i0 = F7156_msg_insert(m, l6, l4);
-            l11 = i0;
-            if (l11 != 0) goto L18;
-            j0 = m.G0;
-            l3 = (j0 - 48L);
-            m.G0 = l3;
-            j0 = *(long*)(M + (uint)(int)(l4 + 720L));
-            if (j0 == 0L) goto L27;
-            j0 = *(long*)(M + (uint)(int)(l4 + 616L));
-            if (j0 != 1L) goto L27;
-            j0 = (long)*(uint*)(M + (uint)(int)(l4 + 668L));
-            l1 = j0;
-            if ((ulong)l1 > (ulong)2L) goto L28;
-            switch (((int)l1 - 1))
-            {
-            case 0:
-            {
-                goto L28;
-            }
-            case 1:
-            {
-                goto L29;
-            }
-            default:
-            {
-                goto L30;
-            }
-            }
-            L30:;
-            i0 = *(int*)(M + (uint)(int)(l4 + 664L));
-            l11 = i0;
-            if (l11 == 0) goto L28;
-            *(long*)(M + (uint)(int)l3 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 32UL) = 0L;
-            *(long*)(M + (uint)(int)l3 + 16UL) = 0L;
-            *(int*)(M + (uint)(int)l3 + 4UL) = 0;
-            *(int*)(M + (uint)(int)l3) = l11;
-            *(int*)(M + (uint)(int)l3 + 8UL) = (-3);
-            j1 = *(long*)(M + (uint)(int)(l4 + 656L));
-            *(long*)(M + (uint)(int)l3 + 24UL) = j1;
-            l13 = (int)l3;
-            j0 = m.G1;
-            l1 = j0;
-            l14 = l1;
-            l9 = (l4 + 720L);
-            j3 = *(long*)(M + (uint)(int)l9);
-            l5 = j3;
-            i0 = l13;
-            j1 = l14;
-            i2 = 1;
-            if (!(l5 != 0L)) goto L32;
-            j4 = (long)*(uint*)(M + (uint)(int)(l5 + 4L));
-            j3 = *(long*)(M + (uint)(int)((l5 + (j4 << (int)4L)) + 136L));
-            goto L31;
-            L32:;
-            j3 = 0L;
-            L31:;
-            i1 = F689___task_pid_nr_ns(m, j1, i2, j3);
-            *(int*)(M + (uint)i0 + 16UL) = i1;
-            j1 = *(long*)(M + (uint)(int)(l4 + 736L));
-            j2 = *(long*)(M + (uint)(int)(l1 + 1512L));
-            i2 = *(int*)(M + (uint)(int)(j2 + 8L));
-            i1 = F2319_from_kuid_munged(m, j1, i2);
-            *(int*)(M + (uint)(int)l3 + 20UL) = i1;
-            j0 = *(long*)(M + (uint)(int)l9);
-            j0 = F680_pid_task(m, j0, 1);
-            l1 = j0;
-            if (l1 == 0L) goto L33;
-            j0 = *(long*)(M + (uint)(int)(l1 + 1728L));
-            j1 = (long)*(uint*)(M + (uint)(int)(l4 + 728L));
-            if (j0 != j1) goto L33;
-            i0 = *(int*)(M + (uint)(int)(l4 + 664L));
-            i0 = F451_do_send_sig_info(m, i0, l3, l1, 1);
-            L33:;
-            goto L28;
-            L29:;
-            l1 = (l4 + 760L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            j0 = *(long*)(M + (uint)(int)(j0 + 200L));
-            *(byte*)(M + (uint)(int)(j0 + 31L)) = (byte)1;
-            j0 = *(long*)(M + (uint)(int)(l4 + 752L));
-            j1 = *(long*)(M + (uint)(int)l1);
-            i0 = F12069_netlink_sendskb(m, j0, j1);
-            L28:;
-            l10 = (l4 + 720L);
-            j0 = *(long*)(M + (uint)(int)l10);
-            F669_put_pid(m, j0);
-            l5 = (l4 + 736L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l1 = j0;
-            if (l1 == 0L) goto L34;
-            j0 = *(long*)(M + (uint)(int)(l1 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L34;
-            l9 = (l1 + 256L);
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l9), 4), (uint)1);
-            l11 = i0;
-            if (!(l11 != 1)) goto L36;
-            if (l11 > 0) goto L34;
-            F7896_refcount_warn_saturate(m, l9, 3);
-            goto L34;
-            L36:;
-            F2316___put_user_ns(m, l1);
-            L34:;
-            *(long*)(M + (uint)(int)l5) = 0L;
-            *(long*)(M + (uint)(int)l10) = 0L;
-            L27:;
-            i0 = F1219___wake_up(m, (l4 + 544L), 3, 1, 0L);
-            m.G0 = (l3 + 48L);
-            L21:;
-            F4238_simple_inode_init_ts(m, (l2 + 16L), l0);
-            l11 = 0;
-            L18:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l4), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L38;
-            F215_kw_ticket_kick(m, l4);
-            L38:;
-            F886_wake_up_q(m, (l2 + 32L));
-            L17:;
-            if (!(l11 == 0)) goto L40;
-            l11 = 0;
-            goto L8;
-            L40:;
-            F7085_free_msg(m, l6);
-            L8:;
-            if ((l7 & 1L) == 0L) goto L1;
-            F3566_fput(m, l8);
-            L1:;
-            l0 = (long)l11;
-            L0:;
-            m.G0 = (l2 + 96L);
-            return l0;
-        }
-    }
-
-    internal static int F7155_wq_sleep(KernelSmp m, long l0, int l1, long l2, long l3)
-    {
-        unchecked
-        {
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l7 = (l0 + ((long)(uint)l1 * 40L));
-            l6 = (l7 + 776L);
-            l4 = l6;
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l4);
-            l4 = j0;
-            if (l4 == l6) goto L1;
-            j0 = *(long*)(M + (uint)(int)(l4 - 8L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 108L));
-            j1 = m.G1;
-            i1 = *(int*)(M + (uint)(int)(j1 + 108L));
-            if (i0 > i1) goto L2;
-            l7 = (l4 + 8L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l5 = j0;
-            l6 = (l3 + 8L);
-            *(long*)(M + (uint)(int)l7) = l6;
-            *(long*)(M + (uint)(int)(l3 + 16L)) = l5;
-            *(long*)(M + (uint)(int)l6) = l4;
-            *(long*)(M + (uint)(int)l5) = l6;
-            goto L0;
-            L1:;
-            l7 = (l7 + 784L);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l4 = j0;
-            l5 = (l3 + 8L);
-            *(long*)(M + (uint)(int)l7) = l5;
-            *(long*)(M + (uint)(int)(l3 + 16L)) = l4;
-            *(long*)(M + (uint)(int)l5) = l6;
-            *(long*)(M + (uint)(int)l4) = l5;
-            L0:;
-            j0 = m.G1;
-            l4 = j0;
-            l6 = (l4 + 24L);
-            l5 = (l3 + 32L);
-            l7 = (l4 + 44L);
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            *(int*)(M + (uint)(int)l6) = 1;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L7;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L7:;
-            m.__stepsLeft = __sl;
-            i0 = F1767_schedule_hrtimeout_range_clock(m, l2, 0L, 0, 0);
-            __sl = m.__stepsLeft;
-            l1 = i0;
-            i0 = *(int*)(M + (uint)(int)l5);
-            if (!(i0 == 1)) goto L9;
-            m.__stepsLeft = __sl;
-            return 0;
-            L9:;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l0);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)l5);
-            if (!(i0 == 1)) goto L11;
-            l1 = 0;
-            goto L3;
-            L11:;
-            j0 = *(long*)(M + (uint)(int)l4);
-            if ((j0 & 4L) == 0L) goto L12;
-            i0 = *(int*)(M + (uint)(int)l7);
-            if ((i0 & 8388608) != 0) goto L12;
-            i0 = (-512);
-            goto L4;
-            L12:;
-            j1 = *(long*)(M + (uint)(int)l4);
-            if ((j1 & 2L) != 0L)
-            {
-                i0 = (-512);
-                goto L4;
-            }
-            if (l1 != 0) goto L5;
-            i0 = (-110);
-            L4:;
-            l1 = i0;
-            l4 = (l3 + 8L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            l5 = j0;
-            l6 = (l3 + 16L);
-            j1 = *(long*)(M + (uint)(int)l6);
-            l2 = j1;
-            *(long*)(M + (uint)(int)(l5 + 8L)) = l2;
-            *(long*)(M + (uint)(int)l2) = l5;
-            *(long*)(M + (uint)(int)l6) = 290L;
-            *(long*)(M + (uint)(int)l4) = 256L;
-            L3:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L14;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l0);
-            __sl = m.__stepsLeft;
-            L14:;
-            m.__stepsLeft = __sl;
-            return l1;
-        }
-    }
-
-    internal static int F7156_msg_insert(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            int l7 = 0;
-            int l8 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l5 = (l1 + 568L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l2 = j0;
-            if (!(l2 == 0L)) goto L3;
-            l7 = 1;
-            l6 = l5;
-            goto L1;
-            L3:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l4 = j0;
-            l7 = 1;
-            L4:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l3 = l2;
-            j0 = (long)*(int*)(M + (uint)(int)(l3 + 40L));
-            l2 = j0;
-            if (!(l2 == l4)) goto L6;
-            l2 = l3;
-            goto L0;
-            L6:;
-            l8 = ((l2 <= l4) ? 1 : 0);
-            l7 = (l8 & l7);
-            l6 = (l3 + ((l8 != 0) ? 8L : 16L));
-            j0 = *(long*)(M + (uint)(int)l6);
-            l2 = j0;
-            if (l2 != 0L) goto L4;
-            L1:;
-            l4 = (l1 + 584L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            l2 = j0;
-            if (!(l2 != 0L)) goto L9;
-            *(long*)(M + (uint)(int)l4) = 0L;
-            goto L7;
-            L9:;
-            j0 = *(long*)(M + (uint)1012912);
-            m.__stepsLeft = __sl;
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 2080, 48L);
-            __sl = m.__stepsLeft;
-            l2 = j0;
-            if (!(l2 == 0L)) goto L11;
-            m.__stepsLeft = __sl;
-            return (-12);
-            L11:;
-            l4 = (l2 + 24L);
-            *(long*)(M + (uint)(int)l4) = l4;
-            *(long*)(M + (uint)(int)(l2 + 32L)) = l4;
-            L7:;
-            j1 = *(long*)(M + (uint)(int)(l0 + 16L));
-            *(int*)(M + (uint)(int)(l2 + 40L)) = (int)j1;
-            if (!(l7 != 0)) goto L13;
-            *(long*)(M + (uint)(int)(l1 + 576L)) = l2;
-            L13:;
-            *(long*)(M + (uint)(int)l2) = l3;
-            *(long*)(M + (uint)(int)(l2 + 16L)) = 0L;
-            *(long*)(M + (uint)(int)(l2 + 8L)) = 0L;
-            *(long*)(M + (uint)(int)l6) = l2;
-            m.__stepsLeft = __sl;
-            F15281_rb_insert_color(m, l2, l5);
-            __sl = m.__stepsLeft;
-            L0:;
-            l3 = (l1 + 616L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            *(long*)(M + (uint)(int)l3) = (j1 + 1L);
-            l1 = (l1 + 848L);
-            j1 = *(long*)(M + (uint)(int)l1);
-            j2 = *(long*)(M + (uint)(int)(l0 + 24L));
-            *(long*)(M + (uint)(int)l1) = (j1 + j2);
-            l3 = (l2 + 32L);
-            j0 = *(long*)(M + (uint)(int)l3);
-            l1 = j0;
-            *(long*)(M + (uint)(int)l3) = l0;
-            *(long*)(M + (uint)(int)(l0 + 8L)) = l1;
-            *(long*)(M + (uint)(int)l0) = (l2 + 24L);
-            *(long*)(M + (uint)(int)l1) = l0;
-            m.__stepsLeft = __sl;
-            return 0;
-        }
-    }
-
-    internal static long F7157___wasm_sys_mq_timedreceive_11210(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            int l12 = 0;
-            int l13 = 0;
-            int i0 = 0, i3 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 96L);
-            m.G0 = l1;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l3 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l9 = j0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l12 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
-            l0 = j0;
-            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l1) = 0L;
-            if (!(l0 != 0L)) goto L3;
-            l2 = (-14L);
-            i0 = F1699_get_timespec64(m, l1, l0);
-            if (i0 != 0) goto L0;
-            l2 = (-22L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l0 = j0;
-            if (l0 < 0L) goto L0;
-            j0 = *(long*)(M + (uint)(int)l1 + 8UL);
-            l7 = j0;
-            if ((ulong)l7 >= (ulong)1000000000L) goto L0;
-            l2 = (((ulong)l0 > (ulong)9223372035L) ? 9223372036854775807L : (l7 + (l0 * 1000000000L)));
-            j0 = (l1 + 48L);
-            goto L1;
-            L3:;
-            j0 = 0L;
-            L1:;
-            l4 = j0;
-            *(long*)(M + (uint)(int)l1 + 48UL) = l2;
-            j0 = F4016_fdget(m, l12);
-            l7 = j0;
-            if (!(l7 == 0L)) goto L6;
-            l12 = (-9);
-            goto L4;
-            L6:;
-            *(long*)(M + (uint)(int)l1 + 88UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 80UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 72UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 64UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 56UL) = 0L;
-            l12 = (-9);
-            l8 = (l7 & (-4L));
-            j0 = *(long*)(M + (uint)(int)(l8 + 8L));
-            if (j0 != 467904L) goto L7;
-            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 4L));
-            if ((i0 & 1) == 0) goto L7;
-            j0 = *(long*)(M + (uint)(int)(l8 + 32L));
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 600L));
-            if (!((ulong)j0 > (ulong)l3)) goto L9;
-            l12 = (-90);
-            goto L7;
-            L9:;
-            l3 = (l0 - 8L);
-            l2 = 0L;
-            l5 = (l0 + 576L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            if (!(j0 == 0L)) goto L11;
-            j0 = *(long*)(M + (uint)1012912);
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 3264, 48L);
-            l2 = j0;
-            L11:;
-            F1356__raw_spin_lock(m, l3);
-            if (l2 == 0L) goto L13;
-            j0 = *(long*)(M + (uint)(int)l5);
-            if (j0 != 0L) goto L13;
-            l5 = (l2 + 24L);
-            *(long*)(M + (uint)(int)l5) = l5;
-            *(long*)(M + (uint)(int)(l2 + 32L)) = l5;
-            *(long*)(M + (uint)(int)(l0 + 576L)) = l2;
-            goto L12;
-            L13:;
-            F3210_kfree(m, l2);
-            L12:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 608L));
-            if (!(j0 == 0L)) goto L17;
-            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 41L));
-            if ((i0 & 8) == 0) goto L15;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L19;
-            F215_kw_ticket_kick(m, l3);
-            L19:;
-            l12 = (-11);
-            goto L7;
-            L17:;
-            *(long*)(M + (uint)(int)l1 + 32UL) = 1L;
-            *(long*)(M + (uint)(int)l1 + 40UL) = (l1 + 32L);
-            j0 = F7158_msg_get(m, l3);
-            l2 = j0;
-            F4238_simple_inode_init_ts(m, (l1 + 16L), l0);
-            j0 = *(long*)(M + (uint)(int)(l0 + 776L));
-            l4 = j0;
-            if (!(l4 != (l0 + 768L))) goto L23;
-            l5 = (l4 - 8L);
-            if (l5 != 0L) goto L21;
-            L23:;
-            i0 = F1219___wake_up(m, (l0 + 536L), 1, 1, 0L);
-            goto L20;
-            L21:;
-            j0 = *(long*)(M + (uint)(int)(l4 + 16L));
-            i0 = F7156_msg_insert(m, j0, l3);
-            if (i0 != 0) goto L20;
-            j0 = *(long*)(M + (uint)(int)l4);
-            l0 = j0;
-            l10 = (l4 + 8L);
-            j1 = *(long*)(M + (uint)(int)l10);
-            l11 = j1;
-            *(long*)(M + (uint)(int)(l0 + 8L)) = l11;
-            *(long*)(M + (uint)(int)l11) = l0;
-            *(long*)(M + (uint)(int)l10) = 290L;
-            *(long*)(M + (uint)(int)l4) = 256L;
-            l13 = 1;
-            j0 = *(long*)(M + (uint)(int)l5);
-            l0 = j0;
-            l5 = (l0 + 40L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            l12 = i0;
-            if (!(l12 == 0)) goto L27;
-            l13 = 2;
-            goto L25;
-            L27:;
-            if (((l12 + 1) | l12) >= 0) goto L24;
-            L25:;
-            F7896_refcount_warn_saturate(m, l5, l13);
-            L24:;
-            *(int*)(M + (uint)(int)(l4 + 24L)) = 1;
-            F885_wake_q_add_safe(m, (l1 + 32L), l0);
-            L20:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L29;
-            F215_kw_ticket_kick(m, l3);
-            L29:;
-            F886_wake_up_q(m, (l1 + 32L));
-            goto L14;
-            L15:;
-            *(int*)(M + (uint)(int)l1 + 88UL) = 0;
-            j1 = m.G1;
-            *(long*)(M + (uint)(int)l1 + 56UL) = j1;
-            i0 = F7155_wq_sleep(m, l3, 1, l4, (l1 + 56L));
-            l12 = i0;
-            if (l12 != 0) goto L7;
-            j0 = *(long*)(M + (uint)(int)l1 + 80UL);
-            l2 = j0;
-            L14:;
-            j0 = *(long*)(M + (uint)(int)(l2 + 24L));
-            l0 = j0;
-            l3 = l0;
-            j0 = l9;
-            j1 = l2;
-            if (!(l6 != 0L)) goto L33;
-            if ((ulong)l6 > (ulong)281474976710652L) goto L31;
-            i3 = *(int*)(M + (uint)(int)(l2 + 16L));
-            l12 = i3;
-            *(int*)(M + (uint)(int)l1 + 32UL) = l12;
-            if (!((l6 & 3L) == 0L)) goto L36;
-            j2 = F249_kw_user_addr(m, l6, 4L, 1);
-            l6 = j2;
-            if (l6 == 0L) goto L31;
-            *(int*)(M + (uint)(int)l6) = l12;
-            goto L34;
-            L36:;
-            j2 = F251_raw_copy_to_user(m, l6, (l1 + 32L), 4L);
-            if (j2 != 0L) goto L31;
-            L34:;
-            j2 = *(long*)(M + (uint)(int)(l2 + 24L));
-            goto L32;
-            L33:;
-            j2 = l3;
-            L32:;
-            i0 = F7086_store_msg(m, j0, j1, j2);
-            if (i0 == 0) goto L30;
-            L31:;
-            l0 = (-14L);
-            L30:;
-            F7085_free_msg(m, l2);
-            l12 = (int)l0;
-            L7:;
-            if ((l7 & 1L) == 0L) goto L4;
-            F3566_fput(m, l8);
-            L4:;
-            l2 = (long)l12;
-            L0:;
-            m.G0 = (l1 + 96L);
-            return l2;
-        }
-    }
-
-    internal static long F7158_msg_get(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            int l10 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l5 = (l0 + 576L);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l1 = j0;
-            if (!(l1 != 0L)) goto L3;
-            L4:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l2 = (l1 + 24L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l3 = j0;
-            if (l3 != l2) goto L1;
-            i0 = (int)*(byte*)(M + (uint)2220573);
-            if (!(i0 == 0)) goto L6;
-            *(byte*)(M + (uint)2220573) = (byte)1;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 468325L, 0L);
-            __sl = m.__stepsLeft;
-            L6:;
-            l4 = l0;
-            l6 = (l4 + 576L);
-            j1 = *(long*)(M + (uint)(int)l6);
-            if (!(l1 == j1)) goto L8;
-            i0 = (int)l6;
-            l7 = l1;
-            l8 = 0L;
-            l9 = 0L;
-            l10 = 0;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)l1);
-            if (j1 == l1) goto L10;
-            j1 = *(long*)(M + (uint)(int)(l1 + 16L));
-            l9 = j1;
-            if (!(l9 == 0L)) goto L12;
-            L13:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)(int)l7);
-            l8 = (j1 & (-4L));
-            if (l8 == 0L) goto L10;
-            j2 = *(long*)(M + (uint)(int)(l8 + 16L));
-            l10 = ((l7 == j2) ? 1 : 0);
-            l7 = l8;
-            if (l10 != 0) goto L13;
-            goto L10;
-            L12:;
-            L14:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l8 = l9;
-            j1 = *(long*)(M + (uint)(int)(l8 + 8L));
-            l9 = j1;
-            if (l9 != 0L) goto L14;
-            L10:;
-            j1 = l8;
-            *(long*)(M + (uint)i0) = j1;
-            L8:;
-            m.__stepsLeft = __sl;
-            F15282_rb_erase(m, l1, (l0 + 568L));
-            __sl = m.__stepsLeft;
-            l4 = (l0 + 584L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            if (!(j0 != 0L)) goto L17;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l1);
-            __sl = m.__stepsLeft;
-            goto L15;
-            L17:;
-            *(long*)(M + (uint)(int)l4) = l1;
-            L15:;
-            j0 = *(long*)(M + (uint)(int)l5);
-            l1 = j0;
-            if (l1 != 0L) goto L4;
-            L3:;
-            l3 = 0L;
-            j0 = *(long*)(M + (uint)(int)(l0 + 616L));
-            if (j0 == 0L) goto L0;
-            i0 = (int)*(byte*)(M + (uint)2220572);
-            if (!(i0 == 0)) goto L19;
-            *(byte*)(M + (uint)2220572) = (byte)1;
-            m.__stepsLeft = __sl;
-            F1392__printk(m, 468229L, 0L);
-            __sl = m.__stepsLeft;
-            L19:;
-            *(long*)(M + (uint)(int)(l0 + 616L)) = 0L;
-            m.__stepsLeft = __sl;
-            return 0L;
-            L1:;
-            j0 = *(long*)(M + (uint)(int)l3);
-            l5 = j0;
-            l6 = (l3 + 8L);
-            j1 = *(long*)(M + (uint)(int)l6);
-            l4 = j1;
-            *(long*)(M + (uint)(int)(l5 + 8L)) = l4;
-            *(long*)(M + (uint)(int)l4) = l5;
-            *(long*)(M + (uint)(int)l6) = 290L;
-            *(long*)(M + (uint)(int)l3) = 256L;
-            j0 = *(long*)(M + (uint)(int)l2);
-            if (j0 != l2) goto L20;
-            l2 = (l0 + 576L);
-            j1 = *(long*)(M + (uint)(int)l2);
-            if (!(l1 == j1)) goto L22;
-            m.__stepsLeft = __sl;
-            j1 = F15286_rb_prev(m, l1);
-            __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l2) = j1;
-            L22:;
-            m.__stepsLeft = __sl;
-            F15282_rb_erase(m, l1, (l0 + 568L));
-            __sl = m.__stepsLeft;
-            l2 = (l0 + 584L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            if (!(j0 != 0L)) goto L24;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l1);
-            __sl = m.__stepsLeft;
-            goto L20;
-            L24:;
-            *(long*)(M + (uint)(int)l2) = l1;
-            L20:;
-            l2 = (l0 + 616L);
-            j1 = *(long*)(M + (uint)(int)l2);
-            *(long*)(M + (uint)(int)l2) = (j1 - 1L);
-            l0 = (l0 + 848L);
-            j1 = *(long*)(M + (uint)(int)l0);
-            j2 = *(long*)(M + (uint)(int)(l3 + 24L));
-            *(long*)(M + (uint)(int)l0) = (j1 - j2);
-            L0:;
-            m.__stepsLeft = __sl;
-            return l3;
-        }
-    }
-
-    internal static long F7159___wasm_sys_mq_notify_11212(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            int l9 = 0;
-            int l10 = 0;
-            int l11 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 112L);
-            m.G0 = l1;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l10 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l0 = j0;
-            *(long*)(M + (uint)(int)l1 + 64UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 56UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 48UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 32UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 24UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 16UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
-            if (l0 == 0L) goto L2;
-            m.__stepsLeft = __sl;
-            j1 = F7902__copy_from_user(m, (l1 + 8L), l0, 64L);
-            __sl = m.__stepsLeft;
-            if (j1 != 0L)
-            {
-                j0 = (-14L);
-                goto L0;
-            }
-            l9 = (-22);
-            i0 = *(int*)(M + (uint)(int)l1 + 20UL);
-            l11 = i0;
-            if ((uint)l11 > (uint)2) goto L1;
-            l4 = (l1 + 8L);
-            switch (l11)
-            {
-            case 0:
-            {
-                goto L4;
-            }
-            case 2:
-            {
-                goto L3;
-            }
-            default:
-            {
-                goto L2;
-            }
-            }
-            L4:;
-            i0 = *(int*)(M + (uint)(int)l1 + 16UL);
-            if ((uint)(i0 - 65) >= (uint)(-64)) goto L2;
-            goto L1;
-            L3:;
-            *(long*)(M + (uint)(int)l1 + 104UL) = 0L;
-            m.__stepsLeft = __sl;
-            j0 = F11026___alloc_skb(m, 32, 3264, 0);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            if (!(l5 == 0L)) goto L6;
-            l9 = (-12);
-            goto L1;
-            L6:;
-            j0 = *(long*)(M + (uint)(int)(l5 + 200L));
-            j1 = *(long*)(M + (uint)(int)l1 + 8UL);
-            m.__stepsLeft = __sl;
-            j0 = F7902__copy_from_user(m, j0, j1, 32L);
-            __sl = m.__stepsLeft;
-            if (!(j0 != 0L)) goto L8;
-            m.__stepsLeft = __sl;
-            F11032_sk_skb_reason_drop(m, l5);
-            __sl = m.__stepsLeft;
-            l9 = (-14);
-            goto L1;
-            L8:;
-            m.__stepsLeft = __sl;
-            j0 = F11034_skb_put(m, l5, 32);
-            __sl = m.__stepsLeft;
-            L9:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)l1 + 16UL);
-            m.__stepsLeft = __sl;
-            j0 = F4016_fdget(m, i0);
-            __sl = m.__stepsLeft;
-            l6 = j0;
-            if (!(l6 == 0L)) goto L11;
-            j0 = (-9L);
-            goto L10;
-            L11:;
-            l2 = (l6 & (-4L));
-            j0 = *(long*)(M + (uint)(int)(l2 + 32L));
-            l3 = j0;
-            i0 = (int)*(ushort*)(M + (uint)(int)l3);
-            if (!((i0 & 61440) != 49152)) goto L14;
-            l3 = (-88L);
-            goto L12;
-            L14:;
-            j0 = *(long*)(M + (uint)(int)(l3 - 104L));
-            l3 = j0;
-            i0 = (int)*(ushort*)(M + (uint)(int)(l3 + 16L));
-            if (!(i0 != 16)) goto L16;
-            l3 = (-22L);
-            goto L12;
-            L16:;
-            l9 = 1;
-            l7 = (l3 + 96L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l7), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l11 = i0;
-            if (!(l11 == 0)) goto L19;
-            l9 = 2;
-            goto L17;
-            L19:;
-            if (((l11 + 1) | l11) >= 0) goto L12;
-            L17:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l7, l9);
-            __sl = m.__stepsLeft;
-            L12:;
-            if (!((int)(l6 & 1L) != 0)) goto L21;
-            m.__stepsLeft = __sl;
-            F3566_fput(m, l2);
-            __sl = m.__stepsLeft;
-            L21:;
-            j0 = l3;
-            L10:;
-            l3 = j0;
-            if (!((ulong)l3 >= (ulong)(-4095L))) goto L23;
-            m.__stepsLeft = __sl;
-            F11032_sk_skb_reason_drop(m, l5);
-            __sl = m.__stepsLeft;
-            l9 = (int)l3;
-            goto L1;
-            L23:;
-            *(long*)(M + (uint)(int)l1 + 104UL) = 9223372036854775807L;
-            m.__stepsLeft = __sl;
-            i0 = F12068_netlink_attachskb(m, l3, l5, (l1 + 104L), 0L);
-            __sl = m.__stepsLeft;
-            l9 = i0;
-            if (l9 == 1) goto L9;
-            if (l9 != 0) goto L1;
-            L2:;
-            l9 = (-9);
-            m.__stepsLeft = __sl;
-            j0 = F4016_fdget(m, l10);
-            __sl = m.__stepsLeft;
-            l7 = j0;
-            if (l7 == 0L) goto L24;
-            l2 = (l7 & (-4L));
-            j0 = *(long*)(M + (uint)(int)(l2 + 8L));
-            if (j0 != 467904L) goto L24;
-            j0 = *(long*)(M + (uint)(int)(l2 + 32L));
-            l2 = j0;
-            l6 = (l2 - 8L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l6);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)(l2 + 712L));
-            l8 = j0;
-            if (!(l0 == 0L)) goto L29;
-            j1 = m.G1;
-            j1 = *(long*)(M + (uint)(int)(j1 + 1608L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 384L));
-            if (l8 != j1) goto L26;
-            m.__stepsLeft = __sl;
-            F7160_remove_notification(m, l6);
-            __sl = m.__stepsLeft;
-            j0 = (l1 + 88L);
-            goto L27;
-            L29:;
-            if (l8 != 0L)
-            {
-                i0 = (-16);
-                goto L25;
-            }
-            j0 = (long)*(uint*)(M + (uint)(int)l4 + 12UL);
-            l0 = j0;
-            if ((ulong)l0 > (ulong)2L) goto L30;
-            switch (((int)l0 - 1))
-            {
-            case 0:
-            {
-                goto L33;
-            }
-            case 1:
-            {
-                goto L32;
-            }
-            default:
-            {
-                goto L31;
-            }
-            }
-            L33:;
-            *(int*)(M + (uint)(int)(l2 + 660L)) = 1;
-            goto L30;
-            L32:;
-            *(long*)(M + (uint)(int)(l2 + 752L)) = l5;
-            *(long*)(M + (uint)(int)(l2 + 744L)) = l3;
-            *(int*)(M + (uint)(int)(l2 + 660L)) = 2;
-            l3 = 0L;
-            l5 = 0L;
-            goto L30;
-            L31:;
-            i1 = *(int*)(M + (uint)(int)l4 + 8UL);
-            *(int*)(M + (uint)(int)(l2 + 656L)) = i1;
-            j0 = *(long*)(M + (uint)(int)l4);
-            l0 = j0;
-            *(int*)(M + (uint)(int)(l2 + 660L)) = 0;
-            *(long*)(M + (uint)(int)(l2 + 648L)) = l0;
-            j1 = m.G1;
-            j1 = *(long*)(M + (uint)(int)(j1 + 1728L));
-            *(int*)(M + (uint)(int)(l2 + 720L)) = (int)j1;
-            L30:;
-            j0 = m.G1;
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1608L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 384L));
-            l4 = j0;
-            if (l4 == 0L) goto L34;
-            l10 = 1;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l4), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l9 = i0;
-            if (!(l9 == 0)) goto L37;
-            l10 = 2;
-            goto L35;
-            L37:;
-            if (((l9 + 1) | l9) >= 0) goto L34;
-            L35:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l4, l10);
-            __sl = m.__stepsLeft;
-            L34:;
-            *(long*)(M + (uint)(int)(l2 + 712L)) = l4;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1512L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 136L));
-            l0 = j0;
-            if (l0 == 0L) goto L38;
-            j0 = *(long*)(M + (uint)(int)(l0 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L38;
-            l10 = 1;
-            l4 = (l0 + 256L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l4), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l9 = i0;
-            if (!(l9 == 0)) goto L41;
-            l10 = 2;
-            goto L39;
-            L41:;
-            if (((l9 + 1) | l9) >= 0) goto L38;
-            L39:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l4, l10);
-            __sl = m.__stepsLeft;
-            L38:;
-            *(long*)(M + (uint)(int)(l2 + 728L)) = l0;
-            j0 = (l1 + 72L);
-            L27:;
-            l0 = j0;
-            m.__stepsLeft = __sl;
-            F3950_inode_set_ctime_current(m, l0, l2);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)l0 + 8UL);
-            l4 = j0;
-            j1 = *(long*)(M + (uint)(int)l0);
-            *(long*)(M + (uint)(int)(l2 + 80L)) = j1;
-            *(int*)(M + (uint)(int)(l2 + 104L)) = (int)l4;
-            L26:;
-            i0 = 0;
-            L25:;
-            l9 = i0;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l6), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L43;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l6);
-            __sl = m.__stepsLeft;
-            L43:;
-            L24:;
-            if (!(l3 != 0L)) goto L45;
-            m.__stepsLeft = __sl;
-            F11032_sk_skb_reason_drop(m, l5);
-            __sl = m.__stepsLeft;
-            l5 = (l3 + 96L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l5), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l10 = i0;
-            if (!(l10 != 1)) goto L49;
-            if (l10 > 0) goto L47;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l5, 3);
-            __sl = m.__stepsLeft;
-            goto L46;
-            L49:;
-            m.__stepsLeft = __sl;
-            F10964_sk_free(m, l3);
-            __sl = m.__stepsLeft;
-            L47:;
-            L46:;
-            L45:;
-            if ((l7 & 1L) == 0L) goto L1;
-            m.__stepsLeft = __sl;
-            F3566_fput(m, (l7 & (-4L)));
-            __sl = m.__stepsLeft;
-            L1:;
-            j0 = (long)l9;
-            L0:;
-            l3 = j0;
-            m.G0 = (l1 + 112L);
-            m.__stepsLeft = __sl;
-            return l3;
-        }
-    }
-
-    internal static void F7160_remove_notification(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            int l4 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 720L));
-            l1 = j0;
-            if (!(l1 == 0L)) goto L2;
-            l1 = 0L;
-            goto L0;
-            L2:;
-            i0 = *(int*)(M + (uint)(int)(l0 + 668L));
-            if (i0 != 2) goto L0;
-            l1 = (l0 + 760L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            j0 = *(long*)(M + (uint)(int)(j0 + 200L));
-            *(byte*)(M + (uint)(int)(j0 + 31L)) = (byte)2;
-            j0 = *(long*)(M + (uint)(int)(l0 + 752L));
-            j1 = *(long*)(M + (uint)(int)l1);
-            i0 = F12069_netlink_sendskb(m, j0, j1);
-            j0 = *(long*)(M + (uint)(int)(l0 + 720L));
-            l1 = j0;
-            L0:;
-            F669_put_pid(m, l1);
-            l2 = (l0 + 736L);
-            j0 = *(long*)(M + (uint)(int)l2);
-            l1 = j0;
-            if (l1 == 0L) goto L3;
-            j0 = *(long*)(M + (uint)(int)(l1 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L3;
-            l3 = (l1 + 256L);
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l3), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 != 1)) goto L5;
-            if (l4 > 0) goto L3;
-            F7896_refcount_warn_saturate(m, l3, 3);
-            goto L3;
-            L5:;
-            F2316___put_user_ns(m, l1);
-            L3:;
-            *(long*)(M + (uint)(int)l2) = 0L;
-            *(long*)(M + (uint)(int)(l0 + 720L)) = 0L;
-            return;
-        }
-    }
-
-    internal static long F7161___wasm_sys_mq_getsetattr_11214(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            int l10 = 0;
-            int l11 = 0;
-            int i0 = 0, i1 = 0, i2 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 144L);
-            m.G0 = l1;
-            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l5 = j0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 800L));
-            l11 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l0 = j0;
-            *(long*)(M + (uint)(int)l1 + 120UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 112UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 104UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 96UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 88UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 80UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 72UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 64UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 56UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 48UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 32UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 24UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 16UL) = 0L;
-            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l1) = 0L;
-            if (!(l0 == 0L)) goto L3;
-            l10 = ((l5 == 0L) ? 1 : 0);
-            j0 = ((l10 != 0) ? 0L : l1);
-            goto L1;
-            L3:;
-            l2 = (-14L);
-            j0 = F7902__copy_from_user(m, (l1 - (-64L)), l0, 64L);
-            if (j0 != 0L) goto L0;
-            j0 = *(long*)(M + (uint)(int)l1 + 64UL);
-            if (!((j0 & (-2049L)) != 0L)) goto L5;
-            l2 = (-22L);
-            goto L0;
-            L5:;
-            l6 = (l1 - (-64L));
-            l10 = ((l5 == 0L) ? 1 : 0);
-            j0 = ((l10 != 0) ? 0L : l1);
-            L1:;
-            l3 = j0;
-            j0 = F4016_fdget(m, l11);
-            l7 = j0;
-            if (!(l7 == 0L)) goto L7;
-            l2 = (-9L);
-            goto L0;
-            L7:;
-            l4 = (l7 & (-4L));
-            j0 = *(long*)(M + (uint)(int)(l4 + 8L));
-            l9 = j0;
-            if (!(l9 != 467904L)) goto L10;
-            l2 = (-9L);
-            goto L8;
-            L10:;
-            j0 = *(long*)(M + (uint)(int)(l4 + 32L));
-            l2 = j0;
-            l8 = (l2 - 8L);
-            F1356__raw_spin_lock(m, l8);
-            if (!(l10 == 0)) goto L12;
-            j1 = *(long*)(M + (uint)(int)(l2 + 640L));
-            *(long*)(M + (uint)(int)l3 + 56UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 632L));
-            *(long*)(M + (uint)(int)l3 + 48UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 624L));
-            *(long*)(M + (uint)(int)l3 + 40UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 616L));
-            *(long*)(M + (uint)(int)l3 + 32UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 608L));
-            *(long*)(M + (uint)(int)l3 + 24UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 600L));
-            *(long*)(M + (uint)(int)l3 + 16UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 592L));
-            *(long*)(M + (uint)(int)l3 + 8UL) = j1;
-            j1 = *(long*)(M + (uint)(int)(l2 + 584L));
-            *(long*)(M + (uint)(int)l3) = j1;
-            j1 = (long)*(uint*)(M + (uint)(int)(l4 + 40L));
-            *(long*)(M + (uint)(int)l3) = (j1 & 2048L);
-            L12:;
-            if (!(l0 != 0L)) goto L14;
-            F1356__raw_spin_lock(m, l4);
-            l0 = (l4 + 40L);
-            i1 = *(int*)(M + (uint)(int)l0);
-            i2 = *(int*)(M + (uint)(int)l6);
-            *(int*)(M + (uint)(int)l0) = ((i1 & (-2049)) | (i2 & 2048));
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l4), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L16;
-            F215_kw_ticket_kick(m, l4);
-            L16:;
-            F3950_inode_set_ctime_current(m, (l1 + 128L), l2);
-            j0 = *(long*)(M + (uint)(int)l1 + 136UL);
-            l0 = j0;
-            j1 = *(long*)(M + (uint)(int)l1 + 128UL);
-            *(long*)(M + (uint)(int)(l2 + 80L)) = j1;
-            *(int*)(M + (uint)(int)(l2 + 104L)) = (int)l0;
-            L14:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l8), 2), (ushort)1);
-            l2 = 0L;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L18;
-            F215_kw_ticket_kick(m, l8);
-            L18:;
-            L8:;
-            if (!((int)(l7 & 1L) != 0)) goto L20;
-            F3566_fput(m, l4);
-            L20:;
-            if (l3 == 0L) goto L0;
-            if (l9 != 467904L) goto L0;
-            j2 = F7903__copy_to_user(m, l5, l3, 64L);
-            l2 = ((j2 == 0L) ? 0L : (-14L));
-            L0:;
-            m.G0 = (l1 + 144L);
-            return l2;
-        }
-    }
-
-    internal static int F7162_mq_init_ns(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            int l5 = 0;
-            int l6 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            *(long*)(M + (uint)(int)(l0 + 880L)) = 35184372088842L;
-            *(long*)(M + (uint)(int)(l0 + 872L)) = 35184372088842L;
-            *(long*)(M + (uint)(int)(l0 + 864L)) = 1099511627776L;
-            j0 = F4381_fs_context_for_mount(m, 2143952L, 4194304);
-            l2 = j0;
-            if (!((ulong)l2 > (ulong)(-4096L))) goto L2;
-            l1 = l2;
-            goto L0;
-            L2:;
-            j0 = *(long*)(M + (uint)(int)(l2 + 40L));
-            l1 = j0;
-            *(byte*)(M + (uint)(int)(l1 + 8L)) = (byte)1;
-            j0 = *(long*)(M + (uint)(int)l1);
-            F7178_put_ipc_ns(m, j0);
-            if (l0 == 0L) goto L3;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L3;
-            l6 = 1;
-            l3 = (l0 + 1152L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l3), 4), (uint)1);
-            l5 = i0;
-            if (!(l5 == 0)) goto L6;
-            l6 = 2;
-            goto L4;
-            L6:;
-            if (((l5 + 1) | l5) >= 0) goto L3;
-            L4:;
-            F7896_refcount_warn_saturate(m, l3, l6);
-            L3:;
-            *(long*)(M + (uint)(int)l1) = l0;
-            j0 = *(long*)(M + (uint)(int)(l2 - (-64L)));
-            l3 = j0;
-            if (l3 == 0L) goto L7;
-            j0 = *(long*)(M + (uint)(int)(l3 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L7;
-            l4 = (l3 + 256L);
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l4), 4), (uint)1);
-            l5 = i0;
-            if (!(l5 != 1)) goto L9;
-            if (l5 > 0) goto L7;
-            F7896_refcount_warn_saturate(m, l4, 3);
-            goto L7;
-            L9:;
-            F2316___put_user_ns(m, l3);
-            L7:;
-            j0 = *(long*)(M + (uint)(int)l1);
-            j0 = *(long*)(M + (uint)(int)(j0 + 1112L));
-            l1 = j0;
-            if (l1 == 0L) goto L10;
-            j0 = *(long*)(M + (uint)(int)(l1 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L10;
-            l6 = 1;
-            l3 = (l1 + 256L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l3), 4), (uint)1);
-            l5 = i0;
-            if (!(l5 == 0)) goto L13;
-            l6 = 2;
-            goto L11;
-            L13:;
-            if (((l5 + 1) | l5) >= 0) goto L10;
-            L11:;
-            F7896_refcount_warn_saturate(m, l3, l6);
-            L10:;
-            *(long*)(M + (uint)(int)(l2 - (-64L))) = l1;
-            i0 = F3619_vfs_get_tree(m, l2);
-            l5 = i0;
-            if (!(l5 == 0)) goto L16;
-            j0 = *(long*)(M + (uint)(int)(l2 + 56L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 104L));
-            F1343_up_write(m, (j0 + 152L));
-            j0 = F4055_vfs_create_mount(m, l2);
-            goto L14;
-            L16:;
-            j0 = (long)l5;
-            L14:;
-            l1 = j0;
-            if (!((ulong)l1 <= (ulong)(-4096L))) goto L18;
-            *(long*)(M + (uint)(int)(l1 + 200L)) = (-22L);
-            L18:;
-            F4383_put_fs_context(m, l2);
-            L0:;
-            if (!((ulong)l1 >= (ulong)(-4095L))) goto L20;
-            return (int)l1;
-            L20:;
-            *(long*)(M + (uint)(int)(l0 + 856L)) = l1;
-            return 0;
-        }
-    }
-
-    internal static int F7163_init_mqueue_fs(KernelSmp m)
-    {
-        unchecked
-        {
-            long l0 = 0L;
-            long l1 = 0L;
-            int l2 = 0;
-            int l3 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l0 = (j0 - 48L);
-            m.G0 = l0;
-            *(long*)(M + (uint)(int)l0 + 24UL) = 0L;
-            *(long*)(M + (uint)(int)l0 + 16UL) = 0L;
-            *(long*)(M + (uint)(int)l0 + 8UL) = 0L;
-            *(long*)(M + (uint)(int)l0 + 40UL) = 0L;
-            *(long*)(M + (uint)(int)l0 + 32UL) = 3328L;
-            j1 = F2843___kmem_cache_create_args(m, 468688L, 856, (l0 + 8L), 8208);
-            l1 = j1;
-            *(long*)(M + (uint)11955744) = l1;
-            if (!(l1 == 0L)) goto L2;
-            l2 = (-12);
-            goto L0;
-            L2:;
-            i0 = F7185_setup_mq_sysctls(m, 2142336L);
-            if (!(i0 == 0)) goto L5;
-            F1392__printk(m, 468707L, 0L);
-            l2 = (-12);
-            goto L3;
-            L5:;
-            i0 = F4029_register_filesystem(m, 2143952L);
-            l2 = i0;
-            if (!(l2 == 0)) goto L7;
-            l2 = 0;
-            *(int*)(M + (uint)11955736) = 0;
-            i0 = F7162_mq_init_ns(m, 2142336L);
-            l3 = i0;
-            if (l3 == 0) goto L0;
-            F4030_unregister_filesystem(m, 2143952L);
-            l2 = l3;
-            L7:;
-            F7187_retire_mq_sysctls(m, 2142336L);
-            L3:;
-            j0 = *(long*)(M + (uint)11955744);
-            F2844_kmem_cache_destroy(m, j0);
-            L0:;
-            m.G0 = (l0 + 48L);
-            return l2;
-        }
-    }
-
-    internal static void F7164_init_once_11218(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            F3920_inode_init_once(m, (l0 + 8L));
-            return;
-        }
-    }
-
-    internal static long F7165_mqueue_read_file(KernelSmp m, long l0, long l1, long l2, long l3)
-    {
-        unchecked
-        {
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            int l8 = 0;
-            int l9 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L, j4 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l4 = (j0 - 128L);
-            m.G0 = l4;
-            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
-            l0 = j0;
-            W.Fill(m.Mem0, (uint)(int)(l4 + 48L), 0, (uint)80);
-            l5 = (l0 - 8L);
-            F1356__raw_spin_lock(m, l5);
-            j0 = *(long*)(M + (uint)(int)(l0 + 840L));
-            l6 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 712L));
-            l7 = j0;
-            if (!(l7 != 0L)) goto L2;
-            i0 = *(int*)(M + (uint)(int)(l0 + 660L));
-            l9 = i0;
-            if (l9 != 0) goto L0;
-            i0 = *(int*)(M + (uint)(int)(l0 + 656L));
-            l8 = i0;
-            L2:;
-            l9 = 0;
-            L0:;
-            i1 = F688_pid_vnr(m, l7);
-            *(int*)(M + (uint)(int)(l4 + 16L)) = i1;
-            *(int*)(M + (uint)(int)l4 + 12UL) = l8;
-            *(int*)(M + (uint)(int)l4 + 8UL) = l9;
-            *(long*)(M + (uint)(int)l4) = l6;
-            i0 = F15342_snprintf(m, (l4 + 48L), 80L, 468176L, l4);
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l5), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L4;
-            F215_kw_ticket_kick(m, l5);
-            L4:;
-            *(byte*)(M + (uint)(int)l4 + 127UL) = (byte)0;
-            j4 = F15305_strlen(m, (l4 + 48L));
-            j0 = F4241_simple_read_from_buffer(m, l1, l2, l3, (l4 + 48L), j4);
-            l5 = j0;
-            if (!(l5 > 0L)) goto L6;
-            F3950_inode_set_ctime_current(m, (l4 + 32L), l0);
-            j0 = *(long*)(M + (uint)(int)l4 + 40UL);
-            l3 = j0;
-            j1 = *(long*)(M + (uint)(int)l4 + 32UL);
-            *(long*)(M + (uint)(int)(l0 + 80L)) = j1;
-            *(int*)(M + (uint)(int)(l0 + 104L)) = (int)l3;
-            L6:;
-            m.G0 = (l4 + 128L);
-            return l5;
-        }
-    }
-
-    internal static int F7166_mqueue_poll_file(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            int l5 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
-            l2 = j0;
-            l3 = (l2 - 8L);
-            if (l1 == 0L) goto L0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            l4 = j0;
-            if (l4 == 0L) goto L0;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l4, Tlll_); ((delegate*<object, long, long, long, void>)ce.Fn)(ce.Instance, l0, (l2 + 536L), l1); }
-            L0:;
-            F1356__raw_spin_lock(m, l3);
-            j0 = *(long*)(M + (uint)(int)(l2 + 592L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l2 + 608L));
-            l2 = j0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L2;
-            F215_kw_ticket_kick(m, l3);
-            L2:;
-            l5 = ((l2 == 0L) ? 0 : 65);
-            return ((l1 > l2) ? (l5 | 260) : l5);
-        }
-    }
-
-    internal static int F7167_mqueue_flush_file(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
-            l1 = j0;
-            l0 = (l1 - 8L);
-            F1356__raw_spin_lock(m, l0);
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1608L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 384L));
-            j1 = *(long*)(M + (uint)(int)(l1 + 712L));
-            if (!(j0 == j1)) goto L1;
-            F7160_remove_notification(m, l0);
-            L1:;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l0), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L3;
-            F215_kw_ticket_kick(m, l0);
-            L3:;
-            return 0;
-        }
-    }
-
-    internal static int F7168_mqueue_create(KernelSmp m, long l0, long l1, long l2, int l3)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i0 = F7152_mqueue_create_attr(m, l2, l3, 0L);
-            return i0;
-        }
-    }
-
-    internal static int F7169_mqueue_unlink(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            int i0 = 0;
-            long j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l2 = (l0 + 72L);
-            j1 = *(long*)(M + (uint)(int)l2);
-            *(long*)(M + (uint)(int)l2) = (j1 - 20L);
-            i0 = F4229_simple_unlink(m, l0, l1);
-            return i0;
-        }
-    }
-
-    internal static int F7170_mqueue_init_fs_context(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            int l4 = 0;
-            int l5 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)1012896);
-            j0 = F3235___kmalloc_cache_noprof(m, j0, 3520, 16L);
-            l3 = j0;
-            if (!(l3 == 0L)) goto L1;
-            return (-12);
-            L1:;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            l1 = j0;
-            if (l1 == 0L) goto L2;
-            j0 = *(long*)(M + (uint)(int)(l1 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L2;
-            l5 = 1;
-            l2 = (l1 + 1152L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l2), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 == 0)) goto L5;
-            l5 = 2;
-            goto L3;
-            L5:;
-            if (((l4 + 1) | l4) >= 0) goto L2;
-            L3:;
-            F7896_refcount_warn_saturate(m, l2, l5);
-            L2:;
-            *(long*)(M + (uint)(int)l3) = l1;
-            j0 = *(long*)(M + (uint)(int)(l0 - (-64L)));
-            l1 = j0;
-            if (l1 == 0L) goto L6;
-            j0 = *(long*)(M + (uint)(int)(l1 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L6;
-            l2 = (l1 + 256L);
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l2), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 != 1)) goto L8;
-            if (l4 > 0) goto L6;
-            F7896_refcount_warn_saturate(m, l2, 3);
-            goto L6;
-            L8:;
-            F2316___put_user_ns(m, l1);
-            L6:;
-            j0 = *(long*)(M + (uint)(int)l3);
-            j0 = *(long*)(M + (uint)(int)(j0 + 1112L));
-            l1 = j0;
-            if (l1 == 0L) goto L9;
-            j0 = *(long*)(M + (uint)(int)(l1 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L9;
-            l5 = 1;
-            l2 = (l1 + 256L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l2), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 == 0)) goto L12;
-            l5 = 2;
-            goto L10;
-            L12:;
-            if (((l4 + 1) | l4) >= 0) goto L9;
-            L10:;
-            F7896_refcount_warn_saturate(m, l2, l5);
-            L9:;
-            *(long*)(M + (uint)(int)l0) = 468440L;
-            *(long*)(M + (uint)(int)(l0 + 40L)) = l3;
-            *(long*)(M + (uint)(int)(l0 - (-64L))) = l1;
-            return 0;
-        }
-    }
-
-    internal static void F7171_mqueue_fs_context_free(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
-            l0 = j0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            F7178_put_ipc_ns(m, j0);
-            F3210_kfree(m, l0);
-            return;
-        }
-    }
-
-    internal static int F7172_mqueue_get_tree(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)l2);
-            l1 = j0;
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 8L));
-            if (!(i0 == 1)) goto L1;
-            *(long*)(M + (uint)(int)(l0 + 120L)) = l1;
-            i0 = F3608_get_tree_nodev(m, l0, 3329L);
-            return i0;
-            L1:;
-            i0 = F3610_get_tree_keyed(m, l0, 3329L, l1);
-            return i0;
-        }
-    }
-
-    internal static int F7173_mqueue_fill_super(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int l2 = 0;
-            long l3 = 0L;
-            long l4 = 0L;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l3 = (j0 - 16L);
-            m.G0 = l3;
-            *(long*)(M + (uint)(int)(l0 - (-64L))) = 4096L;
-            *(long*)(M + (uint)(int)(l0 + 136L)) = 427819522L;
-            *(byte*)(M + (uint)(int)(l0 + 56L)) = (byte)12;
-            *(int*)(M + (uint)(int)(l0 + 1036L)) = 128;
-            *(long*)(M + (uint)(int)(l0 + 88L)) = 468488L;
-            l1 = (l0 + 128L);
-            j1 = *(long*)(M + (uint)(int)l1);
-            *(long*)(M + (uint)(int)l1) = (j1 | 6L);
-            j1 = F3932_new_inode(m, l0);
-            l1 = j1;
-            if (l1 == 0L)
-            {
-                i0 = (-12);
-                goto L0;
-            }
-            i0 = F3931_get_next_ino(m);
-            l2 = i0;
-            *(short*)(M + (uint)(int)l1) = (short)17407;
-            *(long*)(M + (uint)(int)(l1 + 56L)) = (long)(uint)l2;
-            j1 = m.G1;
-            l4 = (j1 + 1512L);
-            j1 = *(long*)(M + (uint)(int)l4);
-            i1 = *(int*)(M + (uint)(int)(j1 + 32L));
-            *(int*)(M + (uint)(int)(l1 + 24L)) = i1;
-            j1 = *(long*)(M + (uint)(int)l4);
-            i1 = *(int*)(M + (uint)(int)(j1 + 36L));
-            *(int*)(M + (uint)(int)(l1 + 28L)) = i1;
-            F4238_simple_inode_init_ts(m, l3, l1);
-            F3919_inc_nlink(m, l1);
-            *(long*)(M + (uint)(int)(l1 + 320L)) = 265320L;
-            *(long*)(M + (uint)(int)(l1 + 32L)) = 467648L;
-            *(long*)(M + (uint)(int)(l1 + 72L)) = 40L;
-            if ((ulong)l1 >= (ulong)(-4095L))
-            {
-                i0 = (int)l1;
-                goto L0;
-            }
-            j1 = F3887_d_make_root(m, l1);
-            i0 = (int)(l0 + 144L);
-            l0 = j1;
-            *(long*)(M + (uint)i0) = l0;
-            i0 = ((l0 == 0L) ? (-12) : 0);
-            L0:;
-            l2 = i0;
-            m.G0 = (l3 + 16L);
-            return l2;
-        }
-    }
-
-    internal static long F7174_mqueue_alloc_inode(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j1 = *(long*)(M + (uint)11955744);
-            j1 = F3221_kmem_cache_alloc_lru_noprof(m, j1, (l0 + 1176L), 3264);
-            l0 = j1;
-            return ((l0 == 0L) ? 0L : (l0 + 8L));
-        }
-    }
-
-    internal static void F7175_mqueue_free_inode(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)11955744);
-            F3240_kmem_cache_free(m, j0, (l0 - 8L));
-            return;
-        }
-    }
-
-    internal static void F7176_mqueue_evict_inode(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            int l7 = 0;
-            int l8 = 0;
-            int l9 = 0;
-            int i0 = 0, i1 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = m.G0;
-            l2 = (j0 - 16L);
-            m.G0 = l2;
-            *(long*)(M + (uint)(int)l2 + 8UL) = l2;
-            *(long*)(M + (uint)(int)l2) = l2;
-            m.__stepsLeft = __sl;
-            F3927_clear_inode(m, l0);
-            __sl = m.__stepsLeft;
-            i0 = (int)*(ushort*)(M + (uint)(int)l0);
-            if ((i0 & 61440) == 16384) goto L0;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, 11955736L);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 896L));
-            l5 = j0;
-            l8 = ((l5 == 0L) ? 1 : 0);
-            if (l8 != 0) goto L1;
-            j0 = *(long*)(M + (uint)(int)(l5 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L1;
-            l9 = 1;
-            l1 = (l5 + 1152L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l7 = i0;
-            if (!(l7 == 0)) goto L4;
-            l9 = 2;
-            goto L2;
-            L4:;
-            if (((l7 + 1) | l7) >= 0) goto L1;
-            L2:;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l1, l9);
-            __sl = m.__stepsLeft;
-            L1:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L6;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, 11955736L);
-            __sl = m.__stepsLeft;
-            L6:;
-            l3 = (l0 - 8L);
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l3);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            j0 = F7158_msg_get(m, l3);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (!(l1 != 0L)) goto L8;
-            L9:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l2 + 8UL);
-            l4 = j0;
-            *(long*)(M + (uint)(int)l2 + 8UL) = l1;
-            *(long*)(M + (uint)(int)(l1 + 8L)) = l4;
-            *(long*)(M + (uint)(int)l1) = l2;
-            *(long*)(M + (uint)(int)l4) = l1;
-            m.__stepsLeft = __sl;
-            j0 = F7158_msg_get(m, l3);
-            __sl = m.__stepsLeft;
-            l1 = j0;
-            if (l1 != 0L) goto L9;
-            L8:;
-            j0 = *(long*)(M + (uint)(int)(l0 + 576L));
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, j0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L11;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, l3);
-            __sl = m.__stepsLeft;
-            L11:;
-            m.__stepsLeft = __sl;
-            F7160_remove_notification(m, l3);
-            __sl = m.__stepsLeft;
-            j1 = *(long*)(M + (uint)(int)l2);
-            l1 = j1;
-            if (!(l2 != l1)) goto L13;
-            L14:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l4 = j0;
-            l3 = (l1 + 8L);
-            j1 = *(long*)(M + (uint)(int)l3);
-            l6 = j1;
-            *(long*)(M + (uint)(int)(l4 + 8L)) = l6;
-            *(long*)(M + (uint)(int)l6) = l4;
-            *(long*)(M + (uint)(int)l3) = 290L;
-            *(long*)(M + (uint)(int)l1) = 256L;
-            m.__stepsLeft = __sl;
-            F7085_free_msg(m, l1);
-            __sl = m.__stepsLeft;
-            l1 = l4;
-            if (l1 != l2) goto L14;
-            L13:;
-            l4 = (l0 + 736L);
-            j0 = *(long*)(M + (uint)(int)l4);
-            if (!(j0 != 0L)) goto L16;
-            j0 = *(long*)(M + (uint)(int)(l0 + 592L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 600L));
-            l3 = j0;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, 11955736L);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)l4);
-            l7 = (int)l1;
-            m.__stepsLeft = __sl;
-            F865_dec_rlimit_ucounts(m, j0, 1, ((long)(uint)((((uint)l7 >= (uint)32768) ? 32768 : l7) * 48) + (l1 * (l3 + 48L))));
-            __sl = m.__stepsLeft;
-            if (!(l8 == 0)) goto L18;
-            l1 = (l5 + 864L);
-            i1 = *(int*)(M + (uint)(int)l1);
-            *(int*)(M + (uint)(int)l1) = (i1 - 1);
-            L18:;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L20;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, 11955736L);
-            __sl = m.__stepsLeft;
-            L20:;
-            l1 = (l0 + 736L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            m.__stepsLeft = __sl;
-            F861_put_ucounts(m, j0);
-            __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l1) = 0L;
-            L16:;
-            if (l8 != 0) goto L0;
-            m.__stepsLeft = __sl;
-            F7178_put_ipc_ns(m, l5);
-            __sl = m.__stepsLeft;
-            L0:;
-            m.G0 = (l2 + 16L);
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static void F7177_free_ipcs(KernelSmp m, long l0, long l1, long l2)
-    {
-        unchecked
-        {
-            int l3 = 0;
-            int l4 = 0;
-            int l5 = 0;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            long l11 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l6 = (l1 + 8L);
-            m.__stepsLeft = __sl;
-            F1337_down_write(m, l6);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)l1);
-            l5 = i0;
-            if (!(l5 > 0)) goto L1;
-            l7 = (l1 + 40L);
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l8 = l7;
-            l9 = (long)l4;
-            l10 = 0L;
-            l11 = 0L;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j1 = (long)*(uint*)(M + (uint)(int)(l7 + 16L));
-            l9 = (l9 - j1);
-            l10 = (l7 + 8L);
-            j0 = *(long*)(M + (uint)(int)l10);
-            l8 = j0;
-            if (!((l8 & 3L) == 2L)) goto L7;
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j2 = (long)*(byte*)(M + (uint)(int)(l8 & (-4L)));
-            if ((ulong)((64L << (int)j2) - 1L) < (ulong)l9)
-            {
-                j0 = 0L;
-                goto L4;
-            }
-            L9:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l8 = (l8 & (-4L));
-            j2 = (long)*(byte*)(M + (uint)(int)l8);
-            l11 = j2;
-            j0 = *(long*)(M + (uint)(int)((l8 + (((l9 >>> (int)l11) & 63L) << (int)3L)) + 40L));
-            l8 = j0;
-            if ((((l11 == 0L) ? 1 : 0) & ((l8 != 1026L) ? 1 : 0)) != 0) goto L5;
-            if (!(l8 != 1026L)) goto L11;
-            if ((l8 & 3L) != 2L) goto L5;
-            goto L9;
-            L11:;
-            j0 = *(long*)(M + (uint)(int)l10);
-            l8 = j0;
-            if ((l8 & 3L) == 2L) goto L8;
-            L7:;
-            l8 = ((l9 == 0L) ? l8 : 0L);
-            L5:;
-            j0 = l8;
-            L4:;
-            l1 = j0;
-            if (!(l1 != 0L)) goto L13;
-            m.__stepsLeft = __sl;
-            F1356__raw_spin_lock(m, l1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tll_); ((delegate*<object, long, long, void>)ce.Fn)(ce.Instance, l0, l1); }
-            __sl = m.__stepsLeft;
-            l3 = (l3 + 1);
-            L13:;
-            l4 = (l4 + 1);
-            if (l3 < l5) goto L2;
-            L1:;
-            m.__stepsLeft = __sl;
-            F1343_up_write(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static void F7178_put_ipc_ns(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            if (l0 == 0L) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L0;
-            l1 = (l0 + 1152L);
-            m.__stepsLeft = __sl;
-            i0 = F7899_refcount_dec_and_lock(m, l1, 11955736L);
-            __sl = m.__stepsLeft;
-            if (i0 == 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 856L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
-            *(long*)(M + (uint)(int)(j0 + 896L)) = 0L;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)0 + 11955736UL), 2), (ushort)1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            __sl = m.__stepsLeft;
-            if (!(i0 != 0)) goto L2;
-            m.__stepsLeft = __sl;
-            F215_kw_ticket_kick(m, 11955736L);
-            __sl = m.__stepsLeft;
-            L2:;
-            m.__stepsLeft = __sl;
-            F783___ns_tree_remove(m, l1, 1626080L);
-            __sl = m.__stepsLeft;
-            l1 = (l0 + 1128L);
-            j0 = *(long*)(M + (uint)11955752);
-            l2 = j0;
-            L3:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l0 = l2;
-            *(long*)(M + (uint)(int)l1) = l0;
-            m.__stepsLeft = __sl;
-            j1 = (long)Atomics.Cmpxchg64(Atomics.Aligned((M + (uint)0 + 11955752UL), 8), (ulong)l2, (ulong)l1);
-            __sl = m.__stepsLeft;
-            j0 = l2;
-            l2 = j1;
-            if (j0 != l2) goto L3;
-            if (l0 != 0L) goto L0;
-            j1 = *(long*)(M + (uint)1012296);
-            m.__stepsLeft = __sl;
-            i0 = F556_queue_work_on(m, 16, j1, 2144024L);
-            __sl = m.__stepsLeft;
-            L0:;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static long F7179_ipcns_get(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l2 = (l0 + 1736L);
-            F1356__raw_spin_lock(m, l2);
-            j1 = *(long*)(M + (uint)(int)(l0 + 1600L));
-            l0 = j1;
-            if (l0 == 0L)
-            {
-                j0 = 0L;
-                goto L0;
-            }
-            j1 = *(long*)(M + (uint)(int)(l0 + 16L));
-            l0 = j1;
-            if (l0 == 0L)
-            {
-                j0 = 0L;
-                goto L0;
-            }
-            j0 = *(long*)(M + (uint)(int)(l0 + 1248L));
-            if ((ulong)j0 < (ulong)9L) goto L1;
-            l3 = 1;
-            l1 = (l0 + 1152L);
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
-            l4 = i0;
-            if (!(l4 == 0)) goto L4;
-            l3 = 2;
-            goto L2;
-            L4:;
-            if (((l4 + 1) | l4) >= 0) goto L1;
-            L2:;
-            F7896_refcount_warn_saturate(m, l1, l3);
-            L1:;
-            j0 = l0;
-            L0:;
-            l1 = j0;
-            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l2), 2), (ushort)1);
-            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
-            if (!(i0 != 0)) goto L6;
-            F215_kw_ticket_kick(m, l2);
-            L6:;
-            return ((l1 == 0L) ? 0L : (l1 + 1152L));
-        }
-    }
-
-    internal static void F7180_ipcns_put(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            F7178_put_ipc_ns(m, (l0 - 1152L));
-            return;
-        }
-    }
-
-    internal static int F7181_ipcns_install(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int l2 = 0;
-            int l3 = 0;
-            long l4 = 0L;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            l4 = j0;
-            l2 = (-1);
-            j0 = *(long*)(M + (uint)(int)(l1 - 40L));
-            i0 = F418_ns_capable(m, j0, 21);
-            if (i0 == 0) goto L0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 136L));
-            i0 = F418_ns_capable(m, j0, 21);
-            if (i0 == 0) goto L0;
-            l0 = (l4 + 16L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            F7178_put_ipc_ns(m, j0);
-            l4 = (l1 - 1152L);
-            if (l4 == 0L) goto L1;
-            j0 = *(long*)(M + (uint)(int)(l1 + 96L));
-            if ((ulong)j0 < (ulong)9L) goto L1;
-            l3 = 1;
-            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
-            l2 = i0;
-            if (!(l2 == 0)) goto L4;
-            l3 = 2;
-            goto L2;
-            L4:;
-            if (((l2 + 1) | l2) >= 0) goto L1;
-            L2:;
-            F7896_refcount_warn_saturate(m, l1, l3);
-            L1:;
-            *(long*)(M + (uint)(int)l0) = l4;
-            l2 = 0;
-            L0:;
-            return l2;
-        }
-    }
-
-    internal static long F7182_ipcns_owner(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 - 40L));
-            return j0;
-        }
-    }
-
-    internal static int F7183_ipc_ns_tree_init(KernelSmp m)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = F786___ns_tree_gen_id(m, 2143488L, 1L);
-            F782___ns_tree_add_raw(m, 2143488L, 1626080L);
-            return 0;
-        }
-    }
-
-    internal static void F7184_free_ipc(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            int l4 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            j0 = (long)Atomics.Xchg64(Atomics.Aligned((M + (uint)0 + 11955752UL), 8), (ulong)0L);
-            __sl = m.__stepsLeft;
-            l1 = (j0 - 1128L);
-            if (!(l1 != (-1128L))) goto L1;
-            l0 = l1;
-            L2:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 1128L));
-            l2 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 856L));
-            l0 = j0;
-            if (!(l0 != 0L)) goto L4;
-            *(long*)(M + (uint)(int)(l0 + 200L)) = 0L;
-            L4:;
-            l0 = (l2 - 1128L);
-            if (l0 != (-1128L)) goto L2;
-            m.__stepsLeft = __sl;
-            F1585_synchronize_rcu(m);
-            __sl = m.__stepsLeft;
-            L5:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            l0 = l1;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1128L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 856L));
-            m.__stepsLeft = __sl;
-            F4051_mntput(m, j0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7177_free_ipcs(m, l0, l0, 3294L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F15276_idr_destroy(m, (l0 + 40L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7890_rhashtable_destroy(m, (l0 + 80L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7177_free_ipcs(m, l0, (l0 + 240L), 3290L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F15276_idr_destroy(m, (l0 + 280L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7890_rhashtable_destroy(m, (l0 + 320L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F8023_percpu_counter_destroy_many(m, (l0 + 752L), 1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F8023_percpu_counter_destroy_many(m, (l0 + 776L), 1);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7177_free_ipcs(m, l0, (l0 + 480L), 3300L);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F15276_idr_destroy(m, (l0 + 520L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7890_rhashtable_destroy(m, (l0 + 560L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7187_retire_mq_sysctls(m, l0);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F7142_retire_ipc_sysctls(m, l0);
-            __sl = m.__stepsLeft;
-            j0 = *(long*)(M + (uint)(int)(l0 + 1120L));
-            m.__stepsLeft = __sl;
-            F863_dec_ucount(m, j0, 3);
-            __sl = m.__stepsLeft;
-            l1 = (l1 - 1128L);
-            j0 = *(long*)(M + (uint)(int)(l0 + 1112L));
-            l2 = j0;
-            if (l2 == 0L) goto L6;
-            j0 = *(long*)(M + (uint)(int)(l2 + 352L));
-            if ((ulong)j0 < (ulong)9L) goto L6;
-            l3 = (l2 + 256L);
-            m.__stepsLeft = __sl;
-            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l3), 4), (uint)1);
-            __sl = m.__stepsLeft;
-            l4 = i0;
-            if (!(l4 != 1)) goto L8;
-            if (l4 > 0) goto L6;
-            m.__stepsLeft = __sl;
-            F7896_refcount_warn_saturate(m, l3, 3);
-            __sl = m.__stepsLeft;
-            goto L6;
-            L8:;
-            m.__stepsLeft = __sl;
-            F2316___put_user_ns(m, l2);
-            __sl = m.__stepsLeft;
-            L6:;
-            m.__stepsLeft = __sl;
-            F789___ns_common_free(m, (l0 + 1152L));
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            F3210_kfree(m, l0);
-            __sl = m.__stepsLeft;
-            if (l1 != (-1128L)) goto L5;
-            m.__stepsLeft = __sl;
-            return;
-            L1:;
-            m.__stepsLeft = __sl;
-            F1585_synchronize_rcu(m);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
-    internal static int F7185_setup_mq_sysctls(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
-            int l11 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l10 = (l0 + 888L);
-            F5148_setup_sysctl_set(m, l10, 2144056L, 3348L);
-            j0 = F2726_kmemdup_noprof(m, 468880L, 280L, 3264);
-            l4 = j0;
-            if (!(l4 == 0L)) goto L2;
-            j0 = *(long*)(M + (uint)(int)(l0 + 992L));
-            l0 = j0;
-            goto L0;
-            L2:;
-            l6 = (l0 + 872L);
-            l7 = (l0 + 876L);
-            l8 = (l0 + 880L);
-            l9 = (l0 + 884L);
-            l3 = (l0 + 868L);
-            l5 = (l4 + 8L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            l1 = j1;
-            if (l1 == 2143204L)
-            {
-                j0 = l3;
-                goto L3;
-            }
-            if (l1 == 2143208L)
-            {
-                j0 = l6;
-                goto L3;
-            }
-            if (l1 == 2143212L)
-            {
-                j0 = l7;
-                goto L3;
-            }
-            if (l1 == 2143216L)
-            {
-                j0 = l8;
-                goto L3;
-            }
-            j0 = ((l1 == 2143220L) ? l9 : 0L);
-            L3:;
-            l2 = j0;
-            *(long*)(M + (uint)(int)l5) = l2;
-            l5 = (l4 - (-64L));
-            j1 = *(long*)(M + (uint)(int)l5);
-            l1 = j1;
-            if (l1 == 2143204L)
-            {
-                j0 = l3;
-                goto L4;
-            }
-            if (l1 == 2143208L)
-            {
-                j0 = l6;
-                goto L4;
-            }
-            if (l1 == 2143212L)
-            {
-                j0 = l7;
-                goto L4;
-            }
-            if (l1 == 2143216L)
-            {
-                j0 = l8;
-                goto L4;
-            }
-            j0 = ((l1 == 2143220L) ? l9 : 0L);
-            L4:;
-            l2 = j0;
-            *(long*)(M + (uint)(int)l5) = l2;
-            l5 = (l4 + 120L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            l1 = j1;
-            if (l1 == 2143204L)
-            {
-                j0 = l3;
-                goto L5;
-            }
-            if (l1 == 2143208L)
-            {
-                j0 = l6;
-                goto L5;
-            }
-            if (l1 == 2143212L)
-            {
-                j0 = l7;
-                goto L5;
-            }
-            if (l1 == 2143216L)
-            {
-                j0 = l8;
-                goto L5;
-            }
-            j0 = ((l1 == 2143220L) ? l9 : 0L);
-            L5:;
-            l2 = j0;
-            *(long*)(M + (uint)(int)l5) = l2;
-            l5 = (l4 + 176L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            l1 = j1;
-            if (l1 == 2143204L)
-            {
-                j0 = l3;
-                goto L6;
-            }
-            if (l1 == 2143208L)
-            {
-                j0 = l6;
-                goto L6;
-            }
-            if (l1 == 2143212L)
-            {
-                j0 = l7;
-                goto L6;
-            }
-            if (l1 == 2143216L)
-            {
-                j0 = l8;
-                goto L6;
-            }
-            j0 = ((l1 == 2143220L) ? l9 : 0L);
-            L6:;
-            l2 = j0;
-            *(long*)(M + (uint)(int)l5) = l2;
-            l1 = (l4 + 232L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            l2 = j0;
-            if (l2 == 2143204L) goto L7;
-            l3 = l6;
-            if (l2 == 2143208L) goto L7;
-            l3 = l7;
-            if (l2 == 2143212L) goto L7;
-            l3 = l8;
-            if (l2 == 2143216L) goto L7;
-            l3 = ((l2 == 2143220L) ? l9 : 0L);
-            L7:;
-            *(long*)(M + (uint)(int)l1) = l3;
-            j1 = F5136___register_sysctl_table(m, l10, 468800L, l4, 5L);
-            i0 = (int)(l0 + 992L);
-            l0 = j1;
-            *(long*)(M + (uint)i0) = l0;
-            L0:;
-            l11 = ((l0 != 0L) ? 1 : 0);
-            if (!(l11 == 0)) goto L9;
-            F3210_kfree(m, l4);
-            F5149_retire_sysctl_set(m, l10);
-            L9:;
-            return l11;
-        }
-    }
-
-    internal static int F7186_set_is_seen_11243(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            return (((j0 + 888L) == l0) ? 1 : 0);
-        }
-    }
-
-    internal static void F7187_retire_mq_sysctls(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 992L));
-            l1 = j0;
-            j0 = *(long*)(M + (uint)(int)(l1 + 32L));
-            l2 = j0;
-            F5147_unregister_sysctl_table(m, l1);
-            F5149_retire_sysctl_set(m, (l0 + 888L));
-            F3210_kfree(m, l2);
-            return;
-        }
-    }
-
-    internal static long F7188_set_lookup_11245(KernelSmp m, long l0)
-    {
-        unchecked
-        {
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1600L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
-            return (j0 + 888L);
-        }
-    }
-
-    internal static void F7189_mq_set_ownership(KernelSmp m, long l0, long l1, long l2)
-    {
-        unchecked
-        {
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)(l0 + 48L));
-            l0 = (j0 + 224L);
-            j0 = *(long*)(M + (uint)(int)l0);
-            i0 = F2317_map_id_down(m, j0, 0);
-            l3 = i0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            i0 = F2320_make_kgid(m, j0, 0);
-            l4 = i0;
-            *(int*)(M + (uint)(int)l1) = ((l3 != (-1)) ? l3 : 0);
-            *(int*)(M + (uint)(int)l2) = ((l4 != (-1)) ? l4 : 0);
-            return;
-        }
-    }
-
-    internal static int F7190_mq_permissions(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int l2 = 0;
-            int l3 = 0;
-            int l4 = 0;
-            int i0 = 0, i2 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            i0 = (int)*(ushort*)(M + (uint)(int)(l1 + 20L));
-            l2 = i0;
-            j0 = *(long*)(M + (uint)(int)(l0 + 48L));
-            l1 = (j0 + 224L);
-            j0 = *(long*)(M + (uint)(int)l1);
-            i0 = F2317_map_id_down(m, j0, 0);
-            l3 = i0;
-            j0 = *(long*)(M + (uint)(int)l1);
-            i0 = F2320_make_kgid(m, j0, 0);
-            l4 = i0;
-            j0 = m.G1;
-            j0 = *(long*)(M + (uint)(int)(j0 + 1512L));
-            i0 = *(int*)(M + (uint)(int)(j0 + 24L));
-            if (!(i0 == ((l3 != (-1)) ? l3 : 0))) goto L1;
-            i0 = (l2 >>> 6);
-            goto L0;
-            L1:;
-            i2 = F876_in_egroup_p(m, ((l4 != (-1)) ? l4 : 0));
-            i0 = ((i2 != 0) ? (l2 >>> 3) : l2);
-            L0:;
-            return ((i0 & 7) * 73);
-        }
-    }
-
     internal static void F7191_key_garbage_collector(KernelSmp m, long l0)
     {
         unchecked
@@ -115314,6 +105868,8832 @@ public sealed unsafe partial class KernelSmp
             W.Copy(m.Mem0, (uint)(int)(l0 + 4L), m.Mem0, (uint)(int)l3, (uint)(int)l6);
             L7:;
             return 0;
+        }
+    }
+
+    internal static int F8041_nla_put_64bit(KernelSmp m, long l0, int l1, int l2, long l3, int l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            int l6 = 0;
+            int l7 = 0;
+            int l8 = 0;
+            int l9 = 0;
+            int i0 = 0, i3 = 0;
+            long j0 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l6 = ((l2 + 7) & (-4));
+            j2 = *(long*)(M + (uint)(int)(l0 + 192L));
+            i3 = *(int*)(M + (uint)(int)(l0 + 180L));
+            l8 = i3;
+            l5 = ((j2 + (long)(uint)l8) & 7L);
+            l7 = ((l5 != 0L) ? l6 : (l6 + 4));
+            l6 = 0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 116L));
+            l9 = i0;
+            if (!(l9 != 0)) goto L1;
+            i0 = 0;
+            goto L0;
+            L1:;
+            i0 = *(int*)(M + (uint)(int)(l0 + 184L));
+            i0 = (i0 - l8);
+            L0:;
+            if (!((uint)i0 < (uint)l7)) goto L3;
+            return (-90);
+            L3:;
+            if (l5 != 0L) goto L4;
+            if (l9 != 0) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l0 + 184L));
+            if ((i0 - l8) < 4) goto L4;
+            j0 = F11034_skb_put(m, l0, 4);
+            l5 = j0;
+            *(short*)(M + (uint)(int)l5) = (short)4;
+            *(short*)(M + (uint)(int)(l5 + 2L)) = (short)l4;
+            L4:;
+            l6 = ((l2 + 7) & (-4));
+            j0 = F11034_skb_put(m, l0, l6);
+            l0 = j0;
+            l7 = (l2 + 4);
+            *(short*)(M + (uint)(int)l0) = (short)l7;
+            *(short*)(M + (uint)(int)(l0 + 2L)) = (short)l1;
+            l5 = (long)((l6 - l2) - 4);
+            if (!(l5 != 0L)) goto L6;
+            W.Fill(m.Mem0, (uint)(int)(l0 + (long)(uint)(l7 & 65535)), 0, (uint)(int)l5);
+            L6:;
+            l5 = (long)l2;
+            if (!(l5 != 0L)) goto L8;
+            W.Copy(m.Mem0, (uint)(int)(l0 + 4L), m.Mem0, (uint)(int)l3, (uint)(int)l5);
+            L8:;
+            return 0;
+        }
+    }
+
+    internal static int F8042_ip_fast_csum(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            long l5 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l2 = (l1 << 2);
+            if (l2 <= 0)
+            {
+                i0 = 0;
+                goto L0;
+            }
+            l1 = 0;
+            l4 = (((l0 & 1L) == 0L) ? 1 : 0);
+            if (!(l4 != 0)) goto L2;
+            j0 = l0;
+            goto L1;
+            L2:;
+            l2 = (l2 - 1);
+            i0 = (int)*(byte*)(M + (uint)(int)l0);
+            l1 = (i0 << 8);
+            j0 = (l0 + 1L);
+            L1:;
+            l5 = j0;
+            if ((uint)l2 < (uint)2) goto L3;
+            if (!((l5 & 2L) == 0L)) goto L5;
+            j0 = l5;
+            goto L4;
+            L5:;
+            l2 = (l2 - 2);
+            i1 = (int)*(ushort*)(M + (uint)(int)l5);
+            l1 = (l1 + i1);
+            j0 = (l5 + 2L);
+            L4:;
+            l0 = j0;
+            if (!((uint)l2 >= (uint)4)) goto L7;
+            l5 = (l0 + (long)(uint)(l2 & 2147483644));
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l3 = (l1 + l3);
+            i1 = *(int*)(M + (uint)(int)l0);
+            l1 = (l3 + i1);
+            l3 = (((uint)l1 < (uint)l3) ? 1 : 0);
+            l0 = (l0 + 4L);
+            if ((ulong)l0 < (ulong)l5) goto L8;
+            l1 = (l1 + l3);
+            l1 = ((l1 & 65535) + (l1 >>> 16));
+            L7:;
+            if (!((l2 & 2) == 0)) goto L10;
+            l5 = l0;
+            goto L3;
+            L10:;
+            l5 = (l0 + 2L);
+            i1 = (int)*(ushort*)(M + (uint)(int)l0);
+            l1 = (l1 + i1);
+            L3:;
+            if (!((l2 & 1) != 0)) goto L12;
+            i1 = (int)*(byte*)(M + (uint)(int)l5);
+            l1 = (l1 + i1);
+            L12:;
+            m.__stepsLeft = __sl;
+            l1 = (((int)BitOperations.RotateLeft((uint)l1, 16) + l1) >>> 16);
+            __sl = m.__stepsLeft;
+            if (l4 != 0)
+            {
+                i0 = l1;
+                goto L0;
+            }
+            i0 = ((l1 << 8) | (l1 >>> 8));
+            L0:;
+            m.__stepsLeft = __sl;
+            return ((i0 ^ (-1)) & 65535);
+        }
+    }
+
+    internal static int F8043_csum_partial(KernelSmp m, long l0, int l1, int l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = l2;
+            if (l1 <= 0)
+            {
+                i1 = 0;
+                goto L0;
+            }
+            l5 = (((l0 & 1L) == 0L) ? 1 : 0);
+            if (!(l5 != 0)) goto L2;
+            j1 = l0;
+            goto L1;
+            L2:;
+            l1 = (l1 - 1);
+            i1 = (int)*(byte*)(M + (uint)(int)l0);
+            l3 = (i1 << 8);
+            j1 = (l0 + 1L);
+            L1:;
+            l6 = j1;
+            if ((uint)l1 < (uint)2) goto L3;
+            if (!((l6 & 2L) == 0L)) goto L5;
+            j1 = l6;
+            goto L4;
+            L5:;
+            l1 = (l1 - 2);
+            i2 = (int)*(ushort*)(M + (uint)(int)l6);
+            l3 = (l3 + i2);
+            j1 = (l6 + 2L);
+            L4:;
+            l0 = j1;
+            if (!((uint)l1 >= (uint)4)) goto L7;
+            l6 = (l0 + (long)(uint)(l1 & 2147483644));
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l4 = (l3 + l4);
+            i2 = *(int*)(M + (uint)(int)l0);
+            l3 = (l4 + i2);
+            l4 = (((uint)l3 < (uint)l4) ? 1 : 0);
+            l0 = (l0 + 4L);
+            if ((ulong)l0 < (ulong)l6) goto L8;
+            l3 = (l3 + l4);
+            l3 = ((l3 & 65535) + (l3 >>> 16));
+            L7:;
+            if (!((l1 & 2) == 0)) goto L10;
+            l6 = l0;
+            goto L3;
+            L10:;
+            l6 = (l0 + 2L);
+            i2 = (int)*(ushort*)(M + (uint)(int)l0);
+            l3 = (l3 + i2);
+            L3:;
+            if (!((l1 & 1) != 0)) goto L12;
+            i2 = (int)*(byte*)(M + (uint)(int)l6);
+            l3 = (l3 + i2);
+            L12:;
+            m.__stepsLeft = __sl;
+            l3 = (((int)BitOperations.RotateLeft((uint)l3, 16) + l3) >>> 16);
+            __sl = m.__stepsLeft;
+            if (l5 != 0)
+            {
+                i1 = l3;
+                goto L0;
+            }
+            i1 = ((l3 << 8) | (l3 >>> 8));
+            L0:;
+            l3 = (i0 + (i1 & 65535));
+            m.__stepsLeft = __sl;
+            return (l3 + (((uint)l2 > (uint)l3) ? 1 : 0));
+        }
+    }
+
+    internal static int F8044_ip_compute_csum(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            long l5 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (l1 <= 0)
+            {
+                i0 = 0;
+                goto L0;
+            }
+            l4 = (((l0 & 1L) == 0L) ? 1 : 0);
+            if (!(l4 != 0)) goto L2;
+            j0 = l0;
+            goto L1;
+            L2:;
+            l1 = (l1 - 1);
+            i0 = (int)*(byte*)(M + (uint)(int)l0);
+            l2 = (i0 << 8);
+            j0 = (l0 + 1L);
+            L1:;
+            l5 = j0;
+            if ((uint)l1 < (uint)2) goto L3;
+            if (!((l5 & 2L) == 0L)) goto L5;
+            j0 = l5;
+            goto L4;
+            L5:;
+            l1 = (l1 - 2);
+            i1 = (int)*(ushort*)(M + (uint)(int)l5);
+            l2 = (l2 + i1);
+            j0 = (l5 + 2L);
+            L4:;
+            l0 = j0;
+            if (!((uint)l1 >= (uint)4)) goto L7;
+            l5 = (l0 + (long)(uint)(l1 & 2147483644));
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l3 = (l2 + l3);
+            i1 = *(int*)(M + (uint)(int)l0);
+            l2 = (l3 + i1);
+            l3 = (((uint)l2 < (uint)l3) ? 1 : 0);
+            l0 = (l0 + 4L);
+            if ((ulong)l0 < (ulong)l5) goto L8;
+            l2 = (l2 + l3);
+            l2 = ((l2 & 65535) + (l2 >>> 16));
+            L7:;
+            if (!((l1 & 2) == 0)) goto L10;
+            l5 = l0;
+            goto L3;
+            L10:;
+            l5 = (l0 + 2L);
+            i1 = (int)*(ushort*)(M + (uint)(int)l0);
+            l2 = (l2 + i1);
+            L3:;
+            if (!((l1 & 1) != 0)) goto L12;
+            i1 = (int)*(byte*)(M + (uint)(int)l5);
+            l2 = (l2 + i1);
+            L12:;
+            m.__stepsLeft = __sl;
+            l2 = (((int)BitOperations.RotateLeft((uint)l2, 16) + l2) >>> 16);
+            __sl = m.__stepsLeft;
+            if (l4 != 0)
+            {
+                i0 = l2;
+                goto L0;
+            }
+            i0 = ((l2 << 8) | (l2 >>> 8));
+            L0:;
+            m.__stepsLeft = __sl;
+            return ((i0 ^ (-1)) & 65535);
+        }
+    }
+
+    internal static int F8045_csum_tcpudp_nofold(KernelSmp m, int l0, int l1, int l2, int l3, int l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l5 = ((long)(uint)((l2 + l3) << 8) + ((long)(uint)l4 + ((long)(uint)l1 + (long)(uint)l0)));
+            l5 = ((l5 & 4294967295L) + (l5 >>> (int)32L));
+            return (int)((l5 >>> (int)32L) + l5);
+        }
+    }
+
+    internal static void F8046_cpu_rmap_put(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int i0 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
+            l1 = i0;
+            if (!(l1 != 1)) goto L2;
+            if (l1 > 0) goto L0;
+            F7896_refcount_warn_saturate(m, l0, 3);
+            return;
+            L2:;
+            F3210_kfree(m, l0);
+            L0:;
+            return;
+        }
+    }
+
+    internal static int F8047_cpu_rmap_update(KernelSmp m, long l0, int l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l9 = (j0 - 16L);
+            *(long*)(M + (uint)(int)l9 + 8UL) = 0L;
+            l8 = (l0 + 16L);
+            j0 = *(long*)(M + (uint)11761816);
+            l6 = j0;
+            l0 = 0L;
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = ((((-1L) << (int)l0) & l6) & 65535L);
+            if (!(l0 != 0L)) goto L2;
+            l3 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)8L) : l0);
+            l4 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l4 != 0) ? (l0 >>> (int)4L) : l0);
+            l5 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l3 = ((l3 != 0) ? 8 : 0);
+            l3 = ((l4 != 0) ? (l3 | 4) : l3);
+            l3 = ((((int)((l5 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l5 != 0) ? (l3 | 2) : l3)) ^ 1);
+            l0 = (long)(uint)l3;
+            l7 = (l8 + (l0 << (int)2L));
+            i1 = (int)*(ushort*)(M + (uint)(int)l7);
+            if (!(l1 == i1)) goto L4;
+            *(short*)(M + (uint)(int)(l7 + 2L)) = (short)65535;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l9 + 8UL), 8), (ulong)(1L << (int)l0));
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)11761816);
+            l6 = j0;
+            L4:;
+            l0 = (l0 + 1L);
+            if ((uint)l3 < (uint)15) goto L0;
+            L2:;
+            j0 = *(long*)(M + (uint)(int)l9 + 8UL);
+            l6 = j0;
+            l0 = 0L;
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = (long)*(ushort*)(M + (uint)(int)l2);
+            l0 = (j0 & ((-1L) << (int)l0));
+            if (!(l0 != 0L)) goto L7;
+            l3 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)8L) : l0);
+            l4 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l4 != 0) ? (l0 >>> (int)4L) : l0);
+            l5 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l3 = ((l3 != 0) ? 8 : 0);
+            l3 = ((l4 != 0) ? (l3 | 4) : l3);
+            l3 = ((((int)((l5 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l5 != 0) ? (l3 | 2) : l3)) ^ 1);
+            l0 = (long)(uint)l3;
+            l7 = (l8 + (l0 << (int)2L));
+            *(short*)(M + (uint)(int)l7) = (short)l1;
+            *(short*)(M + (uint)(int)(l7 + 2L)) = (short)0;
+            l0 = (l0 + 1L);
+            j0 = *(long*)(M + (uint)11761816);
+            l6 = (j0 | l6);
+            if ((uint)l3 < (uint)15) goto L5;
+            L7:;
+            l10 = (l6 & 65535L);
+            l0 = 0L;
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = (((-1L) << (int)l0) & l10);
+            if (!(l0 != 0L)) goto L10;
+            l1 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l1 != 0) ? (l0 >>> (int)8L) : l0);
+            l3 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)4L) : l0);
+            l4 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l1 = ((l1 != 0) ? 8 : 0);
+            l1 = ((l3 != 0) ? (l1 | 4) : l1);
+            l5 = ((((int)((l4 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l4 != 0) ? (l1 | 2) : l1)) ^ 1);
+            l9 = (long)(uint)l5;
+            l6 = (l8 + (l9 << (int)2L));
+            j0 = (long)*(ushort*)(M + (uint)(int)((l9 << (int)3L) + 141304L));
+            l7 = j0;
+            l0 = 0L;
+            L13:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = (((-1L) << (int)l0) & l7);
+            if (!(l0 != 0L)) goto L15;
+            l1 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l1 != 0) ? (l0 >>> (int)8L) : l0);
+            l3 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)4L) : l0);
+            l4 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l1 = ((l1 != 0) ? 8 : 0);
+            l1 = ((l3 != 0) ? (l1 | 4) : l1);
+            l1 = ((((int)((l4 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l4 != 0) ? (l1 | 2) : l1)) ^ 1);
+            l0 = (long)(uint)l1;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l6 + 2L));
+            if ((uint)i0 < (uint)2) goto L16;
+            l2 = (l8 + (l0 << (int)2L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 2L));
+            if ((uint)i0 >= (uint)2) goto L16;
+            l1 = 1;
+            goto L12;
+            L16:;
+            l0 = (l0 + 1L);
+            if ((uint)l1 < (uint)15) goto L13;
+            L15:;
+            l0 = 0L;
+            L17:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = (((-1L) << (int)l0) & l7);
+            if (!(l0 != 0L)) goto L19;
+            l1 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l1 != 0) ? (l0 >>> (int)8L) : l0);
+            l3 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)4L) : l0);
+            l4 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l1 = ((l1 != 0) ? 8 : 0);
+            l1 = ((l3 != 0) ? (l1 | 4) : l1);
+            l1 = ((((int)((l4 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l4 != 0) ? (l1 | 2) : l1)) ^ 1);
+            l0 = (long)(uint)l1;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l6 + 2L));
+            if ((uint)i0 < (uint)3) goto L20;
+            l2 = (l8 + (l0 << (int)2L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 2L));
+            if ((uint)i0 >= (uint)3) goto L20;
+            l1 = 2;
+            goto L12;
+            L20:;
+            l0 = (l0 + 1L);
+            if ((uint)l1 < (uint)15) goto L17;
+            L19:;
+            l0 = 0L;
+            j0 = (long)*(ushort*)(M + (uint)11761816);
+            l7 = j0;
+            L21:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = (l7 & ((-1L) << (int)l0));
+            if (l0 == 0L) goto L11;
+            l1 = (((l0 & 255L) == 0L) ? 1 : 0);
+            l0 = ((l1 != 0) ? (l0 >>> (int)8L) : l0);
+            l3 = (((l0 & 15L) == 0L) ? 1 : 0);
+            l0 = ((l3 != 0) ? (l0 >>> (int)4L) : l0);
+            l4 = (((l0 & 3L) == 0L) ? 1 : 0);
+            l1 = ((l1 != 0) ? 8 : 0);
+            l1 = ((l3 != 0) ? (l1 | 4) : l1);
+            l1 = ((((int)((l4 != 0) ? (l0 >>> (int)2L) : l0) & 1) | ((l4 != 0) ? (l1 | 2) : l1)) ^ 1);
+            l0 = (long)(uint)l1;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l6 + 2L));
+            if ((uint)i0 < (uint)4) goto L22;
+            l2 = (l8 + (l0 << (int)2L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 2L));
+            if ((uint)i0 >= (uint)4) goto L22;
+            l1 = 3;
+            goto L12;
+            L22:;
+            l0 = (l0 + 1L);
+            if ((uint)l1 <= (uint)14) goto L21;
+            goto L11;
+            L12:;
+            *(short*)(M + (uint)(int)(l6 + 2L)) = (short)l1;
+            i1 = (int)*(ushort*)(M + (uint)(int)l2);
+            *(short*)(M + (uint)(int)l6) = (short)i1;
+            L11:;
+            l0 = (l9 + 1L);
+            if ((uint)l5 < (uint)15) goto L8;
+            L10:;
+            m.__stepsLeft = __sl;
+            return 0;
+        }
+    }
+
+    internal static void F8048_irq_cpu_rmap_release(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            int l2 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l1 = (l0 + 52L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
+            j1 = (long)*(ushort*)(M + (uint)(int)(l0 + 60L));
+            *(long*)(M + (uint)(int)(j0 + (j1 << (int)3L))) = 0L;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l1 = j0;
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
+            l2 = i0;
+            if (!(l2 != 1)) goto L2;
+            if (l2 > 0) goto L0;
+            F7896_refcount_warn_saturate(m, l1, 3);
+            goto L0;
+            L2:;
+            F3210_kfree(m, l1);
+            L0:;
+            F3210_kfree(m, (l0 - 4L));
+            return;
+        }
+    }
+
+    internal static void F8049_irq_cpu_rmap_notify(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 56L));
+            i1 = (int)*(ushort*)(M + (uint)(int)(l0 - (-64L)));
+            i0 = F8047_cpu_rmap_update(m, j0, i1, l1);
+            return;
+        }
+    }
+
+    internal static long F8050_strncpy_from_user(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            int l8 = 0;
+            int i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l6 = (j0 - 16L);
+            m.G0 = l6;
+            if (!(l2 <= 0L)) goto L2;
+            goto L0;
+            L2:;
+            l3 = (-14L);
+            if ((ulong)l1 > (ulong)281474976710655L) goto L0;
+            l3 = (281474976710656L - l1);
+            l5 = (((ulong)l2 > (ulong)l3) ? l3 : l2);
+            l3 = 0L;
+            if (((l0 | l1) & 7L) != 0L) goto L3;
+            if ((ulong)l5 < (ulong)8L) goto L3;
+            l8 = (((l1 & 7L) != 0L) ? 1 : 0);
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l4 = (l1 + l3);
+            *(long*)(M + (uint)(int)l6 + 8UL) = 0L;
+            if (!(l8 == 0)) goto L7;
+            m.__stepsLeft = __sl;
+            j0 = F249_kw_user_addr(m, l4, 8L, 0);
+            __sl = m.__stepsLeft;
+            l4 = j0;
+            if (l4 == 0L) goto L3;
+            j0 = *(long*)(M + (uint)(int)l4);
+            goto L5;
+            L7:;
+            m.__stepsLeft = __sl;
+            j0 = F250_raw_copy_from_user(m, (l6 + 8L), l4, 8L);
+            __sl = m.__stepsLeft;
+            if (j0 != 0L) goto L3;
+            j0 = *(long*)(M + (uint)(int)l6 + 8UL);
+            L5:;
+            l4 = j0;
+            l7 = (((l4 - 72340172838076673L) & (l4 ^ (-1L))) & (-9187201950435737472L));
+            if (!(l7 == 0L)) goto L9;
+            *(long*)(M + (uint)(int)(l0 + l3)) = l4;
+            l3 = (l3 + 8L);
+            l5 = (l5 - 8L);
+            if ((ulong)l5 < (ulong)8L) goto L3;
+            goto L4;
+            L9:;
+            l5 = (((l7 - 1L) & (l7 ^ (-1L))) >>> (int)7L);
+            *(long*)(M + (uint)(int)(l0 + l3)) = (l5 & l4);
+            l3 = (((l5 * 283686952306184L) >>> (int)56L) + l3);
+            goto L0;
+            L3:;
+            if (!(l5 != 0L)) goto L12;
+            L13:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            m.__stepsLeft = __sl;
+            j0 = F249_kw_user_addr(m, (l1 + l3), 1L, 0);
+            __sl = m.__stepsLeft;
+            l4 = j0;
+            if (l4 == 0L) goto L10;
+            i1 = (int)*(byte*)(M + (uint)(int)l4);
+            l8 = i1;
+            *(byte*)(M + (uint)(int)(l0 + l3)) = (byte)l8;
+            if (l8 == 0) goto L0;
+            l3 = (l3 + 1L);
+            l5 = (l5 - 1L);
+            if (l5 != 0L) goto L13;
+            L12:;
+            if ((ulong)l2 <= (ulong)l3) goto L0;
+            L10:;
+            l3 = (-14L);
+            L0:;
+            m.G0 = (l6 + 16L);
+            m.__stepsLeft = __sl;
+            return l3;
+        }
+    }
+
+    internal static long F8051_strnlen_user(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            if ((ulong)l0 > (ulong)281474976710655L) goto L0;
+            if (l1 <= 0L) goto L0;
+            *(long*)(M + (uint)(int)l5 + 8UL) = 0L;
+            m.__stepsLeft = __sl;
+            j0 = F249_kw_user_addr(m, (l0 & (-8L)), 8L, 0);
+            __sl = m.__stepsLeft;
+            l2 = j0;
+            if (!(l2 != 0L)) goto L2;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l4 = (l0 & 7L);
+            l2 = (j0 | (((-1L) << (int)(l4 << (int)3L)) ^ (-1L)));
+            l3 = (((l2 ^ (-1L)) & (l2 - 72340172838076673L)) & (-9187201950435737472L));
+            if (!(l3 != 0L)) goto L7;
+            j0 = (0L - l4);
+            goto L5;
+            L7:;
+            l2 = (8L - l4);
+            l3 = (281474976710656L - l0);
+            l4 = ((((ulong)l1 > (ulong)l3) ? l3 : l1) + l4);
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if ((ulong)l4 < (ulong)9L) goto L3;
+            m.__stepsLeft = __sl;
+            j0 = F249_kw_user_addr(m, (l0 + l2), 8L, 0);
+            __sl = m.__stepsLeft;
+            l3 = j0;
+            if (l3 == 0L) goto L4;
+            l2 = (l2 + 8L);
+            l4 = (l4 - 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            l3 = j0;
+            l3 = (((l3 ^ (-1L)) & (l3 - 72340172838076673L)) & (-9187201950435737472L));
+            if (l3 == 0L) goto L8;
+            j0 = (l2 - 8L);
+            L5:;
+            l2 = j0;
+            l2 = ((l2 + (((((l3 - 1L) & (l3 ^ (-1L))) >>> (int)7L) * 283686952306184L) >>> (int)56L)) + 1L);
+            goto L0;
+            L4:;
+            l2 = 0L;
+            goto L0;
+            L3:;
+            l2 = (((ulong)l1 <= (ulong)l2) ? (l1 + 1L) : 0L);
+            goto L0;
+            L2:;
+            l2 = 0L;
+            L0:;
+            m.G0 = (l5 + 16L);
+            m.__stepsLeft = __sl;
+            return l2;
+        }
+    }
+
+    internal static int F8052_sbitmap_init_node(KernelSmp m, long l0, int l1, int l2, int l3, int l4, int l5, int l6)
+    {
+        unchecked
+        {
+            long l7 = 0L;
+            long l8 = 0L;
+            int l9 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!(l2 < 0)) goto L2;
+            l2 = 6;
+            if ((uint)l1 < (uint)4) goto L0;
+            l2 = 7;
+            L3:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l2 = (l2 - 1);
+            if ((uint)(4 << l2) > (uint)l1) goto L3;
+            L2:;
+            if ((uint)l2 <= (uint)6) goto L0;
+            m.__stepsLeft = __sl;
+            return (-22);
+            L0:;
+            *(int*)(M + (uint)(int)l0) = l1;
+            *(byte*)(M + (uint)(int)(l0 + 12L)) = (byte)l5;
+            *(int*)(M + (uint)(int)(l0 + 4L)) = l2;
+            *(int*)(M + (uint)(int)(l0 + 8L)) = (((l1 + (1 << l2)) - 1) >>> l2);
+            if (!(l1 == 0)) goto L5;
+            *(long*)(M + (uint)(int)(l0 + 16L)) = 0L;
+            m.__stepsLeft = __sl;
+            return 0;
+            L5:;
+            if (!(l6 != 0)) goto L8;
+            m.__stepsLeft = __sl;
+            j1 = F2825_pcpu_alloc_noprof(m, 4L, 4L, l3);
+            __sl = m.__stepsLeft;
+            l7 = j1;
+            *(long*)(M + (uint)(int)(l0 + 24L)) = l7;
+            if (!(l7 == 0L)) goto L10;
+            m.__stepsLeft = __sl;
+            return (-12);
+            L10:;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 12L));
+            if (i0 != 0) goto L6;
+            l8 = (l0 + 24L);
+            l7 = 0L;
+            L11:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = (long)*(ushort*)(M + (uint)1012264);
+            l7 = (j0 & ((-1L) << (int)l7));
+            if (l7 == 0L) goto L6;
+            m.__stepsLeft = __sl;
+            i0 = F8495___get_random_u32_below(m, l1);
+            __sl = m.__stepsLeft;
+            l2 = i0;
+            l5 = (((l7 & 255L) == 0L) ? 1 : 0);
+            l7 = ((l5 != 0) ? (l7 >>> (int)8L) : l7);
+            l6 = (((l7 & 15L) == 0L) ? 1 : 0);
+            l7 = ((l6 != 0) ? (l7 >>> (int)4L) : l7);
+            l9 = (((l7 & 3L) == 0L) ? 1 : 0);
+            l5 = ((l5 != 0) ? 8 : 0);
+            l5 = ((l6 != 0) ? (l5 | 4) : l5);
+            l5 = ((((int)((l9 != 0) ? (l7 >>> (int)2L) : l7) & 1) | ((l9 != 0) ? (l5 | 2) : l5)) ^ 1);
+            l7 = (long)(uint)l5;
+            j0 = *(long*)(M + (uint)(int)((l7 << (int)3L) + 11916528L));
+            j1 = *(long*)(M + (uint)(int)l8);
+            *(int*)(M + (uint)(int)(j0 + j1)) = l2;
+            l7 = (l7 + 1L);
+            if ((uint)l5 <= (uint)14) goto L11;
+            goto L6;
+            L8:;
+            *(long*)(M + (uint)(int)(l0 + 24L)) = 0L;
+            L6:;
+            l8 = (l0 + 8L);
+            j1 = (long)*(uint*)(M + (uint)(int)l8);
+            m.__stepsLeft = __sl;
+            j1 = F3243___kvmalloc_node_noprof(m, (j1 << (int)7L), (l3 | 256), l4);
+            __sl = m.__stepsLeft;
+            l7 = j1;
+            *(long*)(M + (uint)(int)(l0 + 16L)) = l7;
+            if (!(l7 != 0L)) goto L14;
+            i0 = *(int*)(M + (uint)(int)l8);
+            if (i0 != 0) goto L12;
+            m.__stepsLeft = __sl;
+            return 0;
+            L14:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
+            m.__stepsLeft = __sl;
+            F2831_free_percpu(m, j0);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            return (-12);
+            L12:;
+            l7 = (l0 + 16L);
+            l0 = (l0 + 8L);
+            l2 = 0;
+            L15:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l7);
+            *(int*)(M + (uint)(int)((j0 + ((long)l2 << (int)7L)) + 72L)) = 0;
+            l2 = (l2 + 1);
+            i1 = *(int*)(M + (uint)(int)l0);
+            if ((uint)l2 < (uint)i1) goto L15;
+            m.__stepsLeft = __sl;
+            return 0;
+        }
+    }
+
+    internal static int F8053_sbitmap_get(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0, i5 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l6 = (l0 + 24L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 == 0L)) goto L2;
+            l2 = (-1);
+            i0 = (int)*(byte*)(M + (uint)2220723);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220723) = (byte)1;
+            F318_warn_slowpath_fmt(m, 510475L, 286, 0L, 0L);
+            return (-1);
+            L2:;
+            i0 = *(int*)(M + (uint)(int)l0);
+            l4 = i0;
+            j1 = m.G1;
+            l5 = j1;
+            j1 = (long)*(uint*)(M + (uint)(int)(l5 + 12L));
+            j1 = *(long*)(M + (uint)(int)((j1 << (int)3L) + 11916528L));
+            j2 = *(long*)(M + (uint)(int)l6);
+            i1 = *(int*)(M + (uint)(int)(j1 + j2));
+            l1 = i1;
+            if ((uint)l4 > (uint)l1) goto L3;
+            l1 = 0;
+            if (!(l4 != 0)) goto L5;
+            i0 = F8495___get_random_u32_below(m, l4);
+            l1 = i0;
+            L5:;
+            i0 = m.G2;
+            l2 = i0;
+            m.G2 = l3;
+            j0 = (long)*(uint*)(M + (uint)(int)(l5 + 12L));
+            j0 = *(long*)(M + (uint)(int)((j0 << (int)3L) + 11916528L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            *(int*)(M + (uint)(int)(j0 + j1)) = l1;
+            if (l2 != 1) goto L6;
+            j0 = m.G3;
+            i0 = *(int*)(M + (uint)(int)j0);
+            if (i0 == 0) goto L6;
+            F161_kw_irq_enable_pending(m);
+            goto L3;
+            L6:;
+            m.G2 = l2;
+            L3:;
+            i3 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l2 = i3;
+            i5 = (int)*(byte*)(M + (uint)(int)(l0 + 12L));
+            i3 = (l1 & (((-1) << l2) ^ (-1)));
+            i2 = (l1 >>> l2);
+            l2 = i5;
+            i0 = F8054_sbitmap_find_bit(m, l0, (-1), i2, ((l2 != 0) ? i3 : 0), (l2 ^ 1));
+            l2 = i0;
+            if (!(l2 == (-1))) goto L8;
+            i0 = m.G2;
+            l1 = i0;
+            m.G2 = l3;
+            j0 = (long)*(uint*)(M + (uint)(int)(l5 + 12L));
+            j0 = *(long*)(M + (uint)(int)((j0 << (int)3L) + 11916528L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            *(int*)(M + (uint)(int)(j0 + j1)) = 0;
+            if (l1 != 1) goto L9;
+            j0 = m.G3;
+            i0 = *(int*)(M + (uint)(int)j0);
+            if (i0 == 0) goto L9;
+            F161_kw_irq_enable_pending(m);
+            return (-1);
+            L9:;
+            m.G2 = l1;
+            return (-1);
+            L8:;
+            if (!(l1 != l2)) goto L11;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 12L));
+            if (i0 != 1) goto L0;
+            L11:;
+            i0 = m.G2;
+            l1 = i0;
+            m.G2 = 0;
+            j0 = (long)*(uint*)(M + (uint)(int)(l5 + 12L));
+            j0 = *(long*)(M + (uint)(int)((j0 << (int)3L) + 11916528L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            l3 = (l2 + 1);
+            *(int*)(M + (uint)(int)(j0 + j1)) = (((uint)l3 < (uint)(l4 - 1)) ? l3 : 0);
+            if (l1 != 1) goto L12;
+            j0 = m.G3;
+            i0 = *(int*)(M + (uint)(int)j0);
+            if (i0 == 0) goto L12;
+            F161_kw_irq_enable_pending(m);
+            return l2;
+            L12:;
+            m.G2 = l1;
+            L0:;
+            return l2;
+        }
+    }
+
+    internal static int F8054_sbitmap_find_bit(KernelSmp m, long l0, int l1, int l2, int l3, int l4)
+    {
+        unchecked
+        {
+            int l5 = 0;
+            int l6 = 0;
+            int l7 = 0;
+            int l8 = 0;
+            int l9 = 0;
+            int l10 = 0;
+            long l11 = 0L;
+            long l12 = 0L;
+            long l13 = 0L;
+            long l14 = 0L;
+            long l15 = 0L;
+            long l16 = 0L;
+            long l17 = 0L;
+            long l18 = 0L;
+            long l19 = 0L;
+            long l20 = 0L;
+            long l21 = 0L;
+            long l22 = 0L;
+            long l23 = 0L;
+            long l24 = 0L;
+            int l25 = 0;
+            int l26 = 0;
+            int l27 = 0;
+            int l28 = 0;
+            int l29 = 0;
+            long l30 = 0L;
+            long l31 = 0L;
+            long l32 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l19 = (l0 + 8L);
+            i0 = *(int*)(M + (uint)(int)l19);
+            l6 = i0;
+            if (!(l6 != 0)) goto L1;
+            l15 = (l0 + 4L);
+            l20 = (l0 + 16L);
+            L2:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!((l6 - 1) == l2)) goto L5;
+            i0 = *(int*)(M + (uint)(int)l0);
+            l7 = i0;
+            i2 = *(int*)(M + (uint)(int)l15);
+            i0 = (l7 - (l2 << i2));
+            goto L3;
+            L5:;
+            i0 = *(int*)(M + (uint)(int)l0);
+            l7 = i0;
+            i1 = *(int*)(M + (uint)(int)l15);
+            i0 = (1 << i1);
+            L3:;
+            l5 = i0;
+            if (!((uint)l1 < (uint)l7)) goto L7;
+            l9 = (l1 * l5);
+            i0 = (int)((uint)l9 / (uint)l7);
+            l10 = i0;
+            l5 = (l10 + (((uint)(l9 - (l7 * l10)) >= (uint)(l5 * (l2 + 1))) ? 1 : 0));
+            L7:;
+            if (!(l5 != 0)) goto L9;
+            j0 = *(long*)(M + (uint)(int)l20);
+            l12 = (j0 + ((long)(uint)l2 << (int)7L));
+            l14 = (l12 + 72L);
+            l16 = (((-1L) >>> (int)(long)(uint)(64 - l5)) & ((l4 != 0) ? (-1L) : ((l3 != 0) ? ((-1L) << (int)(long)(uint)l3) : (-1L))));
+            l6 = (((l3 != 0) ? 1 : 0) & l4);
+            l17 = (long)(uint)l5;
+            l21 = (l17 - 1L);
+            l18 = (l12 - (-64L));
+            L10:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l5 = l3;
+            L11:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = l17;
+            l22 = l12;
+            l23 = l17;
+            l24 = (long)(uint)l5;
+            l25 = 0;
+            l26 = 0;
+            l27 = 0;
+            l28 = 0;
+            l29 = 0;
+            l30 = 0L;
+            l31 = 0L;
+            l32 = 0L;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if ((ulong)l17 <= (ulong)l24) goto L16;
+            l31 = (l24 >>> (int)6L);
+            l32 = (l12 + (l31 << (int)3L));
+            j1 = *(long*)(M + (uint)(int)l32);
+            l30 = ((j1 ^ (-1L)) & ((-1L) << (int)l24));
+            if (!(l30 == 0L)) goto L19;
+            l22 = (l31 << (int)6L);
+            l24 = (l32 + 8L);
+            L20:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l22 = (l22 - (-64L));
+            if ((ulong)l22 >= (ulong)l17) goto L16;
+            j1 = *(long*)(M + (uint)(int)l24);
+            l30 = j1;
+            l24 = (l24 + 8L);
+            if (l30 == (-1L)) goto L20;
+            l30 = (l30 ^ (-1L));
+            goto L17;
+            L19:;
+            l22 = (l24 & (-64L));
+            L17:;
+            l25 = (int)l30;
+            l24 = ((l25 != 0) ? l30 : (l30 >>> (int)32L));
+            l26 = (((l24 & 65535L) == 0L) ? 1 : 0);
+            l24 = ((l26 != 0) ? (l24 >>> (int)16L) : l24);
+            l27 = (((l24 & 255L) == 0L) ? 1 : 0);
+            l24 = ((l27 != 0) ? (l24 >>> (int)8L) : l24);
+            l28 = (((l24 & 15L) == 0L) ? 1 : 0);
+            l24 = ((l28 != 0) ? (l24 >>> (int)4L) : l24);
+            l29 = (((l24 & 3L) == 0L) ? 1 : 0);
+            l25 = ((l25 != 0) ? 0 : 32);
+            l25 = ((l26 != 0) ? (l25 | 16) : l25);
+            l25 = ((l27 != 0) ? (l25 | 8) : l25);
+            l25 = ((l28 != 0) ? (l25 | 4) : l25);
+            l24 = (l22 + (long)(uint)((((int)((l29 != 0) ? (l24 >>> (int)2L) : l24) ^ (-1)) & 1) + ((l29 != 0) ? (l25 + 2) : l25)));
+            l23 = (((ulong)l17 > (ulong)l24) ? l24 : l17);
+            L16:;
+            j1 = l23;
+            l11 = j1;
+            l13 = (long)(int)l11;
+            if (!((ulong)j0 <= (ulong)l13)) goto L22;
+            l7 = ((l5 != 0) ? 1 : 0);
+            l5 = 0;
+            if ((l6 & l7) != 0) goto L11;
+            goto L14;
+            L22:;
+            l5 = (int)l11;
+            l11 = (1L << (int)l11);
+            l13 = (l12 + ((l13 >>> (int)3L) & 2305843009213693944L));
+            j1 = *(long*)(M + (uint)(int)l13);
+            if (!((l11 & j1) == 0L)) goto L25;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l13), 8), (ulong)l11);
+            __sl = m.__stepsLeft;
+            if ((j0 & l11) == 0L) goto L23;
+            L25:;
+            l5 = (l5 + 1);
+            l5 = (((ulong)l21 > (ulong)(long)(uint)l5) ? l5 : 0);
+            goto L11;
+            L23:;
+            if (l5 != (-1)) goto L13;
+            L14:;
+            m.__stepsLeft = __sl;
+            j0 = F1357__raw_spin_lock_irqsave(m, l14);
+            __sl = m.__stepsLeft;
+            l11 = j0;
+            j0 = *(long*)(M + (uint)(int)l18);
+            if (j0 == 0L) goto L12;
+            m.__stepsLeft = __sl;
+            j1 = (long)Atomics.Xchg64(Atomics.Aligned((M + (uint)(int)l18), 8), (ulong)0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l12), 8), (ulong)(j1 ^ (-1L)));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1360__raw_spin_unlock_irqrestore(m, l14, l11);
+            __sl = m.__stepsLeft;
+            goto L10;
+            L13:;
+            i1 = *(int*)(M + (uint)(int)(l0 + 4L));
+            m.__stepsLeft = __sl;
+            return ((l2 << i1) + l5);
+            L12:;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l13 = j0;
+            m.__stepsLeft = __sl;
+            F1360__raw_spin_unlock_irqrestore(m, l14, l11);
+            __sl = m.__stepsLeft;
+            l5 = l3;
+            if ((l13 & l16) != l16) goto L11;
+            i0 = *(int*)(M + (uint)(int)l19);
+            l6 = i0;
+            L9:;
+            l3 = 0;
+            l5 = (l2 + 1);
+            l2 = (((uint)l5 < (uint)l6) ? l5 : 0);
+            l8 = (l8 + 1);
+            if ((uint)l8 < (uint)l6) goto L2;
+            L1:;
+            m.__stepsLeft = __sl;
+            return (-1);
+        }
+    }
+
+    internal static int F8055_sbitmap_any_bit_set(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int l2 = 0;
+            long l3 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 8L));
+            l1 = i0;
+            if (!(l1 == 0)) goto L1;
+            m.__stepsLeft = __sl;
+            return 0;
+            L1:;
+            l3 = ((long)(uint)l1 - 1L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
+            l0 = j0;
+            L2:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l0);
+            j1 = *(long*)(M + (uint)(int)(l0 - (-64L)));
+            l2 = (((j0 & (j1 ^ (-1L))) != 0L) ? 1 : 0);
+            if (!(l2 == 0)) goto L4;
+            l0 = (l0 + 128L);
+            l1 = ((l3 != 0L) ? 1 : 0);
+            l3 = (l3 - 1L);
+            if (l1 != 0) goto L2;
+            L4:;
+            m.__stepsLeft = __sl;
+            return l2;
+        }
+    }
+
+    internal static int F8056_sbitmap_queue_init_node(KernelSmp m, long l0, int l1, int l2, int l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = F8052_sbitmap_init_node(m, l0, l1, (-1), 3264, l3, l2, 1);
+            l2 = i0;
+            if (!(l2 != 0)) goto L1;
+            i0 = l2;
+            goto L0;
+            L1:;
+            *(int*)(M + (uint)(int)(l0 + 36L)) = 0;
+            *(int*)(M + (uint)(int)(l0 + 48L)) = 0;
+            *(int*)(M + (uint)(int)(l0 + 56L)) = 0;
+            *(int*)(M + (uint)(int)(l0 + 52L)) = (-1);
+            *(int*)(M + (uint)(int)(l0 + 32L)) = (((uint)l1 > (uint)63) ? 8 : ((((uint)l1 <= (uint)15) ? 15 : l1) >>> 3));
+            *(int*)(M + (uint)(int)(l0 + 60L)) = 0;
+            l4 = (l0 + 40L);
+            j1 = *(long*)(M + (uint)1012936);
+            j1 = F3236___kmalloc_cache_node_noprof(m, j1, 3520, l3, 512L);
+            l5 = j1;
+            *(long*)(M + (uint)(int)l4) = l5;
+            if (!(l5 != 0L)) goto L3;
+            F1207___init_swait_queue_head(m, l5);
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 - (-64L)));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 128L));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 192L));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 256L));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 320L));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 384L));
+            j0 = *(long*)(M + (uint)(int)l4);
+            F1207___init_swait_queue_head(m, (j0 + 448L));
+            return 0;
+            L3:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
+            F2831_free_percpu(m, j0);
+            l0 = (l0 + 16L);
+            j0 = *(long*)(M + (uint)(int)l0);
+            F3210_kfree(m, j0);
+            *(long*)(M + (uint)(int)l0) = 0L;
+            i0 = (-12);
+            L0:;
+            return i0;
+        }
+    }
+
+    internal static void F8057_sbitmap_queue_recalculate_wake_batch(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int i3 = 0, i4 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i4 = *(int*)(M + (uint)(int)l0);
+            i3 = (int)((uint)((l1 + i4) - 1) / (uint)l1);
+            l1 = i3;
+            *(int*)(M + (uint)(int)(l0 + 32L)) = (((uint)l1 > (uint)63) ? 8 : ((((uint)l1 <= (uint)15) ? 15 : l1) >>> 3));
+            return;
+        }
+    }
+
+    internal static void F8058_sbitmap_queue_resize(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            int i0 = 0, i1 = 0, i3 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i3 = *(int*)(M + (uint)(int)(l0 + 52L));
+            l2 = i3;
+            l2 = (((uint)l1 < (uint)l2) ? l1 : l2);
+            l2 = (((uint)l2 > (uint)63) ? 8 : ((((uint)l2 <= (uint)15) ? 15 : l2) >>> 3));
+            l3 = (l0 + 32L);
+            i1 = *(int*)(M + (uint)(int)l3);
+            if (!(l2 != i1)) goto L1;
+            *(int*)(M + (uint)(int)l3) = l2;
+            L1:;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l2 = i0;
+            l4 = (l0 + 8L);
+            i0 = *(int*)(M + (uint)(int)l4);
+            if (!(i0 != 0)) goto L3;
+            l7 = (l0 + 16L);
+            l3 = 0L;
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l7);
+            l6 = (j0 + l3);
+            l8 = (l6 + 72L);
+            m.__stepsLeft = __sl;
+            j0 = F1357__raw_spin_lock_irqsave(m, l8);
+            __sl = m.__stepsLeft;
+            l9 = j0;
+            l10 = (l6 - (-64L));
+            j0 = *(long*)(M + (uint)(int)l10);
+            if (!(j0 != 0L)) goto L6;
+            m.__stepsLeft = __sl;
+            j1 = (long)Atomics.Xchg64(Atomics.Aligned((M + (uint)(int)l10), 8), (ulong)0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l6), 8), (ulong)(j1 ^ (-1L)));
+            __sl = m.__stepsLeft;
+            L6:;
+            m.__stepsLeft = __sl;
+            F1360__raw_spin_unlock_irqrestore(m, l8, l9);
+            __sl = m.__stepsLeft;
+            l3 = (l3 + 128L);
+            l5 = (l5 + 1L);
+            j1 = (long)*(uint*)(M + (uint)(int)l4);
+            if ((ulong)l5 < (ulong)j1) goto L4;
+            L3:;
+            *(int*)(M + (uint)(int)l0) = l1;
+            *(int*)(M + (uint)(int)l4) = (((l1 + (1 << l2)) - 1) >>> l2);
+            m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static void F8060_sbitmap_queue_wake_up(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 32L));
+            l1 = i0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 48L));
+            if (i0 == 0) goto L0;
+            l7 = (l0 + 56L);
+            m.__stepsLeft = __sl;
+            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l7), 4), (uint)1);
+            __sl = m.__stepsLeft;
+            l6 = (l0 + 60L);
+            i0 = *(int*)(M + (uint)(int)l6);
+            l2 = i0;
+            L1:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)l7);
+            if ((uint)(i0 - l2) < (uint)l1) goto L0;
+            m.__stepsLeft = __sl;
+            i0 = (int)Atomics.Cmpxchg32(Atomics.Aligned((M + (uint)(int)l6), 4), (uint)l2, (uint)(l1 + l2));
+            __sl = m.__stepsLeft;
+            l4 = i0;
+            l3 = ((l4 != l2) ? 1 : 0);
+            l2 = l4;
+            if (l3 != 0) goto L1;
+            i0 = *(int*)(M + (uint)(int)(l0 + 48L));
+            if (i0 == 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 36L));
+            l4 = i0;
+            l2 = ((l4 + 1) & 7);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l8 = (l7 + ((long)l4 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L4;
+            m.__stepsLeft = __sl;
+            i1 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i1;
+            if (l1 == l3) goto L2;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L4:;
+            l6 = (long)(uint)l2;
+            l2 = ((l4 + 2) & 7);
+            l8 = (l7 + (l6 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L6;
+            m.__stepsLeft = __sl;
+            i1 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i1;
+            if (l1 == l3) goto L2;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L6:;
+            l6 = (long)(uint)l2;
+            l2 = ((l4 + 3) & 7);
+            l8 = (l7 + (l6 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L8;
+            m.__stepsLeft = __sl;
+            i1 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i1;
+            if (l1 == l3) goto L2;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L8:;
+            l6 = (long)(uint)l2;
+            l2 = (l4 & 7);
+            l4 = (l2 ^ 4);
+            l8 = (l7 + (l6 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L10;
+            m.__stepsLeft = __sl;
+            i0 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i0;
+            if (!(l3 == l1)) goto L12;
+            l2 = l4;
+            goto L2;
+            L12:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L10:;
+            l3 = ((l4 + 1) & 7);
+            l8 = (l7 + ((long)(uint)l4 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L14;
+            m.__stepsLeft = __sl;
+            i0 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l5 = i0;
+            if (!(l5 == l1)) goto L16;
+            l2 = l3;
+            goto L2;
+            L16:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l5);
+            L14:;
+            l5 = ((l4 + 2) & 7);
+            l8 = (l7 + ((long)(uint)l3 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L18;
+            m.__stepsLeft = __sl;
+            i0 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i0;
+            if (!(l3 == l1)) goto L20;
+            l2 = l5;
+            goto L2;
+            L20:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L18:;
+            l4 = ((l4 + 3) & 7);
+            l8 = (l7 + ((long)(uint)l5 << (int)6L));
+            l6 = (l8 + 8L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            if (!(j0 != l6)) goto L22;
+            m.__stepsLeft = __sl;
+            i0 = F1219___wake_up(m, l8, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i0;
+            if (!(l3 == l1)) goto L24;
+            l2 = l4;
+            goto L2;
+            L24:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l7 = j0;
+            l1 = (l1 - l3);
+            L22:;
+            l6 = (l7 + ((long)(uint)l4 << (int)6L));
+            l7 = (l6 + 8L);
+            j0 = *(long*)(M + (uint)(int)l7);
+            if (j0 == l7) goto L2;
+            m.__stepsLeft = __sl;
+            i0 = F1219___wake_up(m, l6, 3, l1, 0L);
+            __sl = m.__stepsLeft;
+            L2:;
+            l0 = (l0 + 36L);
+            i1 = *(int*)(M + (uint)(int)l0);
+            if (l2 == i1) goto L0;
+            *(int*)(M + (uint)(int)l0) = l2;
+            L0:;
+            m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static void F8061_sbitmap_queue_clear(KernelSmp m, long l0, int l1, int l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
+            i2 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l3 = i2;
+            j0 = (j0 + ((long)(uint)(l1 >>> l3) << (int)7L));
+            l3 = (l1 & (((-1) << l3) ^ (-1)));
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)((j0 + ((long)(uint)(l3 >>> 6) << (int)3L)) - (-64L))), 8), (ulong)(1L << (int)(long)(uint)l3));
+            F8060_sbitmap_queue_wake_up(m, l0);
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 12L));
+            if (i0 != 0) goto L0;
+            i1 = *(int*)(M + (uint)(int)l0);
+            if ((uint)l1 >= (uint)i1) goto L0;
+            j0 = *(long*)(M + (uint)(int)(((long)l2 << (int)3L) + 11916528L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            *(int*)(M + (uint)(int)(j0 + j1)) = l1;
+            L0:;
+            return;
+        }
+    }
+
+    internal static void F8062_sbitmap_queue_wake_all(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            int l5 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l2 = (l0 + 40L);
+            j0 = *(long*)(M + (uint)(int)l2);
+            l1 = j0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 36L));
+            l5 = i1;
+            l4 = (l1 + ((long)l5 << (int)6L));
+            l3 = (l4 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L1;
+            i0 = F1219___wake_up(m, l4, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)l2);
+            l1 = j0;
+            L1:;
+            l2 = (l1 + ((long)(uint)((l5 + 1) & 7) << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L3;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l1 = j0;
+            L3:;
+            l2 = (l1 + ((long)(uint)((l5 + 2) & 7) << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L5;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l1 = j0;
+            L5:;
+            l2 = (l1 + ((long)(uint)((l5 + 3) & 7) << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L7;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l1 = j0;
+            L7:;
+            l5 = ((l5 & 7) ^ 4);
+            l2 = (l1 + ((long)(uint)l5 << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L9;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l1 = j0;
+            L9:;
+            l2 = (l1 + ((long)(uint)((l5 + 1) & 7) << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L11;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            l1 = j0;
+            L11:;
+            l2 = (l1 + ((long)(uint)((l5 + 2) & 7) << (int)6L));
+            l3 = (l2 + 8L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            if (!(j0 != l3)) goto L13;
+            i0 = F1219___wake_up(m, l2, 3, 1, 0L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 40L));
+            goto L12;
+            L13:;
+            j0 = l1;
+            L12:;
+            l0 = (j0 + ((long)(uint)((l5 + 3) & 7) << (int)6L));
+            l1 = (l0 + 8L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (!(j0 != l1)) goto L15;
+            i0 = F1219___wake_up(m, l0, 3, 1, 0L);
+            L15:;
+            return;
+        }
+    }
+
+    internal static void F8063_sbitmap_del_wait_queue(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l1 = (l0 + 32L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            l2 = j0;
+            l3 = (l0 + 40L);
+            j1 = *(long*)(M + (uint)(int)l3);
+            l4 = j1;
+            *(long*)(M + (uint)(int)(l2 + 8L)) = l4;
+            *(long*)(M + (uint)(int)l4) = l2;
+            *(long*)(M + (uint)(int)l1) = l1;
+            *(long*)(M + (uint)(int)l3) = l1;
+            j0 = *(long*)(M + (uint)(int)l0);
+            l1 = j0;
+            if (!(l1 != 0L)) goto L1;
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)(l1 + 48L)), 4), (uint)1);
+            *(long*)(M + (uint)(int)l0) = 0L;
+            L1:;
+            return;
+        }
+    }
+
+    internal static void F8064_sbitmap_prepare_to_wait(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l2);
+            if (!(j0 == 0L)) goto L1;
+            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)(l0 + 48L)), 4), (uint)1);
+            *(long*)(M + (uint)(int)l2) = l0;
+            L1:;
+            F1217_prepare_to_wait_exclusive(m, l1, (l2 + 8L), 2);
+            return;
+        }
+    }
+
+    internal static void F8065_sbitmap_finish_wait(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            F1215_finish_wait(m, l1, (l2 + 8L));
+            j0 = *(long*)(M + (uint)(int)l2);
+            if (!(j0 != 0L)) goto L1;
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)(l0 + 48L)), 4), (uint)1);
+            *(long*)(M + (uint)(int)l2) = 0L;
+            L1:;
+            return;
+        }
+    }
+
+    internal static int F8066___group_cpus_evenly(KernelSmp m, int l0, int l1, long l2, long l3, long l4, long l5)
+    {
+        unchecked
+        {
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            long l13 = 0L;
+            int l14 = 0;
+            int l15 = 0;
+            int l16 = 0;
+            int l17 = 0;
+            int l18 = 0;
+            int l19 = 0;
+            long l20 = 0L;
+            long l21 = 0L;
+            long l22 = 0L;
+            int l23 = 0;
+            int l24 = 0;
+            int l25 = 0;
+            int l26 = 0;
+            int l27 = 0;
+            int l28 = 0;
+            int l29 = 0;
+            long l30 = 0L;
+            long l31 = 0L;
+            long l32 = 0L;
+            long l33 = 0L;
+            int l34 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l8 = (j0 - 32L);
+            m.G0 = l8;
+            *(int*)(M + (uint)(int)l8 + 20UL) = l0;
+            *(long*)(M + (uint)(int)l8 + 8UL) = 0L;
+            j0 = (long)*(ushort*)(M + (uint)(int)l3);
+            l7 = j0;
+            if (!(l7 == 0L)) goto L2;
+            l0 = 0;
+            goto L0;
+            L2:;
+            j0 = *(long*)(M + (uint)(int)l2);
+            if ((j0 & l7) == 0L) goto L3;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l8 + 8UL), 8), (ulong)1L);
+            __sl = m.__stepsLeft;
+            l0 = 1;
+            if ((uint)l1 > (uint)1) goto L3;
+            i0 = (int)*(byte*)(M + (uint)(int)l8 + 8UL);
+            if ((i0 & 1) == 0) goto L0;
+            j1 = (long)*(ushort*)(M + (uint)(int)l3);
+            j2 = (long)*(ushort*)(M + (uint)(int)l2);
+            l3 = (j1 & j2);
+            *(long*)(M + (uint)(int)l4) = l3;
+            j1 = (long)*(uint*)(M + (uint)(int)l8 + 20UL);
+            l2 = (l5 + (j1 << (int)3L));
+            j1 = *(long*)(M + (uint)(int)l2);
+            *(long*)(M + (uint)(int)l2) = (j1 | l3);
+            goto L0;
+            L3:;
+            j0 = *(long*)(M + (uint)1012888);
+            m.__stepsLeft = __sl;
+            j0 = F3235___kmalloc_cache_noprof(m, j0, 3520, 8L);
+            __sl = m.__stepsLeft;
+            l7 = j0;
+            if (!(l7 == 0L)) goto L5;
+            l0 = (-12);
+            goto L0;
+            L5:;
+            *(long*)(M + (uint)(int)l7) = (-4294967296L);
+            l0 = 0;
+            j1 = *(long*)(M + (uint)(int)l8 + 8UL);
+            if ((j1 & 1L) == 0L)
+            {
+                i0 = 0;
+                goto L6;
+            }
+            j1 = (long)*(ushort*)(M + (uint)(int)l2);
+            j2 = (long)*(ushort*)(M + (uint)(int)l3);
+            l6 = (j1 & j2);
+            *(long*)(M + (uint)(int)l4) = l6;
+            m.__stepsLeft = __sl;
+            j1 = F7953___sw_hweight64(m, l6);
+            __sl = m.__stepsLeft;
+            l14 = (int)j1;
+            if (l14 == 0)
+            {
+                i0 = 0;
+                goto L6;
+            }
+            *(int*)(M + (uint)(int)(l7 + 4L)) = l14;
+            i0 = l14;
+            L6:;
+            l15 = i0;
+            m.__stepsLeft = __sl;
+            F8067_alloc_groups_to_nodes(m, (((uint)l1 > (uint)l15) ? l15 : l1), l15, l7, 1);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
+            if (i0 == (-1)) goto L7;
+            j2 = (long)*(uint*)(M + (uint)(int)l7);
+            j1 = (long)*(ushort*)(M + (uint)(int)(l2 + (j2 << (int)3L)));
+            j2 = (long)*(ushort*)(M + (uint)(int)l3);
+            l3 = (j1 & j2);
+            *(long*)(M + (uint)(int)l4) = l3;
+            m.__stepsLeft = __sl;
+            j0 = F7953___sw_hweight64(m, l3);
+            __sl = m.__stepsLeft;
+            l16 = (int)j0;
+            if (l16 == 0) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
+            l17 = i0;
+            if ((uint)l17 <= (uint)l16) goto L8;
+            i0 = (int)*(byte*)(M + (uint)2220726);
+            if (i0 != 0) goto L8;
+            *(byte*)(M + (uint)2220726) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 510717L, 455, 0L, 0L);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
+            l17 = i0;
+            L8:;
+            j0 = *(long*)(M + (uint)(int)l4);
+            l3 = j0;
+            l15 = 0;
+            L12:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l2 = (l3 & 65535L);
+            if (!(l2 == 0L)) goto L14;
+            i0 = 16;
+            goto L13;
+            L14:;
+            l0 = (((l3 & 255L) == 0L) ? 1 : 0);
+            l2 = ((l0 != 0) ? (l2 >>> (int)8L) : l2);
+            l14 = (((l2 & 15L) == 0L) ? 1 : 0);
+            l2 = ((l14 != 0) ? (l2 >>> (int)4L) : l2);
+            l18 = (((l2 & 3L) == 0L) ? 1 : 0);
+            l0 = ((l0 != 0) ? 8 : 0);
+            l0 = ((l14 != 0) ? (l0 | 4) : l0);
+            i0 = ((((int)((l18 != 0) ? (l2 >>> (int)2L) : l2) & 1) | ((l18 != 0) ? (l0 | 2) : l0)) ^ 1);
+            L13:;
+            l0 = i0;
+            i1 = *(int*)(M + (uint)2105508);
+            if (!((uint)l0 < (uint)i1)) goto L16;
+            j0 = (long)*(ushort*)(M + (uint)(int)(((long)(uint)l0 << (int)3L) + 141304L));
+            l2 = j0;
+            l20 = l2;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l20 = (l20 - ((l20 >>> (int)1L) & 6148914691236517205L));
+            l20 = (((l20 >>> (int)2L) & 3689348814741910323L) + (l20 & 3689348814741910323L));
+            l20 = (((l20 >>> (int)4L) + l20) & 1085102592571150095L);
+            l20 = ((l20 >>> (int)8L) + l20);
+            l20 = ((l20 >>> (int)16L) + l20);
+            j0 = (((l20 >>> (int)32L) + l20) & 255L);
+            if ((int)j0 == 0) goto L11;
+            l15 = (l15 + 1);
+            l3 = ((l2 ^ 65535L) & l3);
+            goto L12;
+            L16:;
+            if ((uint)(l15 - 1) >= (uint)l17) goto L11;
+            l11 = (long)(uint)l15;
+            l3 = (l11 << (int)3L);
+            m.__stepsLeft = __sl;
+            j0 = F3233___kmalloc_noprof(m, l3, 3520);
+            __sl = m.__stepsLeft;
+            l9 = j0;
+            if (l9 == 0L) goto L11;
+            m.__stepsLeft = __sl;
+            j0 = F3233___kmalloc_noprof(m, l3, 3520);
+            __sl = m.__stepsLeft;
+            l10 = j0;
+            if (l10 != 0L) goto L10;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l9);
+            __sl = m.__stepsLeft;
+            L11:;
+            m.__stepsLeft = __sl;
+            F8068_assign_cpus_to_groups(m, l16, l4, l7, l5, (l8 + 20L), l1);
+            __sl = m.__stepsLeft;
+            goto L9;
+            L10:;
+            j0 = *(long*)(M + (uint)(int)l4);
+            l2 = j0;
+            l3 = 0L;
+            l0 = 0;
+            L18:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l12 = (l3 + l10);
+            l34 = (int)(l12 + 4L);
+            i0 = l34;
+            l6 = (l2 & 65535L);
+            if (!(l6 == 0L)) goto L21;
+            j1 = 16L;
+            goto L20;
+            L21:;
+            l14 = (((l2 & 255L) == 0L) ? 1 : 0);
+            l6 = ((l14 != 0) ? (l6 >>> (int)8L) : l6);
+            l18 = (((l6 & 15L) == 0L) ? 1 : 0);
+            l6 = ((l18 != 0) ? (l6 >>> (int)4L) : l6);
+            l19 = (((l6 & 3L) == 0L) ? 1 : 0);
+            l14 = ((l14 != 0) ? 8 : 0);
+            l14 = ((l18 != 0) ? (l14 | 4) : l14);
+            j1 = (long)(uint)((((int)((l19 != 0) ? (l6 >>> (int)2L) : l6) & 1) | ((l19 != 0) ? (l14 | 2) : l14)) ^ 1);
+            L20:;
+            l6 = ((j1 << (int)3L) + 141304L);
+            j1 = *(long*)(M + (uint)(int)l6);
+            l13 = j1;
+            j2 = *(long*)(M + (uint)(int)l4);
+            l20 = ((l13 & j2) & 65535L);
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l20 = (l20 - ((l20 >>> (int)1L) & 6148914691236517205L));
+            l20 = (((l20 >>> (int)2L) & 3689348814741910323L) + (l20 & 3689348814741910323L));
+            l20 = (((l20 >>> (int)4L) + l20) & 1085102592571150095L);
+            l20 = ((l20 >>> (int)8L) + l20);
+            l20 = ((l20 >>> (int)16L) + l20);
+            j1 = (((l20 >>> (int)32L) + l20) & 255L);
+            *(int*)(M + (uint)i0) = (int)j1;
+            *(int*)(M + (uint)(int)l12) = l0;
+            *(long*)(M + (uint)(int)(l3 + l9)) = l6;
+            l3 = (l3 + 8L);
+            l0 = (l0 + 1);
+            l2 = ((l13 ^ 65535L) & l2);
+            l11 = (l11 - 1L);
+            if (l11 != 0L) goto L18;
+            m.__stepsLeft = __sl;
+            F8067_alloc_groups_to_nodes(m, l17, l16, l10, l15);
+            __sl = m.__stepsLeft;
+            l2 = (long)(uint)l15;
+            l3 = l10;
+            L22:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j2 = (long)*(uint*)(M + (uint)(int)l3);
+            j1 = *(long*)(M + (uint)(int)(l9 + (j2 << (int)3L)));
+            j1 = (long)*(ushort*)(M + (uint)(int)j1);
+            j2 = (long)*(ushort*)(M + (uint)(int)l4);
+            l6 = (j1 & j2);
+            *(long*)(M + (uint)(int)l8 + 24UL) = l6;
+            l20 = l6;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l20 = (l6 - ((l6 >>> (int)1L) & 6148914691236517205L));
+            l20 = (((l20 >>> (int)2L) & 3689348814741910323L) + (l20 & 3689348814741910323L));
+            l20 = (((l20 >>> (int)4L) + l20) & 1085102592571150095L);
+            l20 = ((l20 >>> (int)8L) + l20);
+            l20 = ((l20 >>> (int)16L) + l20);
+            j0 = (((l20 >>> (int)32L) + l20) & 255L);
+            l0 = (int)j0;
+            if (!(l0 != 0)) goto L25;
+            i0 = *(int*)(M + (uint)(int)(l3 + 4L));
+            if ((uint)i0 <= (uint)l0) goto L26;
+            i0 = (int)*(byte*)(M + (uint)2220729);
+            if (i0 != 0) goto L26;
+            *(byte*)(M + (uint)2220729) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 510717L, 390, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L26:;
+            l20 = (l8 + 24L);
+            l21 = l3;
+            l22 = (l8 + 20L);
+            l23 = 0;
+            l24 = 0;
+            l25 = 0;
+            l26 = 0;
+            l27 = 0;
+            l28 = 0;
+            l29 = 0;
+            l30 = 0L;
+            l31 = 0L;
+            l32 = 0L;
+            l33 = 0L;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l32 = (l3 + 4L);
+            i1 = *(int*)(M + (uint)(int)l32);
+            l24 = i1;
+            i0 = (int)((uint)l0 % (uint)l24);
+            l26 = i0;
+            i0 = *(int*)(M + (uint)(int)l22);
+            l23 = i0;
+            L27:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l29 = ((l26 != 0) ? 1 : 0);
+            i1 = (int)((uint)l0 / (uint)l24);
+            l25 = (l29 + i1);
+            if (!((uint)l1 <= (uint)l23)) goto L29;
+            *(int*)(M + (uint)(int)l22) = 0;
+            l23 = 0;
+            L29:;
+            if (l25 == 0) goto L30;
+            l31 = (l5 + ((long)(uint)l23 << (int)3L));
+            L31:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = (long)*(ushort*)(M + (uint)(int)l20);
+            l21 = j0;
+            if (!(l21 == 0L)) goto L33;
+            i0 = 16;
+            goto L32;
+            L33:;
+            l23 = (((l21 & 255L) == 0L) ? 1 : 0);
+            l21 = ((l23 != 0) ? (l21 >>> (int)8L) : l21);
+            l24 = (((l21 & 15L) == 0L) ? 1 : 0);
+            l21 = ((l24 != 0) ? (l21 >>> (int)4L) : l21);
+            l27 = (((l21 & 3L) == 0L) ? 1 : 0);
+            l23 = ((l23 != 0) ? 8 : 0);
+            l23 = ((l24 != 0) ? (l23 | 4) : l23);
+            i0 = ((((int)((l27 != 0) ? (l21 >>> (int)2L) : l21) & 1) | ((l27 != 0) ? (l23 | 2) : l23)) ^ 1);
+            L32:;
+            l23 = i0;
+            i1 = *(int*)(M + (uint)2105508);
+            if ((uint)l23 >= (uint)i1) goto L30;
+            l30 = (long)(uint)l23;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l20), 8), (ulong)(long)BitOperations.RotateLeft((ulong)(-2L), (int)l30));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l31), 8), (ulong)(1L << (int)l30));
+            __sl = m.__stepsLeft;
+            l25 = (l25 - 1);
+            if (l25 == 0) goto L30;
+            l21 = 4294967295L;
+            l33 = ((l30 << (int)3L) + 141304L);
+            L34:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l30 = (l21 + 1L);
+            l21 = 16L;
+            l30 = (l30 & 4294967295L);
+            if ((ulong)l30 > (ulong)15L) goto L35;
+            j0 = (long)*(ushort*)(M + (uint)(int)l33);
+            l30 = (j0 & ((-1L) << (int)l30));
+            if (l30 == 0L) goto L35;
+            l23 = (((l30 & 255L) == 0L) ? 1 : 0);
+            l21 = ((l23 != 0) ? (l30 >>> (int)8L) : l30);
+            l24 = (((l21 & 15L) == 0L) ? 1 : 0);
+            l21 = ((l24 != 0) ? (l21 >>> (int)4L) : l21);
+            l27 = (((l21 & 3L) == 0L) ? 1 : 0);
+            l23 = ((l23 != 0) ? 8 : 0);
+            l23 = ((l24 != 0) ? (l23 | 4) : l23);
+            l21 = (long)(uint)((((int)((l27 != 0) ? (l21 >>> (int)2L) : l21) & 1) | ((l27 != 0) ? (l23 | 2) : l23)) ^ 1);
+            L35:;
+            i0 = *(int*)(M + (uint)2105508);
+            if ((uint)i0 <= (uint)(int)l21) goto L31;
+            l30 = (1L << (int)l21);
+            m.__stepsLeft = __sl;
+            j1 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l20), 8), (ulong)(long)BitOperations.RotateLeft((ulong)(-2L), (int)l21));
+            __sl = m.__stepsLeft;
+            if ((l30 & j1) == 0L) goto L34;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l31), 8), (ulong)l30);
+            __sl = m.__stepsLeft;
+            l25 = (l25 - 1);
+            if (l25 != 0) goto L34;
+            L30:;
+            l26 = (l26 - l29);
+            i1 = *(int*)(M + (uint)(int)l22);
+            l23 = (i1 + 1);
+            *(int*)(M + (uint)(int)l22) = l23;
+            l28 = (l28 + 1);
+            i1 = *(int*)(M + (uint)(int)l32);
+            l24 = i1;
+            if ((uint)l28 < (uint)l24) goto L27;
+            L25:;
+            l3 = (l3 + 8L);
+            l2 = (l2 - 1L);
+            if (l2 != 0L) goto L22;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l10);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l9);
+            __sl = m.__stepsLeft;
+            L9:;
+            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
+            l0 = i0;
+            L7:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l7);
+            __sl = m.__stepsLeft;
+            L0:;
+            m.G0 = (l8 + 32L);
+            m.__stepsLeft = __sl;
+            return l0;
+        }
+    }
+
+    internal static void F8067_alloc_groups_to_nodes(KernelSmp m, int l0, int l1, long l2, int l3)
+    {
+        unchecked
+        {
+            int l4 = 0;
+            long l5 = 0L;
+            int i0 = 0, i1 = 0;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l5 = (long)(uint)l3;
+            m.__stepsLeft = __sl;
+            F7800_sort(m, l2, l5, 8L, 3725L);
+            __sl = m.__stepsLeft;
+            l2 = (l2 + 4L);
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)l2);
+            l3 = i0;
+            if (!(l3 != (-1))) goto L2;
+            if (l0 != 0) goto L3;
+            i0 = (int)*(byte*)(M + (uint)2220727);
+            if (i0 != 0) goto L3;
+            *(byte*)(M + (uint)2220727) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 510717L, 201, 0L, 0L);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)(int)l2);
+            l3 = i0;
+            L3:;
+            l4 = (l0 * l3);
+            i1 = (int)((uint)l4 / (uint)l1);
+            l4 = (((uint)l1 > (uint)l4) ? 1 : i1);
+            if ((uint)l4 <= (uint)l3) goto L4;
+            i0 = (int)*(byte*)(M + (uint)2220728);
+            if (i0 != 0) goto L4;
+            *(byte*)(M + (uint)2220728) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 510717L, 206, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L4:;
+            *(int*)(M + (uint)(int)l2) = l4;
+            l1 = (l1 - l3);
+            l0 = (l0 - l4);
+            L2:;
+            l2 = (l2 + 8L);
+            l5 = (l5 - 1L);
+            if (l5 != 0L) goto L0;
+            m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static void F8068_assign_cpus_to_groups(KernelSmp m, int l0, long l1, long l2, long l3, long l4, int l5)
+    {
+        unchecked
+        {
+            int l6 = 0;
+            int l7 = 0;
+            int l8 = 0;
+            int l9 = 0;
+            int l10 = 0;
+            int l11 = 0;
+            int l12 = 0;
+            long l13 = 0L;
+            long l14 = 0L;
+            long l15 = 0L;
+            long l16 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l15 = (l2 + 4L);
+            i1 = *(int*)(M + (uint)(int)l15);
+            l7 = i1;
+            i0 = (int)((uint)l0 % (uint)l7);
+            l9 = i0;
+            i0 = *(int*)(M + (uint)(int)l4);
+            l6 = i0;
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l12 = ((l9 != 0) ? 1 : 0);
+            i1 = (int)((uint)l0 / (uint)l7);
+            l8 = (l12 + i1);
+            if (!((uint)l5 <= (uint)l6)) goto L2;
+            *(int*)(M + (uint)(int)l4) = 0;
+            l6 = 0;
+            L2:;
+            if (l8 == 0) goto L3;
+            l14 = (l3 + ((long)(uint)l6 << (int)3L));
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = (long)*(ushort*)(M + (uint)(int)l1);
+            l2 = j0;
+            if (!(l2 == 0L)) goto L6;
+            i0 = 16;
+            goto L5;
+            L6:;
+            l6 = (((l2 & 255L) == 0L) ? 1 : 0);
+            l2 = ((l6 != 0) ? (l2 >>> (int)8L) : l2);
+            l7 = (((l2 & 15L) == 0L) ? 1 : 0);
+            l2 = ((l7 != 0) ? (l2 >>> (int)4L) : l2);
+            l10 = (((l2 & 3L) == 0L) ? 1 : 0);
+            l6 = ((l6 != 0) ? 8 : 0);
+            l6 = ((l7 != 0) ? (l6 | 4) : l6);
+            i0 = ((((int)((l10 != 0) ? (l2 >>> (int)2L) : l2) & 1) | ((l10 != 0) ? (l6 | 2) : l6)) ^ 1);
+            L5:;
+            l6 = i0;
+            i1 = *(int*)(M + (uint)2105508);
+            if ((uint)l6 >= (uint)i1) goto L3;
+            l13 = (long)(uint)l6;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l1), 8), (ulong)(long)BitOperations.RotateLeft((ulong)(-2L), (int)l13));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l14), 8), (ulong)(1L << (int)l13));
+            __sl = m.__stepsLeft;
+            l8 = (l8 - 1);
+            if (l8 == 0) goto L3;
+            l2 = 4294967295L;
+            l16 = ((l13 << (int)3L) + 141304L);
+            L7:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l13 = (l2 + 1L);
+            l2 = 16L;
+            l13 = (l13 & 4294967295L);
+            if ((ulong)l13 > (ulong)15L) goto L8;
+            j0 = (long)*(ushort*)(M + (uint)(int)l16);
+            l13 = (j0 & ((-1L) << (int)l13));
+            if (l13 == 0L) goto L8;
+            l6 = (((l13 & 255L) == 0L) ? 1 : 0);
+            l2 = ((l6 != 0) ? (l13 >>> (int)8L) : l13);
+            l7 = (((l2 & 15L) == 0L) ? 1 : 0);
+            l2 = ((l7 != 0) ? (l2 >>> (int)4L) : l2);
+            l10 = (((l2 & 3L) == 0L) ? 1 : 0);
+            l6 = ((l6 != 0) ? 8 : 0);
+            l6 = ((l7 != 0) ? (l6 | 4) : l6);
+            l2 = (long)(uint)((((int)((l10 != 0) ? (l2 >>> (int)2L) : l2) & 1) | ((l10 != 0) ? (l6 | 2) : l6)) ^ 1);
+            L8:;
+            i0 = *(int*)(M + (uint)2105508);
+            if ((uint)i0 <= (uint)(int)l2) goto L4;
+            l13 = (1L << (int)l2);
+            m.__stepsLeft = __sl;
+            j1 = (long)Atomics.And64(Atomics.Aligned((M + (uint)(int)l1), 8), (ulong)(long)BitOperations.RotateLeft((ulong)(-2L), (int)l2));
+            __sl = m.__stepsLeft;
+            if ((l13 & j1) == 0L) goto L7;
+            m.__stepsLeft = __sl;
+            j0 = (long)Atomics.Or64(Atomics.Aligned((M + (uint)(int)l14), 8), (ulong)l13);
+            __sl = m.__stepsLeft;
+            l8 = (l8 - 1);
+            if (l8 != 0) goto L7;
+            L3:;
+            l9 = (l9 - l12);
+            i1 = *(int*)(M + (uint)(int)l4);
+            l6 = (i1 + 1);
+            *(int*)(M + (uint)(int)l4) = l6;
+            l11 = (l11 + 1);
+            i1 = *(int*)(M + (uint)(int)l15);
+            l7 = i1;
+            if ((uint)l11 < (uint)l7) goto L0;
+            m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static int F8069_ncpus_cmp_func(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int i0 = 0, i1 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 4L));
+            return (i0 - i1);
+        }
+    }
+
+    internal static int F8070_video_setup(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (l0 == 0L) goto L0;
+            i0 = (int)*(byte*)(M + (uint)(int)l0);
+            if (i0 == 0) goto L0;
+            m.__stepsLeft = __sl;
+            i0 = F15307_strncmp(m, l0, 510734L, 6L);
+            __sl = m.__stepsLeft;
+            if (!(i0 == 0)) goto L2;
+            *(byte*)(M + (uint)11958896) = (byte)1;
+            goto L0;
+            L2:;
+            m.__stepsLeft = __sl;
+            j0 = F15308_strchr(m, l0, 58);
+            __sl = m.__stepsLeft;
+            if (!(j0 != 0L)) goto L4;
+            l1 = (-256L);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l1 + 11959168L));
+            if (!(j0 != 0L)) goto L7;
+            l1 = (l1 + 8L);
+            if (l1 != 0L) goto L5;
+            goto L0;
+            L7:;
+            *(long*)(M + (uint)(int)(l1 + 11959168L)) = l0;
+            goto L0;
+            L4:;
+            *(long*)(M + (uint)11959168) = l0;
+            L0:;
+            m.__stepsLeft = __sl;
+            return 1;
+        }
+    }
+
+    internal static int F8071_disable_modeset(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            *(byte*)(M + (uint)11959176) = (byte)1;
+            F1392__printk(m, 510741L, 0L);
+            return 1;
+        }
+    }
+
+    internal static long F8072_get_fb_info(KernelSmp m, int l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            int l2 = 0;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l1 = (-19L);
+            if (!((uint)l0 <= (uint)31)) goto L1;
+            F1312_mutex_lock(m, 11959224L);
+            j0 = *(long*)(M + (uint)(int)(((long)(uint)l0 << (int)3L) + 11959248L));
+            l1 = j0;
+            if (l1 == 0L) goto L2;
+            l2 = 1;
+            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)(int)l1), 4), (uint)1);
+            l0 = i0;
+            if (!(l0 == 0)) goto L5;
+            l2 = 2;
+            goto L3;
+            L5:;
+            if (((l0 + 1) | l0) >= 0) goto L2;
+            L3:;
+            F7896_refcount_warn_saturate(m, l1, l2);
+            L2:;
+            F1315_mutex_unlock(m, 11959224L);
+            L1:;
+            return l1;
+        }
+    }
+
+    internal static void F8073_put_fb_info(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            long l2 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
+            l1 = i0;
+            if (!(l1 != 1)) goto L2;
+            if (l1 > 0) goto L0;
+            F7896_refcount_warn_saturate(m, l0, 3);
+            return;
+            L2:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 160L));
+            l2 = j0;
+            if (l2 == 0L) goto L0;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
+            L0:;
+            return;
+        }
+    }
+
+    internal static int F8074_fb_pan_display(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            int l6 = 0;
+            int l7 = 0;
+            long l8 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            l3 = i0;
+            i1 = *(int*)(M + (uint)(int)(l1 + 20L));
+            l4 = i1;
+            if (l4 == 0)
+            {
+                i0 = 1;
+                goto L0;
+            }
+            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 133L));
+            if (!((i0 & 1) != 0)) goto L3;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 268L));
+            l2 = i0;
+            if (l2 == 0) goto L1;
+            i2 = (int)((uint)l4 % (uint)l2);
+            l2 = i2;
+            l3 = ((l2 != 0) ? l3 : 0);
+            i0 = ((l2 == 0) ? 1 : 0);
+            goto L0;
+            L3:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 266L));
+            l2 = i0;
+            if (l2 == 0) goto L1;
+            i0 = (int)((uint)l4 % (uint)l2);
+            if (i0 != 0) goto L1;
+            i0 = 1;
+            goto L0;
+            L1:;
+            i0 = 0;
+            L0:;
+            l5 = i0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 16L));
+            l6 = i0;
+            if (!(l6 != 0)) goto L7;
+            l2 = (-22);
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 264L));
+            l7 = i0;
+            if (l7 == 0) goto L4;
+            i1 = (int)((uint)l6 % (uint)l7);
+            if ((l5 & ((i1 == 0) ? 1 : 0)) != 0) goto L5;
+            goto L4;
+            L7:;
+            l2 = (-22);
+            if (l5 == 0) goto L4;
+            L5:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 80L));
+            l8 = j0;
+            if (l8 == 0L) goto L4;
+            i1 = *(int*)(M + (uint)(int)(l0 + 76L));
+            if ((uint)l4 > (uint)(i1 - l3)) goto L4;
+            i1 = *(int*)(M + (uint)(int)(l0 + 72L));
+            i2 = *(int*)(M + (uint)(int)(l0 - (-64L)));
+            if ((uint)l6 > (uint)(i1 - i2)) goto L4;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l8, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l1, l0); }
+            l2 = i0;
+            if (l2 != 0) goto L4;
+            i1 = *(int*)(M + (uint)(int)(l1 + 16L));
+            *(int*)(M + (uint)(int)(l0 + 80L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 20L));
+            *(int*)(M + (uint)(int)(l0 + 84L)) = i1;
+            l0 = (l0 + 196L);
+            i1 = *(int*)(M + (uint)(int)l0);
+            i2 = *(int*)(M + (uint)(int)(l1 + 132L));
+            *(int*)(M + (uint)(int)l0) = ((i1 & (-257)) | (i2 & 256));
+            l2 = 0;
+            L4:;
+            return l2;
+        }
+    }
+
+    internal static int F8075_fb_set_var(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            int l13 = 0;
+            int l14 = 0;
+            int l15 = 0;
+            int l16 = 0;
+            int l17 = 0;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L, j3 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l2 = (j0 - 336L);
+            m.G0 = l2;
+            *(long*)(M + (uint)(int)l2 + 168UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 160UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 152UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 144UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 136UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 128UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 120UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 112UL) = 0L;
+            i0 = *(int*)(M + (uint)(int)(l1 + 84L));
+            l14 = i0;
+            if (!((l14 & 256) != 0)) goto L2;
+            *(long*)(M + (uint)(int)l2 + 232UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 224UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 216UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 208UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 200UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 192UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 184UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 176UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 104UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 96UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 88UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 80UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 72UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 64UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 56UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 48UL) = 0L;
+            m.__stepsLeft = __sl;
+            F8080_fb_var_to_videomode(m, (l2 + 176L), l1);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F8080_fb_var_to_videomode(m, (l2 + 48L), (l0 - (-64L)));
+            __sl = m.__stepsLeft;
+            l13 = (-22);
+            m.__stepsLeft = __sl;
+            i0 = F8082_fb_mode_is_equal(m, (l2 + 176L), (l2 + 48L));
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 648L));
+            l1 = j0;
+            if (l1 == 0L) goto L3;
+            m.__stepsLeft = __sl;
+            i0 = F8082_fb_mode_is_equal(m, l1, (l2 + 176L));
+            __sl = m.__stepsLeft;
+            if (i0 == 0) goto L3;
+            *(long*)(M + (uint)(int)(l0 + 648L)) = 0L;
+            L3:;
+            l5 = (l0 + 632L);
+            j0 = *(long*)(M + (uint)(int)l5);
+            l1 = j0;
+            if (!(l1 != l5)) goto L5;
+            l3 = (l2 + 176L);
+            l4 = (l3 + 12L);
+            l6 = (l3 + 16L);
+            l7 = (l3 + 20L);
+            l8 = (l3 + 40L);
+            l9 = (l3 + 44L);
+            l10 = (l3 + 24L);
+            L6:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l0 = l1;
+            j0 = *(long*)(M + (uint)(int)l0);
+            l1 = j0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 28L));
+            i1 = *(int*)(M + (uint)(int)l4);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 32L));
+            i1 = *(int*)(M + (uint)(int)l6);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 36L));
+            i1 = *(int*)(M + (uint)(int)l7);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 56L));
+            i1 = *(int*)(M + (uint)(int)l8);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 60L));
+            i1 = *(int*)(M + (uint)(int)l9);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 40L));
+            i1 = *(int*)(M + (uint)(int)l10);
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            i1 = *(int*)(M + (uint)(int)(l3 + 28L));
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 48L));
+            i1 = *(int*)(M + (uint)(int)(l3 + 32L));
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 52L));
+            i1 = *(int*)(M + (uint)(int)(l3 + 36L));
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 - (-64L)));
+            i1 = *(int*)(M + (uint)(int)(l3 + 48L));
+            if (i0 != i1) goto L7;
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            i1 = *(int*)(M + (uint)(int)(l3 + 52L));
+            if (i0 != i1) goto L7;
+            l11 = (l0 + 8L);
+            j1 = *(long*)(M + (uint)(int)l11);
+            l12 = j1;
+            *(long*)(M + (uint)(int)(l1 + 8L)) = l12;
+            *(long*)(M + (uint)(int)l12) = l1;
+            *(long*)(M + (uint)(int)l11) = 290L;
+            *(long*)(M + (uint)(int)l0) = 256L;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l0);
+            __sl = m.__stepsLeft;
+            L7:;
+            if (l1 != l5) goto L6;
+            L5:;
+            l13 = 0;
+            goto L0;
+            L2:;
+            if (!((l14 & 128) == 0)) goto L9;
+            m.__stepsLeft = __sl;
+            i0 = F15315_memcmp(m, (l0 - (-64L)), l1, 160L);
+            __sl = m.__stepsLeft;
+            if (i0 == 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 84L));
+            l14 = i0;
+            L9:;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 296L));
+            if ((i0 & 1) == 0) goto L10;
+            i0 = *(int*)(M + (uint)(int)(l1 + 28L));
+            if ((uint)i0 < (uint)2) goto L10;
+            l13 = (-22);
+            i0 = *(int*)(M + (uint)(int)(l1 + 32L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 44L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 56L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 68L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 36L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 48L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 60L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 72L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 40L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 52L));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 - (-64L)));
+            if (i0 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 76L));
+            if (i0 != 0) goto L0;
+            L10:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 40L));
+            l3 = j0;
+            if (!(l3 == 0L)) goto L12;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)l1, m.Mem0, (uint)(int)(l0 - (-64L)), (uint)160);
+            __sl = m.__stepsLeft;
+            l13 = 0;
+            goto L0;
+            L12:;
+            l13 = (-22);
+            i0 = *(int*)(M + (uint)(int)l1);
+            l15 = i0;
+            if ((uint)l15 < (uint)8) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 4L));
+            l16 = i0;
+            if ((uint)l16 < (uint)8) goto L0;
+            if ((int)(((long)(uint)l15 * (long)(uint)l16) >>> (int)32L) != 0) goto L0;
+            j0 = (long)*(uint*)(M + (uint)(int)(l1 + 8L));
+            j1 = (long)*(uint*)(M + (uint)(int)(l1 + 12L));
+            if ((int)((j0 * j1) >>> (int)32L) != 0) goto L0;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l3, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l1, l0); }
+            __sl = m.__stepsLeft;
+            l13 = i0;
+            if (l13 != 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 4L));
+            l13 = i0;
+            i1 = *(int*)(M + (uint)(int)(l1 + 12L));
+            l15 = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 8L));
+            l16 = i1;
+            i2 = *(int*)(M + (uint)(int)l1);
+            l17 = i2;
+            if (!(((((uint)l13 <= (uint)l15) ? 1 : 0) & (((uint)l16 >= (uint)l17) ? 1 : 0)) == 0)) goto L14;
+            *(int*)(M + (uint)(int)(l2 + 20L)) = l13;
+            *(int*)(M + (uint)(int)(l2 + 16L)) = l17;
+            *(int*)(M + (uint)(int)l2 + 12UL) = l15;
+            *(int*)(M + (uint)(int)l2 + 8UL) = l16;
+            *(long*)(M + (uint)(int)l2) = (l0 + 224L);
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 510862L, l2);
+            __sl = m.__stepsLeft;
+            l13 = (-22);
+            goto L0;
+            L14:;
+            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 84L));
+            if (!((i0 & 15) != 0)) goto L16;
+            l13 = 0;
+            goto L0;
+            L16:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            l4 = j0;
+            j0 = *(long*)(M + (uint)(int)(l4 + 152L));
+            if (!(j0 != 0L)) goto L18;
+            j0 = m.G0;
+            l3 = (j0 + (-64L));
+            m.G0 = l3;
+            *(long*)(M + (uint)(int)l3 + 56UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 40UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 48UL) = 0L;
+            *(long*)(M + (uint)(int)l3) = 0L;
+            *(long*)(M + (uint)(int)l3 + 8UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 24UL) = 0L;
+            *(int*)(M + (uint)(int)l3 + 60UL) = ((l14 >>> 6) & 1);
+            j3 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j3 = *(long*)(M + (uint)(int)(j3 + 152L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j3, Tlll_); ((delegate*<object, long, long, long, void>)ce.Fn)(ce.Instance, l0, l3, l1); }
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i0 = F7806___bitmap_subset(m, (l3 + 40L), (l3 + 8L), 128);
+            __sl = m.__stepsLeft;
+            if (!(i0 != 0)) goto L21;
+            i1 = *(int*)(M + (uint)(int)l3 + 24UL);
+            i2 = *(int*)(M + (uint)(int)l3 + 56UL);
+            if ((uint)i1 >= (uint)i2)
+            {
+                i0 = 0;
+                goto L19;
+            }
+            L21:;
+            i0 = (-22);
+            L19:;
+            l14 = i0;
+            m.G0 = (l3 - (-64L));
+            l13 = l14;
+            if (l13 != 0) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            l4 = j0;
+            L18:;
+            l3 = (l0 - (-64L));
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(l2 + 176L), m.Mem0, (uint)(int)l3, (uint)160);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)l3, m.Mem0, (uint)(int)l1, (uint)160);
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)(l4 + 48L));
+            l1 = j0;
+            if (l1 == 0L) goto L22;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l0); }
+            __sl = m.__stepsLeft;
+            l13 = i0;
+            if (l13 == 0) goto L22;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)l3, m.Mem0, (uint)(int)(l2 + 176L), (uint)160);
+            __sl = m.__stepsLeft;
+            *(int*)(M + (uint)(int)l2 + 32UL) = l13;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 510948L, (l2 + 32L));
+            __sl = m.__stepsLeft;
+            goto L0;
+            L22:;
+            m.__stepsLeft = __sl;
+            i0 = F8074_fb_pan_display(m, l0, l3);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i0 = F8079_fb_set_cmap(m, (l0 + 592L), l0);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F8080_fb_var_to_videomode(m, (l2 + 112L), l3);
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)(l0 + 640L));
+            if (!(j0 == 0L)) goto L24;
+            l13 = 0;
+            goto L0;
+            L24:;
+            l1 = (l0 + 632L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (!(j0 == 0L)) goto L26;
+            l13 = 0;
+            goto L0;
+            L26:;
+            j1 = *(long*)(M + (uint)(int)l1);
+            if (!(l1 == j1)) goto L28;
+            l13 = 0;
+            goto L0;
+            L28:;
+            l13 = 0;
+            m.__stepsLeft = __sl;
+            i0 = F8083_fb_add_videomode(m, (l2 + 112L), l1);
+            __sl = m.__stepsLeft;
+            l14 = i0;
+            if (l14 == 0) goto L0;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)l3, m.Mem0, (uint)(int)(l2 + 176L), (uint)160);
+            __sl = m.__stepsLeft;
+            l13 = l14;
+            L0:;
+            m.G0 = (l2 + 336L);
+            m.__stepsLeft = __sl;
+            return l13;
+        }
+    }
+
+    internal static int F8076_fb_blank(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            int l4 = 0;
+            int i0 = 0;
+            long j0 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            l2 = (j0 + 72L);
+            j0 = *(long*)(M + (uint)(int)l2);
+            if (!(j0 == 0L)) goto L1;
+            return (-22);
+            L1:;
+            l3 = (l0 + 656L);
+            i0 = *(int*)(M + (uint)(int)l3);
+            l4 = i0;
+            l1 = ((l1 >= 4) ? 4 : l1);
+            *(int*)(M + (uint)(int)l3) = l1;
+            j2 = *(long*)(M + (uint)(int)l2);
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Til_i); i0 = ((delegate*<object, int, long, int>)ce.Fn)(ce.Instance, l1, l0); }
+            l1 = i0;
+            if (!(l1 == 0)) goto L3;
+            return 0;
+            L3:;
+            *(int*)(M + (uint)(int)(l0 + 656L)) = l4;
+            return l1;
+        }
+    }
+
+    internal static void F8077_devm_unregister_framebuffer(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            int l2 = 0;
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            F1312_mutex_lock(m, 11959224L);
+            l2 = 556;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l3 = i0;
+            if ((uint)l3 > (uint)31) goto L1;
+            j0 = *(long*)(M + (uint)(int)(((long)(uint)l3 << (int)3L) + 11959248L));
+            if (j0 != l0) goto L1;
+            l1 = (l0 + 688L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (!(j0 != 0L)) goto L3;
+            j0 = *(long*)(M + (uint)11959504);
+            i1 = i0;
+            F9177_device_destroy(m, j0, (i1 | 30408704));
+            *(long*)(M + (uint)(int)l1) = 0L;
+            L3:;
+            l2 = 545;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l3 = i0;
+            if ((uint)l3 > (uint)31) goto L1;
+            j0 = *(long*)(M + (uint)(int)(((long)(uint)l3 << (int)3L) + 11959248L));
+            if (j0 == l0) goto L0;
+            L1:;
+            F318_warn_slowpath_fmt(m, 511021L, l2, 0L, 0L);
+            L0:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 448L));
+            l1 = j0;
+            if (l1 == 0L) goto L4;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 476L));
+            if ((i0 & 1) == 0) goto L4;
+            F3210_kfree(m, l1);
+            *(long*)(M + (uint)(int)(l0 + 448L)) = 0L;
+            L4:;
+            F383_resource_list_free(m, (l0 + 632L));
+            j0 = (long)*(int*)(M + (uint)(int)(l0 + 4L));
+            l1 = j0;
+            i1 = *(int*)(M + (uint)11959512);
+            *(int*)(M + (uint)11959512) = (i1 - 1);
+            *(long*)(M + (uint)(int)((l1 << (int)3L) + 11959248L)) = 0L;
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)(int)l0), 4), (uint)1);
+            l2 = i0;
+            if (!(l2 != 1)) goto L7;
+            if (l2 > 0) goto L5;
+            F7896_refcount_warn_saturate(m, l0, 3);
+            goto L5;
+            L7:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 160L));
+            l1 = j0;
+            if (l1 == 0L) goto L5;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
+            L5:;
+            F1315_mutex_unlock(m, 11959224L);
+            return;
+        }
+    }
+
+    internal static int F8078_fbmem_init(KernelSmp m)
+    {
+        unchecked
+        {
+            long l0 = 0L;
+            long l1 = 0L;
+            int l2 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = F9281_class_create(m, 511173L);
+            l0 = j1;
+            *(long*)(M + (uint)11959504) = l0;
+            if (!((ulong)l0 >= (ulong)(-4095L))) goto L3;
+            l2 = (int)l0;
+            *(int*)(M + (uint)(int)l1) = l2;
+            F1392__printk(m, 511182L, l1);
+            goto L1;
+            L3:;
+            j0 = F5057_proc_create_seq_private(m, 516148L, 0, 0L, 516152L, 0, 0L);
+            l0 = j0;
+            if (!(l0 == 0L)) goto L5;
+            i0 = (-12);
+            goto L4;
+            L5:;
+            *(long*)(M + (uint)11959520) = l0;
+            i0 = 0;
+            L4:;
+            l2 = i0;
+            if (!(l2 == 0)) goto L7;
+            j0 = m.G0;
+            l0 = (j0 - 16L);
+            m.G0 = l0;
+            i0 = F3629___register_chrdev(m, 29, 0, 256, 515665L, 515712L);
+            l2 = i0;
+            if (!(l2 != 0)) goto L9;
+            *(int*)(M + (uint)(int)l0) = 29;
+            F1392__printk(m, 515668L, l0);
+            L9:;
+            m.G0 = (l0 + 16L);
+            if (!(l2 == 0)) goto L11;
+            l2 = 0;
+            goto L0;
+            L11:;
+            j0 = *(long*)(M + (uint)11959520);
+            F5062_proc_remove(m, j0);
+            L7:;
+            j0 = *(long*)(M + (uint)11959504);
+            F9282_class_destroy(m, j0);
+            L1:;
+            *(long*)(M + (uint)11959504) = 0L;
+            L0:;
+            m.G0 = (l1 + 16L);
+            return l2;
+        }
+    }
+
+    internal static int F8079_fb_set_cmap(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            int l6 = 0;
+            int l7 = 0;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            long l13 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0;
+            long j0 = 0L, j1 = 0L, j6 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l4 = (-22);
+            i0 = *(int*)(M + (uint)(int)l0);
+            l3 = i0;
+            if (l3 < 0) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l1 + 672L));
+            l9 = j0;
+            j0 = *(long*)(M + (uint)(int)(l9 - (-64L)));
+            l8 = j0;
+            j0 = *(long*)(M + (uint)(int)(l9 + 56L));
+            if (!(j0 == 0L)) goto L4;
+            if (l8 == 0L) goto L0;
+            goto L2;
+            L4:;
+            if (l8 != 0L) goto L2;
+            l12 = (l0 + 4L);
+            i0 = *(int*)(M + (uint)(int)l12);
+            if (i0 == 0) goto L1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            l8 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
+            l9 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
+            l10 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
+            l11 = j0;
+            l4 = 0;
+            l2 = 65535;
+            l13 = (l1 + 672L);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!(l8 == 0L)) goto L7;
+            j0 = 0L;
+            goto L6;
+            L7:;
+            i0 = (int)*(ushort*)(M + (uint)(int)l8);
+            l2 = i0;
+            j0 = (l8 + 2L);
+            L6:;
+            l8 = j0;
+            i1 = (int)*(ushort*)(M + (uint)(int)l11);
+            i2 = (int)*(ushort*)(M + (uint)(int)l10);
+            i3 = (int)*(ushort*)(M + (uint)(int)l9);
+            j6 = *(long*)(M + (uint)(int)l13);
+            j6 = *(long*)(M + (uint)(int)(j6 + 56L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j6, Tiiiiil_i); i0 = ((delegate*<object, int, int, int, int, int, long, int>)ce.Fn)(ce.Instance, (l3 + l4), i1, i2, i3, l2, l1); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L1;
+            l9 = (l9 + 2L);
+            l10 = (l10 + 2L);
+            l11 = (l11 + 2L);
+            l4 = (l4 + 1);
+            i1 = *(int*)(M + (uint)(int)l12);
+            if ((uint)l4 < (uint)i1) goto L5;
+            goto L1;
+            L2:;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l8, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l0, l1); }
+            __sl = m.__stepsLeft;
+            l4 = i0;
+            if (l4 != 0) goto L0;
+            L1:;
+            l4 = 0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l6 = i0;
+            i1 = *(int*)(M + (uint)(int)(l1 + 592L));
+            l2 = i1;
+            i2 = *(int*)(M + (uint)(int)l0);
+            l3 = i2;
+            l5 = (l2 - l3);
+            l5 = (((uint)l2 >= (uint)l5) ? l5 : 0);
+            if ((uint)l6 <= (uint)l5) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l1 + 596L));
+            l7 = i0;
+            l2 = (l3 - l2);
+            l2 = (((uint)l2 <= (uint)l3) ? l2 : 0);
+            if ((uint)l7 <= (uint)l2) goto L0;
+            l3 = (l7 - l2);
+            l6 = (l6 - l5);
+            l3 = (((uint)l3 < (uint)l6) ? l3 : l6);
+            if (l3 == 0) goto L0;
+            l11 = (long)(uint)l5;
+            l9 = (l11 << (int)1L);
+            l12 = (long)(uint)l2;
+            l10 = (l12 << (int)1L);
+            l8 = ((long)(uint)l3 << (int)1L);
+            l2 = ((l8 == 0L) ? 1 : 0);
+            if (!(l2 == 0)) goto L9;
+            j0 = *(long*)(M + (uint)(int)(l1 + 600L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 8L));
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(j0 + l10), m.Mem0, (uint)(int)(j1 + l9), (uint)(int)l8);
+            __sl = m.__stepsLeft;
+            L9:;
+            if (!(l2 == 0)) goto L11;
+            j0 = *(long*)(M + (uint)(int)(l1 + 608L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 16L));
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(j0 + l10), m.Mem0, (uint)(int)(j1 + l9), (uint)(int)l8);
+            __sl = m.__stepsLeft;
+            L11:;
+            if (!(l2 == 0)) goto L13;
+            j0 = *(long*)(M + (uint)(int)(l1 + 616L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(j0 + l10), m.Mem0, (uint)(int)(j1 + l9), (uint)(int)l8);
+            __sl = m.__stepsLeft;
+            L13:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            l9 = j0;
+            if (l9 == 0L) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l1 + 624L));
+            l10 = j0;
+            if (l10 == 0L) goto L0;
+            if (l2 != 0) goto L0;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(l10 + (l12 << (int)1L)), m.Mem0, (uint)(int)(l9 + (l11 << (int)1L)), (uint)(int)l8);
+            __sl = m.__stepsLeft;
+            L0:;
+            m.__stepsLeft = __sl;
+            return l4;
+        }
+    }
+
+    internal static void F8080_fb_var_to_videomode(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            long l13 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            *(long*)(M + (uint)(int)l0) = 0L;
+            i1 = *(int*)(M + (uint)(int)l1);
+            *(int*)(M + (uint)(int)(l0 + 12L)) = i1;
+            l5 = (l1 + 4L);
+            i1 = *(int*)(M + (uint)(int)l5);
+            *(int*)(M + (uint)(int)(l0 + 16L)) = i1;
+            l6 = (l1 + 100L);
+            i1 = *(int*)(M + (uint)(int)l6);
+            *(int*)(M + (uint)(int)(l0 + 20L)) = i1;
+            l7 = (l1 + 120L);
+            i1 = *(int*)(M + (uint)(int)l7);
+            *(int*)(M + (uint)(int)(l0 + 40L)) = i1;
+            l8 = (l1 + 124L);
+            i1 = *(int*)(M + (uint)(int)l8);
+            *(int*)(M + (uint)(int)(l0 + 44L)) = i1;
+            l9 = (l1 + 104L);
+            i1 = *(int*)(M + (uint)(int)l9);
+            *(int*)(M + (uint)(int)(l0 + 24L)) = i1;
+            l10 = (l1 + 108L);
+            i1 = *(int*)(M + (uint)(int)l10);
+            *(int*)(M + (uint)(int)(l0 + 28L)) = i1;
+            l11 = (l1 + 112L);
+            i1 = *(int*)(M + (uint)(int)l11);
+            *(int*)(M + (uint)(int)(l0 + 32L)) = i1;
+            l12 = (l1 + 116L);
+            i1 = *(int*)(M + (uint)(int)l12);
+            *(int*)(M + (uint)(int)(l0 + 36L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 128L));
+            *(int*)(M + (uint)(int)(l0 + 48L)) = i1;
+            l13 = (l1 + 132L);
+            i0 = (int)*(byte*)(M + (uint)(int)l13);
+            l2 = i0;
+            *(int*)(M + (uint)(int)(l0 + 56L)) = 32;
+            *(int*)(M + (uint)(int)(l0 + 52L)) = l2;
+            *(int*)(M + (uint)(int)(l0 + 8L)) = 0;
+            i0 = *(int*)(M + (uint)(int)l6);
+            l2 = i0;
+            if (l2 == 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)l9);
+            i1 = *(int*)(M + (uint)(int)l7);
+            i2 = *(int*)(M + (uint)(int)l10);
+            i3 = *(int*)(M + (uint)(int)l1);
+            l4 = (i0 + (i1 + (i2 + i3)));
+            if (l4 == 0) goto L0;
+            i0 = *(int*)(M + (uint)(int)l11);
+            i1 = *(int*)(M + (uint)(int)l8);
+            i2 = *(int*)(M + (uint)(int)l12);
+            i3 = *(int*)(M + (uint)(int)l5);
+            i0 = (i0 + (i1 + (i2 + i3)));
+            i1 = *(int*)(M + (uint)(int)l13);
+            l3 = i1;
+            l3 = ((i0 >>> (l3 & 1)) << ((l3 >>> 1) & 1));
+            if (l3 == 0) goto L0;
+            i1 = (int)((uint)1000000000 / (uint)l2);
+            i1 = (int)((uint)(i1 * 1000) / (uint)l4);
+            i1 = (int)((uint)i1 / (uint)l3);
+            *(int*)(M + (uint)(int)(l0 + 8L)) = i1;
+            L0:;
+            return;
+        }
+    }
+
+    internal static void F8081_fb_videomode_to_var(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            int l4 = 0;
+            int i0 = 0, i1 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l2 = (l1 + 12L);
+            i1 = *(int*)(M + (uint)(int)l2);
+            *(int*)(M + (uint)(int)l0) = i1;
+            l3 = (l1 + 16L);
+            i1 = *(int*)(M + (uint)(int)l3);
+            *(int*)(M + (uint)(int)(l0 + 4L)) = i1;
+            i1 = *(int*)(M + (uint)(int)l2);
+            *(int*)(M + (uint)(int)(l0 + 8L)) = i1;
+            i0 = *(int*)(M + (uint)(int)l3);
+            l4 = i0;
+            *(long*)(M + (uint)(int)(l0 + 16L)) = 0L;
+            *(int*)(M + (uint)(int)(l0 + 12L)) = l4;
+            i1 = *(int*)(M + (uint)(int)(l1 + 20L));
+            *(int*)(M + (uint)(int)(l0 + 100L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 24L));
+            *(int*)(M + (uint)(int)(l0 + 104L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 28L));
+            *(int*)(M + (uint)(int)(l0 + 108L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 32L));
+            *(int*)(M + (uint)(int)(l0 + 112L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 36L));
+            *(int*)(M + (uint)(int)(l0 + 116L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 40L));
+            *(int*)(M + (uint)(int)(l0 + 120L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 44L));
+            *(int*)(M + (uint)(int)(l0 + 124L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l1 + 48L));
+            *(int*)(M + (uint)(int)(l0 + 128L)) = i1;
+            i1 = (int)*(byte*)(M + (uint)(int)(l1 + 52L));
+            *(int*)(M + (uint)(int)(l0 + 132L)) = i1;
+            return;
+        }
+    }
+
+    internal static int F8082_fb_mode_is_equal(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int i0 = 0, i1 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 12L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 12L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 16L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 20L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 20L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 40L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 40L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 44L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 24L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 24L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 28L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 28L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 32L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 32L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 36L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 36L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 48L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 48L));
+            if (i0 != i1) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 52L));
+            i1 = *(int*)(M + (uint)(int)(l1 + 52L));
+            l2 = ((i0 == i1) ? 1 : 0);
+            L0:;
+            return l2;
+        }
+    }
+
+    internal static int F8083_fb_add_videomode(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            int l8 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j1 = *(long*)(M + (uint)(int)l1);
+            l2 = j1;
+            if (!(l1 != l2)) goto L2;
+            i0 = *(int*)(M + (uint)(int)(l0 + 12L));
+            l8 = i0;
+            l3 = (l0 + 16L);
+            l4 = (l0 + 20L);
+            l5 = (l0 + 40L);
+            l6 = (l0 + 44L);
+            l7 = (l0 + 24L);
+            L3:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l2 + 28L));
+            if (i0 != l8) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 32L));
+            i1 = *(int*)(M + (uint)(int)l3);
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 36L));
+            i1 = *(int*)(M + (uint)(int)l4);
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 56L));
+            i1 = *(int*)(M + (uint)(int)l5);
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 60L));
+            i1 = *(int*)(M + (uint)(int)l6);
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 40L));
+            i1 = *(int*)(M + (uint)(int)l7);
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 44L));
+            i1 = *(int*)(M + (uint)(int)(l0 + 28L));
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 48L));
+            i1 = *(int*)(M + (uint)(int)(l0 + 32L));
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 52L));
+            i1 = *(int*)(M + (uint)(int)(l0 + 36L));
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 - (-64L)));
+            i1 = *(int*)(M + (uint)(int)(l0 + 48L));
+            if (i0 != i1) goto L4;
+            i0 = *(int*)(M + (uint)(int)(l2 + 68L));
+            i1 = *(int*)(M + (uint)(int)(l0 + 52L));
+            if (i0 == i1) goto L0;
+            L4:;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l2 = j0;
+            if (l2 != l1) goto L3;
+            L2:;
+            j0 = *(long*)(M + (uint)1012872);
+            m.__stepsLeft = __sl;
+            j0 = F3235___kmalloc_cache_noprof(m, j0, 3264, 80L);
+            __sl = m.__stepsLeft;
+            l2 = j0;
+            if (!(l2 == 0L)) goto L6;
+            m.__stepsLeft = __sl;
+            return (-12);
+            L6:;
+            j1 = *(long*)(M + (uint)(int)l0 + 56UL);
+            *(long*)(M + (uint)(int)(l2 + 72L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 48UL);
+            *(long*)(M + (uint)(int)(l2 - (-64L))) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 40UL);
+            *(long*)(M + (uint)(int)(l2 + 56L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 32UL);
+            *(long*)(M + (uint)(int)(l2 + 48L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 24UL);
+            *(long*)(M + (uint)(int)(l2 + 40L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 16UL);
+            *(long*)(M + (uint)(int)(l2 + 32L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0 + 8UL);
+            *(long*)(M + (uint)(int)(l2 + 24L)) = j1;
+            j1 = *(long*)(M + (uint)(int)l0);
+            *(long*)(M + (uint)(int)(l2 + 16L)) = j1;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l3 = j0;
+            *(long*)(M + (uint)(int)(l3 + 8L)) = l2;
+            *(long*)(M + (uint)(int)(l2 + 8L)) = l1;
+            *(long*)(M + (uint)(int)l2) = l3;
+            *(long*)(M + (uint)(int)l1) = l2;
+            L0:;
+            m.__stepsLeft = __sl;
+            return 0;
+        }
+    }
+
+    internal static long F8084_fb_read(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            l6 = (-19L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = (long)*(uint*)(M + (uint)(int)(j0 + 68L));
+            j0 = *(long*)(M + (uint)(int)(((j0 & 1048575L) << (int)3L) + 11959248L));
+            l4 = j0;
+            if (l4 == 0L) goto L0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            if (l4 != j1) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l4 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 24L));
+            l0 = j0;
+            if (!(l0 == 0L)) goto L2;
+            l6 = (-22L);
+            i0 = (int)*(byte*)(M + (uint)2220731);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220731) = (byte)1;
+            i1 = *(int*)(M + (uint)(int)(l4 + 4L));
+            *(int*)(M + (uint)(int)l5) = i1;
+            *(long*)(M + (uint)(int)l5 + 8UL) = 516030L;
+            F318_warn_slowpath_fmt(m, 515984L, 37, 516021L, l5);
+            goto L0;
+            L2:;
+            l6 = (-1L);
+            i0 = *(int*)(M + (uint)(int)(l4 + 720L));
+            if (i0 != 0) goto L0;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l0, Tllll_l); j0 = ((delegate*<object, long, long, long, long, long>)ce.Fn)(ce.Instance, l4, l1, l2, l3); }
+            l6 = j0;
+            L0:;
+            m.G0 = (l5 + 16L);
+            return l6;
+        }
+    }
+
+    internal static long F8085_fb_write(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            l6 = (-19L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = (long)*(uint*)(M + (uint)(int)(j0 + 68L));
+            j0 = *(long*)(M + (uint)(int)(((j0 & 1048575L) << (int)3L) + 11959248L));
+            l4 = j0;
+            if (l4 == 0L) goto L0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            if (l4 != j1) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l4 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 32L));
+            l0 = j0;
+            if (!(l0 == 0L)) goto L2;
+            l6 = (-22L);
+            i0 = (int)*(byte*)(M + (uint)2220732);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220732) = (byte)1;
+            i1 = *(int*)(M + (uint)(int)(l4 + 4L));
+            *(int*)(M + (uint)(int)l5) = i1;
+            *(long*)(M + (uint)(int)l5 + 8UL) = 516069L;
+            F318_warn_slowpath_fmt(m, 515984L, 53, 516021L, l5);
+            goto L0;
+            L2:;
+            l6 = (-1L);
+            i0 = *(int*)(M + (uint)(int)(l4 + 720L));
+            if (i0 != 0) goto L0;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l0, Tllll_l); j0 = ((delegate*<object, long, long, long, long, long>)ce.Fn)(ce.Instance, l4, l1, l2, l3); }
+            l6 = j0;
+            L0:;
+            m.G0 = (l5 + 16L);
+            return l6;
+        }
+    }
+
+    internal static long F8086_fb_ioctl(KernelSmp m, long l0, int l1, long l2)
+    {
+        unchecked
+        {
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            int l11 = 0;
+            int l12 = 0;
+            int l13 = 0;
+            int l14 = 0;
+            int l15 = 0;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l4 = (j0 - 288L);
+            m.G0 = l4;
+            l3 = (-19L);
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = (long)*(uint*)(M + (uint)(int)(j0 + 68L));
+            j0 = *(long*)(M + (uint)(int)(((j0 & 1048575L) << (int)3L) + 11959248L));
+            l5 = j0;
+            if (l5 == 0L) goto L0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            if (l5 != j1) goto L0;
+            W.Fill(m.Mem0, (uint)(int)(l4 + 128L), 0, (uint)160);
+            *(long*)(M + (uint)(int)l4 + 40UL) = 0L;
+            *(long*)(M + (uint)(int)l4 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l4 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l4 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l4 + 8UL) = 0L;
+            l3 = (-22L);
+            switch ((l1 - 17920))
+            {
+            case 0:
+            {
+                goto L10;
+            }
+            case 1:
+            {
+                goto L9;
+            }
+            case 2:
+            {
+                goto L8;
+            }
+            case 3: case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
+            {
+                goto L1;
+            }
+            case 4:
+            {
+                goto L6;
+            }
+            case 5:
+            {
+                goto L7;
+            }
+            case 6:
+            {
+                goto L5;
+            }
+            case 15: case 16:
+            {
+                goto L4;
+            }
+            case 17:
+            {
+                goto L3;
+            }
+            default:
+            {
+                goto L2;
+            }
+            }
+            L10:;
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            W.Copy(m.Mem0, (uint)(int)(l4 + 128L), m.Mem0, (uint)(int)(l5 - (-64L)), (uint)160);
+            F1315_mutex_unlock(m, l3);
+            j2 = F7903__copy_to_user(m, l2, (l4 + 128L), 160L);
+            l3 = ((j2 == 0L) ? 0L : (-14L));
+            goto L0;
+            L9:;
+            j0 = F7902__copy_from_user(m, (l4 + 128L), l2, 160L);
+            if (!(j0 != 0L)) goto L12;
+            l3 = (-14L);
+            goto L0;
+            L12:;
+            i1 = *(int*)(M + (uint)(int)l4 + 212UL);
+            *(int*)(M + (uint)(int)l4 + 212UL) = (i1 & (-513));
+            F1423_console_lock(m);
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            i0 = F8075_fb_set_var(m, l5, (l4 + 128L));
+            l1 = i0;
+            F1315_mutex_unlock(m, l3);
+            F1412_console_unlock(m);
+            if (!(l1 != 0)) goto L14;
+            l3 = (long)l1;
+            goto L0;
+            L14:;
+            j2 = F7903__copy_to_user(m, l2, (l4 + 128L), 160L);
+            l3 = ((j2 == 0L) ? 0L : (-14L));
+            goto L0;
+            L8:;
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            W.Copy(m.Mem0, (uint)(int)(l4 + 48L), m.Mem0, (uint)(int)(l5 + 224L), (uint)80);
+            i0 = (int)*(byte*)(M + (uint)(int)(l5 + 10L));
+            if (!((i0 & 32) != 0)) goto L16;
+            *(long*)(M + (uint)(int)l4 + 64UL) = 0L;
+            L16:;
+            F1315_mutex_unlock(m, l3);
+            j2 = F7903__copy_to_user(m, l2, (l4 + 48L), 80L);
+            l3 = ((j2 == 0L) ? 0L : (-14L));
+            goto L0;
+            L7:;
+            j0 = F7902__copy_from_user(m, (l4 + 8L), l2, 40L);
+            if (!(j0 != 0L)) goto L18;
+            l3 = (-14L);
+            goto L0;
+            L18:;
+            j0 = m.G0;
+            l3 = (j0 - 48L);
+            m.G0 = l3;
+            l9 = (l4 + 8L);
+            i0 = *(int*)(M + (uint)(int)(l9 + 4L));
+            l1 = i0;
+            l14 = (l1 << 1);
+            if (!((l14 | l1) < 0)) goto L21;
+            l1 = (-7);
+            goto L19;
+            L21:;
+            *(long*)(M + (uint)(int)l3 + 40UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 8UL) = 0L;
+            j0 = *(long*)(M + (uint)(int)(l9 + 32L));
+            l11 = ((j0 != 0L) ? 1 : 0);
+            l0 = (l3 + 8L);
+            l7 = (l0 + 4L);
+            i0 = *(int*)(M + (uint)(int)l7);
+            if (i0 == l1) goto L25;
+            l2 = (l0 + 8L);
+            j0 = *(long*)(M + (uint)(int)l2);
+            F3210_kfree(m, j0);
+            l6 = (l0 + 16L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            F3210_kfree(m, j0);
+            l8 = (l0 + 24L);
+            j0 = *(long*)(M + (uint)(int)l8);
+            F3210_kfree(m, j0);
+            l10 = (l0 + 32L);
+            j0 = *(long*)(M + (uint)(int)l10);
+            F3210_kfree(m, j0);
+            *(long*)(M + (uint)(int)l8) = 0L;
+            *(long*)(M + (uint)(int)l10) = 0L;
+            *(long*)(M + (uint)(int)l6) = 0L;
+            *(long*)(M + (uint)(int)l2) = 0L;
+            *(int*)(M + (uint)(int)l7) = 0;
+            if (l1 == 0) goto L24;
+            l6 = (long)(l1 << 1);
+            j1 = F3233___kmalloc_noprof(m, l6, 11712);
+            l8 = j1;
+            *(long*)(M + (uint)(int)l2) = l8;
+            l12 = (-12);
+            if (l8 == 0L) goto L23;
+            j1 = F3233___kmalloc_noprof(m, l6, 11712);
+            l2 = j1;
+            *(long*)(M + (uint)(int)(l0 + 16L)) = l2;
+            if (l2 == 0L) goto L23;
+            j1 = F3233___kmalloc_noprof(m, l6, 11712);
+            l2 = j1;
+            *(long*)(M + (uint)(int)(l0 + 24L)) = l2;
+            if (l2 == 0L) goto L23;
+            if (!(l11 != 0)) goto L27;
+            j1 = F3233___kmalloc_noprof(m, l6, 11712);
+            l2 = j1;
+            *(long*)(M + (uint)(int)(l0 + 32L)) = l2;
+            if (l2 != 0L) goto L25;
+            goto L23;
+            L27:;
+            *(long*)(M + (uint)(int)(l0 + 32L)) = 0L;
+            L25:;
+            *(int*)(M + (uint)(int)l0) = 0;
+            *(int*)(M + (uint)(int)l7) = l1;
+            l12 = (-22);
+            if (l1 < 3)
+            {
+                j0 = 511224L;
+                goto L28;
+            }
+            if ((uint)l1 < (uint)5)
+            {
+                j0 = 511264L;
+                goto L28;
+            }
+            j0 = (((uint)l1 < (uint)9) ? 511304L : 511344L);
+            L28:;
+            l7 = j0;
+            i0 = *(int*)(M + (uint)(int)(l7 + 4L));
+            l13 = i0;
+            if (l13 == 0) goto L23;
+            i1 = *(int*)(M + (uint)(int)l7);
+            l11 = i1;
+            if ((uint)l1 <= (uint)l11) goto L23;
+            l8 = (long)(uint)l11;
+            l6 = (l8 << (int)1L);
+            l1 = (l1 - l11);
+            l2 = ((long)(uint)(((uint)l1 < (uint)l13) ? l1 : l13) << (int)1L);
+            l1 = ((l2 == 0L) ? 1 : 0);
+            if (!(l1 == 0)) goto L30;
+            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
+            j1 = *(long*)(M + (uint)(int)(l7 + 8L));
+            W.Copy(m.Mem0, (uint)(int)(j0 + l6), m.Mem0, (uint)(int)j1, (uint)(int)l2);
+            L30:;
+            if (!(l1 == 0)) goto L32;
+            j0 = *(long*)(M + (uint)(int)(l0 + 16L));
+            j1 = *(long*)(M + (uint)(int)(l7 + 16L));
+            W.Copy(m.Mem0, (uint)(int)(j0 + l6), m.Mem0, (uint)(int)j1, (uint)(int)l2);
+            L32:;
+            if (!(l1 == 0)) goto L34;
+            j0 = *(long*)(M + (uint)(int)(l0 + 24L));
+            j1 = *(long*)(M + (uint)(int)(l7 + 24L));
+            W.Copy(m.Mem0, (uint)(int)(j0 + l6), m.Mem0, (uint)(int)j1, (uint)(int)l2);
+            L34:;
+            j0 = *(long*)(M + (uint)(int)(l7 + 32L));
+            l7 = j0;
+            if (l7 == 0L) goto L24;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            l0 = j0;
+            if (l0 == 0L) goto L24;
+            if (l1 != 0) goto L24;
+            W.Copy(m.Mem0, (uint)(int)(l0 + (l8 << (int)1L)), m.Mem0, (uint)(int)l7, (uint)(int)l2);
+            L24:;
+            i0 = 0;
+            goto L22;
+            L23:;
+            l7 = (l0 + 8L);
+            j0 = *(long*)(M + (uint)(int)l7);
+            F3210_kfree(m, j0);
+            l2 = (l0 + 16L);
+            j0 = *(long*)(M + (uint)(int)l2);
+            F3210_kfree(m, j0);
+            l6 = (l0 + 24L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            F3210_kfree(m, j0);
+            l8 = (l0 + 32L);
+            j0 = *(long*)(M + (uint)(int)l8);
+            F3210_kfree(m, j0);
+            *(long*)(M + (uint)(int)l6) = 0L;
+            *(long*)(M + (uint)(int)l8) = 0L;
+            *(long*)(M + (uint)(int)l2) = 0L;
+            *(long*)(M + (uint)(int)l7) = 0L;
+            *(int*)(M + (uint)(int)(l0 + 4L)) = 0;
+            i0 = l12;
+            L22:;
+            l1 = i0;
+            if (l1 != 0) goto L19;
+            l1 = (-14);
+            j0 = *(long*)(M + (uint)(int)l3 + 16UL);
+            l2 = j0;
+            j1 = *(long*)(M + (uint)(int)(l9 + 8L));
+            l0 = (long)(uint)l14;
+            j0 = F7902__copy_from_user(m, l2, j1, l0);
+            if (j0 != 0L) goto L35;
+            j0 = *(long*)(M + (uint)(int)l3 + 24UL);
+            j1 = *(long*)(M + (uint)(int)(l9 + 16L));
+            j0 = F7902__copy_from_user(m, j0, j1, l0);
+            if (j0 != 0L) goto L35;
+            j0 = *(long*)(M + (uint)(int)l3 + 32UL);
+            j1 = *(long*)(M + (uint)(int)(l9 + 24L));
+            j0 = F7902__copy_from_user(m, j0, j1, l0);
+            if (j0 != 0L) goto L35;
+            j0 = *(long*)(M + (uint)(int)(l9 + 32L));
+            l6 = j0;
+            if (!(l6 != 0L)) goto L37;
+            j0 = *(long*)(M + (uint)(int)l3 + 40UL);
+            j0 = F7902__copy_from_user(m, j0, l6, l0);
+            if (j0 != 0L) goto L35;
+            L37:;
+            i1 = *(int*)(M + (uint)(int)l9);
+            *(int*)(M + (uint)(int)l3 + 8UL) = i1;
+            l9 = (l5 + 16L);
+            F1312_mutex_lock(m, l9);
+            i0 = F8079_fb_set_cmap(m, (l3 + 8L), l5);
+            l1 = i0;
+            F1315_mutex_unlock(m, l9);
+            j0 = *(long*)(M + (uint)(int)l3 + 16UL);
+            l2 = j0;
+            L35:;
+            F3210_kfree(m, l2);
+            j0 = *(long*)(M + (uint)(int)l3 + 24UL);
+            F3210_kfree(m, j0);
+            j0 = *(long*)(M + (uint)(int)l3 + 32UL);
+            F3210_kfree(m, j0);
+            j0 = *(long*)(M + (uint)(int)l3 + 40UL);
+            F3210_kfree(m, j0);
+            L19:;
+            m.G0 = (l3 + 48L);
+            l3 = (long)l1;
+            goto L0;
+            L6:;
+            j0 = F7902__copy_from_user(m, (l4 + 8L), l2, 40L);
+            if (!(j0 != 0L)) goto L39;
+            l3 = (-14L);
+            goto L0;
+            L39:;
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            j1 = *(long*)(M + (uint)(int)(l5 + 624L));
+            *(long*)(M + (uint)(int)l4 + 80UL) = j1;
+            j1 = *(long*)(M + (uint)(int)(l5 + 616L));
+            *(long*)(M + (uint)(int)l4 + 72UL) = j1;
+            j1 = *(long*)(M + (uint)(int)(l5 + 608L));
+            *(long*)(M + (uint)(int)l4 + 64UL) = j1;
+            j1 = *(long*)(M + (uint)(int)(l5 + 600L));
+            *(long*)(M + (uint)(int)l4 + 56UL) = j1;
+            j1 = *(long*)(M + (uint)(int)(l5 + 592L));
+            *(long*)(M + (uint)(int)l4 + 48UL) = j1;
+            F1315_mutex_unlock(m, l3);
+            l12 = (-22);
+            l0 = (l4 + 48L);
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l14 = i0;
+            l2 = (l4 + 8L);
+            i1 = *(int*)(M + (uint)(int)l2);
+            l1 = i1;
+            i2 = *(int*)(M + (uint)(int)l0);
+            l11 = i2;
+            l13 = (l1 - l11);
+            l13 = (((uint)l1 >= (uint)l13) ? l13 : 0);
+            if ((uint)l14 <= (uint)l13) goto L41;
+            i0 = *(int*)(M + (uint)(int)(l2 + 4L));
+            l15 = i0;
+            l1 = (l11 - l1);
+            l1 = (((uint)l1 <= (uint)l11) ? l1 : 0);
+            if ((uint)l15 <= (uint)l1) goto L41;
+            l11 = (l15 - l1);
+            l14 = (l14 - l13);
+            l11 = (((uint)l11 < (uint)l14) ? l11 : l14);
+            if (l11 == 0) goto L41;
+            if (!((uint)l11 >= (uint)1073741824)) goto L43;
+            l12 = (-14);
+            i0 = (int)*(byte*)(M + (uint)2220730);
+            if (i0 != 0) goto L41;
+            *(byte*)(M + (uint)2220730) = (byte)1;
+            F318_warn_slowpath_fmt(m, 511384L, 57, 0L, 0L);
+            i0 = (-14);
+            goto L40;
+            L43:;
+            l12 = (-14);
+            j0 = *(long*)(M + (uint)(int)(l2 + 8L));
+            l5 = (long)(uint)l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 8L));
+            l6 = (long)(uint)l13;
+            l3 = ((long)(uint)l11 << (int)1L);
+            j0 = F7903__copy_to_user(m, (j0 + (l5 << (int)1L)), (j1 + (l6 << (int)1L)), l3);
+            if (j0 != 0L) goto L41;
+            l7 = (l5 << (int)1L);
+            j1 = *(long*)(M + (uint)(int)(l2 + 16L));
+            l8 = (l6 << (int)1L);
+            j2 = *(long*)(M + (uint)(int)(l0 + 16L));
+            j0 = F7903__copy_to_user(m, (l7 + j1), (l8 + j2), l3);
+            if (j0 != 0L) goto L41;
+            j0 = *(long*)(M + (uint)(int)(l2 + 24L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            j0 = F7903__copy_to_user(m, (j0 + l7), (j1 + l8), l3);
+            if (j0 != 0L) goto L41;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            l0 = j0;
+            if (l0 == 0L) goto L44;
+            j0 = *(long*)(M + (uint)(int)(l2 + 32L));
+            l2 = j0;
+            if (l2 == 0L) goto L44;
+            j0 = F7903__copy_to_user(m, (l2 + (l5 << (int)1L)), (l0 + (l6 << (int)1L)), l3);
+            if (j0 != 0L) goto L41;
+            L44:;
+            l12 = 0;
+            L41:;
+            i0 = l12;
+            L40:;
+            l3 = (long)i0;
+            goto L0;
+            L5:;
+            j0 = F7902__copy_from_user(m, (l4 + 128L), l2, 160L);
+            if (!(j0 != 0L)) goto L46;
+            l3 = (-14L);
+            goto L0;
+            L46:;
+            F1423_console_lock(m);
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            i0 = F8074_fb_pan_display(m, l5, (l4 + 128L));
+            l1 = i0;
+            F1315_mutex_unlock(m, l3);
+            F1412_console_unlock(m);
+            if (!(l1 != 0)) goto L48;
+            l3 = (long)l1;
+            goto L0;
+            L48:;
+            j2 = F7903__copy_to_user(m, l2, (l4 + 128L), 160L);
+            l3 = ((j2 == 0L) ? 0L : (-14L));
+            goto L0;
+            L4:;
+            l3 = 0L;
+            goto L0;
+            L3:;
+            if ((ulong)l2 > (ulong)4L) goto L0;
+            F1423_console_lock(m);
+            l3 = (l5 + 16L);
+            F1312_mutex_lock(m, l3);
+            i0 = F8076_fb_blank(m, l5, (int)l2);
+            l1 = i0;
+            F1315_mutex_unlock(m, l3);
+            l3 = (long)l1;
+            F1412_console_unlock(m);
+            goto L0;
+            L2:;
+            if (l1 == (-1066908152)) goto L0;
+            L1:;
+            l0 = (l5 + 16L);
+            F1312_mutex_lock(m, l0);
+            j0 = *(long*)(M + (uint)(int)(l5 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 128L));
+            l3 = j0;
+            if (!(l3 == 0L)) goto L50;
+            j0 = (-25L);
+            goto L49;
+            L50:;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l3, Tlil_i); i0 = ((delegate*<object, long, int, long, int>)ce.Fn)(ce.Instance, l5, l1, l2); }
+            j0 = (long)i0;
+            L49:;
+            l3 = j0;
+            F1315_mutex_unlock(m, l0);
+            L0:;
+            m.G0 = (l4 + 288L);
+            return l3;
+        }
+    }
+
+    internal static int F8087_fb_mmap(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            int l5 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l3 = (j0 - 16L);
+            m.G0 = l3;
+            l5 = (-19);
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = (long)*(uint*)(M + (uint)(int)(j0 + 68L));
+            j0 = *(long*)(M + (uint)(int)(((j0 & 1048575L) << (int)3L) + 11959248L));
+            l2 = j0;
+            if (l2 == 0L) goto L0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 24L));
+            if (l2 != j1) goto L0;
+            l0 = (l2 + 672L);
+            j0 = *(long*)(M + (uint)(int)l0);
+            j0 = *(long*)(M + (uint)(int)(j0 + 144L));
+            if (!(j0 == 0L)) goto L2;
+            i0 = (int)*(byte*)(M + (uint)2220733);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220733) = (byte)1;
+            i1 = *(int*)(M + (uint)(int)(l2 + 4L));
+            *(int*)(M + (uint)(int)l3) = i1;
+            *(long*)(M + (uint)(int)l3 + 8UL) = 516109L;
+            F318_warn_slowpath_fmt(m, 515984L, 316, 516021L, l3);
+            goto L0;
+            L2:;
+            l4 = (l2 + 40L);
+            F1312_mutex_lock(m, l4);
+            j2 = *(long*)(M + (uint)(int)l0);
+            j2 = *(long*)(M + (uint)(int)(j2 + 144L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l2, l1); }
+            l5 = i0;
+            F1315_mutex_unlock(m, l4);
+            L0:;
+            m.G0 = (l3 + 16L);
+            return l5;
+        }
+    }
+
+    internal static int F8088_fb_open(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            long l3 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            l2 = (i0 & 1048575);
+            j0 = F8072_get_fb_info(m, l2);
+            l0 = j0;
+            if (l0 != 0L) goto L0;
+            j0 = F8072_get_fb_info(m, l2);
+            l0 = j0;
+            if (l0 != 0L) goto L0;
+            return (-19);
+            L0:;
+            if (!((ulong)l0 >= (ulong)(-4095L))) goto L2;
+            return (int)l0;
+            L2:;
+            l3 = (l0 + 16L);
+            F1312_mutex_lock(m, l3);
+            *(long*)(M + (uint)(int)(l1 + 24L)) = l0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 8L));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L5;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tli_i); i0 = ((delegate*<object, long, int, int>)ce.Fn)(ce.Instance, l0, 1); }
+            l2 = i0;
+            if (l2 != 0) goto L3;
+            L5:;
+            F1315_mutex_unlock(m, l3);
+            return 0;
+            L3:;
+            F1315_mutex_unlock(m, l3);
+            F8073_put_fb_info(m, l0);
+            return l2;
+        }
+    }
+
+    internal static int F8089_fb_release(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
+            l1 = j0;
+            l0 = (l1 + 16L);
+            F1312_mutex_lock(m, l0);
+            j0 = *(long*)(M + (uint)(int)(l1 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 16L));
+            l2 = j0;
+            if (!(l2 != 0L)) goto L1;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tli_i); i0 = ((delegate*<object, long, int, int>)ce.Fn)(ce.Instance, l1, 1); }
+            L1:;
+            F1315_mutex_unlock(m, l0);
+            F8073_put_fb_info(m, l1);
+            return 0;
+        }
+    }
+
+    internal static long F8090_fb_seq_start(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            F1312_mutex_lock(m, 11959224L);
+            j2 = *(long*)(M + (uint)(int)l1);
+            return ((j2 < 32L) ? l1 : 0L);
+        }
+    }
+
+    internal static void F8091_fb_seq_stop(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            F1315_mutex_unlock(m, 11959224L);
+            return;
+        }
+    }
+
+    internal static long F8092_fb_seq_next(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            long j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j1 = *(long*)(M + (uint)(int)l2);
+            l0 = (j1 + 1L);
+            *(long*)(M + (uint)(int)l2) = l0;
+            return ((l0 < 32L) ? l2 : 0L);
+        }
+    }
+
+    internal static int F8093_fb_seq_show(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l2 = (j0 - 16L);
+            m.G0 = l2;
+            j0 = *(long*)(M + (uint)(int)l1);
+            j0 = *(long*)(M + (uint)(int)(((j0 << (int)32L) >> (int)29L) + 11959248L));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L1;
+            i0 = *(int*)(M + (uint)(int)(l1 + 4L));
+            l3 = i0;
+            *(long*)(M + (uint)(int)l2 + 8UL) = (l1 + 224L);
+            *(int*)(M + (uint)(int)l2) = l3;
+            F4140_seq_printf(m, l0, 516184L, l2);
+            L1:;
+            m.G0 = (l2 + 16L);
+            return 0;
+        }
+    }
+
+    internal static long F8094_show_bpp(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            i1 = *(int*)(M + (uint)(int)(j1 + 88L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 516319L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8095_store_bpp(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            int l4 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 160L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j1;
+            W.Copy(m.Mem0, (uint)(int)l1, m.Mem0, (uint)(int)(l0 - (-64L)), (uint)160);
+            j1 = F15324_simple_strtoull(m, l2, 0L, 0);
+            *(int*)(M + (uint)(int)l1 + 24UL) = (int)j1;
+            F1423_console_lock(m);
+            l2 = (l0 + 16L);
+            F1312_mutex_lock(m, l2);
+            i1 = *(int*)(M + (uint)(int)l1 + 84UL);
+            *(int*)(M + (uint)(int)l1 + 84UL) = (i1 | 128);
+            i0 = F8075_fb_set_var(m, l0, l1);
+            l4 = i0;
+            F1315_mutex_unlock(m, l2);
+            F1412_console_unlock(m);
+            m.G0 = (l1 + 160L);
+            return ((l4 != 0) ? (long)l4 : l3);
+        }
+    }
+
+    internal static long F8096_show_blank(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            i1 = *(int*)(M + (uint)(int)(j1 + 656L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 516319L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8097_store_blank(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            int l4 = 0;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
+            j0 = F15324_simple_strtoull(m, l2, (l1 + 8L), 0);
+            l2 = j0;
+            F1423_console_lock(m);
+            i0 = F8076_fb_blank(m, l0, (int)l2);
+            l4 = i0;
+            F1412_console_unlock(m);
+            m.G0 = (l1 + 16L);
+            return ((l4 < 0) ? (long)l4 : l3);
+        }
+    }
+
+    internal static long F8098_store_console(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            return 0L;
+        }
+    }
+
+    internal static long F8099_show_mode(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            long l7 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 32L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            l6 = (l0 + 16L);
+            F1312_mutex_lock(m, l6);
+            j0 = *(long*)(M + (uint)(int)(l0 + 648L));
+            l0 = j0;
+            if (!(l0 != 0L)) goto L2;
+            i0 = *(int*)(M + (uint)(int)l0 + 56UL);
+            l3 = i0;
+            i0 = *(int*)(M + (uint)(int)l0 + 52UL);
+            l4 = i0;
+            j0 = *(long*)(M + (uint)(int)l0 + 12UL);
+            l7 = j0;
+            i0 = *(int*)(M + (uint)(int)l0 + 8UL);
+            l5 = i0;
+            F1315_mutex_unlock(m, l6);
+            *(int*)(M + (uint)(int)(l1 + 16L)) = l5;
+            *(long*)(M + (uint)(int)l1 + 4UL) = l7;
+            *(int*)(M + (uint)(int)l1 + 12UL) = (((l4 & 2) != 0) ? 100 : (((l4 & 1) != 0) ? 105 : 112));
+            *(int*)(M + (uint)(int)l1) = (((l3 & 2) != 0) ? 83 : (((l3 & 4) != 0) ? 86 : (((l3 & 1) != 0) ? 68 : 85)));
+            i0 = F15343_scnprintf(m, l2, 4096L, 516349L, l1);
+            j0 = (long)i0;
+            goto L0;
+            L2:;
+            F1315_mutex_unlock(m, l6);
+            j0 = 0L;
+            L0:;
+            l0 = j0;
+            m.G0 = (l1 + 32L);
+            return l0;
+        }
+    }
+
+    internal static long F8100_store_mode(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            int l8 = 0;
+            int l9 = 0;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            int l13 = 0;
+            int l14 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 304L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l4 = j0;
+            m.__stepsLeft = __sl;
+            W.Fill(m.Mem0, (uint)(int)(l1 + 192L), 0, (uint)100);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1423_console_lock(m);
+            __sl = m.__stepsLeft;
+            l5 = (l4 + 16L);
+            m.__stepsLeft = __sl;
+            F1312_mutex_lock(m, l5);
+            __sl = m.__stepsLeft;
+            l7 = (l4 + 632L);
+            l0 = l7;
+            L2:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l0);
+            l0 = j0;
+            if (l0 == l7) goto L1;
+            i0 = *(int*)(M + (uint)(int)(l0 + 72L));
+            l8 = i0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            l9 = i0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 28L));
+            l6 = j0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 24L));
+            *(int*)(M + (uint)(int)(l1 + 16L)) = i1;
+            *(long*)(M + (uint)(int)l1 + 4UL) = l6;
+            *(int*)(M + (uint)(int)l1 + 12UL) = (((l9 & 2) != 0) ? 100 : (((l9 & 1) != 0) ? 105 : 112));
+            *(int*)(M + (uint)(int)l1) = (((l8 & 2) != 0) ? 83 : (((l8 & 4) != 0) ? 86 : (((l8 & 1) != 0) ? 68 : 85)));
+            l10 = (l1 + 192L);
+            l11 = l2;
+            m.__stepsLeft = __sl;
+            i1 = F15343_scnprintf(m, (l1 + 192L), 100L, 516349L, l1);
+            __sl = m.__stepsLeft;
+            l6 = (long)i1;
+            l12 = (((ulong)l3 > (ulong)l6) ? l3 : l6);
+            l13 = 0;
+            l14 = 0;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (l12 == 0L) goto L4;
+            l12 = (l12 - 1L);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l10);
+            l13 = i0;
+            i1 = (int)*(byte*)(M + (uint)(int)l11);
+            l14 = i1;
+            if (!(l13 != l14)) goto L7;
+            i0 = (((uint)l13 < (uint)l14) ? (-1) : 1);
+            goto L3;
+            L7:;
+            if (l13 == 0) goto L4;
+            l10 = (l10 + 1L);
+            l11 = (l11 + 1L);
+            l13 = ((l12 != 0L) ? 1 : 0);
+            l12 = (l12 - 1L);
+            if (l13 != 0) goto L5;
+            L4:;
+            i0 = 0;
+            L3:;
+            if (i0 != 0) goto L2;
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(l1 + 32L), m.Mem0, (uint)(int)(l4 - (-64L)), (uint)160);
+            __sl = m.__stepsLeft;
+            l0 = (l0 + 16L);
+            m.__stepsLeft = __sl;
+            F8081_fb_videomode_to_var(m, (l1 + 32L), l0);
+            __sl = m.__stepsLeft;
+            i1 = *(int*)(M + (uint)(int)l1 + 116UL);
+            *(int*)(M + (uint)(int)l1 + 116UL) = (i1 | 128);
+            m.__stepsLeft = __sl;
+            i0 = F8075_fb_set_var(m, l4, (l1 + 32L));
+            __sl = m.__stepsLeft;
+            l8 = i0;
+            if (!(l8 != 0)) goto L9;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l5);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1412_console_unlock(m);
+            __sl = m.__stepsLeft;
+            l3 = (long)l8;
+            goto L0;
+            L9:;
+            *(long*)(M + (uint)(int)(l4 + 648L)) = l0;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l5);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1412_console_unlock(m);
+            __sl = m.__stepsLeft;
+            goto L0;
+            L1:;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l5);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1412_console_unlock(m);
+            __sl = m.__stepsLeft;
+            l3 = (-22L);
+            L0:;
+            m.G0 = (l1 + 304L);
+            m.__stepsLeft = __sl;
+            return l3;
+        }
+    }
+
+    internal static long F8101_show_modes(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 32L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            l7 = (l0 + 16L);
+            m.__stepsLeft = __sl;
+            F1312_mutex_lock(m, l7);
+            __sl = m.__stepsLeft;
+            l8 = (l0 + 632L);
+            l0 = l8;
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j1 = *(long*)(M + (uint)(int)l0);
+            l0 = j1;
+            if (!(l8 != l0)) goto L2;
+            i0 = *(int*)(M + (uint)(int)(l0 + 72L));
+            l4 = i0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            l5 = i0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 28L));
+            l6 = j0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 24L));
+            *(int*)(M + (uint)(int)(l1 + 16L)) = i1;
+            *(long*)(M + (uint)(int)l1 + 4UL) = l6;
+            *(int*)(M + (uint)(int)l1 + 12UL) = (((l5 & 2) != 0) ? 100 : (((l5 & 1) != 0) ? 105 : 112));
+            *(int*)(M + (uint)(int)l1) = (((l4 & 2) != 0) ? 83 : (((l4 & 4) != 0) ? 86 : (((l4 & 1) != 0) ? 68 : 85)));
+            l6 = (long)(uint)l3;
+            m.__stepsLeft = __sl;
+            i0 = F15343_scnprintf(m, (l2 + l6), (4096L - l6), 516349L, l1);
+            __sl = m.__stepsLeft;
+            l3 = (i0 + l3);
+            if ((uint)l3 < (uint)4095) goto L0;
+            L2:;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l7);
+            __sl = m.__stepsLeft;
+            m.G0 = (l1 + 32L);
+            m.__stepsLeft = __sl;
+            return (long)(uint)l3;
+        }
+    }
+
+    internal static long F8102_store_modes(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            int l13 = 0;
+            int l14 = 0;
+            int l15 = 0;
+            int l16 = 0;
+            int l17 = 0;
+            int l18 = 0;
+            int l19 = 0;
+            int l20 = 0;
+            int l21 = 0;
+            int l22 = 0;
+            int l23 = 0;
+            int l24 = 0;
+            long l25 = 0L;
+            long l26 = 0L;
+            long l27 = 0L;
+            long l28 = 0L;
+            int l29 = 0;
+            int l30 = 0;
+            int l31 = 0;
+            long l32 = 0L;
+            long l33 = 0L;
+            long l34 = 0L;
+            long l35 = 0L;
+            long l36 = 0L;
+            long l37 = 0L;
+            long l38 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            *(long*)(M + (uint)(int)l1 + 8UL) = l1;
+            *(long*)(M + (uint)(int)l1) = l1;
+            l4 = (-22L);
+            l6 = (l3 >>> (int)6L);
+            if (!(l3 == ((l6 << (int)32L) >> (int)26L))) goto L1;
+            m.__stepsLeft = __sl;
+            F1423_console_lock(m);
+            __sl = m.__stepsLeft;
+            l10 = (l0 + 16L);
+            m.__stepsLeft = __sl;
+            F1312_mutex_lock(m, l10);
+            __sl = m.__stepsLeft;
+            l13 = (int)l6;
+            l3 = (l0 + 632L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            l4 = j0;
+            if (!(l4 != l3)) goto L3;
+            j0 = *(long*)(M + (uint)(int)(l0 + 640L));
+            l6 = j0;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l8 = j0;
+            *(long*)(M + (uint)(int)(l4 + 8L)) = l1;
+            *(long*)(M + (uint)(int)l1) = l4;
+            *(long*)(M + (uint)(int)l6) = l8;
+            *(long*)(M + (uint)(int)(l8 + 8L)) = l6;
+            L3:;
+            *(long*)(M + (uint)(int)l3) = l3;
+            *(long*)(M + (uint)(int)(l3 + 8L)) = l3;
+            if (l13 <= 0) goto L4;
+            l4 = ((long)(uint)l13 - 1L);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            m.__stepsLeft = __sl;
+            i0 = F8083_fb_add_videomode(m, l2, l3);
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L4;
+            l2 = (l2 - (-64L));
+            l13 = ((l4 != 0L) ? 1 : 0);
+            l4 = (l4 - 1L);
+            if (l13 != 0) goto L5;
+            L4:;
+            j0 = m.G0;
+            l5 = (j0 - 224L);
+            m.G0 = l5;
+            l2 = l0;
+            l8 = (l2 - (-64L));
+            m.__stepsLeft = __sl;
+            W.Copy(m.Mem0, (uint)(int)(l5 - (-64L)), m.Mem0, (uint)(int)l8, (uint)160);
+            __sl = m.__stepsLeft;
+            *(long*)(M + (uint)(int)l5 + 56UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 48UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 40UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 8UL) = 0L;
+            *(long*)(M + (uint)(int)l5) = 0L;
+            l7 = (l0 + 632L);
+            j0 = *(long*)(M + (uint)(int)l7);
+            l4 = j0;
+            if (!(l4 != l7)) goto L7;
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l4);
+            l6 = j0;
+            l25 = (l5 - (-64L));
+            l9 = (l4 + 16L);
+            l26 = l9;
+            l27 = 0L;
+            l28 = 0L;
+            l29 = 0;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l27 = (l26 + 12L);
+            i1 = *(int*)(M + (uint)(int)l27);
+            *(int*)(M + (uint)(int)l25) = i1;
+            l28 = (l26 + 16L);
+            i1 = *(int*)(M + (uint)(int)l28);
+            *(int*)(M + (uint)(int)(l25 + 4L)) = i1;
+            i1 = *(int*)(M + (uint)(int)l27);
+            *(int*)(M + (uint)(int)(l25 + 8L)) = i1;
+            i0 = *(int*)(M + (uint)(int)l28);
+            l29 = i0;
+            *(long*)(M + (uint)(int)(l25 + 16L)) = 0L;
+            *(int*)(M + (uint)(int)(l25 + 12L)) = l29;
+            i1 = *(int*)(M + (uint)(int)(l26 + 20L));
+            *(int*)(M + (uint)(int)(l25 + 100L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 24L));
+            *(int*)(M + (uint)(int)(l25 + 104L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 28L));
+            *(int*)(M + (uint)(int)(l25 + 108L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 32L));
+            *(int*)(M + (uint)(int)(l25 + 112L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 36L));
+            *(int*)(M + (uint)(int)(l25 + 116L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 40L));
+            *(int*)(M + (uint)(int)(l25 + 120L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 44L));
+            *(int*)(M + (uint)(int)(l25 + 124L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 48L));
+            *(int*)(M + (uint)(int)(l25 + 128L)) = i1;
+            i1 = (int)*(byte*)(M + (uint)(int)(l26 + 52L));
+            *(int*)(M + (uint)(int)(l25 + 132L)) = i1;
+            *(int*)(M + (uint)(int)l5 + 148UL) = 2;
+            m.__stepsLeft = __sl;
+            i0 = F8075_fb_set_var(m, l0, (l5 - (-64L)));
+            __sl = m.__stepsLeft;
+            l13 = i0;
+            l25 = l5;
+            l26 = (l5 - (-64L));
+            l29 = 0;
+            l30 = 0;
+            l31 = 0;
+            l27 = 0L;
+            l28 = 0L;
+            l32 = 0L;
+            l33 = 0L;
+            l34 = 0L;
+            l35 = 0L;
+            l36 = 0L;
+            l37 = 0L;
+            l38 = 0L;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            *(long*)(M + (uint)(int)l5) = 0L;
+            i1 = *(int*)(M + (uint)(int)l26);
+            *(int*)(M + (uint)(int)(l5 + 12L)) = i1;
+            l27 = (l26 + 4L);
+            i1 = *(int*)(M + (uint)(int)l27);
+            *(int*)(M + (uint)(int)(l5 + 16L)) = i1;
+            l28 = (l26 + 100L);
+            i1 = *(int*)(M + (uint)(int)l28);
+            *(int*)(M + (uint)(int)(l5 + 20L)) = i1;
+            l32 = (l26 + 120L);
+            i1 = *(int*)(M + (uint)(int)l32);
+            *(int*)(M + (uint)(int)(l5 + 40L)) = i1;
+            l33 = (l26 + 124L);
+            i1 = *(int*)(M + (uint)(int)l33);
+            *(int*)(M + (uint)(int)(l5 + 44L)) = i1;
+            l34 = (l26 + 104L);
+            i1 = *(int*)(M + (uint)(int)l34);
+            *(int*)(M + (uint)(int)(l5 + 24L)) = i1;
+            l35 = (l26 + 108L);
+            i1 = *(int*)(M + (uint)(int)l35);
+            *(int*)(M + (uint)(int)(l5 + 28L)) = i1;
+            l36 = (l26 + 112L);
+            i1 = *(int*)(M + (uint)(int)l36);
+            *(int*)(M + (uint)(int)(l5 + 32L)) = i1;
+            l37 = (l26 + 116L);
+            i1 = *(int*)(M + (uint)(int)l37);
+            *(int*)(M + (uint)(int)(l5 + 36L)) = i1;
+            i1 = *(int*)(M + (uint)(int)(l26 + 128L));
+            *(int*)(M + (uint)(int)(l5 + 48L)) = i1;
+            l38 = (l26 + 132L);
+            i0 = (int)*(byte*)(M + (uint)(int)l38);
+            l29 = i0;
+            *(int*)(M + (uint)(int)(l5 + 56L)) = 32;
+            *(int*)(M + (uint)(int)(l5 + 52L)) = l29;
+            *(int*)(M + (uint)(int)(l5 + 8L)) = 0;
+            i0 = *(int*)(M + (uint)(int)l28);
+            l29 = i0;
+            if (l29 == 0) goto L9;
+            i0 = *(int*)(M + (uint)(int)l34);
+            i1 = *(int*)(M + (uint)(int)l32);
+            i2 = *(int*)(M + (uint)(int)l35);
+            i3 = *(int*)(M + (uint)(int)l26);
+            l31 = (i0 + (i1 + (i2 + i3)));
+            if (l31 == 0) goto L9;
+            i0 = *(int*)(M + (uint)(int)l36);
+            i1 = *(int*)(M + (uint)(int)l33);
+            i2 = *(int*)(M + (uint)(int)l37);
+            i3 = *(int*)(M + (uint)(int)l27);
+            i0 = (i0 + (i1 + (i2 + i3)));
+            i1 = *(int*)(M + (uint)(int)l38);
+            l30 = i1;
+            l30 = ((i0 >>> (l30 & 1)) << ((l30 >>> 1) & 1));
+            if (l30 == 0) goto L9;
+            i1 = (int)((uint)1000000000 / (uint)l29);
+            i1 = (int)((uint)(i1 * 1000) / (uint)l31);
+            i1 = (int)((uint)i1 / (uint)l30);
+            *(int*)(M + (uint)(int)(l5 + 8L)) = i1;
+            L9:;
+            if (!(l13 == 0)) goto L12;
+            l25 = l9;
+            l26 = l5;
+            l29 = 0;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l9 + 12L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 12L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 16L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 16L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 20L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 20L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 40L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 40L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 44L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 44L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 24L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 24L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 28L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 28L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 32L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 32L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 36L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 36L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 48L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 48L));
+            if (i0 != i1) goto L14;
+            i0 = *(int*)(M + (uint)(int)(l9 + 52L));
+            i1 = *(int*)(M + (uint)(int)(l5 + 52L));
+            l29 = ((i0 == i1) ? 1 : 0);
+            L14:;
+            i0 = l29;
+            if (i0 != 0) goto L10;
+            L12:;
+            j0 = *(long*)(M + (uint)(int)l4);
+            l9 = j0;
+            l11 = (l4 + 8L);
+            j1 = *(long*)(M + (uint)(int)l11);
+            l12 = j1;
+            *(long*)(M + (uint)(int)(l9 + 8L)) = l12;
+            *(long*)(M + (uint)(int)l12) = l9;
+            *(long*)(M + (uint)(int)l11) = 290L;
+            *(long*)(M + (uint)(int)l4) = 256L;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l4);
+            __sl = m.__stepsLeft;
+            L10:;
+            l4 = l6;
+            if (l4 != l7) goto L8;
+            L7:;
+            l13 = 1;
+            j0 = *(long*)(M + (uint)(int)l7);
+            if (j0 == l7) goto L15;
+            l2 = l8;
+            l6 = 0L;
+            l4 = j0;
+            if (l4 == l7) goto L16;
+            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 132L));
+            l14 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 128L));
+            l15 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 116L));
+            l16 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 112L));
+            l17 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 108L));
+            l18 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 104L));
+            l19 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 124L));
+            l20 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 120L));
+            l21 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 100L));
+            l22 = i0;
+            i0 = *(int*)(M + (uint)(int)(l8 + 4L));
+            l23 = i0;
+            i0 = *(int*)(M + (uint)(int)l8);
+            l24 = i0;
+            L17:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l4 + 28L));
+            if (i0 != l24) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 32L));
+            if (i0 != l23) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 36L));
+            if (i0 != l22) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 56L));
+            if (i0 != l21) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 60L));
+            if (i0 != l20) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 40L));
+            if (i0 != l19) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 44L));
+            if (i0 != l18) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 48L));
+            if (i0 != l17) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 52L));
+            if (i0 != l16) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 - (-64L)));
+            if (i0 != l15) goto L19;
+            i0 = *(int*)(M + (uint)(int)(l4 + 68L));
+            if (i0 == l14) goto L18;
+            L19:;
+            j0 = *(long*)(M + (uint)(int)l4);
+            l4 = j0;
+            if (l4 != l7) goto L17;
+            goto L16;
+            L18:;
+            l6 = (l4 + 16L);
+            L16:;
+            if (!(l6 == 0L)) goto L21;
+            m.__stepsLeft = __sl;
+            F8080_fb_var_to_videomode(m, l5, l8);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i0 = F8083_fb_add_videomode(m, l5, l7);
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L15;
+            L21:;
+            l13 = 0;
+            L15:;
+            m.G0 = (l5 + 224L);
+            if (!(l13 != 0)) goto L24;
+            m.__stepsLeft = __sl;
+            F383_resource_list_free(m, l3);
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l0 = j0;
+            if (l0 == l1) goto L22;
+            j0 = *(long*)(M + (uint)(int)l3);
+            l4 = j0;
+            j0 = *(long*)(M + (uint)(int)l1 + 8UL);
+            l2 = j0;
+            *(long*)(M + (uint)(int)(l0 + 8L)) = l3;
+            *(long*)(M + (uint)(int)l3) = l0;
+            *(long*)(M + (uint)(int)l2) = l4;
+            *(long*)(M + (uint)(int)(l4 + 8L)) = l2;
+            goto L22;
+            L24:;
+            *(long*)(M + (uint)(int)(l0 + 648L)) = 0L;
+            m.__stepsLeft = __sl;
+            F383_resource_list_free(m, l1);
+            __sl = m.__stepsLeft;
+            L22:;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l10);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1412_console_unlock(m);
+            __sl = m.__stepsLeft;
+            l4 = 0L;
+            L1:;
+            m.G0 = (l1 + 16L);
+            m.__stepsLeft = __sl;
+            return l4;
+        }
+    }
+
+    internal static long F8103_show_pan(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 80L));
+            *(long*)(M + (uint)(int)l1) = j1;
+            i0 = F5283_sysfs_emit(m, l2, 516374L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8104_store_pan(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            int l6 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 176L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
+            W.Copy(m.Mem0, (uint)(int)(l1 + 16L), m.Mem0, (uint)(int)(l0 - (-64L)), (uint)160);
+            j1 = F15324_simple_strtoull(m, l2, (l1 + 8L), 0);
+            *(int*)(M + (uint)(int)l1 + 32UL) = (int)j1;
+            j1 = *(long*)(M + (uint)(int)l1 + 8UL);
+            l4 = (j1 + 1L);
+            *(long*)(M + (uint)(int)l1 + 8UL) = l4;
+            l5 = (-22L);
+            if (!((ulong)l3 > (ulong)(l4 - l2))) goto L1;
+            j1 = F15324_simple_strtoull(m, l4, (l1 + 8L), 0);
+            *(int*)(M + (uint)(int)l1 + 36UL) = (int)j1;
+            F1423_console_lock(m);
+            i0 = F8074_fb_pan_display(m, l0, (l1 + 16L));
+            l6 = i0;
+            l5 = ((l6 < 0) ? (long)l6 : l3);
+            F1412_console_unlock(m);
+            L1:;
+            m.G0 = (l1 + 176L);
+            return l5;
+        }
+    }
+
+    internal static long F8105_show_virtual(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 72L));
+            *(long*)(M + (uint)(int)l1) = j1;
+            i0 = F5283_sysfs_emit(m, l2, 516374L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8106_store_virtual(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            int l6 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 176L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
+            W.Copy(m.Mem0, (uint)(int)(l1 + 16L), m.Mem0, (uint)(int)(l0 - (-64L)), (uint)160);
+            j1 = F15324_simple_strtoull(m, l2, (l1 + 8L), 0);
+            *(int*)(M + (uint)(int)l1 + 24UL) = (int)j1;
+            j1 = *(long*)(M + (uint)(int)l1 + 8UL);
+            l5 = (j1 + 1L);
+            *(long*)(M + (uint)(int)l1 + 8UL) = l5;
+            l4 = (-22L);
+            if (!((ulong)l3 > (ulong)(l5 - l2))) goto L1;
+            j1 = F15324_simple_strtoull(m, l5, (l1 + 8L), 0);
+            *(int*)(M + (uint)(int)l1 + 28UL) = (int)j1;
+            F1423_console_lock(m);
+            l2 = (l0 + 16L);
+            F1312_mutex_lock(m, l2);
+            i1 = *(int*)(M + (uint)(int)l1 + 100UL);
+            *(int*)(M + (uint)(int)l1 + 100UL) = (i1 | 128);
+            i0 = F8075_fb_set_var(m, l0, (l1 + 16L));
+            l6 = i0;
+            F1315_mutex_unlock(m, l2);
+            F1412_console_unlock(m);
+            l4 = ((l6 != 0) ? (long)l6 : l3);
+            L1:;
+            m.G0 = (l1 + 176L);
+            return l4;
+        }
+    }
+
+    internal static long F8107_show_name(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            *(long*)(M + (uint)(int)l1) = (j1 + 224L);
+            i0 = F5283_sysfs_emit(m, l2, 516399L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8108_show_stride(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            i1 = *(int*)(M + (uint)(int)(j1 + 272L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 516319L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8109_show_rotate(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            i1 = *(int*)(M + (uint)(int)(j1 + 200L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 516319L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8110_store_rotate(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            int l4 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 160L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j1;
+            W.Copy(m.Mem0, (uint)(int)l1, m.Mem0, (uint)(int)(l0 - (-64L)), (uint)160);
+            j1 = F15324_simple_strtoull(m, l2, 0L, 0);
+            *(int*)(M + (uint)(int)l1 + 136UL) = (int)j1;
+            F1423_console_lock(m);
+            l2 = (l0 + 16L);
+            F1312_mutex_lock(m, l2);
+            i1 = *(int*)(M + (uint)(int)l1 + 84UL);
+            *(int*)(M + (uint)(int)l1 + 84UL) = (i1 | 128);
+            i0 = F8075_fb_set_var(m, l0, l1);
+            l4 = i0;
+            F1315_mutex_unlock(m, l2);
+            F1412_console_unlock(m);
+            m.G0 = (l1 + 160L);
+            return ((l4 != 0) ? (long)l4 : l3);
+        }
+    }
+
+    internal static long F8111_show_fbstate(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 120L));
+            i1 = *(int*)(M + (uint)(int)(j1 + 720L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 516319L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8112_store_fbstate(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            int l5 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l0 = j0;
+            *(long*)(M + (uint)(int)l1 + 8UL) = 0L;
+            j0 = F15324_simple_strtoull(m, l2, (l1 + 8L), 0);
+            l2 = j0;
+            F1423_console_lock(m);
+            l4 = (l0 + 16L);
+            F1312_mutex_lock(m, l4);
+            l5 = (int)l2;
+            i0 = *(int*)(M + (uint)11772056);
+            if (i0 != 0) goto L0;
+            i0 = (int)*(byte*)(M + (uint)11903812);
+            i1 = *(int*)(M + (uint)11903824);
+            if ((i0 | i1) != 0) goto L0;
+            F318_warn_slowpath_fmt(m, 511021L, 678, 0L, 0L);
+            L0:;
+            *(int*)(M + (uint)(int)(l0 + 720L)) = ((l5 != 0) ? 1 : 0);
+            F1315_mutex_unlock(m, l4);
+            F1412_console_unlock(m);
+            m.G0 = (l1 + 16L);
+            return l3;
+        }
+    }
+
+    internal static long F8113_fb_sys_read(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            int l9 = 0;
+            int i0 = 0, i1 = 0, i3 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l7 = (j0 - 16L);
+            m.G0 = l7;
+            j0 = *(long*)(M + (uint)(int)l3);
+            l6 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 8L));
+            if ((i0 & 4) != 0) goto L0;
+            i0 = (int)*(byte*)(M + (uint)2220734);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220734) = (byte)1;
+            i1 = *(int*)(M + (uint)(int)(l0 + 4L));
+            *(int*)(M + (uint)(int)l7) = i1;
+            F1392__printk(m, 516423L, l7);
+            L0:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 696L));
+            l8 = j1;
+            if (l8 == 0L)
+            {
+                j0 = (-19L);
+                goto L1;
+            }
+            j2 = *(long*)(M + (uint)(int)(l0 + 704L));
+            l4 = j2;
+            j3 = (long)*(uint*)(M + (uint)(int)(l0 + 248L));
+            l5 = j3;
+            l4 = ((l5 == 0L) ? l4 : ((l4 == 0L) ? l5 : (((ulong)l4 < (ulong)l5) ? l4 : l5)));
+            if ((ulong)l6 >= (ulong)l4)
+            {
+                j0 = 0L;
+                goto L1;
+            }
+            l5 = (((ulong)l2 < (ulong)l4) ? l2 : l4);
+            l4 = (((ulong)(l5 + l6) > (ulong)l4) ? (l4 - l6) : l5);
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 120L));
+            l5 = j0;
+            if (!(l5 != 0L)) goto L3;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l5, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l0); }
+            L3:;
+            l9 = (int)l3;
+            i0 = l9;
+            j1 = l4;
+            if (!((ulong)l4 >= (ulong)2147483648L)) goto L6;
+            i3 = (int)*(byte*)(M + (uint)2220736);
+            if (i3 != 0)
+            {
+                j2 = l4;
+                goto L4;
+            }
+            *(byte*)(M + (uint)2220736) = (byte)1;
+            F318_warn_slowpath_fmt(m, 516476L, 57, 0L, 0L);
+            j2 = l4;
+            goto L4;
+            L6:;
+            j2 = F7903__copy_to_user(m, l1, (l6 + l8), l4);
+            L4:;
+            l0 = j2;
+            l6 = (j1 - l0);
+            j2 = *(long*)(M + (uint)(int)l3);
+            *(long*)(M + (uint)i0) = (l6 + j2);
+            j0 = ((l0 == l4) ? ((l0 == 0L) ? 0L : (-14L)) : l6);
+            L1:;
+            l0 = j0;
+            m.G0 = (l7 + 16L);
+            return l0;
+        }
+    }
+
+    internal static long F8114_fb_sys_write(KernelSmp m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            int l10 = 0;
+            int l11 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l7 = (j0 - 16L);
+            m.G0 = l7;
+            j0 = *(long*)(M + (uint)(int)l3);
+            l6 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 8L));
+            if ((i0 & 4) != 0) goto L0;
+            i0 = (int)*(byte*)(M + (uint)2220735);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)2220735) = (byte)1;
+            i1 = *(int*)(M + (uint)(int)(l0 + 4L));
+            *(int*)(M + (uint)(int)l7) = i1;
+            F1392__printk(m, 516423L, l7);
+            L0:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 696L));
+            l8 = j1;
+            if (l8 == 0L)
+            {
+                j0 = (-19L);
+                goto L1;
+            }
+            j2 = *(long*)(M + (uint)(int)(l0 + 704L));
+            l4 = j2;
+            j3 = (long)*(uint*)(M + (uint)(int)(l0 + 248L));
+            l5 = j3;
+            l4 = ((l5 == 0L) ? l4 : ((l4 == 0L) ? l5 : (((ulong)l4 < (ulong)l5) ? l4 : l5)));
+            if ((ulong)l6 > (ulong)l4)
+            {
+                j0 = (-27L);
+                goto L1;
+            }
+            l5 = (((ulong)l2 < (ulong)l4) ? l2 : l4);
+            l10 = (((ulong)(l5 + l6) > (ulong)l4) ? 1 : 0);
+            l5 = ((l10 != 0) ? (l4 - l6) : l5);
+            l11 = (((ulong)l2 > (ulong)l4) ? 1 : 0);
+            l4 = ((l11 != 0) ? (-27L) : 0L);
+            l2 = ((l11 != 0) ? (-27L) : (-28L));
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 120L));
+            l9 = j0;
+            if (!(l9 != 0L)) goto L3;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l9, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l0); }
+            L3:;
+            l4 = ((l10 != 0) ? l2 : l4);
+            if (!((ulong)l5 >= (ulong)2147483648L)) goto L6;
+            l0 = l5;
+            i0 = (int)*(byte*)(M + (uint)2220736);
+            if (i0 != 0) goto L4;
+            *(byte*)(M + (uint)2220736) = (byte)1;
+            F318_warn_slowpath_fmt(m, 516476L, 57, 0L, 0L);
+            goto L4;
+            L6:;
+            j0 = F7902__copy_from_user(m, (l6 + l8), l1, l5);
+            l0 = j0;
+            L4:;
+            l6 = (l5 - l0);
+            j2 = *(long*)(M + (uint)(int)l3);
+            *(long*)(M + (uint)(int)l3) = (l6 + j2);
+            j0 = ((l0 == l5) ? ((l0 == 0L) ? l4 : (-14L)) : l6);
+            L1:;
+            l0 = j0;
+            m.G0 = (l7 + 16L);
+            return l0;
+        }
+    }
+
+    internal static int F8115_kwfb_init(KernelSmp m)
+    {
+        unchecked
+        {
+            long l0 = 0L;
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            int l8 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l2 = (j0 - 112L);
+            m.G0 = l2;
+            m.__stepsLeft = __sl;
+            j0 = F20_wasm_driver_fb_init(m);
+            __sl = m.__stepsLeft;
+            if (!(j0 < 0L)) goto L3;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 516502L, 0L);
+            __sl = m.__stepsLeft;
+            goto L1;
+            L3:;
+            *(long*)(M + (uint)(int)l2 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 104UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 96UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 88UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 80UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 72UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 64UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 56UL) = 0L;
+            *(long*)(M + (uint)(int)l2 + 48UL) = 4294967295L;
+            *(long*)(M + (uint)(int)l2 + 40UL) = 516527L;
+            m.__stepsLeft = __sl;
+            j0 = F9296_platform_device_register_full(m, (l2 + 16L));
+            __sl = m.__stepsLeft;
+            l6 = j0;
+            if (!((ulong)l6 >= (ulong)(-4095L))) goto L5;
+            l8 = (int)l6;
+            goto L0;
+            L5:;
+            l0 = (l6 + 16L);
+            m.__stepsLeft = __sl;
+            j0 = F3233___kmalloc_noprof(m, 752L, 3520);
+            __sl = m.__stepsLeft;
+            l1 = j0;
+            if (!(l1 != 0L)) goto L7;
+            *(int*)(M + (uint)(int)(l1 + 656L)) = 0;
+            *(int*)(M + (uint)(int)(l1 + 12L)) = (-1);
+            *(long*)(M + (uint)(int)(l1 + 680L)) = l0;
+            l0 = (l1 + 632L);
+            *(long*)(M + (uint)(int)l0) = l0;
+            *(long*)(M + (uint)(int)(l1 + 640L)) = l0;
+            L7:;
+            l0 = l1;
+            if (!(l0 == 0L)) goto L9;
+            m.__stepsLeft = __sl;
+            F9294_platform_device_unregister(m, l6);
+            __sl = m.__stepsLeft;
+            l8 = (-12);
+            goto L0;
+            L9:;
+            *(int*)(M + (uint)(int)(l1 + 8L)) = 4;
+            *(long*)(M + (uint)(int)(l1 + 672L)) = 516536L;
+            m.__stepsLeft = __sl;
+            j0 = F15302_sized_strscpy(m, (l1 + 224L), 516527L, 16L);
+            __sl = m.__stepsLeft;
+            *(int*)(M + (uint)(int)(l1 + 292L)) = 0;
+            *(int*)(M + (uint)(int)(l1 + 260L)) = 2;
+            *(int*)(M + (uint)(int)(l1 + 252L)) = 0;
+            *(long*)(M + (uint)11959568) = 2061584302720L;
+            *(int*)(M + (uint)(int)(l1 + 248L)) = 1228800;
+            *(int*)(M + (uint)(int)(l1 + 272L)) = 2560;
+            *(long*)(M + (uint)(int)(l1 + 72L)) = 2061584302720L;
+            *(long*)(M + (uint)(int)(l1 - (-64L))) = 2061584302720L;
+            *(int*)(M + (uint)(int)(l1 + 144L)) = 0;
+            *(long*)(M + (uint)(int)(l1 + 136L)) = 0L;
+            *(long*)(M + (uint)(int)(l1 + 128L)) = 0L;
+            *(long*)(M + (uint)(int)(l1 + 120L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l1 + 112L)) = 8L;
+            *(long*)(M + (uint)(int)(l1 + 104L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l1 + 96L)) = 34359738384L;
+            *(long*)(M + (uint)(int)(l1 + 88L)) = 32L;
+            *(long*)(M + (uint)(int)(l1 + 80L)) = 0L;
+            i0 = *(int*)(M + (uint)11959568);
+            if (i0 != 640) goto L11;
+            i0 = *(int*)(M + (uint)11959572);
+            if (i0 != 480) goto L11;
+            i0 = *(int*)(M + (uint)11959576);
+            l8 = i0;
+            if (l8 == 0) goto L11;
+            i0 = *(int*)(M + (uint)11959580);
+            if (i0 == 0) goto L11;
+            *(int*)(M + (uint)(int)(l1 + 156L)) = l8;
+            i0 = *(int*)(M + (uint)11959580);
+            goto L10;
+            L11:;
+            *(int*)(M + (uint)(int)(l1 + 156L)) = (-1);
+            i0 = (-1);
+            L10:;
+            l8 = i0;
+            *(int*)(M + (uint)(int)(l1 + 196L)) = 0;
+            *(int*)(M + (uint)(int)(l1 + 152L)) = l8;
+            *(int*)(M + (uint)(int)(l1 + 188L)) = 2;
+            *(long*)(M + (uint)(int)(l1 + 180L)) = 412316860427L;
+            *(long*)(M + (uint)(int)(l1 + 172L)) = 137438953496L;
+            *(long*)(M + (uint)(int)(l1 + 164L)) = 171798731561L;
+            *(int*)(M + (uint)(int)(l1 + 148L)) = 0;
+            j0 = m.G0;
+            l3 = (j0 - 80L);
+            m.G0 = l3;
+            m.__stepsLeft = __sl;
+            F1312_mutex_lock(m, 11959224L);
+            __sl = m.__stepsLeft;
+            i0 = (int)*(byte*)(M + (uint)(int)(l1 + 10L));
+            if (!((i0 & 16) != 0)) goto L14;
+            *(long*)(M + (uint)(int)l3) = (l1 + 224L);
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 511110L, l3);
+            __sl = m.__stepsLeft;
+            l8 = (-38);
+            goto L12;
+            L14:;
+            l8 = (-6);
+            i0 = *(int*)(M + (uint)11959512);
+            if (i0 == 32) goto L12;
+            l4 = 3L;
+            l1 = 11959248L;
+            L18:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (!(j0 != 0L)) goto L20;
+            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
+            if (j0 == 0L) goto L17;
+            j0 = *(long*)(M + (uint)(int)(l1 + 16L));
+            if (j0 == 0L) goto L16;
+            j0 = *(long*)(M + (uint)(int)(l1 + 24L));
+            if (j0 == 0L) goto L15;
+            l1 = (l1 + 32L);
+            l4 = (l4 + 4L);
+            if (l4 != 35L) goto L18;
+            goto L12;
+            L20:;
+            l4 = (l4 - 3L);
+            goto L15;
+            L17:;
+            l4 = (l4 - 2L);
+            goto L15;
+            L16:;
+            l4 = (l4 - 1L);
+            L15:;
+            l1 = (l0 + 632L);
+            l5 = (l0 + 640L);
+            j0 = *(long*)(M + (uint)(int)l5);
+            if (!(j0 != 0L)) goto L23;
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (j0 != 0L) goto L21;
+            L23:;
+            *(long*)(M + (uint)(int)l1) = l1;
+            *(long*)(M + (uint)(int)l5) = l1;
+            L21:;
+            *(long*)(M + (uint)(int)l3 + 72UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 64UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 56UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 48UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 40UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 32UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l3 + 16UL) = 0L;
+            m.__stepsLeft = __sl;
+            F8080_fb_var_to_videomode(m, (l3 + 16L), (l0 - (-64L)));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i0 = F8083_fb_add_videomode(m, (l3 + 16L), l1);
+            __sl = m.__stepsLeft;
+            l8 = i0;
+            if (l8 < 0) goto L12;
+            *(int*)(M + (uint)(int)l0) = 1;
+            *(int*)(M + (uint)(int)(l0 + 4L)) = (int)l4;
+            m.__stepsLeft = __sl;
+            F1311_mutex_init_generic(m, (l0 + 16L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F1311_mutex_init_generic(m, (l0 + 40L));
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)(l0 + 672L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 72L));
+            if (!(j0 != 0L)) goto L25;
+            *(int*)(M + (uint)(int)(l0 + 656L)) = 4;
+            L25:;
+            j0 = m.G0;
+            l5 = (j0 - 32L);
+            m.G0 = l5;
+            j0 = *(long*)(M + (uint)(int)(l0 + 680L));
+            l1 = j0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l8 = i1;
+            *(int*)(M + (uint)(int)l5 + 16UL) = l8;
+            l7 = (l0 + 688L);
+            j1 = *(long*)(M + (uint)11959504);
+            m.__stepsLeft = __sl;
+            j1 = F9176_device_create_with_groups(m, j1, l1, (l8 | 30408704), l0, 2151264L, 516191L, (l5 + 16L));
+            __sl = m.__stepsLeft;
+            l1 = j1;
+            *(long*)(M + (uint)(int)l7) = l1;
+            if (!((ulong)l1 >= (ulong)(-4095L))) goto L27;
+            *(int*)(M + (uint)(int)l5 + 4UL) = (int)l1;
+            *(int*)(M + (uint)(int)l5) = l8;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 516196L, l5);
+            __sl = m.__stepsLeft;
+            *(long*)(M + (uint)(int)l7) = 0L;
+            L27:;
+            m.G0 = (l5 + 32L);
+            l1 = (l0 + 448L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (j0 != 0L) goto L28;
+            j1 = *(long*)(M + (uint)1012968);
+            m.__stepsLeft = __sl;
+            j1 = F3235___kmalloc_cache_noprof(m, j1, 3264, 8192L);
+            __sl = m.__stepsLeft;
+            l5 = j1;
+            *(long*)(M + (uint)(int)l1) = l5;
+            if (l5 == 0L) goto L28;
+            *(long*)(M + (uint)(int)(l0 + 472L)) = 4294967328L;
+            *(long*)(M + (uint)(int)(l0 + 464L)) = 4294967297L;
+            *(int*)(M + (uint)(int)(l0 + 456L)) = 8192;
+            L28:;
+            *(int*)(M + (uint)(int)(l0 + 460L)) = 0;
+            l1 = (l0 + 480L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            if (!(j0 == 0L)) goto L30;
+            *(long*)(M + (uint)(int)l1) = (-1L);
+            L30:;
+            l1 = (l0 + 488L);
+            m.__stepsLeft = __sl;
+            j0 = F7855__find_first_bit(m, l1, 128L);
+            __sl = m.__stepsLeft;
+            if (!(j0 == 128L)) goto L32;
+            *(long*)(M + (uint)(int)l1 + 8UL) = (-1L);
+            *(long*)(M + (uint)(int)l1) = (-1L);
+            L32:;
+            i1 = *(int*)(M + (uint)11959512);
+            *(int*)(M + (uint)11959512) = (i1 + 1);
+            *(long*)(M + (uint)(int)(((l4 & 4294967295L) << (int)3L) + 11959248L)) = l0;
+            l8 = 0;
+            L12:;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, 11959224L);
+            __sl = m.__stepsLeft;
+            m.G0 = (l3 + 80L);
+            if (!(l8 != 0)) goto L34;
+            if (!(l0 != 0L)) goto L36;
+            i0 = *(int*)(M + (uint)(int)l0);
+            if (!(i0 != 0)) goto L39;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 510827L, 72, 0L, 0L);
+            __sl = m.__stepsLeft;
+            goto L37;
+            L39:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l0);
+            __sl = m.__stepsLeft;
+            L37:;
+            L36:;
+            m.__stepsLeft = __sl;
+            F9294_platform_device_unregister(m, l6);
+            __sl = m.__stepsLeft;
+            goto L0;
+            L34:;
+            *(long*)(M + (uint)11959528) = l0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l8 = i0;
+            *(long*)(M + (uint)(int)l2 + 8UL) = 4096L;
+            *(int*)(M + (uint)(int)l2) = l8;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 516704L, l2);
+            __sl = m.__stepsLeft;
+            L1:;
+            l8 = 0;
+            L0:;
+            m.G0 = (l2 + 112L);
+            m.__stepsLeft = __sl;
+            return l8;
+        }
+    }
+
+    internal static int F8116_kwfb_open(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            int l6 = 0;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l7 = (j0 - 32L);
+            m.G0 = l7;
+            if (!(l1 != 0)) goto L2;
+            l2 = (-16);
+            i0 = (int)*(byte*)(M + (uint)11959540);
+            if ((i0 & 1) != 0) goto L0;
+            L2:;
+            i1 = *(int*)(M + (uint)11959536);
+            l2 = i1;
+            *(int*)(M + (uint)11959536) = (l2 + 1);
+            if (!(l2 == 0)) goto L4;
+            m.__stepsLeft = __sl;
+            j2 = F211_kw_host_call(m, 3762L, 0L);
+            __sl = m.__stepsLeft;
+            l2 = (int)j2;
+            l3 = (l2 & 65535);
+            l3 = (((uint)l3 <= (uint)64) ? 64 : l3);
+            l5 = ((l2 != 0) ? (((uint)l3 >= (uint)4096) ? 4096 : l3) : 480);
+            l3 = (l2 >>> 16);
+            l3 = (((uint)l3 <= (uint)64) ? 64 : l3);
+            l6 = ((l2 != 0) ? (((uint)l3 >= (uint)4096) ? 4096 : l3) : 640);
+            l2 = 1;
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)((uint)l6 / (uint)l2);
+            l3 = i0;
+            i0 = (int)((uint)l5 / (uint)l2);
+            l4 = i0;
+            l2 = (l2 + 1);
+            if ((uint)(l3 * l4) > (uint)1048576) goto L5;
+            l2 = (((uint)l3 <= (uint)64) ? 64 : l3);
+            l3 = (((uint)l4 <= (uint)64) ? 64 : l4);
+            l8 = (long)(uint)((((l2 * l3) << 2) + 4095) & 2147479552);
+            m.__stepsLeft = __sl;
+            j0 = F3157_alloc_pages_exact_noprof(m, l8, 28096);
+            __sl = m.__stepsLeft;
+            l9 = j0;
+            if (!(l9 == 0L)) goto L7;
+            l10 = (l0 + 4L);
+            l11 = (l7 + 16L);
+            L8:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if ((uint)l2 > (uint)64) goto L9;
+            if ((uint)l3 > (uint)64) goto L9;
+            *(int*)(M + (uint)11959536) = 0;
+            l2 = (-12);
+            goto L0;
+            L9:;
+            i0 = *(int*)(M + (uint)(int)l10);
+            l4 = i0;
+            *(int*)(M + (uint)(int)l7 + 8UL) = l3;
+            l3 = (l3 >>> 1);
+            l3 = (((uint)l3 <= (uint)64) ? 64 : l3);
+            *(int*)(M + (uint)(int)l11) = l3;
+            *(int*)(M + (uint)(int)l7) = l4;
+            *(int*)(M + (uint)(int)l7 + 4UL) = l2;
+            l2 = (l2 >>> 1);
+            l2 = (((uint)l2 <= (uint)64) ? 64 : l2);
+            *(int*)(M + (uint)(int)l7 + 12UL) = l2;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 516768L, l7);
+            __sl = m.__stepsLeft;
+            l8 = (((((long)(uint)l2 * (long)(uint)l3) << (int)2L) + 4095L) & 9223372036854771712L);
+            m.__stepsLeft = __sl;
+            j0 = F3157_alloc_pages_exact_noprof(m, l8, 28096);
+            __sl = m.__stepsLeft;
+            l9 = j0;
+            if (l9 == 0L) goto L8;
+            L7:;
+            m.__stepsLeft = __sl;
+            F8118_kwfb_install(m, l0, l9, l8, l2, l3);
+            __sl = m.__stepsLeft;
+            L4:;
+            l2 = 0;
+            if (l1 == 0) goto L0;
+            *(byte*)(M + (uint)11959540) = (byte)1;
+            L0:;
+            m.G0 = (l7 + 32L);
+            m.__stepsLeft = __sl;
+            return l2;
+        }
+    }
+
+    internal static long F8117_kwfb_mode_fn(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = F21_wasm_driver_fb_mode(m);
+            return (long)(uint)i0;
+        }
+    }
+
+    internal static void F8118_kwfb_install(KernelSmp m, long l0, long l1, long l2, int l3, int l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            long l6 = 0L;
+            int l7 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l5 = (j0 - 32L);
+            m.G0 = l5;
+            *(int*)(M + (uint)11959572) = l4;
+            *(int*)(M + (uint)11959568) = l3;
+            j0 = *(long*)(M + (uint)11959560);
+            l6 = j0;
+            *(long*)(M + (uint)11959560) = l2;
+            j0 = *(long*)(M + (uint)11959552);
+            l2 = j0;
+            *(long*)(M + (uint)11959552) = l1;
+            *(long*)(M + (uint)(int)(l0 + 696L)) = l1;
+            l7 = (l3 << 2);
+            *(int*)(M + (uint)(int)(l0 + 272L)) = l7;
+            *(int*)(M + (uint)(int)(l0 + 248L)) = (l4 * l7);
+            *(long*)(M + (uint)(int)(l0 + 240L)) = l1;
+            *(long*)(M + (uint)(int)(l0 + 704L)) = (((long)(uint)l3 * (long)(uint)l4) << (int)2L);
+            i0 = 11959580;
+            if (!(l1 != 0L)) goto L2;
+            *(int*)(M + (uint)(int)l5 + 28UL) = 875713112;
+            *(int*)(M + (uint)(int)l5 + 24UL) = l7;
+            *(int*)(M + (uint)(int)l5 + 20UL) = l4;
+            *(int*)(M + (uint)(int)l5 + 16UL) = l3;
+            *(long*)(M + (uint)(int)l5 + 8UL) = l1;
+            j1 = F211_kw_host_call(m, 3763L, (l5 + 8L));
+            i1 = (int)j1;
+            goto L0;
+            L2:;
+            *(long*)(M + (uint)(int)l5 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 16UL) = 0L;
+            *(long*)(M + (uint)(int)l5 + 8UL) = 0L;
+            j1 = F211_kw_host_call(m, 3763L, (l5 + 8L));
+            i1 = 0;
+            L0:;
+            l7 = i1;
+            *(int*)(M + (uint)i0) = (l7 & 65535);
+            *(int*)(M + (uint)11959576) = (l7 >>> 16);
+            *(int*)(M + (uint)(int)(l0 + 76L)) = l4;
+            *(int*)(M + (uint)(int)(l0 - (-64L))) = l3;
+            *(int*)(M + (uint)(int)(l0 + 72L)) = l3;
+            *(int*)(M + (uint)(int)(l0 + 68L)) = l4;
+            *(int*)(M + (uint)(int)(l0 + 144L)) = 0;
+            *(long*)(M + (uint)(int)(l0 + 136L)) = 0L;
+            *(long*)(M + (uint)(int)(l0 + 128L)) = 0L;
+            *(long*)(M + (uint)(int)(l0 + 120L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l0 + 112L)) = 8L;
+            *(long*)(M + (uint)(int)(l0 + 104L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l0 + 96L)) = 34359738384L;
+            *(long*)(M + (uint)(int)(l0 + 88L)) = 32L;
+            *(long*)(M + (uint)(int)(l0 + 80L)) = 0L;
+            i1 = *(int*)(M + (uint)11959568);
+            if (l3 != i1) goto L4;
+            i1 = *(int*)(M + (uint)11959572);
+            if (l4 != i1) goto L4;
+            i0 = *(int*)(M + (uint)11959576);
+            l3 = i0;
+            if (l3 == 0) goto L4;
+            i0 = *(int*)(M + (uint)11959580);
+            if (i0 == 0) goto L4;
+            *(int*)(M + (uint)(int)(l0 + 156L)) = l3;
+            i0 = *(int*)(M + (uint)11959580);
+            goto L3;
+            L4:;
+            *(int*)(M + (uint)(int)(l0 + 156L)) = (-1);
+            i0 = (-1);
+            L3:;
+            l3 = i0;
+            *(int*)(M + (uint)(int)(l0 + 196L)) = 0;
+            *(int*)(M + (uint)(int)(l0 + 152L)) = l3;
+            *(int*)(M + (uint)(int)(l0 + 188L)) = 2;
+            *(long*)(M + (uint)(int)(l0 + 180L)) = 412316860427L;
+            *(long*)(M + (uint)(int)(l0 + 172L)) = 137438953496L;
+            *(long*)(M + (uint)(int)(l0 + 164L)) = 171798731561L;
+            if (!(l2 != 0L)) goto L6;
+            F3158_free_pages_exact(m, l2, l6);
+            L6:;
+            m.G0 = (l5 + 32L);
+            return;
+        }
+    }
+
+    internal static int F8119_kwfb_release(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int i1 = 0, i3 = 0, i4 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            if (!(l1 != 0)) goto L1;
+            *(byte*)(M + (uint)11959540) = (byte)0;
+            L1:;
+            i1 = *(int*)(M + (uint)11959536);
+            l1 = (i1 - 1);
+            *(int*)(M + (uint)11959536) = l1;
+            if (!(l1 == 0)) goto L3;
+            i3 = *(int*)(M + (uint)11959568);
+            i4 = *(int*)(M + (uint)11959572);
+            F8118_kwfb_install(m, l0, 0L, 0L, i3, i4);
+            L3:;
+            return 0;
+        }
+    }
+
+    internal static int F8120_kwfb_check_var(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            int l6 = 0;
+            int i0 = 0, i1 = 0, i2 = 0;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i2 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l2 = i2;
+            l2 = (((uint)l2 <= (uint)64) ? 64 : l2);
+            l5 = (((uint)l2 >= (uint)4096) ? 4096 : l2);
+            i2 = *(int*)(M + (uint)(int)l0);
+            l2 = i2;
+            l2 = (((uint)l2 <= (uint)64) ? 64 : l2);
+            l6 = (((uint)l2 >= (uint)4096) ? 4096 : l2);
+            l2 = 1;
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)((uint)l6 / (uint)l2);
+            l3 = i0;
+            i0 = (int)((uint)l5 / (uint)l2);
+            l4 = i0;
+            l2 = (l2 + 1);
+            if ((uint)(l3 * l4) > (uint)1048576) goto L0;
+            l2 = (((uint)l4 <= (uint)64) ? 64 : l4);
+            l3 = (((uint)l3 <= (uint)64) ? 64 : l3);
+            i1 = *(int*)(M + (uint)11959568);
+            if (!(l3 == i1)) goto L4;
+            i1 = *(int*)(M + (uint)11959572);
+            if (l2 == i1) goto L2;
+            L4:;
+            l1 = (l1 + 40L);
+            m.__stepsLeft = __sl;
+            F1312_mutex_lock(m, l1);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)11959544);
+            l5 = i0;
+            m.__stepsLeft = __sl;
+            F1315_mutex_unlock(m, l1);
+            __sl = m.__stepsLeft;
+            l4 = (-16);
+            i0 = *(int*)(M + (uint)11959536);
+            if ((uint)i0 > (uint)1) goto L1;
+            if (l5 != 0) goto L1;
+            L2:;
+            *(int*)(M + (uint)(int)l0) = l3;
+            *(int*)(M + (uint)(int)(l0 + 12L)) = l2;
+            *(int*)(M + (uint)(int)(l0 + 8L)) = l3;
+            *(int*)(M + (uint)(int)(l0 + 4L)) = l2;
+            *(int*)(M + (uint)(int)(l0 + 80L)) = 0;
+            *(long*)(M + (uint)(int)(l0 + 72L)) = 0L;
+            *(long*)(M + (uint)(int)(l0 - (-64L))) = 0L;
+            *(long*)(M + (uint)(int)(l0 + 56L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l0 + 48L)) = 8L;
+            *(long*)(M + (uint)(int)(l0 + 40L)) = 34359738368L;
+            *(long*)(M + (uint)(int)(l0 + 32L)) = 34359738384L;
+            *(long*)(M + (uint)(int)(l0 + 24L)) = 32L;
+            *(long*)(M + (uint)(int)(l0 + 16L)) = 0L;
+            i1 = *(int*)(M + (uint)11959568);
+            if (l3 != i1) goto L6;
+            i1 = *(int*)(M + (uint)11959572);
+            if (l2 != i1) goto L6;
+            i0 = *(int*)(M + (uint)11959576);
+            l2 = i0;
+            if (l2 == 0) goto L6;
+            i0 = *(int*)(M + (uint)11959580);
+            if (i0 == 0) goto L6;
+            *(int*)(M + (uint)(int)(l0 + 92L)) = l2;
+            i0 = *(int*)(M + (uint)11959580);
+            goto L5;
+            L6:;
+            *(int*)(M + (uint)(int)(l0 + 92L)) = (-1);
+            i0 = (-1);
+            L5:;
+            l2 = i0;
+            l4 = 0;
+            *(int*)(M + (uint)(int)(l0 + 132L)) = 0;
+            *(int*)(M + (uint)(int)(l0 + 88L)) = l2;
+            *(int*)(M + (uint)(int)(l0 + 124L)) = 2;
+            *(long*)(M + (uint)(int)(l0 + 116L)) = 412316860427L;
+            *(long*)(M + (uint)(int)(l0 + 108L)) = 137438953496L;
+            *(long*)(M + (uint)(int)(l0 + 100L)) = 171798731561L;
+            L1:;
+            m.__stepsLeft = __sl;
+            return l4;
+        }
+    }
+
+    internal static int F8121_kwfb_set_par(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int l2 = 0;
+            int l3 = 0;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0;
+            long j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)(l0 + 68L));
+            l1 = i0;
+            i0 = *(int*)(M + (uint)(int)(l0 - (-64L)));
+            l2 = i0;
+            i1 = *(int*)(M + (uint)11959568);
+            if (!(l2 == i1)) goto L2;
+            i1 = *(int*)(M + (uint)11959572);
+            if (l1 == i1) goto L0;
+            L2:;
+            l4 = (l0 + 40L);
+            F1312_mutex_lock(m, l4);
+            i1 = *(int*)(M + (uint)11959544);
+            if (i1 != 0)
+            {
+                i0 = (-16);
+                goto L3;
+            }
+            l5 = (((((long)(uint)l2 * (long)(uint)l1) << (int)2L) + 4095L) & (-4096L));
+            j1 = F3157_alloc_pages_exact_noprof(m, l5, 28096);
+            l6 = j1;
+            if (l6 == 0L)
+            {
+                i0 = (-12);
+                goto L3;
+            }
+            F8118_kwfb_install(m, l0, l6, l5, l2, l1);
+            i0 = 0;
+            L3:;
+            l3 = i0;
+            F1315_mutex_unlock(m, l4);
+            L0:;
+            return l3;
+        }
+    }
+
+    internal static int F8122_kwfb_mmap(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L, j4 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)11959552);
+            l3 = j0;
+            if (!(l3 == 0L)) goto L1;
+            return (-19);
+            L1:;
+            l2 = (-22);
+            j0 = *(long*)(M + (uint)(int)(l1 + 80L));
+            l0 = j0;
+            j1 = *(long*)(M + (uint)11959560);
+            l4 = j1;
+            if ((ulong)l0 >= (ulong)(l4 >>> (int)12L)) goto L2;
+            j0 = *(long*)(M + (uint)(int)(l1 + 8L));
+            j1 = *(long*)(M + (uint)(int)l1);
+            l5 = j1;
+            l6 = (j0 - l5);
+            if ((ulong)l6 > (ulong)(l4 - (l0 << (int)12L))) goto L2;
+            j4 = *(long*)(M + (uint)(int)(l1 + 24L));
+            i0 = F2958_remap_pfn_range(m, l1, l5, ((l3 >>> (int)12L) + l0), l6, j4);
+            l2 = i0;
+            if (l2 != 0) goto L2;
+            *(long*)(M + (uint)(int)(l1 + 72L)) = 516824L;
+            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)0 + 11959544UL), 4), (uint)1);
+            l2 = 0;
+            L2:;
+            return l2;
+        }
+    }
+
+    internal static long F8123_kwfb_attach_fn(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0, i4 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l0);
+            i1 = *(int*)(M + (uint)(int)(l0 + 8L));
+            i2 = *(int*)(M + (uint)(int)(l0 + 12L));
+            i3 = *(int*)(M + (uint)(int)(l0 + 16L));
+            i4 = *(int*)(M + (uint)(int)(l0 + 20L));
+            i0 = F22_wasm_driver_fb_attach(m, j0, i1, i2, i3, i4);
+            return (long)(uint)i0;
+        }
+    }
+
+    internal static void F8124_kwfb_vm_open(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = (int)Atomics.Add32(Atomics.Aligned((M + (uint)0 + 11959544UL), 4), (uint)1);
+            return;
+        }
+    }
+
+    internal static void F8125_kwfb_vm_close(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = (int)Atomics.Sub32(Atomics.Aligned((M + (uint)0 + 11959544UL), 4), (uint)1);
+            return;
+        }
+    }
+
+    internal static void F8126_virtio_check_driver_offered_feature(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            int l5 = 0;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l2 = (j0 - 32L);
+            m.G0 = l2;
+            j0 = *(long*)(M + (uint)(int)(l0 + 120L));
+            l4 = j0;
+            i0 = *(int*)(M + (uint)(int)(l4 + 168L));
+            l5 = i0;
+            if (!(l5 != 0)) goto L3;
+            j0 = *(long*)(M + (uint)(int)(l4 + 160L));
+            l0 = j0;
+            l3 = (long)(uint)l5;
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)l0);
+            if (i0 == l1) goto L1;
+            l0 = (l0 + 4L);
+            l3 = (l3 - 1L);
+            if (l3 != 0L) goto L4;
+            L3:;
+            j0 = *(long*)(M + (uint)(int)(l4 + 176L));
+            l0 = j0;
+            if (l0 == 0L) goto L0;
+            i0 = *(int*)(M + (uint)(int)(l4 + 184L));
+            l5 = i0;
+            if (l5 == 0) goto L0;
+            l3 = (long)(uint)l5;
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = *(int*)(M + (uint)(int)l0);
+            if (i0 == l1) goto L1;
+            l0 = (l0 + 4L);
+            l3 = (l3 - 1L);
+            if (l3 != 0L) goto L5;
+            goto L0;
+            L1:;
+            m.G0 = (l2 + 32L);
+            m.__stepsLeft = __sl;
+            return;
+            L0:;
+            *(long*)(M + (uint)(int)(l2 + 16L)) = 516997L;
+            *(int*)(M + (uint)(int)l2 + 8UL) = 122;
+            *(long*)(M + (uint)(int)l2) = 516973L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 516944L, l2);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517033L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+        }
+    }
+
+    internal static void F8127_virtio_reset_device(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l1 = (l0 + 480L);
+            j1 = *(long*)(M + (uint)(int)l1);
+            j1 = *(long*)(M + (uint)(int)(j1 + 40L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
+            j0 = *(long*)(M + (uint)(int)l1);
+            j0 = *(long*)(M + (uint)(int)(j0 - (-64L)));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L1;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l0); }
+            return;
+            L1:;
+            F1585_synchronize_rcu(m);
+            return;
+        }
+    }
+
+    internal static int F8128_virtio_init(KernelSmp m)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = F9223_bus_register(m, 517080L);
+            if (!(i0 != 0)) goto L1;
+            F315_panic(m, 517555L, 0L);
+            throw W.Unreachable();
+            L1:;
+            return 0;
+        }
+    }
+
+    internal static int F8129_virtio_dev_match(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            int l5 = 0;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l1 + 152L));
+            l1 = j0;
+            i0 = *(int*)(M + (uint)(int)l1);
+            l2 = i0;
+            if (!(l2 != 0)) goto L2;
+            i0 = *(int*)(M + (uint)(int)(l0 + 456L));
+            l5 = i0;
+            l6 = (l0 + 460L);
+            l3 = 1;
+            l0 = l1;
+            L3:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!((((l2 != (-1)) ? 1 : 0) & ((l2 != l5) ? 1 : 0)) == 0)) goto L5;
+            l4 = 1;
+            i0 = *(int*)(M + (uint)(int)(l0 + 4L));
+            l2 = i0;
+            if (l2 == (-1)) goto L0;
+            i1 = *(int*)(M + (uint)(int)l6);
+            if (l2 == i1) goto L0;
+            L5:;
+            l0 = (long)(uint)l3;
+            l3 = (l3 + 1);
+            l0 = (l1 + (l0 << (int)3L));
+            i0 = *(int*)(M + (uint)(int)l0);
+            l2 = i0;
+            if (l2 != 0) goto L3;
+            L2:;
+            l4 = 0;
+            L0:;
+            m.__stepsLeft = __sl;
+            return l4;
+        }
+    }
+
+    internal static int F8130_virtio_uevent(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l2 = (j0 - 16L);
+            m.G0 = l2;
+            j1 = *(long*)(M + (uint)(int)(l0 + 456L));
+            *(long*)(M + (uint)(int)l2) = j1;
+            i0 = F15214_add_uevent_var(m, l1, 517375L, l2);
+            l3 = i0;
+            m.G0 = (l2 + 16L);
+            return l3;
+        }
+    }
+
+    internal static int F8131_virtio_dev_probe(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            int l9 = 0;
+            int l10 = 0;
+            int l11 = 0;
+            int l12 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l4 = (j0 - 32L);
+            m.G0 = l4;
+            j0 = *(long*)(M + (uint)(int)(l0 + 104L));
+            l6 = j0;
+            *(long*)(M + (uint)(int)l4 + 24UL) = 0L;
+            *(long*)(M + (uint)(int)l4 + 16UL) = 0L;
+            l1 = (l0 + 464L);
+            j0 = *(long*)(M + (uint)(int)l1);
+            l3 = j0;
+            j0 = *(long*)(M + (uint)(int)(l3 + 32L));
+            l5 = j0;
+            l2 = (l0 - 16L);
+            j2 = *(long*)(M + (uint)(int)(l3 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l5, Tli_); ((delegate*<object, long, int, void>)ce.Fn)(ce.Instance, l2, (i1 | 2)); }
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l3 = j0;
+            j0 = *(long*)(M + (uint)(int)(l3 + 80L));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L2;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tll_); ((delegate*<object, long, long, void>)ce.Fn)(ce.Instance, l2, (l4 + 16L)); }
+            __sl = m.__stepsLeft;
+            goto L0;
+            L2:;
+            j2 = *(long*)(M + (uint)(int)(l3 + 72L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_l); j1 = ((delegate*<object, long, long>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            *(long*)(M + (uint)(int)l4 + 16UL) = j1;
+            *(long*)(M + (uint)(int)l4 + 24UL) = 0L;
+            L0:;
+            *(long*)(M + (uint)(int)l4 + 8UL) = 0L;
+            *(long*)(M + (uint)(int)l4) = 0L;
+            l5 = (l6 + 168L);
+            i0 = *(int*)(M + (uint)(int)l5);
+            l10 = i0;
+            if (!(l10 != 0)) goto L4;
+            l3 = (l6 + 160L);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l3);
+            i0 = *(int*)(M + (uint)(int)(j0 + ((long)l9 << (int)2L)));
+            l11 = i0;
+            if (!((uint)l11 >= (uint)128)) goto L8;
+            i0 = (int)*(byte*)(M + (uint)2220737);
+            if (i0 != 0) goto L6;
+            *(byte*)(M + (uint)2220737) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 516973L, 291, 0L, 0L);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)(int)l5);
+            l10 = i0;
+            goto L6;
+            L8:;
+            l1 = (l4 + ((long)(uint)(l11 >>> 6) << (int)3L));
+            j1 = *(long*)(M + (uint)(int)l1);
+            *(long*)(M + (uint)(int)l1) = (j1 | (1L << (int)(long)(uint)l11));
+            L6:;
+            l9 = (l9 + 1);
+            if ((uint)l9 < (uint)l10) goto L5;
+            L4:;
+            j0 = *(long*)(M + (uint)(int)(l6 + 176L));
+            if (!(j0 != 0L)) goto L11;
+            l5 = (l6 + 184L);
+            i0 = *(int*)(M + (uint)(int)l5);
+            l10 = i0;
+            if (!(l10 == 0)) goto L13;
+            l1 = 0L;
+            goto L9;
+            L13:;
+            l9 = 0;
+            l3 = (l6 + 176L);
+            l1 = 0L;
+            L14:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)l3);
+            i0 = *(int*)(M + (uint)(int)(j0 + ((long)l9 << (int)2L)));
+            l11 = i0;
+            if (!((uint)l11 >= (uint)64)) goto L17;
+            i0 = (int)*(byte*)(M + (uint)2220738);
+            if (i0 != 0) goto L15;
+            *(byte*)(M + (uint)2220738) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 516973L, 300, 0L, 0L);
+            __sl = m.__stepsLeft;
+            i0 = *(int*)(M + (uint)(int)l5);
+            l10 = i0;
+            goto L15;
+            L17:;
+            l1 = ((1L << (int)(long)(uint)l11) | l1);
+            L15:;
+            l9 = (l9 + 1);
+            if ((uint)l9 < (uint)l10) goto L14;
+            goto L9;
+            L11:;
+            j0 = *(long*)(M + (uint)(int)l4);
+            l1 = j0;
+            L9:;
+            j0 = *(long*)(M + (uint)(int)l4 + 16UL);
+            l3 = j0;
+            l5 = (l3 & 4294967296L);
+            if (!(l5 != 0L)) goto L20;
+            j2 = *(long*)(M + (uint)(int)l4);
+            l1 = (l3 & j2);
+            *(long*)(M + (uint)(int)(l0 + 504L)) = l1;
+            j1 = *(long*)(M + (uint)(int)l4 + 24UL);
+            j2 = *(long*)(M + (uint)(int)l4 + 8UL);
+            *(long*)(M + (uint)(int)(l0 + 512L)) = (j1 & j2);
+            goto L18;
+            L20:;
+            l1 = (l1 & l3);
+            *(long*)(M + (uint)(int)(l0 + 504L)) = l1;
+            *(long*)(M + (uint)(int)(l0 + 512L)) = 0L;
+            L18:;
+            if (!((l3 & 4397778075648L) != 0L)) goto L22;
+            *(long*)(M + (uint)(int)(l0 + 504L)) = ((l1 | (l3 & 4393483108352L)) | l5);
+            L22:;
+            l1 = (l0 + 464L);
+            j1 = *(long*)(M + (uint)(int)l1);
+            j1 = *(long*)(M + (uint)(int)(j1 + 88L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            if (l9 != 0) goto L24;
+            j0 = *(long*)(M + (uint)(int)(l6 + 192L));
+            l3 = j0;
+            if (l3 == 0L) goto L25;
+            j0 = *(long*)(M + (uint)(int)(l0 + 512L));
+            l7 = j0;
+            l5 = (l0 + 504L);
+            j0 = *(long*)(M + (uint)(int)l5);
+            l8 = j0;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l3, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            if (l9 != 0) goto L24;
+            j0 = *(long*)(M + (uint)(int)l5);
+            if (!(j0 == l8)) goto L27;
+            j1 = *(long*)(M + (uint)(int)(l0 + 512L));
+            if (l7 == j1) goto L25;
+            L27:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 88L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            if (l9 != 0) goto L24;
+            L25:;
+            j0 = m.G0;
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            j1 = *(long*)(M + (uint)2152016);
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            j0 = *(long*)(M + (uint)(int)(l2 + 520L));
+            l7 = j0;
+            l3 = (l7 & 4294967296L);
+            if (!(l9 != 0)) goto L32;
+            if (!(l3 == 0L)) goto L34;
+            m.__stepsLeft = __sl;
+            F9158__dev_warn(m, (l2 + 16L), 517402L, 0L);
+            __sl = m.__stepsLeft;
+            goto L29;
+            L34:;
+            if ((l7 & 8589934592L) != 0L) goto L30;
+            m.__stepsLeft = __sl;
+            F9158__dev_warn(m, (l2 + 16L), 517442L, 0L);
+            __sl = m.__stepsLeft;
+            goto L29;
+            L32:;
+            if (l3 != 0L) goto L30;
+            i0 = 0;
+            goto L28;
+            L30:;
+            l3 = (l2 + 480L);
+            j0 = *(long*)(M + (uint)(int)l3);
+            l7 = j0;
+            j0 = *(long*)(M + (uint)(int)(l7 + 32L));
+            l8 = j0;
+            j2 = *(long*)(M + (uint)(int)(l7 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l8, Tli_); ((delegate*<object, long, int, void>)ce.Fn)(ce.Instance, l2, (i1 | 8)); }
+            __sl = m.__stepsLeft;
+            j2 = *(long*)(M + (uint)(int)l3);
+            j2 = *(long*)(M + (uint)(int)(j2 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i1;
+            if ((l9 & 8) != 0)
+            {
+                i0 = 0;
+                goto L28;
+            }
+            *(int*)(M + (uint)(int)l5) = l9;
+            m.__stepsLeft = __sl;
+            F9144__dev_err(m, (l2 + 16L), 517488L, l5);
+            __sl = m.__stepsLeft;
+            L29:;
+            i0 = (-19);
+            L28:;
+            l9 = i0;
+            m.G0 = (l5 + 16L);
+            if (l9 != 0) goto L24;
+            j1 = *(long*)(M + (uint)(int)(l6 + 200L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            if (l9 != 0) goto L24;
+            j1 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            if (!((i0 & 4) == 0)) goto L36;
+            l1 = (l2 + 480L);
+            j1 = *(long*)(M + (uint)(int)l1);
+            j1 = *(long*)(M + (uint)(int)(j1 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            l9 = i0;
+            if (!((l9 & 4) != 0)) goto L38;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 517525L, 348, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L38:;
+            j2 = *(long*)(M + (uint)(int)l1);
+            j2 = *(long*)(M + (uint)(int)(j2 + 32L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tli_); ((delegate*<object, long, int, void>)ce.Fn)(ce.Instance, l2, (l9 | 4)); }
+            __sl = m.__stepsLeft;
+            L36:;
+            j0 = *(long*)(M + (uint)(int)(l6 + 208L));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L40;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            L40:;
+            l1 = (l0 - 8L);
+            m.__stepsLeft = __sl;
+            F1358__raw_spin_lock_irq(m, l1);
+            __sl = m.__stepsLeft;
+            *(byte*)(M + (uint)(int)(l0 - 11L)) = (byte)1;
+            l3 = (l0 - 9L);
+            i0 = (int)*(byte*)(M + (uint)(int)l3);
+            if (i0 != 1) goto L41;
+            l12 = (int)l3;
+            i1 = (int)*(byte*)(M + (uint)(int)(l0 - 10L));
+            i0 = l12;
+            if (!(i1 != 0)) goto L43;
+            i1 = 1;
+            goto L42;
+            L43:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 104L));
+            l0 = j1;
+            if (l0 == 0L) goto L41;
+            j1 = *(long*)(M + (uint)(int)(l0 + 224L));
+            l0 = j1;
+            if (l0 == 0L) goto L41;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l0, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            i1 = 0;
+            L42:;
+            *(byte*)(M + (uint)i0) = (byte)i1;
+            L41:;
+            m.__stepsLeft = __sl;
+            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
+            __sl = m.__stepsLeft;
+            if (!(i0 != 0)) goto L45;
+            m.__stepsLeft = __sl;
+            F215_kw_ticket_kick(m, l1);
+            __sl = m.__stepsLeft;
+            L45:;
+            j0 = m.G3;
+            i0 = *(int*)(M + (uint)(int)j0);
+            if (!(i0 != 0)) goto L48;
+            m.__stepsLeft = __sl;
+            F161_kw_irq_enable_pending(m);
+            __sl = m.__stepsLeft;
+            goto L46;
+            L48:;
+            m.G2 = 1;
+            L46:;
+            l9 = 0;
+            goto L23;
+            L24:;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l1 = j0;
+            j0 = *(long*)(M + (uint)(int)(l1 + 32L));
+            l3 = j0;
+            j2 = *(long*)(M + (uint)(int)(l1 + 24L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l3, Tli_); ((delegate*<object, long, int, void>)ce.Fn)(ce.Instance, l2, (i1 | 128)); }
+            __sl = m.__stepsLeft;
+            L23:;
+            m.G0 = (l4 + 32L);
+            m.__stepsLeft = __sl;
+            return l9;
+        }
+    }
+
+    internal static void F8132_virtio_dev_remove(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 104L));
+            l2 = j0;
+            l1 = (l0 - 8L);
+            F1358__raw_spin_lock_irq(m, l1);
+            *(byte*)(M + (uint)(int)(l0 - 11L)) = (byte)0;
+            i0 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l1), 2), (ushort)1);
+            i0 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
+            if (!(i0 != 0)) goto L1;
+            F215_kw_ticket_kick(m, l1);
+            L1:;
+            l1 = (l0 - 16L);
+            j0 = m.G3;
+            i0 = *(int*)(M + (uint)(int)j0);
+            if (!(i0 != 0)) goto L4;
+            F161_kw_irq_enable_pending(m);
+            goto L2;
+            L4:;
+            m.G2 = 1;
+            L2:;
+            j1 = *(long*)(M + (uint)(int)(l2 + 216L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l1); }
+            l0 = (l0 + 464L);
+            j1 = *(long*)(M + (uint)(int)l0);
+            j1 = *(long*)(M + (uint)(int)(j1 + 24L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l1); }
+            if (i0 == 0) goto L5;
+            i0 = (int)*(byte*)(M + (uint)2220739);
+            if (i0 != 0) goto L5;
+            *(byte*)(M + (uint)2220739) = (byte)1;
+            F318_warn_slowpath_fmt(m, 516973L, 380, 0L, 0L);
+            L5:;
+            j0 = *(long*)(M + (uint)(int)l0);
+            l0 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            l2 = j0;
+            j2 = *(long*)(M + (uint)(int)(l0 + 24L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l1); }
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tli_); ((delegate*<object, long, int, void>)ce.Fn)(ce.Instance, l1, (i1 | 1)); }
+            return;
+        }
+    }
+
+    internal static void F8133_virtio_dev_shutdown(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            int i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 104L));
+            l1 = j0;
+            if (!(l1 != 0L)) goto L1;
+            l2 = (l0 - 16L);
+            l5 = l2;
+            j1 = *(long*)(M + (uint)(int)(l1 + 264L));
+            l1 = j1;
+            j0 = l5;
+            if (!(l1 == 0L)) goto L3;
+            l1 = l2;
+            l3 = (l1 + 12L);
+            m.__stepsLeft = __sl;
+            F1356__raw_spin_lock(m, l3);
+            __sl = m.__stepsLeft;
+            l4 = (l2 + 504L);
+            j1 = *(long*)(M + (uint)(int)l4);
+            l1 = j1;
+            if (!(l1 != l4)) goto L5;
+            L6:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            *(byte*)(M + (uint)(int)(l1 + 66L)) = (byte)1;
+            j1 = *(long*)(M + (uint)(int)l1);
+            l1 = j1;
+            if (l1 != l4) goto L6;
+            L5:;
+            m.__stepsLeft = __sl;
+            i1 = (int)Atomics.Add16(Atomics.Aligned((M + (uint)(int)l3), 2), (ushort)1);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            i1 = (int)Atomics.Load32(Atomics.Aligned((M + (uint)2313960), 4));
+            __sl = m.__stepsLeft;
+            if (!(i1 != 0)) goto L8;
+            m.__stepsLeft = __sl;
+            F215_kw_ticket_kick(m, l3);
+            __sl = m.__stepsLeft;
+            L8:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j1 = *(long*)(M + (uint)(int)(j1 - (-64L)));
+            l1 = j1;
+            if (!(l1 != 0L)) goto L11;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, l2); }
+            __sl = m.__stepsLeft;
+            goto L9;
+            L11:;
+            m.__stepsLeft = __sl;
+            F1585_synchronize_rcu(m);
+            __sl = m.__stepsLeft;
+            L9:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 40L));
+            goto L2;
+            L3:;
+            j1 = l1;
+            L2:;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_); ((delegate*<object, long, void>)ce.Fn)(ce.Instance, j0); }
+            __sl = m.__stepsLeft;
+            L1:;
+            m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static long F8134_virtio_irq_get_affinity(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 112L));
+            l2 = j0;
+            if (!(l2 == 0L)) goto L1;
+            return 0L;
+            L1:;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l2, Tli_l); j0 = ((delegate*<object, long, int, long>)ce.Fn)(ce.Instance, (l0 - 16L), l1); }
+            return j0;
+        }
+    }
+
+    internal static int F8135_virtio_dev_num_vf(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            long l2 = 0L;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l0 - (-64L)));
+            l2 = j0;
+            j0 = *(long*)(M + (uint)(int)(l2 + 96L));
+            l0 = j0;
+            if (l0 == 0L) goto L0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
+            l0 = j0;
+            if (l0 == 0L) goto L0;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l0, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
+            l1 = i0;
+            L0:;
+            return l1;
+        }
+    }
+
+    internal static long F8136_device_show(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            i1 = *(int*)(M + (uint)(int)(l0 + 456L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 517303L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8137_vendor_show(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            i1 = *(int*)(M + (uint)(int)(l0 + 460L));
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 517303L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8138_status_show(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j2 = *(long*)(M + (uint)(int)(l0 + 464L));
+            j2 = *(long*)(M + (uint)(int)(j2 + 24L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j2, Tl_i); i1 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, (l0 - 16L)); }
+            *(int*)(M + (uint)(int)l1) = i1;
+            i0 = F5283_sysfs_emit(m, l2, 517325L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8139_modalias_show(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            j1 = *(long*)(M + (uint)(int)(l0 + 456L));
+            *(long*)(M + (uint)(int)l1) = j1;
+            i0 = F5283_sysfs_emit(m, l2, 517342L, l1);
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            return (long)l3;
+        }
+    }
+
+    internal static long F8140_features_show_13206(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            int l3 = 0;
+            long l4 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j3 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 16L);
+            m.G0 = l1;
+            l4 = (l0 + 504L);
+            l0 = 0L;
+            L0:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j3 = *(long*)(M + (uint)(int)(l4 + ((long)(uint)(l3 >>> 6) << (int)3L)));
+            *(int*)(M + (uint)(int)l1) = ((((j3 >>> (int)(long)(uint)l3) & 1L) == 0L) ? 48 : 49);
+            m.__stepsLeft = __sl;
+            i1 = F5284_sysfs_emit_at(m, l2, (int)l0, 517370L, l1);
+            __sl = m.__stepsLeft;
+            l0 = (l0 + (long)i1);
+            l3 = (l3 + 1);
+            if (l3 != 128) goto L0;
+            m.__stepsLeft = __sl;
+            i0 = F5284_sysfs_emit_at(m, l2, (int)l0, 517373L, 0L);
+            __sl = m.__stepsLeft;
+            l3 = i0;
+            m.G0 = (l1 + 16L);
+            m.__stepsLeft = __sl;
+            return (l0 + (long)l3);
+        }
+    }
+
+    internal static int F8141_virtqueue_add_sgs(KernelSmp m, long l0, long l1, int l2, int l3, long l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            long l13 = 0L;
+            long l14 = 0L;
+            long l15 = 0L;
+            long l16 = 0L;
+            long l17 = 0L;
+            long l18 = 0L;
+            long l19 = 0L;
+            long l20 = 0L;
+            long l21 = 0L;
+            int l22 = 0;
+            int l23 = 0;
+            int l24 = 0;
+            int l25 = 0;
+            int l26 = 0;
+            int l27 = 0;
+            int l28 = 0;
+            int l29 = 0;
+            int l30 = 0;
+            int l31 = 0;
+            int l32 = 0;
+            int l33 = 0;
+            int i0 = 0, i1 = 0, i2 = 0, i3 = 0, i6 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l25 = (l2 + l3);
+            if (!(l25 != 0)) goto L1;
+            l5 = (long)(uint)l25;
+            L2:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l1 + (l20 << (int)3L)));
+            l13 = j0;
+            if (l13 == 0L) goto L3;
+            l25 = (l23 + 1);
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l23 = l25;
+            i0 = (int)*(byte*)(M + (uint)(int)l13);
+            if ((i0 & 2) != 0) goto L3;
+            l25 = (l25 + 1);
+            l13 = (l13 + 24L);
+            j0 = *(long*)(M + (uint)(int)l13);
+            l21 = j0;
+            if (!((int)(l21 & 1L) != 0)) goto L6;
+            l13 = (l21 & (-4L));
+            L6:;
+            if (l13 != 0L) goto L4;
+            L3:;
+            l20 = (l20 + 1L);
+            if (l20 != l5) goto L2;
+            L1:;
+            l21 = l1;
+            l26 = l23;
+            l23 = l2;
+            l25 = 0;
+            j0 = m.G0;
+            l11 = (j0 - 320L);
+            m.G0 = l11;
+            l5 = l0;
+            j0 = (long)*(uint*)(M + (uint)(int)(l5 + 72L));
+            l10 = j0;
+            if (!((ulong)l10 <= (ulong)3L)) goto L17;
+            switch (((int)l10 - 1))
+            {
+            case 0:
+            {
+                goto L19;
+            }
+            case 2:
+            {
+                goto L18;
+            }
+            default:
+            {
+                goto L15;
+            }
+            }
+            L19:;
+            if (l4 == 0L) goto L14;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 66L));
+            if (!(i0 != 0)) goto L21;
+            l28 = (-5);
+            goto L7;
+            L21:;
+            if (l26 == 0) goto L13;
+            if (l26 == 1) goto L22;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            if ((i0 & 1) == 0) goto L22;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            if (i0 == 0) goto L22;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 76L));
+            l22 = i0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 104L));
+            if (l22 == i1) goto L12;
+            m.__stepsLeft = __sl;
+            i0 = F8142_virtqueue_add_indirect_packed(m, l0, l1, l26, l2, l3, l4, l22);
+            __sl = m.__stepsLeft;
+            l28 = i0;
+            if (l28 != (-12)) goto L7;
+            L22:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 138L));
+            l31 = i0;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            l2 = i0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 104L));
+            if ((uint)l26 <= (uint)i1) goto L23;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            if (i0 != 0) goto L23;
+            i0 = (int)*(byte*)(M + (uint)2220742);
+            if (i0 != 0) goto L23;
+            *(byte*)(M + (uint)2220742) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 517615L, 1711, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L23:;
+            i1 = *(int*)(M + (uint)(int)(l0 + 44L));
+            if (!((uint)l26 > (uint)i1)) goto L25;
+            l28 = (-28);
+            goto L7;
+            L25:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 76L));
+            l30 = i0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 104L));
+            if (!(l30 != i1)) goto L30;
+            l3 = (l3 + l23);
+            if (l3 != 0) goto L28;
+            l23 = l2;
+            l29 = l30;
+            goto L27;
+            L30:;
+            *(long*)(M + (uint)(int)(l11 + 112L)) = 518127L;
+            *(int*)(M + (uint)(int)l11 + 104UL) = 1725;
+            *(long*)(M + (uint)(int)l11 + 96UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 + 96L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L28:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 112L));
+            l15 = j0;
+            l17 = (l0 + 216L);
+            l13 = (long)(uint)l3;
+            l8 = (long)(uint)l23;
+            l6 = (l0 + 138L);
+            l7 = (l0 - (-64L));
+            l16 = (l0 + 152L);
+            l12 = (l0 + 104L);
+            l18 = (l0 + 32L);
+            l23 = l2;
+            l3 = 0;
+            l29 = l30;
+            L31:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l21 + (l14 << (int)3L)));
+            l10 = j0;
+            if (l10 == 0L) goto L32;
+            l22 = (((ulong)l8 > (ulong)l14) ? 1 : 0);
+            l32 = ((l22 != 0) ? 0 : 2);
+            l28 = ((l22 != 0) ? 1 : 2);
+            l22 = (l3 + 1);
+            l27 = l24;
+            L33:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l25 = l29;
+            l3 = l22;
+            i0 = *(int*)(M + (uint)(int)(l10 + 12L));
+            l22 = i0;
+            j0 = *(long*)(M + (uint)(int)l10);
+            l9 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 == 0)) goto L36;
+            j0 = (long)*(uint*)(M + (uint)(int)(l10 + 8L));
+            j2 = *(long*)(M + (uint)11916456);
+            l0 = (j0 + (((l9 & 288230376151711740L) - j2) << (int)6L));
+            l1 = l0;
+            goto L34;
+            L36:;
+            l9 = (l9 & (-4L));
+            j0 = (long)*(uint*)(M + (uint)(int)(l10 + 8L));
+            l1 = j0;
+            l0 = (long)(uint)l22;
+            j0 = *(long*)(M + (uint)(int)l18);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l19 = j0;
+            if (!(l19 != 0L)) goto L39;
+            j0 = *(long*)(M + (uint)(int)l19);
+            l19 = j0;
+            j1 = *(long*)(M + (uint)(int)l17);
+            *(long*)(M + (uint)(int)l11 + 136UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l19, Tllllil_l); j0 = ((delegate*<object, long, long, long, long, int, long, long>)ce.Fn)(ce.Instance, (l11 + 136L), l9, l1, l0, l28, 0L); }
+            __sl = m.__stepsLeft;
+            goto L37;
+            L39:;
+            j0 = *(long*)(M + (uint)(int)l17);
+            m.__stepsLeft = __sl;
+            j0 = F1658_dma_map_page_attrs(m, j0, l9, l1, l0, l28, 0L);
+            __sl = m.__stepsLeft;
+            L37:;
+            l0 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 != 1)) goto L41;
+            l1 = l0;
+            goto L34;
+            L41:;
+            j0 = *(long*)(M + (uint)(int)l18);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l9 = j0;
+            if (!(l9 == 0L)) goto L43;
+            l1 = l0;
+            if (l0 != (-1L)) goto L34;
+            goto L8;
+            L43:;
+            j0 = *(long*)(M + (uint)(int)(l9 + 56L));
+            l9 = j0;
+            j1 = *(long*)(M + (uint)(int)l17);
+            *(long*)(M + (uint)(int)l11 + 128UL) = j1;
+            l1 = l0;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l9, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l11 + 128L), l0); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L8;
+            L34:;
+            l9 = (long)(uint)l23;
+            i0 = (int)*(ushort*)(M + (uint)(int)l6);
+            l29 = (i0 | (l32 | ((l3 != l26) ? 1 : 0)));
+            l24 = l29;
+            if (!(l2 != l23)) goto L45;
+            *(short*)(M + (uint)(int)((l15 + (l9 << (int)4L)) + 14L)) = (short)l29;
+            l24 = l27;
+            L45:;
+            l9 = (l15 + (l9 << (int)4L));
+            *(long*)(M + (uint)(int)l9) = l1;
+            *(short*)(M + (uint)(int)(l9 + 12L)) = (short)l30;
+            *(int*)(M + (uint)(int)(l9 + 8L)) = l22;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 == 0)) goto L48;
+            l9 = ((long)(uint)l25 & 65535L);
+            goto L46;
+            L48:;
+            l9 = ((long)(uint)l25 & 65535L);
+            l1 = (l9 << (int)4L);
+            j1 = *(long*)(M + (uint)(int)l16);
+            *(long*)(M + (uint)(int)(l1 + j1)) = l0;
+            j0 = *(long*)(M + (uint)(int)l16);
+            *(int*)(M + (uint)(int)((j0 + l1) + 8L)) = l22;
+            j0 = *(long*)(M + (uint)(int)l16);
+            *(short*)(M + (uint)(int)((j0 + l1) + 12L)) = (short)l29;
+            L46:;
+            j0 = *(long*)(M + (uint)(int)l16);
+            i0 = (int)*(ushort*)(M + (uint)(int)((j0 + (l9 << (int)4L)) + 14L));
+            l29 = i0;
+            l23 = (l23 + 1);
+            i1 = *(int*)(M + (uint)(int)l12);
+            if (!((uint)l23 >= (uint)i1)) goto L50;
+            i1 = (int)*(ushort*)(M + (uint)(int)l6);
+            *(short*)(M + (uint)(int)l6) = (short)(i1 ^ 32896);
+            l23 = 0;
+            L50:;
+            i0 = (int)*(byte*)(M + (uint)(int)l10);
+            if ((i0 & 2) != 0) goto L32;
+            l22 = (l3 + 1);
+            l27 = l24;
+            l10 = (l10 + 24L);
+            j0 = *(long*)(M + (uint)(int)l10);
+            l9 = j0;
+            if (!((int)(l9 & 1L) != 0)) goto L52;
+            l10 = (l9 & (-4L));
+            L52:;
+            if (l10 != 0L) goto L33;
+            L32:;
+            l14 = (l14 + 1L);
+            if (l14 != l13) goto L31;
+            if ((uint)l2 < (uint)l23) goto L26;
+            L27:;
+            l10 = (l5 + 136L);
+            i1 = (int)*(byte*)(M + (uint)(int)l10);
+            *(byte*)(M + (uint)(int)l10) = (byte)(i1 ^ 1);
+            L26:;
+            *(short*)(M + (uint)(int)(l5 + 140L)) = (short)l23;
+            *(int*)(M + (uint)(int)(l5 + 76L)) = (l29 & 65535);
+            l10 = (l5 + 44L);
+            i1 = *(int*)(M + (uint)(int)l10);
+            *(int*)(M + (uint)(int)l10) = (i1 - l26);
+            l9 = ((long)(uint)l30 * 24L);
+            l10 = (l5 + 144L);
+            j1 = *(long*)(M + (uint)(int)l10);
+            *(short*)(M + (uint)(int)((l9 + j1) + 16L)) = (short)l26;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(long*)(M + (uint)(int)(j0 + l9)) = l4;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(long*)(M + (uint)(int)((j0 + l9) + 8L)) = 0L;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(short*)(M + (uint)(int)((j0 + l9) + 18L)) = (short)l25;
+            j0 = *(long*)(M + (uint)(int)(l5 + 112L));
+            *(short*)(M + (uint)(int)((j0 + ((long)(uint)l2 << (int)4L)) + 14L)) = (short)l24;
+            l10 = (l5 + 88L);
+            i1 = *(int*)(M + (uint)(int)l10);
+            *(int*)(M + (uint)(int)l10) = (i1 + l26);
+            l28 = 0;
+            goto L7;
+            L18:;
+            if (l4 == 0L) goto L11;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 66L));
+            if (!(i0 != 0)) goto L54;
+            l28 = (-5);
+            goto L7;
+            L54:;
+            if (l26 == 0) goto L10;
+            if (l26 == 1) goto L55;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            if ((i0 & 1) == 0) goto L55;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            if (i0 == 0) goto L55;
+            i6 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            m.__stepsLeft = __sl;
+            i0 = F8142_virtqueue_add_indirect_packed(m, l0, l1, l26, l2, l3, l4, i6);
+            __sl = m.__stepsLeft;
+            l28 = i0;
+            if (l28 != (-12)) goto L7;
+            L55:;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 136L));
+            l33 = i0;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 138L));
+            l31 = i0;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            l25 = i0;
+            i1 = *(int*)(M + (uint)(int)(l0 + 104L));
+            if ((uint)l26 <= (uint)i1) goto L56;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            if (i0 != 0) goto L56;
+            i0 = (int)*(byte*)(M + (uint)2220743);
+            if (i0 != 0) goto L56;
+            *(byte*)(M + (uint)2220743) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 517615L, 1885, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L56:;
+            i1 = *(int*)(M + (uint)(int)(l0 + 44L));
+            l24 = i1;
+            if (!((uint)l26 > (uint)l24)) goto L58;
+            l28 = (-28);
+            goto L7;
+            L58:;
+            l28 = 0;
+            l3 = (l3 + l2);
+            if (!(l3 == 0)) goto L61;
+            l23 = l25;
+            goto L59;
+            L61:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 112L));
+            l15 = j0;
+            l14 = (l0 + 216L);
+            l17 = (long)(uint)l3;
+            l13 = (long)(uint)l2;
+            l16 = (l0 + 138L);
+            l7 = (l0 - (-64L));
+            l8 = (l0 + 152L);
+            l6 = (l0 + 104L);
+            l20 = (l0 + 136L);
+            l19 = (l0 + 32L);
+            l23 = l25;
+            l24 = 0;
+            L62:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l21 + (l18 << (int)3L)));
+            l10 = j0;
+            if (l10 == 0L) goto L63;
+            l29 = (((ulong)l13 > (ulong)l18) ? 1 : 0);
+            l30 = ((l29 != 0) ? 1 : 2);
+            l3 = (l24 + 1);
+            l2 = l22;
+            L64:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l24 = l3;
+            i0 = *(int*)(M + (uint)(int)(l10 + 12L));
+            l3 = i0;
+            j0 = *(long*)(M + (uint)(int)l10);
+            l9 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 == 0)) goto L67;
+            j0 = (long)*(uint*)(M + (uint)(int)(l10 + 8L));
+            j2 = *(long*)(M + (uint)11916456);
+            l0 = (j0 + (((l9 & 288230376151711740L) - j2) << (int)6L));
+            l1 = l0;
+            goto L65;
+            L67:;
+            l9 = (l9 & (-4L));
+            j0 = (long)*(uint*)(M + (uint)(int)(l10 + 8L));
+            l1 = j0;
+            l0 = (long)(uint)l3;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l12 = j0;
+            if (!(l12 != 0L)) goto L70;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l12 = j0;
+            j1 = *(long*)(M + (uint)(int)l14);
+            *(long*)(M + (uint)(int)l11 + 280UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l12, Tllllil_l); j0 = ((delegate*<object, long, long, long, long, int, long, long>)ce.Fn)(ce.Instance, (l11 + 280L), l9, l1, l0, l30, 0L); }
+            __sl = m.__stepsLeft;
+            goto L68;
+            L70:;
+            j0 = *(long*)(M + (uint)(int)l14);
+            m.__stepsLeft = __sl;
+            j0 = F1658_dma_map_page_attrs(m, j0, l9, l1, l0, l30, 0L);
+            __sl = m.__stepsLeft;
+            L68:;
+            l0 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 != 1)) goto L72;
+            l1 = l0;
+            goto L65;
+            L72:;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l9 = j0;
+            if (!(l9 == 0L)) goto L74;
+            l1 = l0;
+            if (l0 != (-1L)) goto L65;
+            goto L9;
+            L74:;
+            j0 = *(long*)(M + (uint)(int)(l9 + 56L));
+            l9 = j0;
+            j1 = *(long*)(M + (uint)(int)l14);
+            *(long*)(M + (uint)(int)l11 + 272UL) = j1;
+            l1 = l0;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l9, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l11 + 272L), l0); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L9;
+            L65:;
+            l9 = (long)(uint)l23;
+            i0 = (int)*(ushort*)(M + (uint)(int)l16);
+            l22 = ((l24 != l26) ? 1 : 0);
+            l32 = (i0 | ((l29 != 0) ? l22 : (l22 | 2)));
+            l22 = l32;
+            if (!(l23 != l25)) goto L76;
+            *(short*)(M + (uint)(int)((l15 + (l9 << (int)4L)) + 14L)) = (short)l32;
+            l22 = l2;
+            L76:;
+            l12 = (l9 << (int)4L);
+            l9 = (l15 + l12);
+            *(long*)(M + (uint)(int)l9) = l1;
+            *(short*)(M + (uint)(int)(l9 + 12L)) = (short)l25;
+            *(int*)(M + (uint)(int)(l9 + 8L)) = l3;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            if (!(i0 == 1)) goto L78;
+            j0 = *(long*)(M + (uint)(int)l8);
+            *(long*)(M + (uint)(int)(j0 + l12)) = l0;
+            j0 = *(long*)(M + (uint)(int)l8);
+            *(int*)(M + (uint)(int)((j0 + l12) + 8L)) = l3;
+            j0 = *(long*)(M + (uint)(int)l8);
+            *(short*)(M + (uint)(int)((j0 + l12) + 12L)) = (short)l32;
+            L78:;
+            l23 = (l23 + 1);
+            i1 = *(int*)(M + (uint)(int)l6);
+            if (!((uint)l23 >= (uint)i1)) goto L80;
+            i1 = (int)*(ushort*)(M + (uint)(int)l16);
+            *(short*)(M + (uint)(int)l16) = (short)(i1 ^ 32896);
+            i1 = (int)*(byte*)(M + (uint)(int)l20);
+            *(byte*)(M + (uint)(int)l20) = (byte)(i1 ^ 1);
+            l23 = 0;
+            L80:;
+            l27 = (((l29 != 0) ? 0 : l3) + l27);
+            i0 = (int)*(byte*)(M + (uint)(int)l10);
+            if ((i0 & 2) != 0) goto L63;
+            l3 = (l24 + 1);
+            l2 = l22;
+            l10 = (l10 + 24L);
+            j0 = *(long*)(M + (uint)(int)l10);
+            l9 = j0;
+            if (!((int)(l9 & 1L) != 0)) goto L82;
+            l10 = (l9 & (-4L));
+            L82:;
+            if (l10 != 0L) goto L64;
+            L63:;
+            l18 = (l18 + 1L);
+            if (l18 != l17) goto L62;
+            i0 = *(int*)(M + (uint)(int)(l5 + 44L));
+            l24 = i0;
+            L59:;
+            *(short*)(M + (uint)(int)(l5 + 140L)) = (short)l23;
+            *(int*)(M + (uint)(int)(l5 + 44L)) = (l24 - l26);
+            l1 = (long)(uint)l25;
+            l9 = (l1 * 24L);
+            l10 = (l5 + 144L);
+            j1 = *(long*)(M + (uint)(int)l10);
+            *(short*)(M + (uint)(int)((l9 + j1) + 16L)) = (short)l26;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(long*)(M + (uint)(int)(j0 + l9)) = l4;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(long*)(M + (uint)(int)((j0 + l9) + 8L)) = 0L;
+            j0 = *(long*)(M + (uint)(int)l10);
+            *(int*)(M + (uint)(int)((j0 + l9) + 20L)) = l27;
+            j0 = *(long*)(M + (uint)(int)(l5 + 112L));
+            *(short*)(M + (uint)(int)((j0 + (l1 << (int)4L)) + 14L)) = (short)l22;
+            l10 = (l5 + 88L);
+            i1 = *(int*)(M + (uint)(int)l10);
+            *(int*)(M + (uint)(int)l10) = (i1 + l26);
+            goto L7;
+            L17:;
+            *(long*)(M + (uint)(int)(l11 + 16L)) = 517964L;
+            *(int*)(M + (uint)(int)l11 + 8UL) = 2875;
+            *(long*)(M + (uint)(int)l11) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, l11);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L15:;
+            l8 = l0;
+            l24 = l2;
+            l23 = l3;
+            j0 = m.G0;
+            l13 = (j0 - 144L);
+            m.G0 = l13;
+            if (!(l4 != 0L)) goto L89;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 66L));
+            if (!(i0 != 0)) goto L91;
+            l3 = (-5);
+            goto L83;
+            L91:;
+            if (l26 == 0) goto L87;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            l3 = i0;
+            i0 = *(int*)(M + (uint)(int)(l0 + 76L));
+            l25 = i0;
+            if (l26 == 1) goto L95;
+            if ((l3 & 1) == 0) goto L95;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            if (i0 == 0) goto L94;
+            m.__stepsLeft = __sl;
+            j0 = F3233___kmalloc_noprof(m, (long)(uint)(l26 << 5), 2080);
+            __sl = m.__stepsLeft;
+            l5 = j0;
+            if (l5 == 0L) goto L94;
+            l6 = (long)(uint)l26;
+            l0 = (l6 & 3L);
+            l12 = (l6 << (int)4L);
+            l17 = (l5 + l12);
+            if (!((uint)l26 >= (uint)4)) goto L97;
+            l1 = (0L - (l6 & 4294967292L));
+            l7 = ((l5 + l12) + 62L);
+            l6 = 2L;
+            L98:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            *(short*)(M + (uint)(int)l7) = (short)(l6 + 2L);
+            *(short*)(M + (uint)(int)(l7 - 16L)) = (short)(l6 + 1L);
+            *(short*)(M + (uint)(int)(l7 - 32L)) = (short)l6;
+            *(short*)(M + (uint)(int)(l7 - 48L)) = (short)(l6 - 1L);
+            l7 = (l7 - (-64L));
+            l6 = (l6 + 4L);
+            if ((l1 + l6) != 2L) goto L98;
+            if (l0 == 0L) goto L93;
+            l7 = (l6 - 2L);
+            L97:;
+            l6 = ((((l7 << (int)4L) + l12) + l5) + 14L);
+            l7 = (l7 + 1L);
+            L99:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            *(short*)(M + (uint)(int)l6) = (short)l7;
+            l7 = (l7 + 1L);
+            l6 = (l6 + 16L);
+            l0 = (l0 - 1L);
+            if (l0 != 0L) goto L99;
+            l30 = 1;
+            i0 = 1;
+            goto L92;
+            L95:;
+            i1 = *(int*)(M + (uint)(int)(l0 + 104L));
+            if ((uint)l26 <= (uint)i1) goto L94;
+            if ((l3 & 1) != 0) goto L94;
+            i0 = (int)*(byte*)(M + (uint)2220741);
+            if (i0 != 0) goto L94;
+            *(byte*)(M + (uint)2220741) = (byte)1;
+            m.__stepsLeft = __sl;
+            F318_warn_slowpath_fmt(m, 517615L, 693, 0L, 0L);
+            __sl = m.__stepsLeft;
+            L94:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 152L));
+            l17 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 112L));
+            l5 = j0;
+            l22 = l25;
+            i0 = l26;
+            goto L92;
+            L93:;
+            l30 = 1;
+            i0 = 1;
+            L92:;
+            l27 = i0;
+            i1 = *(int*)(M + (uint)(int)(l8 + 44L));
+            if (!((uint)l27 <= (uint)i1)) goto L102;
+            if (l2 != 0) goto L100;
+            l3 = 0;
+            goto L86;
+            L102:;
+            if (!(l2 != 0)) goto L104;
+            j1 = *(long*)(M + (uint)(int)(l8 + 200L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l8); }
+            __sl = m.__stepsLeft;
+            L104:;
+            l3 = (-28);
+            if (l30 != 0) goto L84;
+            goto L83;
+            L100:;
+            l15 = (l8 + 216L);
+            l20 = (long)(uint)l2;
+            l3 = 0;
+            l14 = (l8 - (-64L));
+            l19 = (l8 + 32L);
+            L105:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l21 + (l18 << (int)3L)));
+            l6 = j0;
+            if (l6 == 0L) goto L106;
+            l2 = (l3 + 1);
+            L107:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l3 = l2;
+            i0 = *(int*)(M + (uint)(int)(l6 + 12L));
+            l2 = i0;
+            j0 = *(long*)(M + (uint)(int)l6);
+            l7 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l14);
+            if (!(i0 == 0)) goto L110;
+            j0 = (long)*(uint*)(M + (uint)(int)(l6 + 8L));
+            j2 = *(long*)(M + (uint)11916456);
+            l1 = (j0 + (((l7 & 288230376151711740L) - j2) << (int)6L));
+            l0 = l1;
+            goto L108;
+            L110:;
+            l7 = (l7 & (-4L));
+            j0 = (long)*(uint*)(M + (uint)(int)(l6 + 8L));
+            l0 = j0;
+            l1 = (long)(uint)l2;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l12 = j0;
+            if (!(l12 != 0L)) goto L113;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l12 = j0;
+            j1 = *(long*)(M + (uint)(int)l15);
+            *(long*)(M + (uint)(int)l13 + 104UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l12, Tllllil_l); j0 = ((delegate*<object, long, long, long, long, int, long, long>)ce.Fn)(ce.Instance, (l13 + 104L), l7, l0, l1, 1, 0L); }
+            __sl = m.__stepsLeft;
+            goto L111;
+            L113:;
+            j0 = *(long*)(M + (uint)(int)l15);
+            m.__stepsLeft = __sl;
+            j0 = F1658_dma_map_page_attrs(m, j0, l7, l0, l1, 1, 0L);
+            __sl = m.__stepsLeft;
+            L111:;
+            l1 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l14);
+            if (!(i0 != 1)) goto L115;
+            l0 = l1;
+            goto L108;
+            L115:;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l7 = j0;
+            if (!(l7 == 0L)) goto L117;
+            l0 = l1;
+            if (l0 != (-1L)) goto L108;
+            goto L85;
+            L117:;
+            j0 = *(long*)(M + (uint)(int)(l7 + 56L));
+            l7 = j0;
+            j1 = *(long*)(M + (uint)(int)l15);
+            *(long*)(M + (uint)(int)l13 + 96UL) = j1;
+            l0 = l1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l7, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l13 + 96L), l0); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L85;
+            L108:;
+            l12 = ((long)(uint)l22 << (int)4L);
+            l7 = (l5 + l12);
+            *(long*)(M + (uint)(int)l7) = l0;
+            *(int*)(M + (uint)(int)(l7 + 8L)) = l2;
+            l22 = ((l3 != l26) ? 1 : 0);
+            *(short*)(M + (uint)(int)(l7 + 12L)) = (short)l22;
+            l0 = (l12 + l17);
+            *(short*)(M + (uint)(int)(l0 + 12L)) = (short)l22;
+            *(int*)(M + (uint)(int)(l0 + 8L)) = l2;
+            *(long*)(M + (uint)(int)l0) = l1;
+            i1 = (int)*(ushort*)(M + (uint)(int)(l0 + 14L));
+            l22 = i1;
+            *(short*)(M + (uint)(int)(l7 + 14L)) = (short)l22;
+            i0 = (int)*(byte*)(M + (uint)(int)l6);
+            if ((i0 & 2) != 0) goto L106;
+            l2 = (l3 + 1);
+            l6 = (l6 + 24L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            l7 = j0;
+            if (!((int)(l7 & 1L) != 0)) goto L119;
+            l6 = (l7 & (-4L));
+            L119:;
+            if (l6 != 0L) goto L107;
+            L106:;
+            l18 = (l18 + 1L);
+            if (l20 != l18) goto L105;
+            goto L86;
+            L89:;
+            *(long*)(M + (uint)(int)(l13 + 16L)) = 517978L;
+            *(int*)(M + (uint)(int)l13 + 8UL) = 675;
+            *(long*)(M + (uint)(int)l13) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, l13);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L87:;
+            *(long*)(M + (uint)(int)(l13 + 48L)) = 517978L;
+            *(int*)(M + (uint)(int)l13 + 40UL) = 685;
+            *(long*)(M + (uint)(int)l13 + 32UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l13 + 32L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L86:;
+            l2 = (l23 + l24);
+            if (!((uint)l2 > (uint)l24)) goto L121;
+            l15 = (l8 + 216L);
+            l20 = (long)(uint)l2;
+            l18 = (long)(uint)l24;
+            l14 = (l8 - (-64L));
+            l19 = (l8 + 32L);
+            L122:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l21 + (l18 << (int)3L)));
+            l6 = j0;
+            if (l6 == 0L) goto L123;
+            l2 = (l3 + 1);
+            L124:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l3 = l2;
+            i0 = *(int*)(M + (uint)(int)(l6 + 12L));
+            l2 = i0;
+            j0 = *(long*)(M + (uint)(int)l6);
+            l7 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l14);
+            if (!(i0 == 0)) goto L127;
+            j0 = (long)*(uint*)(M + (uint)(int)(l6 + 8L));
+            j2 = *(long*)(M + (uint)11916456);
+            l1 = (j0 + (((l7 & 288230376151711740L) - j2) << (int)6L));
+            l0 = l1;
+            goto L125;
+            L127:;
+            l7 = (l7 & (-4L));
+            j0 = (long)*(uint*)(M + (uint)(int)(l6 + 8L));
+            l0 = j0;
+            l1 = (long)(uint)l2;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l12 = j0;
+            if (!(l12 != 0L)) goto L130;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l12 = j0;
+            j1 = *(long*)(M + (uint)(int)l15);
+            *(long*)(M + (uint)(int)l13 + 88UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l12, Tllllil_l); j0 = ((delegate*<object, long, long, long, long, int, long, long>)ce.Fn)(ce.Instance, (l13 + 88L), l7, l0, l1, 2, 0L); }
+            __sl = m.__stepsLeft;
+            goto L128;
+            L130:;
+            j0 = *(long*)(M + (uint)(int)l15);
+            m.__stepsLeft = __sl;
+            j0 = F1658_dma_map_page_attrs(m, j0, l7, l0, l1, 2, 0L);
+            __sl = m.__stepsLeft;
+            L128:;
+            l1 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l14);
+            if (!(i0 != 1)) goto L132;
+            l0 = l1;
+            goto L125;
+            L132:;
+            j0 = *(long*)(M + (uint)(int)l19);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l7 = j0;
+            if (!(l7 == 0L)) goto L134;
+            l0 = l1;
+            if (l0 != (-1L)) goto L125;
+            goto L85;
+            L134:;
+            j0 = *(long*)(M + (uint)(int)(l7 + 56L));
+            l7 = j0;
+            j1 = *(long*)(M + (uint)(int)l15);
+            *(long*)(M + (uint)(int)l13 + 80UL) = j1;
+            l0 = l1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l7, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l13 + 80L), l0); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L85;
+            L125:;
+            l12 = ((long)(uint)l22 << (int)4L);
+            l7 = (l5 + l12);
+            *(long*)(M + (uint)(int)l7) = l0;
+            *(int*)(M + (uint)(int)(l7 + 8L)) = l2;
+            l22 = ((l3 == l26) ? 2 : 3);
+            *(short*)(M + (uint)(int)(l7 + 12L)) = (short)l22;
+            l0 = (l12 + l17);
+            *(short*)(M + (uint)(int)(l0 + 12L)) = (short)l22;
+            *(int*)(M + (uint)(int)(l0 + 8L)) = l2;
+            *(long*)(M + (uint)(int)l0) = l1;
+            i1 = (int)*(ushort*)(M + (uint)(int)(l0 + 14L));
+            l22 = i1;
+            *(short*)(M + (uint)(int)(l7 + 14L)) = (short)l22;
+            l29 = (l2 + l29);
+            i0 = (int)*(byte*)(M + (uint)(int)l6);
+            if ((i0 & 2) != 0) goto L123;
+            l2 = (l3 + 1);
+            l6 = (l6 + 24L);
+            j0 = *(long*)(M + (uint)(int)l6);
+            l7 = j0;
+            if (!((int)(l7 & 1L) != 0)) goto L136;
+            l6 = (l7 & (-4L));
+            L136:;
+            if (l6 != 0L) goto L124;
+            L123:;
+            l18 = (l18 + 1L);
+            if (l18 != l20) goto L122;
+            L121:;
+            if (!(l30 != 0)) goto L141;
+            l7 = ((long)(uint)l26 << (int)4L);
+            l6 = (l8 - (-64L));
+            i0 = (int)*(byte*)(M + (uint)(int)l6);
+            if (!(i0 == 0)) goto L144;
+            l0 = l5;
+            goto L142;
+            L144:;
+            m.__stepsLeft = __sl;
+            j0 = F8153_virtqueue_map_single_attrs(m, l8, l5, l7);
+            __sl = m.__stepsLeft;
+            l0 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l6);
+            if (i0 != 1) goto L142;
+            j0 = *(long*)(M + (uint)(int)(l8 + 32L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l6 = j0;
+            if (!(l6 == 0L)) goto L146;
+            if (l0 != (-1L)) goto L142;
+            goto L85;
+            L146:;
+            j0 = *(long*)(M + (uint)(int)(l6 + 56L));
+            l6 = j0;
+            j1 = *(long*)(M + (uint)(int)(l8 + 216L));
+            *(long*)(M + (uint)(int)l13 + 72UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l6, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l13 + 72L), l0); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L85;
+            L142:;
+            l17 = (l8 + 152L);
+            j0 = *(long*)(M + (uint)(int)l17);
+            l1 = j0;
+            l12 = ((long)(uint)l25 << (int)4L);
+            j1 = *(long*)(M + (uint)(int)(l8 + 112L));
+            l6 = (l12 + j1);
+            *(long*)(M + (uint)(int)l6) = l0;
+            l3 = (int)l7;
+            *(int*)(M + (uint)(int)(l6 + 8L)) = l3;
+            *(short*)(M + (uint)(int)(l6 + 12L)) = (short)4;
+            l7 = (l1 + l12);
+            *(short*)(M + (uint)(int)(l7 + 12L)) = (short)4;
+            *(int*)(M + (uint)(int)(l7 + 8L)) = l3;
+            *(long*)(M + (uint)(int)l7) = l0;
+            i1 = (int)*(ushort*)(M + (uint)(int)(l7 + 14L));
+            *(short*)(M + (uint)(int)(l6 + 14L)) = (short)i1;
+            l6 = (l8 + 44L);
+            i1 = *(int*)(M + (uint)(int)l6);
+            *(int*)(M + (uint)(int)l6) = (i1 - l27);
+            i0 = *(int*)(M + (uint)(int)(l8 + 72L));
+            if ((i0 & (-2)) == 2) goto L139;
+            j1 = *(long*)(M + (uint)(int)l17);
+            l6 = (long)l25;
+            i1 = (int)*(ushort*)(M + (uint)(int)((j1 + (l6 << (int)4L)) + 14L));
+            *(int*)(M + (uint)(int)(l8 + 76L)) = i1;
+            j0 = *(long*)(M + (uint)(int)(l8 + 144L));
+            *(long*)(M + (uint)(int)(j0 + (l6 * 24L))) = l4;
+            goto L137;
+            L141:;
+            l6 = (l8 + 44L);
+            i1 = *(int*)(M + (uint)(int)l6);
+            *(int*)(M + (uint)(int)l6) = (i1 - l27);
+            i0 = *(int*)(M + (uint)(int)(l8 + 72L));
+            if ((i0 & (-2)) != 2) goto L138;
+            L139:;
+            l6 = (l8 + 76L);
+            i1 = *(int*)(M + (uint)(int)l6);
+            l3 = (i1 + l27);
+            *(int*)(M + (uint)(int)l6) = l3;
+            i0 = *(int*)(M + (uint)(int)(l8 + 104L));
+            l2 = i0;
+            if (!((uint)l2 <= (uint)l3)) goto L148;
+            *(int*)(M + (uint)(int)l6) = (l3 - l2);
+            L148:;
+            l6 = (long)l25;
+            l0 = (l6 * 24L);
+            l7 = (l8 + 144L);
+            j1 = *(long*)(M + (uint)(int)l7);
+            *(int*)(M + (uint)(int)((l0 + j1) + 16L)) = l29;
+            j0 = *(long*)(M + (uint)(int)l7);
+            *(long*)(M + (uint)(int)(j0 + l0)) = l4;
+            l5 = ((l30 != 0) ? l5 : 0L);
+            goto L137;
+            L138:;
+            *(int*)(M + (uint)(int)(l8 + 76L)) = l22;
+            j0 = *(long*)(M + (uint)(int)(l8 + 144L));
+            l6 = (long)l25;
+            *(long*)(M + (uint)(int)(j0 + (l6 * 24L))) = l4;
+            l5 = 0L;
+            L137:;
+            j0 = *(long*)(M + (uint)(int)(l8 + 144L));
+            *(long*)(M + (uint)(int)((j0 + (l6 * 24L)) + 8L)) = l5;
+            l7 = (l8 + 120L);
+            j0 = *(long*)(M + (uint)(int)l7);
+            l6 = (l8 + 138L);
+            i1 = (int)*(ushort*)(M + (uint)(int)l6);
+            i2 = *(int*)(M + (uint)(int)(l8 + 104L));
+            *(short*)(M + (uint)(int)((j0 + ((long)(uint)(i1 & (i2 - 1)) << (int)1L)) + 4L)) = (short)l25;
+            i1 = (int)*(ushort*)(M + (uint)(int)l6);
+            l3 = (i1 + 1);
+            *(short*)(M + (uint)(int)l6) = (short)l3;
+            j0 = *(long*)(M + (uint)(int)l7);
+            *(short*)(M + (uint)(int)(j0 + 2L)) = (short)l3;
+            l6 = (l8 + 88L);
+            i1 = *(int*)(M + (uint)(int)l6);
+            l2 = (i1 + 1);
+            *(int*)(M + (uint)(int)l6) = l2;
+            l3 = 0;
+            if (l2 != 65535) goto L83;
+            m.__stepsLeft = __sl;
+            i0 = F8143_virtqueue_kick_prepare(m, l8);
+            __sl = m.__stepsLeft;
+            if (i0 == 0) goto L83;
+            i0 = (int)*(byte*)(M + (uint)(int)(l8 + 66L));
+            if (i0 != 0) goto L83;
+            j1 = *(long*)(M + (uint)(int)(l8 + 200L));
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l8); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L83;
+            *(byte*)(M + (uint)(int)(l8 + 66L)) = (byte)1;
+            goto L83;
+            L85:;
+            l2 = ((l30 != 0) ? 0 : l25);
+            if (l2 == l22) goto L149;
+            l14 = (l8 + 216L);
+            l7 = (l8 - (-64L));
+            l8 = (l8 + 32L);
+            l3 = 1;
+            L150:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            l24 = i0;
+            l6 = (l17 + ((long)(uint)l2 << (int)4L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l6 + 12L));
+            l2 = i0;
+            if (!((l2 & 4) != 0)) goto L154;
+            if ((l24 & 1) == 0) goto L151;
+            j0 = *(long*)(M + (uint)(int)l6);
+            l0 = j0;
+            goto L152;
+            L154:;
+            if ((l24 & 1) == 0) goto L151;
+            j0 = *(long*)(M + (uint)(int)l6);
+            l0 = j0;
+            if (l0 == (-1L)) goto L151;
+            L152:;
+            l2 = (((l2 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l6 + 8L));
+            l1 = j0;
+            j0 = *(long*)(M + (uint)(int)l8);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l12 = j0;
+            if (!(l12 != 0L)) goto L156;
+            j0 = *(long*)(M + (uint)(int)(l12 + 8L));
+            l12 = j0;
+            j1 = *(long*)(M + (uint)(int)l14);
+            *(long*)(M + (uint)(int)l13 + 64UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l12, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l13 - (-64L)), l0, l1, l2, 0L); }
+            __sl = m.__stepsLeft;
+            goto L151;
+            L156:;
+            j0 = *(long*)(M + (uint)(int)l14);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l2, 0L);
+            __sl = m.__stepsLeft;
+            L151:;
+            if ((uint)l3 >= (uint)l26) goto L149;
+            l3 = (l3 + 1);
+            i1 = (int)*(ushort*)(M + (uint)(int)(l6 + 14L));
+            l2 = i1;
+            if (l22 != l2) goto L150;
+            L149:;
+            l3 = (-12);
+            if (l30 == 0) goto L83;
+            L84:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l5);
+            __sl = m.__stepsLeft;
+            L83:;
+            m.G0 = (l13 + 144L);
+            l28 = l3;
+            goto L7;
+            L14:;
+            *(long*)(M + (uint)(int)(l11 + 48L)) = 518127L;
+            *(int*)(M + (uint)(int)l11 + 40UL) = 1682;
+            *(long*)(M + (uint)(int)l11 + 32UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 + 32L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L13:;
+            *(long*)(M + (uint)(int)(l11 + 80L)) = 518127L;
+            *(int*)(M + (uint)(int)l11 + 72UL) = 1692;
+            *(long*)(M + (uint)(int)l11 + 64UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 - (-64L)));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L12:;
+            *(long*)(M + (uint)(int)(l11 + 160L)) = 518127L;
+            *(int*)(M + (uint)(int)l11 + 152UL) = 1696;
+            *(long*)(M + (uint)(int)l11 + 144UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 + 144L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L11:;
+            *(long*)(M + (uint)(int)(l11 + 224L)) = 518183L;
+            *(int*)(M + (uint)(int)l11 + 216UL) = 1856;
+            *(long*)(M + (uint)(int)l11 + 208UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 + 208L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L10:;
+            *(long*)(M + (uint)(int)(l11 + 256L)) = 518183L;
+            *(int*)(M + (uint)(int)l11 + 248UL) = 1866;
+            *(long*)(M + (uint)(int)l11 + 240UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l11 + 240L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L9:;
+            *(byte*)(M + (uint)(int)(l5 + 136L)) = (byte)l33;
+            *(short*)(M + (uint)(int)(l5 + 138L)) = (short)l31;
+            if (!(l23 == l25)) goto L158;
+            l28 = (-5);
+            goto L7;
+            L158:;
+            l24 = (l31 ^ (-32640));
+            l9 = (l5 + 152L);
+            l1 = (l5 - (-64L));
+            l7 = (l5 + 104L);
+            l6 = (l5 + 32L);
+            l22 = 1;
+            l3 = l25;
+            L159:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l10 = (long)(uint)l3;
+            if (!(l3 != l25)) goto L161;
+            *(short*)(M + (uint)(int)((l15 + (l10 << (int)4L)) + 14L)) = (short)l24;
+            L161:;
+            i0 = (int)*(byte*)(M + (uint)(int)l1);
+            l27 = i0;
+            j0 = *(long*)(M + (uint)(int)l9);
+            l10 = (j0 + (l10 << (int)4L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l10 + 12L));
+            l29 = i0;
+            if (!((l29 & 4) != 0)) goto L165;
+            if ((l27 & 1) == 0) goto L162;
+            j0 = *(long*)(M + (uint)(int)l10);
+            l0 = j0;
+            goto L163;
+            L165:;
+            if ((l27 & 1) == 0) goto L162;
+            j0 = *(long*)(M + (uint)(int)l10);
+            l0 = j0;
+            if (l0 == (-1L)) goto L162;
+            L163:;
+            l27 = (((l29 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l10 + 8L));
+            l10 = j0;
+            j0 = *(long*)(M + (uint)(int)l6);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l16 = j0;
+            if (!(l16 != 0L)) goto L167;
+            j0 = *(long*)(M + (uint)(int)(l16 + 8L));
+            l16 = j0;
+            j1 = *(long*)(M + (uint)(int)l14);
+            *(long*)(M + (uint)(int)l11 + 264UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l16, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l11 + 264L), l0, l10, l27, 0L); }
+            __sl = m.__stepsLeft;
+            goto L162;
+            L167:;
+            j0 = *(long*)(M + (uint)(int)l14);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l27, 0L);
+            __sl = m.__stepsLeft;
+            L162:;
+            if (!((uint)l22 >= (uint)l26)) goto L169;
+            l28 = (-5);
+            goto L7;
+            L169:;
+            l3 = (l3 + 1);
+            i3 = *(int*)(M + (uint)(int)l7);
+            l27 = (((uint)l3 < (uint)i3) ? 1 : 0);
+            l24 = ((l27 != 0) ? l24 : (l24 ^ (-32640)));
+            l22 = (l22 + 1);
+            l3 = ((l27 != 0) ? l3 : 0);
+            if (l3 != l23) goto L159;
+            l28 = (-5);
+            goto L7;
+            L8:;
+            *(short*)(M + (uint)(int)(l5 + 138L)) = (short)l31;
+            if (!(l2 == l23)) goto L171;
+            l28 = (-5);
+            goto L7;
+            L171:;
+            i0 = *(int*)(M + (uint)(int)(l5 + 76L));
+            l27 = i0;
+            l24 = (l31 ^ (-32640));
+            l10 = (l5 + 152L);
+            l7 = (l5 - (-64L));
+            l0 = (l5 + 104L);
+            l12 = (l5 + 32L);
+            l22 = 1;
+            l3 = l2;
+            L172:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!(l2 != l3)) goto L174;
+            *(short*)(M + (uint)(int)((l15 + ((long)(uint)l3 << (int)4L)) + 14L)) = (short)l24;
+            L174:;
+            i0 = (int)*(byte*)(M + (uint)(int)l7);
+            l25 = i0;
+            l9 = (((long)(uint)l27 & 65535L) << (int)4L);
+            j1 = *(long*)(M + (uint)(int)l10);
+            l1 = (l9 + j1);
+            i0 = (int)*(ushort*)(M + (uint)(int)(l1 + 12L));
+            l27 = i0;
+            if (!((l27 & 4) != 0)) goto L178;
+            if ((l25 & 1) == 0) goto L175;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l16 = j0;
+            goto L176;
+            L178:;
+            if ((l25 & 1) == 0) goto L175;
+            j0 = *(long*)(M + (uint)(int)l1);
+            l16 = j0;
+            if (l16 == (-1L)) goto L175;
+            L176:;
+            l27 = (((l27 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l1 + 8L));
+            l1 = j0;
+            j0 = *(long*)(M + (uint)(int)l12);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l6 = j0;
+            if (!(l6 != 0L)) goto L180;
+            j0 = *(long*)(M + (uint)(int)(l6 + 8L));
+            l6 = j0;
+            j1 = *(long*)(M + (uint)(int)l17);
+            *(long*)(M + (uint)(int)l11 + 120UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l6, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l11 + 120L), l16, l1, l27, 0L); }
+            __sl = m.__stepsLeft;
+            goto L175;
+            L180:;
+            j0 = *(long*)(M + (uint)(int)l17);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l27, 0L);
+            __sl = m.__stepsLeft;
+            L175:;
+            if (!((uint)l22 >= (uint)l26)) goto L182;
+            l28 = (-5);
+            goto L7;
+            L182:;
+            l3 = (l3 + 1);
+            i3 = *(int*)(M + (uint)(int)l0);
+            l25 = (((uint)l3 < (uint)i3) ? 1 : 0);
+            l24 = ((l25 != 0) ? l24 : (l24 ^ (-32640)));
+            j0 = *(long*)(M + (uint)(int)l10);
+            i0 = (int)*(ushort*)(M + (uint)(int)((j0 + l9) + 14L));
+            l27 = i0;
+            l22 = (l22 + 1);
+            l3 = ((l25 != 0) ? l3 : 0);
+            if (l3 != l23) goto L172;
+            l28 = (-5);
+            L7:;
+            m.G0 = (l11 + 320L);
+            m.__stepsLeft = __sl;
+            return l28;
+        }
+    }
+
+    internal static int F8142_virtqueue_add_indirect_packed(KernelSmp m, long l0, long l1, int l2, int l3, int l4, long l5, int l6)
+    {
+        unchecked
+        {
+            int l7 = 0;
+            int l8 = 0;
+            int l9 = 0;
+            int l10 = 0;
+            int l11 = 0;
+            long l12 = 0L;
+            long l13 = 0L;
+            long l14 = 0L;
+            long l15 = 0L;
+            long l16 = 0L;
+            long l17 = 0L;
+            long l18 = 0L;
+            long l19 = 0L;
+            long l20 = 0L;
+            long l21 = 0L;
+            long l22 = 0L;
+            long l23 = 0L;
+            long l24 = 0L;
+            long l25 = 0L;
+            long l26 = 0L;
+            int l27 = 0;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l18 = (j0 - 32L);
+            m.G0 = l18;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            l11 = i0;
+            l10 = (-12);
+            m.__stepsLeft = __sl;
+            j0 = F3233___kmalloc_noprof(m, (long)(l2 << 5), 2080);
+            __sl = m.__stepsLeft;
+            l19 = j0;
+            if (l19 == 0L) goto L0;
+            l8 = (l2 & 3);
+            l24 = (long)(uint)l2;
+            l12 = (l24 << (int)4L);
+            l16 = (l19 + l12);
+            if (!((uint)l2 >= (uint)4)) goto L3;
+            l9 = (l2 & (-4));
+            L4:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l2 = (l7 + 1);
+            *(short*)(M + (uint)(int)((l16 + ((long)l7 << (int)4L)) + 14L)) = (short)l2;
+            i0 = (int)((l16 + ((long)l2 << (int)4L)) + 14L);
+            l2 = (l7 + 2);
+            *(short*)(M + (uint)i0) = (short)l2;
+            i0 = (int)((l16 + ((long)l2 << (int)4L)) + 14L);
+            l2 = (l7 + 3);
+            *(short*)(M + (uint)i0) = (short)l2;
+            l7 = (l7 + 4);
+            *(short*)(M + (uint)(int)((l16 + ((long)l2 << (int)4L)) + 14L)) = (short)l7;
+            if (l7 != l9) goto L4;
+            if (l8 == 0) goto L1;
+            L3:;
+            l12 = (((((long)l7 << (int)4L) + l12) + l19) + 14L);
+            l7 = (l7 + 1);
+            L5:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            *(short*)(M + (uint)(int)l12) = (short)l7;
+            l7 = (l7 + 1);
+            l12 = (l12 + 16L);
+            l8 = (l8 - 1);
+            if (l8 != 0) goto L5;
+            L1:;
+            i0 = *(int*)(M + (uint)(int)(l0 + 44L));
+            if (!(i0 != 0)) goto L10;
+            l7 = (l3 + l4);
+            if (l7 != 0) goto L8;
+            l7 = 0;
+            l2 = 0;
+            goto L7;
+            L10:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l19);
+            __sl = m.__stepsLeft;
+            l10 = (-28);
+            goto L0;
+            L8:;
+            l22 = (l0 + 216L);
+            l25 = (long)(uint)l7;
+            l26 = (long)(uint)l3;
+            l17 = (l0 - (-64L));
+            l21 = (l0 + 32L);
+            l2 = 0;
+            l7 = 0;
+            L11:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = *(long*)(M + (uint)(int)(l1 + (l23 << (int)3L)));
+            l12 = j0;
+            if (!(l12 != 0L)) goto L13;
+            l9 = (((ulong)l23 < (ulong)l26) ? 1 : 0);
+            l3 = ((l9 != 0) ? 0 : 2);
+            l4 = ((l9 != 0) ? 1 : 2);
+            L14:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            l8 = l7;
+            i0 = *(int*)(M + (uint)(int)(l12 + 12L));
+            l7 = i0;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l13 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l17);
+            if (!(i0 == 0)) goto L18;
+            j0 = (long)*(uint*)(M + (uint)(int)(l12 + 8L));
+            j2 = *(long*)(M + (uint)11916456);
+            l14 = (j0 + (((l13 & 288230376151711740L) - j2) << (int)6L));
+            goto L16;
+            L18:;
+            l13 = (l13 & (-4L));
+            j0 = (long)*(uint*)(M + (uint)(int)(l12 + 8L));
+            l15 = j0;
+            l14 = (long)(uint)l7;
+            j0 = *(long*)(M + (uint)(int)l21);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l20 = j0;
+            if (!(l20 != 0L)) goto L21;
+            j0 = *(long*)(M + (uint)(int)l20);
+            l20 = j0;
+            j1 = *(long*)(M + (uint)(int)l22);
+            *(long*)(M + (uint)(int)l18 + 24UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l20, Tllllil_l); j0 = ((delegate*<object, long, long, long, long, int, long, long>)ce.Fn)(ce.Instance, (l18 + 24L), l13, l15, l14, l4, 0L); }
+            __sl = m.__stepsLeft;
+            goto L19;
+            L21:;
+            j0 = *(long*)(M + (uint)(int)l22);
+            m.__stepsLeft = __sl;
+            j0 = F1658_dma_map_page_attrs(m, j0, l13, l15, l14, l4, 0L);
+            __sl = m.__stepsLeft;
+            L19:;
+            l14 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l17);
+            if (i0 != 1) goto L16;
+            j0 = *(long*)(M + (uint)(int)l21);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l13 = j0;
+            if (!(l13 == 0L)) goto L23;
+            if (l14 != (-1L))
+            {
+                j0 = l14;
+                goto L15;
+            }
+            l7 = l8;
+            goto L6;
+            L23:;
+            j0 = *(long*)(M + (uint)(int)(l13 + 56L));
+            l13 = j0;
+            j1 = *(long*)(M + (uint)(int)l22);
+            *(long*)(M + (uint)(int)l18 + 16UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l13, Tll_i); i1 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l18 + 16L), l14); }
+            __sl = m.__stepsLeft;
+            if (i1 == 0)
+            {
+                j0 = l14;
+                goto L15;
+            }
+            l7 = l8;
+            goto L6;
+            L16:;
+            j0 = l14;
+            L15:;
+            l15 = j0;
+            l20 = ((long)(uint)l8 << (int)4L);
+            l13 = (l19 + l20);
+            *(long*)(M + (uint)(int)l13) = l15;
+            *(int*)(M + (uint)(int)(l13 + 8L)) = l7;
+            *(short*)(M + (uint)(int)(l13 + 14L)) = (short)l3;
+            i0 = (int)*(byte*)(M + (uint)(int)l17);
+            if (!(i0 == 1)) goto L25;
+            l13 = (l16 + l20);
+            *(long*)(M + (uint)(int)l13) = l14;
+            *(short*)(M + (uint)(int)(l13 + 12L)) = (short)l3;
+            *(int*)(M + (uint)(int)(l13 + 8L)) = l7;
+            L25:;
+            l2 = (((l9 != 0) ? 0 : l7) + l2);
+            i0 = (int)*(byte*)(M + (uint)(int)l12);
+            if (!((i0 & 2) == 0)) goto L27;
+            l7 = (l8 + 1);
+            l12 = (l12 + 24L);
+            j0 = *(long*)(M + (uint)(int)l12);
+            l13 = j0;
+            if (!((int)(l13 & 1L) != 0)) goto L29;
+            l12 = (l13 & (-4L));
+            L29:;
+            if (l12 != 0L) goto L14;
+            L27:;
+            l7 = (l8 + 1);
+            L13:;
+            l23 = (l23 + 1L);
+            if (l23 != l25) goto L11;
+            L7:;
+            l17 = (l24 << (int)4L);
+            l12 = (l0 - (-64L));
+            i0 = (int)*(byte*)(M + (uint)(int)l12);
+            if (!(i0 == 0)) goto L32;
+            l15 = l19;
+            goto L30;
+            L32:;
+            m.__stepsLeft = __sl;
+            j0 = F8153_virtqueue_map_single_attrs(m, l0, l19, l17);
+            __sl = m.__stepsLeft;
+            l15 = j0;
+            i0 = (int)*(byte*)(M + (uint)(int)l12);
+            if (i0 != 1) goto L30;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l12 = j0;
+            if (!(l12 == 0L)) goto L34;
+            if (l15 != (-1L)) goto L30;
+            goto L6;
+            L34:;
+            j0 = *(long*)(M + (uint)(int)(l12 + 56L));
+            l12 = j0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 216L));
+            *(long*)(M + (uint)(int)l18 + 8UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l12, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, (l18 + 8L), l15); }
+            __sl = m.__stepsLeft;
+            if (i0 != 0) goto L6;
+            L30:;
+            l13 = ((long)(uint)l11 << (int)4L);
+            l12 = (l0 + 112L);
+            j1 = *(long*)(M + (uint)(int)l12);
+            *(long*)(M + (uint)(int)(l13 + j1)) = l15;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l7 = (int)l17;
+            *(int*)(M + (uint)(int)((j0 + l13) + 8L)) = l7;
+            j0 = *(long*)(M + (uint)(int)l12);
+            *(short*)(M + (uint)(int)((j0 + l13) + 12L)) = (short)l6;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 - (-64L)));
+            if (!(i0 == 1)) goto L36;
+            l14 = ((long)(uint)l6 << (int)4L);
+            l17 = (l0 + 152L);
+            j1 = *(long*)(M + (uint)(int)l17);
+            *(long*)(M + (uint)(int)(l14 + j1)) = l15;
+            j0 = *(long*)(M + (uint)(int)l17);
+            *(int*)(M + (uint)(int)((j0 + l14) + 8L)) = l7;
+            j0 = *(long*)(M + (uint)(int)l17);
+            i1 = (int)*(ushort*)(M + (uint)(int)(l0 + 138L));
+            *(short*)(M + (uint)(int)((j0 + l14) + 12L)) = (short)(i1 | 4);
+            L36:;
+            j0 = *(long*)(M + (uint)(int)l12);
+            l12 = (l0 + 138L);
+            i1 = (int)*(ushort*)(M + (uint)(int)l12);
+            *(short*)(M + (uint)(int)((j0 + l13) + 14L)) = (short)(i1 | 4);
+            l13 = (l0 + 44L);
+            i1 = *(int*)(M + (uint)(int)l13);
+            *(int*)(M + (uint)(int)l13) = (i1 - 1);
+            l27 = (int)(l0 + 140L);
+            l7 = (l11 + 1);
+            i2 = *(int*)(M + (uint)(int)(l0 + 104L));
+            i0 = l27;
+            if (!((uint)l7 >= (uint)i2)) goto L38;
+            l13 = (l0 + 136L);
+            i2 = (int)*(byte*)(M + (uint)(int)l13);
+            *(byte*)(M + (uint)(int)l13) = (byte)(i2 ^ 1);
+            i2 = (int)*(ushort*)(M + (uint)(int)l12);
+            *(short*)(M + (uint)(int)l12) = (short)(i2 ^ 32896);
+            i1 = 0;
+            goto L37;
+            L38:;
+            i1 = l7;
+            L37:;
+            *(short*)(M + (uint)i0) = (short)i1;
+            i0 = *(int*)(M + (uint)(int)(l0 + 72L));
+            if (!((i0 & (-2)) == 2)) goto L41;
+            l13 = (long)(uint)l6;
+            goto L39;
+            L41:;
+            j1 = *(long*)(M + (uint)(int)(l0 + 152L));
+            l13 = (long)(uint)l6;
+            i1 = (int)*(ushort*)(M + (uint)(int)((j1 + (l13 << (int)4L)) + 14L));
+            *(int*)(M + (uint)(int)(l0 + 76L)) = i1;
+            L39:;
+            l13 = (l13 * 24L);
+            l12 = (l0 + 144L);
+            j1 = *(long*)(M + (uint)(int)l12);
+            *(short*)(M + (uint)(int)((l13 + j1) + 16L)) = (short)1;
+            j0 = *(long*)(M + (uint)(int)l12);
+            *(long*)(M + (uint)(int)(j0 + l13)) = l5;
+            j0 = *(long*)(M + (uint)(int)l12);
+            *(long*)(M + (uint)(int)((j0 + l13) + 8L)) = l19;
+            j0 = *(long*)(M + (uint)(int)l12);
+            *(short*)(M + (uint)(int)((j0 + l13) + 18L)) = (short)l6;
+            j0 = *(long*)(M + (uint)(int)l12);
+            *(int*)(M + (uint)(int)((j0 + l13) + 20L)) = l2;
+            l12 = (l0 + 88L);
+            i1 = *(int*)(M + (uint)(int)l12);
+            *(int*)(M + (uint)(int)l12) = (i1 + 1);
+            l10 = 0;
+            goto L0;
+            L6:;
+            if (!(l7 != 0)) goto L43;
+            l20 = (l0 + 216L);
+            l12 = (long)(uint)l7;
+            l13 = (l0 - (-64L));
+            l21 = (l0 + 32L);
+            L44:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l13);
+            l7 = i0;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l16 + 12L));
+            l8 = i0;
+            if (!((l8 & 4) != 0)) goto L48;
+            if ((l7 & 1) == 0) goto L45;
+            j0 = *(long*)(M + (uint)(int)l16);
+            l15 = j0;
+            goto L46;
+            L48:;
+            if ((l7 & 1) == 0) goto L45;
+            j0 = *(long*)(M + (uint)(int)l16);
+            l15 = j0;
+            if (l15 == (-1L)) goto L45;
+            L46:;
+            l7 = (((l8 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l16 + 8L));
+            l17 = j0;
+            j0 = *(long*)(M + (uint)(int)l21);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l14 = j0;
+            if (!(l14 != 0L)) goto L50;
+            j0 = *(long*)(M + (uint)(int)(l14 + 8L));
+            l14 = j0;
+            j1 = *(long*)(M + (uint)(int)l20);
+            *(long*)(M + (uint)(int)l18) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l14, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, l18, l15, l17, l7, 0L); }
+            __sl = m.__stepsLeft;
+            goto L45;
+            L50:;
+            j0 = *(long*)(M + (uint)(int)l20);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l7, 0L);
+            __sl = m.__stepsLeft;
+            L45:;
+            l16 = (l16 + 16L);
+            l12 = (l12 - 1L);
+            if (l12 != 0L) goto L44;
+            L43:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l19);
+            __sl = m.__stepsLeft;
+            L0:;
+            m.G0 = (l18 + 32L);
+            m.__stepsLeft = __sl;
+            return l10;
+        }
+    }
+
+    internal static int F8143_virtqueue_kick_prepare(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int l1 = 0;
+            int l2 = 0;
+            int l3 = 0;
+            long l4 = 0L;
+            long l5 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l5 = (j0 - 32L);
+            m.G0 = l5;
+            j0 = (long)*(uint*)(M + (uint)(int)(l0 + 72L));
+            l4 = j0;
+            if (!((ulong)l4 <= (ulong)3L)) goto L3;
+            switch (((int)l4 - 1))
+            {
+            case 0:
+            {
+                goto L6;
+            }
+            case 1:
+            {
+                goto L5;
+            }
+            case 2:
+            {
+                goto L4;
+            }
+            default:
+            {
+                goto L7;
+            }
+            }
+            L7:;
+            l4 = (l0 + 88L);
+            i0 = *(int*)(M + (uint)(int)l4);
+            l1 = i0;
+            *(int*)(M + (uint)(int)l4) = 0;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 68L));
+            if (i0 != 1) goto L1;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 138L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 128L));
+            j2 = (long)*(uint*)(M + (uint)(int)(l0 + 104L));
+            i1 = (int)*(ushort*)(M + (uint)(int)((j1 + (j2 << (int)3L)) + 4L));
+            i0 = (((uint)((i0 + (i1 ^ (-1))) & 65535) < (uint)(l1 & 65535)) ? 1 : 0);
+            goto L0;
+            L6:;
+            l4 = (l0 + 88L);
+            i0 = *(int*)(M + (uint)(int)l4);
+            l3 = i0;
+            *(int*)(M + (uint)(int)l4) = 0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
+            i0 = *(int*)(M + (uint)(int)j0);
+            l1 = i0;
+            l2 = (l1 >>> 16);
+            if (!(l2 != 2)) goto L9;
+            i0 = ((l2 != 1) ? 1 : 0);
+            goto L0;
+            L9:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            l2 = i0;
+            i1 = (int)*(byte*)(M + (uint)(int)(l0 + 136L));
+            i0 = l2;
+            if (!(i1 == ((l1 >>> 15) & 1))) goto L11;
+            i1 = (l1 & 32767);
+            goto L10;
+            L11:;
+            i2 = *(int*)(M + (uint)(int)(l0 + 104L));
+            i1 = ((l1 & 32767) - i2);
+            L10:;
+            i0 = (((uint)((i0 + (i1 ^ (-1))) & 65535) < (uint)(l3 & 65535)) ? 1 : 0);
+            goto L0;
+            L5:;
+            l4 = (l0 + 88L);
+            i0 = *(int*)(M + (uint)(int)l4);
+            l1 = i0;
+            *(int*)(M + (uint)(int)l4) = 0;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 68L));
+            if (!(i0 == 1)) goto L13;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 138L));
+            j1 = *(long*)(M + (uint)(int)(l0 + 128L));
+            j2 = (long)*(uint*)(M + (uint)(int)(l0 + 104L));
+            i1 = (int)*(ushort*)(M + (uint)(int)((j1 + (j2 << (int)3L)) + 4L));
+            i0 = (((uint)((i0 + (i1 ^ (-1))) & 65535) < (uint)(l1 & 65535)) ? 1 : 0);
+            goto L0;
+            L13:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
+            i0 = (int)*(byte*)(M + (uint)(int)j0);
+            i0 = (((i0 & 1) == 0) ? 1 : 0);
+            goto L0;
+            L4:;
+            l4 = (l0 + 88L);
+            i0 = *(int*)(M + (uint)(int)l4);
+            l3 = i0;
+            *(int*)(M + (uint)(int)l4) = 0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
+            i0 = *(int*)(M + (uint)(int)j0);
+            l1 = i0;
+            l2 = (l1 >>> 16);
+            if (!(l2 != 2)) goto L15;
+            i0 = ((l2 != 1) ? 1 : 0);
+            goto L0;
+            L15:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l0 + 140L));
+            l2 = i0;
+            i1 = (int)*(byte*)(M + (uint)(int)(l0 + 136L));
+            i0 = l2;
+            if (!(i1 == ((l1 >>> 15) & 1))) goto L17;
+            i1 = (l1 & 32767);
+            goto L16;
+            L17:;
+            i2 = *(int*)(M + (uint)(int)(l0 + 104L));
+            i1 = ((l1 & 32767) - i2);
+            L16:;
+            i0 = (((uint)((i0 + (i1 ^ (-1))) & 65535) < (uint)(l3 & 65535)) ? 1 : 0);
+            goto L0;
+            L3:;
+            *(long*)(M + (uint)(int)(l5 + 16L)) = 517644L;
+            *(int*)(M + (uint)(int)l5 + 8UL) = 3093;
+            *(long*)(M + (uint)(int)l5) = 517615L;
+            F1392__printk(m, 517586L, l5);
+            F315_panic(m, 517667L, 0L);
+            throw W.Unreachable();
+            L1:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 128L));
+            i0 = (int)*(byte*)(M + (uint)(int)j0);
+            i0 = (((i0 & 1) == 0) ? 1 : 0);
+            L0:;
+            l1 = i0;
+            m.G0 = (l5 + 32L);
+            return l1;
+        }
+    }
+
+    internal static void F8144_virtqueue_notify(KernelSmp m, long l0)
+    {
+        unchecked
+        {
+            int i0 = 0;
+            long j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 66L));
+            if (i0 != 0) goto L0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 200L));
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l0); }
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (uint)(int)(l0 + 66L)) = (byte)1;
+            L0:;
+            return;
+        }
+    }
+
+    internal static int F8145_detach_buf_split_in_order(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            long l11 = 0L;
+            long l12 = 0L;
+            int l13 = 0;
+            int l14 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j0 = m.G0;
+            l3 = (j0 - 80L);
+            m.G0 = l3;
+            j0 = *(long*)(M + (uint)(int)(l0 + 144L));
+            l8 = (long)(uint)l1;
+            *(long*)(M + (uint)(int)(j0 + (l8 * 24L))) = 0L;
+            j0 = *(long*)(M + (uint)(int)(l0 + 152L));
+            l5 = j0;
+            l2 = (l5 + (l8 << (int)4L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 12L));
+            l13 = i0;
+            if (!((l13 & 1) != 0)) goto L1;
+            l9 = (l0 + 216L);
+            l10 = (l0 - (-64L));
+            l4 = (l0 + 44L);
+            l11 = (l0 + 32L);
+            L2:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l10);
+            l1 = i0;
+            if (!((l13 & 4) != 0)) goto L6;
+            if ((l1 & 1) == 0) goto L3;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l12 = j0;
+            goto L4;
+            L6:;
+            if ((l1 & 1) == 0) goto L3;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l12 = j0;
+            if (l12 == (-1L)) goto L3;
+            L4:;
+            l13 = (((l13 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l2 + 8L));
+            l7 = j0;
+            j0 = *(long*)(M + (uint)(int)l11);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l6 = j0;
+            if (!(l6 != 0L)) goto L8;
+            j0 = *(long*)(M + (uint)(int)(l6 + 8L));
+            l6 = j0;
+            j1 = *(long*)(M + (uint)(int)l9);
+            *(long*)(M + (uint)(int)l3 + 72UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l6, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l3 + 72L), l12, l7, l13, 0L); }
+            __sl = m.__stepsLeft;
+            goto L3;
+            L8:;
+            j0 = *(long*)(M + (uint)(int)l9);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l13, 0L);
+            __sl = m.__stepsLeft;
+            L3:;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 14L));
+            l1 = i0;
+            i1 = *(int*)(M + (uint)(int)l4);
+            *(int*)(M + (uint)(int)l4) = (i1 + 1);
+            l2 = (l5 + ((long)(uint)l1 << (int)4L));
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 12L));
+            l13 = i0;
+            if ((l13 & 1) != 0) goto L2;
+            L1:;
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 - (-64L)));
+            l14 = i0;
+            if (!((l13 & 4) != 0)) goto L12;
+            if ((l14 & 1) == 0) goto L9;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l4 = j0;
+            goto L10;
+            L12:;
+            if ((l14 & 1) == 0) goto L9;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l4 = j0;
+            if (l4 == (-1L)) goto L9;
+            L10:;
+            l13 = (((l13 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l2 + 8L));
+            l2 = j0;
+            j0 = *(long*)(M + (uint)(int)(l0 + 32L));
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l5 = j0;
+            if (!(l5 != 0L)) goto L14;
+            j0 = *(long*)(M + (uint)(int)(l5 + 8L));
+            l5 = j0;
+            j1 = *(long*)(M + (uint)(int)(l0 + 216L));
+            *(long*)(M + (uint)(int)l3 + 64UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l5, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l3 - (-64L)), l4, l2, l13, 0L); }
+            __sl = m.__stepsLeft;
+            goto L9;
+            L14:;
+            j0 = *(long*)(M + (uint)(int)(l0 + 216L));
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l13, 0L);
+            __sl = m.__stepsLeft;
+            L9:;
+            l2 = (l0 + 44L);
+            i1 = *(int*)(M + (uint)(int)l2);
+            *(int*)(M + (uint)(int)l2) = (i1 + 1);
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 + 67L));
+            if (!(i0 == 1)) goto L18;
+            j0 = *(long*)(M + (uint)(int)(l0 + 144L));
+            j0 = *(long*)(M + (uint)(int)((j0 + (l8 * 24L)) + 8L));
+            l11 = j0;
+            if (!(l11 != 0L)) goto L20;
+            j0 = *(long*)(M + (uint)(int)(l0 + 152L));
+            l2 = (j0 + (l8 << (int)4L));
+            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 12L));
+            if ((i0 & 4) == 0) goto L16;
+            i0 = *(int*)(M + (uint)(int)(l2 + 8L));
+            l13 = i0;
+            if (l13 == 0) goto L15;
+            if ((l13 & 15) != 0) goto L15;
+            l5 = (l0 - (-64L));
+            i0 = (int)*(byte*)(M + (uint)(int)l5);
+            if (!(i0 == 1)) goto L22;
+            l4 = (long)(uint)(l13 >>> 4);
+            l2 = (l11 + (l4 << (int)4L));
+            l6 = (l0 + 216L);
+            l9 = (l0 + 32L);
+            L23:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l5);
+            l13 = i0;
+            i0 = (int)*(ushort*)(M + (uint)(int)(l2 + 12L));
+            l14 = i0;
+            if (!((l14 & 4) != 0)) goto L27;
+            if ((l13 & 1) == 0) goto L24;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l10 = j0;
+            goto L25;
+            L27:;
+            if ((l13 & 1) == 0) goto L24;
+            j0 = *(long*)(M + (uint)(int)l2);
+            l10 = j0;
+            if (l10 == (-1L)) goto L24;
+            L25:;
+            l13 = (((l14 & 2) != 0) ? 2 : 1);
+            j0 = (long)*(uint*)(M + (uint)(int)(l2 + 8L));
+            l12 = j0;
+            j0 = *(long*)(M + (uint)(int)l9);
+            j0 = *(long*)(M + (uint)(int)(j0 + 496L));
+            l7 = j0;
+            if (!(l7 != 0L)) goto L29;
+            j0 = *(long*)(M + (uint)(int)(l7 + 8L));
+            l7 = j0;
+            j1 = *(long*)(M + (uint)(int)l6);
+            *(long*)(M + (uint)(int)l3 + 56UL) = j1;
+            m.__stepsLeft = __sl;
+            { ref TableEntry ce = ref m.Tab0.Callee((uint)(int)l7, Tlllil_); ((delegate*<object, long, long, long, int, long, void>)ce.Fn)(ce.Instance, (l3 + 56L), l10, l12, l13, 0L); }
+            __sl = m.__stepsLeft;
+            goto L24;
+            L29:;
+            j0 = *(long*)(M + (uint)(int)l6);
+            m.__stepsLeft = __sl;
+            F1660_dma_unmap_page_attrs(m, l13, 0L);
+            __sl = m.__stepsLeft;
+            L24:;
+            l2 = (l2 + 16L);
+            l4 = (l4 - 1L);
+            if (l4 != 0L) goto L23;
+            L22:;
+            m.__stepsLeft = __sl;
+            F3210_kfree(m, l11);
+            __sl = m.__stepsLeft;
+            j0 = *(long*)(M + (uint)(int)(l0 + 144L));
+            *(long*)(M + (uint)(int)((j0 + (l8 * 24L)) + 8L)) = 0L;
+            L20:;
+            L18:;
+            m.G0 = (l3 + 80L);
+            m.__stepsLeft = __sl;
+            return l1;
+            L16:;
+            *(long*)(M + (uint)(int)(l3 + 16L)) = 518046L;
+            *(int*)(M + (uint)(int)l3 + 8UL) = 891;
+            *(long*)(M + (uint)(int)l3) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, l3);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            L15:;
+            *(long*)(M + (uint)(int)(l3 + 48L)) = 518046L;
+            *(int*)(M + (uint)(int)l3 + 40UL) = 892;
+            *(long*)(M + (uint)(int)l3 + 32UL) = 517615L;
+            m.__stepsLeft = __sl;
+            F1392__printk(m, 517586L, (l3 + 32L));
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            F315_panic(m, 517667L, 0L);
+            __sl = m.__stepsLeft;
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
+            m.__stepsLeft = __sl;
+            throw W.Unreachable();
         }
     }
 
