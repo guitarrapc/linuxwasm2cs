@@ -52347,7 +52347,6 @@ public sealed unsafe partial class Kernel
         {
             long l2 = 0L;
             long l3 = 0L;
-            int l4 = 0;
             int i0 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
@@ -52368,12 +52367,8 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)l1) = j1;
             L3:;
             i0 = F7721_tty_standard_install(m, l0, l3);
-            l4 = i0;
-            if (!(l4 == 0)) goto L5;
             return 0;
-            L5:;
-            F7819_tty_port_put(m, l2);
-            return l4;
+            throw W.Unreachable();
         }
     }
 
@@ -53690,6 +53685,7 @@ public sealed unsafe partial class Kernel
             j2 = (long)*(int*)(M + (uint)(int)(l1 + 4L));
             *(long*)(M + (uint)(int)(l1 + 504L)) = (j1 + (j2 * 344L));
             i0 = F7721_tty_standard_install(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }
@@ -63798,7 +63794,7 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)l5) = l0;
             i0 = F14610_snprintf(m, (l5 - (-64L)), 37L, 483872L, l5);
             i0 = F329_proc_dostring(m, (l5 + 8L), 0, l2, l3, l4);
-            l6 = i0;
+            l6 = 0;
             L1:;
             m.G0 = (l5 + 128L);
             return l6;
@@ -105227,6 +105223,7 @@ public sealed unsafe partial class Kernel
             i0 = l8;
             if (!(l0 == 0L)) goto L10;
             j1 = F9052_dma_fence_get_stub(m);
+            j1 = 11409336L;
             goto L9;
             L10:;
             j1 = l0;
@@ -105304,8 +105301,10 @@ public sealed unsafe partial class Kernel
             goto L0;
             L6:;
             if (!(l0 == 0L)) goto L10;
+            i0 = (int)l6;
             j1 = F9052_dma_fence_get_stub(m);
-            *(long*)(M + (uint)(int)l6 + 8UL) = j1;
+            j1 = 11409336L;
+            *(long*)(M + (uint)i0 + 8UL) = j1;
             L10:;
             j0 = *(long*)(M + (uint)(int)l1);
             l0 = j0;
@@ -105321,7 +105320,7 @@ public sealed unsafe partial class Kernel
             l5 = j1;
             *(long*)(M + (uint)(int)l0) = l5;
             i0 = (int)*(byte*)(M + (uint)(int)(l1 + 72L));
-            if (!((i0 & 4) != 0)) goto L13;
+            if (!((i0 & 4) != 0)) goto L14;
             l5 = (l1 + 56L);
             j0 = *(long*)(M + (uint)(int)l5);
             F4121_eventfd_signal_mask(m, j0);
@@ -105329,18 +105328,18 @@ public sealed unsafe partial class Kernel
             F4122_eventfd_ctx_put(m, j0);
             j0 = *(long*)(M + (uint)(int)l0);
             l0 = j0;
-            if (l0 == 0L) goto L14;
+            if (l0 == 0L) goto L15;
             l0 = (l0 + 56L);
             i1 = *(int*)(M + (uint)(int)l0);
             l2 = i1;
             *(int*)(M + (uint)(int)l0) = (l2 - 1);
-            if (!(l2 != 1)) goto L16;
-            if (l2 > 0) goto L14;
+            if (!(l2 != 1)) goto L17;
+            if (l2 > 0) goto L15;
             F7448_refcount_warn_saturate(m, l0, 3);
-            goto L14;
-            L16:;
+            goto L15;
+            L17:;
             F9059_dma_fence_release(m, l0);
-            L14:;
+            L15:;
             j0 = *(long*)(M + (uint)(int)l1);
             l0 = j0;
             l5 = (l1 + 8L);
@@ -105350,8 +105349,8 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)l7) = l0;
             *(long*)(M + (uint)(int)l5) = 290L;
             *(long*)(M + (uint)(int)l1) = 256L;
-            goto L11;
-            L13:;
+            goto L12;
+            L14:;
             i0 = F9063_dma_fence_add_callback(m, l5, (l1 + 24L), 3999L);
             if (i0 != (-2)) goto L0;
             l0 = (l1 + 56L);
@@ -105361,18 +105360,18 @@ public sealed unsafe partial class Kernel
             F4122_eventfd_ctx_put(m, j0);
             j0 = *(long*)(M + (uint)(int)(l1 + 16L));
             l0 = j0;
-            if (l0 == 0L) goto L17;
+            if (l0 == 0L) goto L18;
             l0 = (l0 + 56L);
             i1 = *(int*)(M + (uint)(int)l0);
             l2 = i1;
             *(int*)(M + (uint)(int)l0) = (l2 - 1);
-            if (!(l2 != 1)) goto L19;
-            if (l2 > 0) goto L17;
+            if (!(l2 != 1)) goto L20;
+            if (l2 > 0) goto L18;
             F7448_refcount_warn_saturate(m, l0, 3);
-            goto L17;
-            L19:;
+            goto L18;
+            L20:;
             F9059_dma_fence_release(m, l0);
-            L17:;
+            L18:;
             j0 = *(long*)(M + (uint)(int)l1);
             l0 = j0;
             l5 = (l1 + 8L);
@@ -105382,7 +105381,7 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)l7) = l0;
             *(long*)(M + (uint)(int)l5) = 290L;
             *(long*)(M + (uint)(int)l1) = 256L;
-            L11:;
+            L12:;
             F2686_kfree(m, l1);
             L0:;
             m.G0 = (l6 + 16L);
@@ -105644,10 +105643,12 @@ public sealed unsafe partial class Kernel
             if (!(l1 == 0)) goto L22;
             l1 = 0;
             if (l0 != 0L) goto L8;
+            i0 = (int)l4;
             m.__stepsLeft = __sl;
             j1 = F9052_dma_fence_get_stub(m);
             __sl = m.__stepsLeft;
-            *(long*)(M + (uint)(int)l4) = j1;
+            j1 = 11409336L;
+            *(long*)(M + (uint)i0) = j1;
             goto L8;
             L22:;
             if (l0 == 0L) goto L9;
@@ -105655,13 +105656,13 @@ public sealed unsafe partial class Kernel
             i1 = *(int*)(M + (uint)(int)l0);
             l10 = i1;
             *(int*)(M + (uint)(int)l0) = (l10 - 1);
-            if (!(l10 != 1)) goto L24;
+            if (!(l10 != 1)) goto L25;
             if (l10 > 0) goto L9;
             m.__stepsLeft = __sl;
             F7448_refcount_warn_saturate(m, l0, 3);
             __sl = m.__stepsLeft;
             goto L9;
-            L24:;
+            L25:;
             m.__stepsLeft = __sl;
             F9059_dma_fence_release(m, l0);
             __sl = m.__stepsLeft;
@@ -105688,29 +105689,29 @@ public sealed unsafe partial class Kernel
             if (l0 != 0L)
             {
                 i0 = 0;
-                goto L25;
+                goto L26;
             }
             l2 = (l6 + 44L);
-            L26:;
+            L27:;
             if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
             l0 = 0L;
             if (l9 == 0L)
             {
                 i0 = (-62);
-                goto L25;
+                goto L26;
             }
             j0 = *(long*)(M + (uint)(int)l6);
-            if ((j0 & 4L) == 0L) goto L27;
+            if ((j0 & 4L) == 0L) goto L28;
             i0 = *(int*)(M + (uint)(int)l2);
-            if ((i0 & 8388608) != 0) goto L27;
+            if ((i0 & 8388608) != 0) goto L28;
             i0 = (-512);
-            goto L25;
-            L27:;
+            goto L26;
+            L28:;
             j1 = *(long*)(M + (uint)(int)l6);
             if ((j1 & 2L) != 0L)
             {
                 i0 = (-512);
-                goto L25;
+                goto L26;
             }
             m.__stepsLeft = __sl;
             j0 = F1406_schedule_timeout(m, l9);
@@ -105719,9 +105720,9 @@ public sealed unsafe partial class Kernel
             *(int*)(M + (uint)(int)l8) = 1;
             j0 = *(long*)(M + (uint)(int)l5 + 24UL);
             l0 = j0;
-            if (l0 == 0L) goto L26;
+            if (l0 == 0L) goto L27;
             i0 = 0;
-            L25:;
+            L26:;
             l1 = i0;
             *(int*)(M + (uint)(int)l8) = 0;
             *(long*)(M + (uint)(int)l4) = l0;
@@ -105738,13 +105739,13 @@ public sealed unsafe partial class Kernel
             i1 = *(int*)(M + (uint)(int)l7);
             l10 = i1;
             *(int*)(M + (uint)(int)l7) = (l10 - 1);
-            if (!(l10 != 1)) goto L29;
+            if (!(l10 != 1)) goto L30;
             if (l10 > 0) goto L5;
             m.__stepsLeft = __sl;
             F7448_refcount_warn_saturate(m, l7, 3);
             __sl = m.__stepsLeft;
             goto L5;
-            L29:;
+            L30:;
             m.__stepsLeft = __sl;
             F8382_drm_syncobj_free(m, l7);
             __sl = m.__stepsLeft;
@@ -105812,8 +105813,10 @@ public sealed unsafe partial class Kernel
             goto L3;
             L11:;
             if (!(l2 == 0L)) goto L15;
+            i0 = (int)(l1 + 24L);
             j1 = F9052_dma_fence_get_stub(m);
-            *(long*)(M + (uint)(int)(l1 + 24L)) = j1;
+            j1 = 11409336L;
+            *(long*)(M + (uint)i0) = j1;
             goto L2;
             L15:;
             *(long*)(M + (uint)(int)(l1 + 24L)) = l2;
@@ -107099,7 +107102,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             j0 = F9052_dma_fence_get_stub(m);
             __sl = m.__stepsLeft;
-            l1 = j0;
+            l1 = 11409336L;
             L32:;
             *(long*)(M + (uint)(int)(l14 + 24L)) = l1;
             if (l20 != 0) goto L34;
@@ -107883,27 +107886,25 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             j0 = F9052_dma_fence_get_stub(m);
             __sl = m.__stepsLeft;
-            l0 = j0;
             j0 = *(long*)(M + (uint)(int)l2);
             j1 = *(long*)(M + (uint)(int)l5);
             j3 = *(long*)(M + (uint)(int)l1);
             m.__stepsLeft = __sl;
-            F8375_drm_syncobj_add_point(m, j0, j1, l0, j3);
+            F8375_drm_syncobj_add_point(m, j0, j1, 11409336L, j3);
             __sl = m.__stepsLeft;
-            if (l0 == 0L) goto L22;
-            l0 = (l0 + 56L);
-            i1 = *(int*)(M + (uint)(int)l0);
+            l0 = 11409392L;
+            i1 = *(int*)(M + (uint)11409392);
             l3 = i1;
             *(int*)(M + (uint)(int)l0) = (l3 - 1);
             if (!(l3 != 1)) goto L24;
             if (l3 > 0) goto L22;
             m.__stepsLeft = __sl;
-            F7448_refcount_warn_saturate(m, l0, 3);
+            F7448_refcount_warn_saturate(m, 11409392L, 3);
             __sl = m.__stepsLeft;
             goto L22;
             L24:;
             m.__stepsLeft = __sl;
-            F9059_dma_fence_release(m, l0);
+            F9059_dma_fence_release(m, 11409392L);
             __sl = m.__stepsLeft;
             L22:;
             l1 = (l1 + 8L);

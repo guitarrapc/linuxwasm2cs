@@ -16583,7 +16583,7 @@ public sealed unsafe partial class KernelSmp
             i0 = (int)*(byte*)(M + (uint)(int)(l1 + 160L));
             if (!((i0 & 2) != 0)) goto L2;
             i0 = F10492_usb_generic_driver_probe(m, l2);
-            l4 = i0;
+            l4 = 0;
             if (l4 != 0) goto L0;
             L2:;
             j0 = *(long*)(M + (uint)(int)(l1 - 48L));
@@ -33407,7 +33407,7 @@ public sealed unsafe partial class KernelSmp
             l4 = j0;
             l5 = (l4 + 184L);
             i0 = F8615_tty_standard_install(m, l0, l1);
-            l2 = i0;
+            l2 = 0;
             if (!(l2 == 0)) goto L3;
             F1323_mutex_unlock(m, l5);
             if (l6 != 0L) goto L4;
@@ -33422,7 +33422,7 @@ public sealed unsafe partial class KernelSmp
             L3:;
             F10536_usb_serial_put(m, l4);
             F1323_mutex_unlock(m, l5);
-            return l2;
+            return 0;
         }
     }
 

@@ -57470,7 +57470,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l0 + 8L), l1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l1 = i0;
+            l1 = 0;
             j0 = *(long*)(M + (uint)(int)l0 + 16UL);
             m.__stepsLeft = __sl;
             F2686_kfree(m, j0);
@@ -57808,9 +57808,8 @@ public sealed unsafe partial class Kernel
             j1 = *(long*)(M + (uint)(int)(l0 + 1360L));
             j0 = F14570_sized_strscpy(m, (l5 - (-64L)), (j1 + 96L), 16L);
             i0 = F329_proc_dostring(m, (l5 + 8L), l1, l2, l3, l4);
-            l6 = i0;
+            l6 = 0;
             if (l1 == 0) goto L0;
-            if (l6 != 0) goto L0;
             i0 = F12588_tcp_set_default_congestion_control(m, l0, (l5 - (-64L)));
             l6 = i0;
             L0:;
@@ -57881,7 +57880,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l0 + 8L), l1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l1 = i0;
+            l1 = 0;
             j0 = *(long*)(M + (uint)(int)l0 + 16UL);
             m.__stepsLeft = __sl;
             F2686_kfree(m, j0);
@@ -57971,9 +57970,8 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l0 + 8L), l1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l9 = i0;
+            l9 = 0;
             if (l1 == 0) goto L6;
-            if (l9 != 0) goto L6;
             j0 = *(long*)(M + (uint)(int)l0 + 16UL);
             l2 = j0;
             j0 = m.G0;
@@ -58327,9 +58325,8 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l5 + 152L), l1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l10 = i0;
+            l10 = 0;
             if (l1 == 0) goto L14;
-            if (l10 != 0) goto L14;
             l0 = 0L;
             j0 = *(long*)(M + (uint)(int)l5 + 160UL);
             m.__stepsLeft = __sl;
@@ -90870,7 +90867,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F13255_br_set_ageing_time(m, l4, j1);
             __sl = m.__stepsLeft;
-            l3 = i0;
+            l3 = 0;
             goto L6;
             L13:;
             i1 = (int)*(ushort*)(M + (uint)(int)l1 + 96UL);
@@ -90936,7 +90933,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F13262_br_stp_set_enabled(m, l4, j1);
             __sl = m.__stepsLeft;
-            l3 = i0;
+            l3 = 0;
             goto L6;
             L11:;
             j0 = *(long*)(M + (uint)(int)(l0 + 232L));
@@ -95601,7 +95598,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F13255_br_set_ageing_time(m, (l0 + 2112L), j1);
             __sl = m.__stepsLeft;
-            l4 = i0;
+            l4 = 0;
             if (l4 != 0) goto L0;
             L9:;
             j0 = *(long*)(M + (uint)(int)(l2 + 400L));
@@ -95634,7 +95631,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F13262_br_stp_set_enabled(m, (l0 + 2112L), j1);
             __sl = m.__stepsLeft;
-            l4 = i0;
+            l4 = 0;
             if (l4 != 0) goto L0;
             L16:;
             j0 = *(long*)(M + (uint)(int)(l2 + 48L));
@@ -97793,6 +97790,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13255_br_set_ageing_time(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }
@@ -97836,6 +97834,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13262_br_stp_set_enabled(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }

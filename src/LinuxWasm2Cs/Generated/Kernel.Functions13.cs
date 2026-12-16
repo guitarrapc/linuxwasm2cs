@@ -54823,6 +54823,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F13953_l2cap_add_scid(m, l3, l9);
             __sl = m.__stepsLeft;
+            i0 = 0;
             goto L11;
             L13:;
             l6 = (l4 | 4L);
@@ -96843,11 +96844,11 @@ public sealed unsafe partial class Kernel
             j1 = F14573_strlen(m, l0);
             *(int*)(M + (uint)(int)l7 + 16UL) = (int)j1;
             i0 = F329_proc_dostring(m, l7, 0, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             goto L0;
             L5:;
             i0 = F329_proc_dostring(m, l7, l1, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             if (l1 != 0) goto L0;
             l1 = (-22);
             j0 = *(long*)(M + (uint)(int)l3);

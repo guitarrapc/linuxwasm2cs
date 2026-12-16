@@ -17806,11 +17806,10 @@ public sealed unsafe partial class Kernel
         {
             long l1 = 0L;
             long l2 = 0L;
-            int l3 = 0;
+            long l3 = 0L;
             long l4 = 0L;
-            long l5 = 0L;
+            int l5 = 0;
             int l6 = 0;
-            int l7 = 0;
             int i0 = 0, i1 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
@@ -17841,41 +17840,36 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F1293_init_srcu_struct_generic(m, l2);
             __sl = m.__stepsLeft;
-            l3 = i0;
-            if (!(l3 != 0)) goto L8;
-            i0 = l3;
-            goto L7;
-            L8:;
             m.__stepsLeft = __sl;
             F1111_mutex_lock(m, 11428912L);
             __sl = m.__stepsLeft;
             l1 = 1647040L;
-            L9:;
+            L8:;
             if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
             j0 = *(long*)(M + (uint)(int)l1);
             l1 = j0;
             if (l1 == 1647040L) goto L6;
             j0 = *(long*)(M + (uint)(int)(l0 + 136L));
-            l4 = j0;
+            l3 = j0;
             j0 = *(long*)(M + (uint)(int)(l1 + 136L));
-            l5 = j0;
+            l4 = j0;
             if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            L11:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = (int)*(byte*)(M + (uint)(int)l4);
-            l6 = i0;
-            i1 = (int)*(byte*)(M + (uint)(int)l5);
-            l7 = i1;
-            if (!(l6 != l7)) goto L13;
-            i0 = (((uint)l6 < (uint)l7) ? (-1) : 1);
-            goto L10;
-            L13:;
-            l4 = (l4 + 1L);
-            l5 = (l5 + 1L);
-            if (l6 != 0) goto L11;
-            i0 = 0;
             L10:;
-            if (i0 != 0) goto L9;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            i0 = (int)*(byte*)(M + (uint)(int)l3);
+            l5 = i0;
+            i1 = (int)*(byte*)(M + (uint)(int)l4);
+            l6 = i1;
+            if (!(l5 != l6)) goto L12;
+            i0 = (((uint)l5 < (uint)l6) ? (-1) : 1);
+            goto L9;
+            L12:;
+            l3 = (l3 + 1L);
+            l4 = (l4 + 1L);
+            if (l5 != 0) goto L10;
+            i0 = 0;
+            L9:;
+            if (i0 != 0) goto L8;
             m.__stepsLeft = __sl;
             F1114_mutex_unlock(m, 11428912L);
             __sl = m.__stepsLeft;
@@ -17883,7 +17877,6 @@ public sealed unsafe partial class Kernel
             F1296_cleanup_srcu_struct(m, l2);
             __sl = m.__stepsLeft;
             i0 = (-17);
-            L7:;
             m.__stepsLeft = __sl;
             return i0;
             L6:;
@@ -18048,23 +18041,19 @@ public sealed unsafe partial class Kernel
     {
         unchecked
         {
-            int l1 = 0;
-            long l2 = 0L;
+            long l1 = 0L;
             int i0 = 0;
             long j1 = 0L;
             byte* M = m.Mem0.Base;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F1293_init_srcu_struct_generic(m, (l0 + 16L));
-            l1 = i0;
-            if (!(l1 == 0)) goto L1;
             j1 = *(long*)(M + (uint)1647064);
-            l2 = j1;
-            *(long*)(M + (uint)(int)(l0 + 8L)) = l2;
+            l1 = j1;
+            *(long*)(M + (uint)(int)(l0 + 8L)) = l1;
             *(long*)(M + (uint)(int)l0) = 1647056L;
-            *(long*)(M + (uint)(int)l2) = l0;
+            *(long*)(M + (uint)(int)l1) = l0;
             *(long*)(M + (uint)1647064) = l0;
-            L1:;
-            return l1;
+            return 0;
         }
     }
 
@@ -90391,7 +90380,7 @@ public sealed unsafe partial class Kernel
             *(long*)(M + (uint)(int)l5 + 8UL) = j1;
             *(long*)(M + (uint)(int)l5 + 16UL) = (l5 - (-64L));
             i0 = F329_proc_dostring(m, (l5 + 8L), l1, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             if (l1 != 0) goto L0;
             i0 = F14574_strcmp(m, (l5 - (-64L)), 821057L);
             if (!(i0 == 0)) goto L6;
@@ -90458,7 +90447,7 @@ public sealed unsafe partial class Kernel
             j0 = F14570_sized_strscpy(m, j0, j1, 64L);
             F1114_mutex_unlock(m, 11430720L);
             i0 = F329_proc_dostring(m, (l5 + 8L), 0, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             L0:;
             m.G0 = (l5 + 128L);
             return l1;

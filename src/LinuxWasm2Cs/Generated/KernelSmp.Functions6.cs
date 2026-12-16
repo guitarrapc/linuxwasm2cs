@@ -9364,6 +9364,7 @@ public sealed unsafe partial class KernelSmp
             F3244_kfree(m, j0);
             F3244_kfree(m, l2);
             i0 = F4309_seq_release(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }
@@ -28735,6 +28736,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F4708_mpage_read_folio(m, l1, 2776L);
+            i0 = 0;
             return i0;
         }
     }
@@ -45517,7 +45519,7 @@ public sealed unsafe partial class KernelSmp
             m.__stepsLeft = __sl;
             i0 = F6498_exfat_count_used_clusters(m, l0, (l6 + 124L));
             __sl = m.__stepsLeft;
-            l18 = i0;
+            l18 = 0;
             if (l18 == 0) goto L4;
             *(long*)(M + (uint)(int)l3 + 256UL) = (l0 + 960L);
             m.__stepsLeft = __sl;
@@ -53420,6 +53422,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F4708_mpage_read_folio(m, l1, 2905L);
+            i0 = 0;
             return i0;
         }
     }
@@ -113706,7 +113709,7 @@ public sealed unsafe partial class KernelSmp
             goto L3;
             L4:;
             i0 = F4381_simple_statfs(m, l0, l1);
-            l8 = i0;
+            l8 = 0;
             L3:;
             if (l4 == 0L) goto L0;
             l0 = (l4 + 12L);

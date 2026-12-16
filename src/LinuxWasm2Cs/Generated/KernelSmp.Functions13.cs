@@ -1817,6 +1817,7 @@ public sealed unsafe partial class KernelSmp
             *(short*)(M + (uint)(int)l4) = (short)(i1 | 32768);
             L1:;
             i0 = F11769_dev_loopback_xmit(m, l2);
+            i0 = 0;
             return i0;
         }
     }

@@ -10109,7 +10109,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l5 + 16L), 1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l1 = i0;
+            l1 = 0;
             if (l1 != 0) goto L3;
             j1 = *(long*)(M + (uint)(int)l5 + 24UL);
             *(long*)(M + (uint)(int)l5 + 72UL) = j1;
@@ -10227,7 +10227,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F329_proc_dostring(m, (l5 + 16L), 0, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l1 = i0;
+            l1 = 0;
             L3:;
             if ((ulong)l8 > (ulong)(-4096L)) goto L0;
             m.__stepsLeft = __sl;
