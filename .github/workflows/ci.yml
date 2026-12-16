@@ -54,6 +54,10 @@ jobs:
         with:
           path: .cache
           key: unkernel-${{ hashFiles('scripts/gen-kernel.sh') }}-${{ hashFiles('.gitmodules') }}
+      # unkernel attests its release build (SLSA provenance of the npm package, which carries the
+      # bundle both kernels are split from): verify it offline before translating them.
+      - name: Verify the kernel's build provenance
+        run: scripts/verify-attestation.sh
       - name: Generate kernel
         run: scripts/gen-kernel.sh
       - name: Check the generated code against the manifest
@@ -131,6 +135,7 @@ jobs:
     permissions:
       contents: write
       id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@v8.0.2
         with:
@@ -149,6 +154,16 @@ jobs:
             ls artifacts
             exit 1
           fi
+      # SLSA build provenance of the release's assets, signed for this workflow at the tag:
+      # `gh attestation verify <file> -R guitarrapc/linuxwasm2cs`. nuget.org adds its repository
+      # signature to the package it serves, so verify the GitHub release's copy (or the one from
+      # the staging push), not nuget.org's.
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4.2.2
+        with:
+          subject-path: |
+            artifacts/*.nupkg
+            artifacts/linuxwasm2cs.sha256
       # nuget.org, staged: the package goes to the staging group linuxwasm2cs-v<version> and becomes
       # public only when a person promotes it on nuget.org. No API key is stored: NuGet/login trades
       # the job's OIDC token for a short-lived key under the trusted publishing policy for this

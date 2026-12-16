@@ -15,7 +15,7 @@ The numbers were measured on the releases named there (linuxwasm2cs: `scripts/ge
 | Compiling | by the consumer's `go build` | here, by Roslyn: `dotnet build` of the kernel took 1 min 42 s (cs-linux noted about 75 s) |
 | Packing | `make bundle`: download the release's tarball and manifest, replace the bundle in place, verify, commit | `scripts/build-guard.sh` (the guard helper for linux-x64 and linux-arm64, and on a macOS runner for osx-arm64 and osx-x64), then `dotnet pack`, with `Wasm2Cs.Runtime.dll` bundled inside |
 | Release | a commit of the new bundle and a module tag (`v0.2.0`) | a `v*` tag runs CI, which packs, stages it on nuget.org (trusted publishing; a person promotes it) and makes a GitHub release with the `.nupkg`. The tag is pushed by the maintainer |
-| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the wasm2cs submodule, `build-guard.sh` for the osx RIDs on macOS, `gen-kernel.sh`, `verify-generated.sh` (manifest, completeness), the generated code against the committed code (`git status`), `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
+| CI | `make verify` (manifest, completeness, attestation), then `go build ./...` | fetch the wasm2cs submodule, `build-guard.sh` for the osx RIDs on macOS, `verify-attestation.sh` (unkernel's provenance), `gen-kernel.sh`, `verify-generated.sh` (manifest, completeness), the generated code against the committed code (`git status`), `build-guard.sh`, `dotnet test`, `dotnet pack`, check the package's files |
 
 ## The generated code
 
@@ -68,4 +68,4 @@ Where linuxwasm2cs gives less than linuxwasm2go because of what wasm2cs generate
 
 Where linuxwasm2cs is ahead because of wasm2cs: a single assembly for every platform (no per-architecture source, no linkname aliases), 54 MB of source against 480 MB, the memory's base loaded once per function, a refusal to run unchecked code on an unguarded memory instead of running it, and a single-file NativeAOT binary with the guard helper linked in.
 
-Gaps that do not come from wasm2cs but from how linuxwasm2cs is published: no build-provenance attestation of the output (not set up yet).
+Gaps that do not come from wasm2cs but from how linuxwasm2cs is published: none left for provenance. The input is checked against unkernel's attestation (`scripts/verify-attestation.sh`), and each release attests its own `.nupkg` and `linuxwasm2cs.sha256`.
