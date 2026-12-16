@@ -50,7 +50,7 @@ mkdir -p "$out"
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$wasm" -o "$out" \
 	-n LinuxWasm2Cs -c Kernel \
-	--no-bounds-checks --data resource-deflate --step-budget --wasi \
+	--no-bounds-checks --data resource-deflate --step-budget --outer-loop-steps kw_run --wasi \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \
@@ -68,7 +68,7 @@ python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
-	--no-bounds-checks --data resource-deflate --step-budget \
+	--no-bounds-checks --data resource-deflate --step-budget --outer-loop-steps kw_run \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
 echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
