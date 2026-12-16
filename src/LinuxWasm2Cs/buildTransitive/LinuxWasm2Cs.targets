@@ -15,4 +15,13 @@
       <NativeLibrary Include="$(LinuxWasm2CsGuardLib)" />
     </ItemGroup>
   </Target>
+  <!--
+    The helper is linked into the NativeAOT binary, so the shared library and the archive are not
+    copied next to it: publish gives the binary alone.
+  -->
+  <Target Name="LinuxWasm2CsDropGuardFiles" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishAot)' == 'true' And !$(RuntimeIdentifier.StartsWith('win'))">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'libwasm2cs_guard'" />
+    </ItemGroup>
+  </Target>
 </Project>
