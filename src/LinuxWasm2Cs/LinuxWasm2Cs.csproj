@@ -10,6 +10,10 @@
     <Optimize>true</Optimize>
     <IsAotCompatible>true</IsAotCompatible>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- No Roslyn analyzers on the kernel: they hold an operation tree for each of its methods
+         and take csc from about 6.1 GB to 3.7 GB (6.8 GB to 4.0 GB for KernelSmp) and about a
+         quarter of its time. NativeAOT publishes still report trim and AOT warnings. -->
+    <RunAnalyzers>false</RunAnalyzers>
   </PropertyGroup>
 
   <PropertyGroup>
