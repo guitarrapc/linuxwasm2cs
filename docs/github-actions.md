@@ -11,7 +11,7 @@ cannot change what runs here.
 |---|---|---|
 | `ci.yml` | push, pull request | Verifies the unkernel release's build provenance (`scripts/verify-attestation.sh`), generates the kernel, runs the tests and packs the `.nupkg`; a `v*` tag also stages it on nuget.org (trusted publishing with OIDC and the `SYNCED_NUGET_USER` secret; a person promotes it there) and publishes a GitHub release with a SLSA build-provenance attestation of the `.nupkg` and `linuxwasm2cs.sha256`. While the repository is private, the macOS job (the osx guard helper) runs only for a `v*` tag, and other runs pack without the osx RIDs |
 | `actions-lock.yml` | push to main, pull request | `gh actions-lock --verify`: fails when `actions.lock` is stale or does not match upstream |
-| `upstream-sync.yml` | every 6 hours, `workflow_dispatch`; pull request changing it, `scripts/upstream-sync.sh` or `docs/comparison/upstream.json` (dry run) | `scripts/upstream-sync.sh`: compares the upstream commits recorded in `docs/comparison/upstream.json` with upstream's branch and, when upstream has moved, opens or updates one issue per upstream labelled `upstream-sync` listing the new commits, tags and changed files (see [Following upstream](#following-upstream)). It uses no actions, so its `actions.lock` entry is empty; it needs only `GITHUB_TOKEN` (`issues: write`) |
+| `upstream-sync.yml` | every 6 hours, `workflow_dispatch`; pull request changing it, `scripts/upstream-sync.sh`, `docs/comparison/upstream.json` or `scripts/gen-kernel.sh` (dry run) | `scripts/upstream-sync.sh`: compares the upstream commits recorded in `docs/comparison/upstream.json` with upstream's branch and, when upstream has moved, opens or updates one issue per upstream labelled `upstream-sync` listing the new commits, tags and changed files; for pithings/unkernel it follows releases against the one `scripts/gen-kernel.sh` pins (see [Following upstream](#following-upstream)). It uses no actions, so its `actions.lock` entry is empty; it needs only `GITHUB_TOKEN` (`issues: write`) |
 
 ## macOS while the repository is private
 
@@ -35,6 +35,15 @@ port what applies, update the rows in `docs/comparison/` the commits affect,
 then move `commit` in `upstream.json` and "Versions compared" in
 `docs/comparison/README.md` to the reviewed upstream commit in the pull request
 that closes the issue.
+
+The kernel source, [pithings/unkernel](https://github.com/pithings/unkernel), is
+followed by its releases instead (its `upstream.json` entry has `release_pin`):
+the release in use is the `UNKERNEL_RELEASE` default in `scripts/gen-kernel.sh`,
+and when a newer release (tag `v<version>-<yymmdd>-<commit>` whose
+`unkernel-up.wasm` is downloadable) appears, the workflow opens an issue to move
+the kernel to it, with the commits in between, what they touch (kernel config,
+kwemu, host contract, guest) and the steps to regenerate. The pull request that
+closes it bumps the pin; there is nothing to edit in `upstream.json`.
 
 To check by hand without touching issues: `scripts/upstream-sync.sh --dry-run`
 (needs `gh` signed in and `jq`).
