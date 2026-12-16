@@ -103,8 +103,7 @@ Commit `src/LinuxWasm2Cs/Generated` and `linuxwasm2cs.sha256` with the change
 that moved the kernel or the submodule.
 
 Pushing the tag `v<Version>` stages the package on nuget.org (trusted
-publishing; a person promotes it there) and publishes it to GitHub Packages
-and a GitHub release, which also carries `linuxwasm2cs.sha256`.
+publishing; a person promotes it there) and publishes a GitHub release, which also carries `linuxwasm2cs.sha256`.
 
 ## Verifying
 
