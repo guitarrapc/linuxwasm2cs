@@ -264,6 +264,9 @@ public sealed unsafe partial class Kernel
     /// <summary>Has the code trap with "interrupted" within the next 65536 steps it takes. Callable from any thread.</summary>
     public void Interrupt() => __steps.Interrupt();
 
+    /// <summary>The step budget itself, for <see cref="StepBudget.SliceEnd"/>.</summary>
+    public StepBudget StepBudget => __steps;
+
     /// <summary>The imports the instance was made with, for the instances of more threads (wasi-threads).</summary>
     internal readonly Imports imports_;
 

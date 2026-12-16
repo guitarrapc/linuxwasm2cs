@@ -277,6 +277,9 @@ public sealed unsafe partial class KernelSmp
     /// <summary>Has the code trap with "interrupted" within the next 65536 steps it takes. Callable from any thread.</summary>
     public void Interrupt() => __steps.Interrupt();
 
+    /// <summary>The step budget itself, for <see cref="StepBudget.SliceEnd"/>.</summary>
+    public StepBudget StepBudget => __steps;
+
     /// <summary>Instantiates the module: initializes globals, tables and memories and runs the start function.</summary>
     public KernelSmp(Imports imports) : this(imports, InstanceInit.Full)
     {
