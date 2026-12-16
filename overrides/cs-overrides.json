@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "memory64": false,
+  "functions": [
+    {
+      "function": "__multi3",
+      "params": ["i64", "i64", "i64", "i64", "i64"],
+      "bodies": [{"feature": "any", "file": "multi3.cs"}]
+    }
+  ]
+}

@@ -11,68 +11,6 @@ namespace LinuxWasm2Cs;
 
 public sealed unsafe partial class KernelSmp
 {
-    internal static long F1124_kcpustat_field_idle(KernelSmp m, int l0)
-    {
-        unchecked
-        {
-            long l1 = 0L;
-            long l2 = 0L;
-            long l3 = 0L;
-            long l4 = 0L;
-            long l5 = 0L;
-            int l6 = 0;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            i0 = F939_nr_iowait_cpu(m, l0);
-            __sl = m.__stepsLeft;
-            l6 = i0;
-            m.__stepsLeft = __sl;
-            j0 = F1785_ktime_get(m);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            j0 = *(long*)(M + (uint)(int)(((long)l0 << (int)3L) + 11953392L));
-            l2 = (j0 + 91200L);
-            l3 = (l2 + 4L);
-            L0:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)l3);
-            l0 = i0;
-            if (!((l0 & 1) != 0)) goto L2;
-            L3:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            m.__stepsLeft = __sl;
-            F164_kw_cpu_relax(m);
-            __sl = m.__stepsLeft;
-            i0 = *(int*)(M + (uint)(int)l3);
-            l0 = i0;
-            if ((l0 & 1) != 0) goto L3;
-            L2:;
-            j0 = *(long*)(M + (uint)(int)(l2 + 96L));
-            l1 = j0;
-            if (l6 != 0) goto L4;
-            i0 = (int)*(byte*)(M + (uint)(int)(l2 + 1L));
-            if ((i0 & 1) == 0) goto L4;
-            j1 = *(long*)(M + (uint)(int)(l2 + 8L));
-            l4 = j1;
-            if ((ulong)l5 <= (ulong)l4) goto L4;
-            l4 = (l5 - l4);
-            j2 = *(long*)(M + (uint)(int)(l2 + 16L));
-            j0 = l1;
-            l1 = (l4 - j2);
-            j1 = (((ulong)l1 <= (ulong)l4) ? l1 : 0L);
-            l1 = (j0 + j1);
-            L4:;
-            i0 = *(int*)(M + (uint)(int)l3);
-            if (i0 != l0) goto L0;
-            m.__stepsLeft = __sl;
-            return l1;
-        }
-    }
-
     internal static long F1125_kcpustat_field_iowait(KernelSmp m, int l0)
     {
         unchecked

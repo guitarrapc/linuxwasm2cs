@@ -28245,6 +28245,31 @@ public sealed unsafe partial class Kernel
 
     internal static void F14647___multi3(Kernel m, long l0, long l1, long l2, long l3, long l4)
     {
+        { if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft); F14647___multi3__any(m.Mem0.Base, m.Mem0.Size, l0, l1, l2, l3, l4); return; }
+    }
+
+    // __multi3, any: multi3.cs
+    private static void F14647___multi3__any(byte* mem, ulong size, long l0, long l1, long l2, long l3, long l4)
+    {
+        unchecked
+        {
+            // __multi3(ret, a_lo, a_hi, b_lo, b_hi): the low 128 bits of a * b, stored at ret.
+            // unkernel's build implements it as a shift-and-add loop of up to 64 iterations, and the
+            // scheduler (EEVDF's entity_eligible, pick_next_entity) calls it on every pick.
+            ulong p = (uint)l0; // the kernel keeps 64-bit pointers into its 32-bit memory
+            if (p > size || size - p < 16) goto ovr_oob;
+            ulong hi = Math.BigMul((ulong)l1, (ulong)l3, out ulong lo);
+            hi += (ulong)l1 * (ulong)l4 + (ulong)l2 * (ulong)l3;
+            *(ulong*)(mem + p) = lo;
+            *(ulong*)(mem + p + 8) = hi;
+            return;
+        }
+    ovr_oob:
+        throw new WasmTrap(WasmTrap.MemoryOutOfBounds);
+    }
+
+    internal static void F14647___multi3__Wasm(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    {
         unchecked
         {
             long l5 = 0L;

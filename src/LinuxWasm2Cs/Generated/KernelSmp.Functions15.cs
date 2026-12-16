@@ -11,156 +11,6 @@ namespace LinuxWasm2Cs;
 
 public sealed unsafe partial class KernelSmp
 {
-    internal static void F15242_l2cap_send_cmd(KernelSmp m, long l0, int l1, int l2, int l3, long l4)
-    {
-        unchecked
-        {
-            long l5 = 0L;
-            long l6 = 0L;
-            long l7 = 0L;
-            long l8 = 0L;
-            long l9 = 0L;
-            int l10 = 0;
-            int l11 = 0;
-            int i0 = 0, i1 = 0, i2 = 0, i3 = 0;
-            long j0 = 0L, j1 = 0L, j3 = 0L;
-            byte* M = m.Mem0.Base;
-            long __sl = m.__stepsLeft;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)(l0 + 16L));
-            l10 = i0;
-            if ((uint)l10 < (uint)8) goto L1;
-            l11 = (l3 + 8);
-            i0 = (((uint)l10 < (uint)l11) ? l10 : l11);
-            l10 = i0;
-            m.__stepsLeft = __sl;
-            j0 = F11531___alloc_skb(m, (l10 + 8), 3264, 0);
-            __sl = m.__stepsLeft;
-            l6 = j0;
-            if (l6 == 0L) goto L1;
-            l5 = (l6 + 200L);
-            j1 = *(long*)(M + (uint)(int)l5);
-            *(long*)(M + (uint)(int)l5) = (j1 + 8L);
-            l5 = (l6 + 180L);
-            i1 = *(int*)(M + (uint)(int)l5);
-            *(int*)(M + (uint)(int)l5) = (i1 + 8);
-            m.__stepsLeft = __sl;
-            j0 = F11539_skb_put(m, l6, 4);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            *(short*)(M + (uint)(int)l5) = (short)(l3 + 4);
-            j3 = *(long*)(M + (uint)(int)l0);
-            i3 = (int)*(byte*)(M + (uint)(int)(j3 + 61L));
-            i1 = ((i3 == 128) ? 5 : 1);
-            *(short*)(M + (uint)(int)(l5 + 2L)) = (short)i1;
-            m.__stepsLeft = __sl;
-            j0 = F11539_skb_put(m, l6, 4);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            *(byte*)(M + (uint)(int)l5) = (byte)l2;
-            *(short*)(M + (uint)(int)(l5 + 2L)) = (short)l3;
-            *(byte*)(M + (uint)(int)(l5 + 1L)) = (byte)l1;
-            if (!(l3 != 0)) goto L3;
-            l3 = (l10 - 8);
-            m.__stepsLeft = __sl;
-            j0 = F11539_skb_put(m, l6, l3);
-            __sl = m.__stepsLeft;
-            l7 = j0;
-            l5 = (long)(uint)l3;
-            if (!(l5 != 0L)) goto L5;
-            m.__stepsLeft = __sl;
-            W.Copy(m.Mem0, (uint)(int)l7, m.Mem0, (uint)(int)l4, (uint)(int)l5);
-            __sl = m.__stepsLeft;
-            L5:;
-            l4 = (l4 + l5);
-            L3:;
-            i1 = *(int*)(M + (uint)(int)(l6 + 112L));
-            l10 = (l11 - i1);
-            if (!(l10 != 0)) goto L7;
-            j0 = *(long*)(M + (uint)(int)(l6 + 192L));
-            j1 = (long)*(uint*)(M + (uint)(int)(l6 + 184L));
-            l7 = ((j0 + j1) + 8L);
-            l9 = (l0 + 16L);
-            L8:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            i0 = *(int*)(M + (uint)(int)l9);
-            l3 = i0;
-            i0 = (((uint)l3 < (uint)l10) ? l3 : l10);
-            l3 = i0;
-            m.__stepsLeft = __sl;
-            j0 = F11531___alloc_skb(m, (l3 + 8), 3264, 0);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            if (l5 == 0L) goto L0;
-            l8 = (l5 + 200L);
-            j1 = *(long*)(M + (uint)(int)l8);
-            *(long*)(M + (uint)(int)l8) = (j1 + 8L);
-            l8 = (l5 + 180L);
-            i1 = *(int*)(M + (uint)(int)l8);
-            *(int*)(M + (uint)(int)l8) = (i1 + 8);
-            *(long*)(M + (uint)(int)l7) = l5;
-            m.__stepsLeft = __sl;
-            j0 = F11539_skb_put(m, l5, l3);
-            __sl = m.__stepsLeft;
-            l5 = j0;
-            l8 = (long)(uint)l3;
-            if (!(l8 != 0L)) goto L10;
-            m.__stepsLeft = __sl;
-            W.Copy(m.Mem0, (uint)(int)l5, m.Mem0, (uint)(int)l4, (uint)(int)l8);
-            __sl = m.__stepsLeft;
-            L10:;
-            l4 = (l4 + (long)l3);
-            j0 = *(long*)(M + (uint)(int)l7);
-            l7 = j0;
-            l10 = (l10 - l3);
-            if (l10 != 0) goto L8;
-            L7:;
-            l3 = 0;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l5 = j0;
-            j0 = *(long*)(M + (uint)(int)(l5 + 3328L));
-            i0 = (int)*(byte*)(M + (uint)(int)(j0 + 650L));
-            if (!((i0 & 64) == 0)) goto L12;
-            i2 = (int)*(byte*)(M + (uint)(int)(l5 + 61L));
-            i0 = ((i2 != 128) ? 2 : 0);
-            l3 = i0;
-            L12:;
-            *(int*)(M + (uint)(int)(l6 + 136L)) = 7;
-            *(byte*)(M + (uint)(int)(l6 + 41L)) = (byte)1;
-            j0 = *(long*)(M + (uint)(int)l0);
-            l4 = j0;
-            j0 = *(long*)(M + (uint)(int)(l4 + 3328L));
-            l7 = (j0 + 2728L);
-            l5 = l7;
-            L14:;
-            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
-            j0 = *(long*)(M + (uint)(int)l5);
-            l5 = j0;
-            if (l5 == l7) goto L13;
-            if (l4 != l5) goto L14;
-            j0 = *(long*)(M + (uint)(int)(l0 + 8L));
-            m.__stepsLeft = __sl;
-            F14743_hci_send_acl(m, j0, l6, l3);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return;
-            L13:;
-            m.__stepsLeft = __sl;
-            F11537_sk_skb_reason_drop(m, l6);
-            __sl = m.__stepsLeft;
-            L1:;
-            m.__stepsLeft = __sl;
-            return;
-            L0:;
-            *(long*)(M + (uint)(int)l7) = 0L;
-            m.__stepsLeft = __sl;
-            F11537_sk_skb_reason_drop(m, l6);
-            __sl = m.__stepsLeft;
-            m.__stepsLeft = __sl;
-            return;
-        }
-    }
-
     internal static void F15243___l2cap_ecred_conn_rsp_defer(KernelSmp m, long l0)
     {
         unchecked
@@ -98870,6 +98720,31 @@ public sealed unsafe partial class KernelSmp
     }
 
     internal static void F15935___multi3(KernelSmp m, long l0, long l1, long l2, long l3, long l4)
+    {
+        { if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft); F15935___multi3__any(m.Mem0.Base, m.Mem0.Size, l0, l1, l2, l3, l4); return; }
+    }
+
+    // __multi3, any: multi3.cs
+    private static void F15935___multi3__any(byte* mem, ulong size, long l0, long l1, long l2, long l3, long l4)
+    {
+        unchecked
+        {
+            // __multi3(ret, a_lo, a_hi, b_lo, b_hi): the low 128 bits of a * b, stored at ret.
+            // unkernel's build implements it as a shift-and-add loop of up to 64 iterations, and the
+            // scheduler (EEVDF's entity_eligible, pick_next_entity) calls it on every pick.
+            ulong p = (uint)l0; // the kernel keeps 64-bit pointers into its 32-bit memory
+            if (p > size || size - p < 16) goto ovr_oob;
+            ulong hi = Math.BigMul((ulong)l1, (ulong)l3, out ulong lo);
+            hi += (ulong)l1 * (ulong)l4 + (ulong)l2 * (ulong)l3;
+            *(ulong*)(mem + p) = lo;
+            *(ulong*)(mem + p + 8) = hi;
+            return;
+        }
+    ovr_oob:
+        throw new WasmTrap(WasmTrap.MemoryOutOfBounds);
+    }
+
+    internal static void F15935___multi3__Wasm(KernelSmp m, long l0, long l1, long l2, long l3, long l4)
     {
         unchecked
         {

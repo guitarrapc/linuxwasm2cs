@@ -2,8 +2,11 @@
 # Downloads unkernel's Linux kernel modules (WebAssembly), checks their digests, and translates
 # them into C# with wasm2cs into src/LinuxWasm2Cs/Generated: the UP kernel (class Kernel), with
 # the initramfs and command line the module carries in its custom sections, and the SMP kernel of
-# the same release (class KernelSmp: one instance per CPU on one shared memory). WASM2CS_OUTLINE=16000 outlines large blocks and loops
+# the same release (class KernelSmp: one instance per CPU on one shared memory).
+# WASM2CS_OUTLINE=16000 outlines large blocks and loops
 # (faster under the JIT, e.g. `dotnet run`; slower in a published ReadyToRun build).
+# overrides/cs-overrides.json gives C# bodies to runtime helpers whose wasm is slow (wasm2cs
+# --cs-overrides), such as the shift-and-add __multi3.
 set -euo pipefail
 
 UNKERNEL_REPO=${UNKERNEL_REPO:-pithings/unkernel}
@@ -53,6 +56,7 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--no-bounds-checks --data resource-deflate --step-budget --outer-loop-steps kw_run --wasi \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
+	--cs-overrides "$root/overrides/cs-overrides.json" \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \
 	--custom-section unkernel.cmdline="$out/cmdline" \
 	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
@@ -70,7 +74,8 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-n LinuxWasm2Cs -c KernelSmp \
 	--no-bounds-checks --data resource-deflate --step-budget --outer-loop-steps kw_run \
 	--outline "${WASM2CS_OUTLINE:-0}" \
-	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range
+	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
+	--cs-overrides "$root/overrides/cs-overrides.json"
 echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
 # The pages of memory each kernel image declares (the least memory a host may give it).
 cat > "$out/KernelPages.cs" <<CS
