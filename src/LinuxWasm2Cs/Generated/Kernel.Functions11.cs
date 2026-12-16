@@ -48797,6 +48797,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F12174_xt_register_matches(m, 1655280L, 8);
+            i0 = 0;
             return i0;
         }
     }
@@ -49181,6 +49182,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F12173_xt_register_targets(m, 1656176L, 6);
+            i0 = 0;
             return i0;
         }
     }
@@ -49506,7 +49508,7 @@ public sealed unsafe partial class Kernel
             m.__stepsLeft = __sl;
             i0 = F12173_xt_register_targets(m, 1656880L, 1);
             __sl = m.__stepsLeft;
-            l0 = i0;
+            l0 = 0;
             if (!(l0 == 0)) goto L1;
             l0 = 0;
             m.__stepsLeft = __sl;
@@ -49747,6 +49749,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F12174_xt_register_matches(m, 1657056L, 2);
+            i0 = 0;
             return i0;
         }
     }
@@ -49941,6 +49944,7 @@ public sealed unsafe partial class Kernel
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F12174_xt_register_matches(m, 1657344L, 3);
+            i0 = 0;
             return i0;
         }
     }
@@ -53530,6 +53534,7 @@ public sealed unsafe partial class Kernel
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             j1 = *(long*)(M + (uint)(int)(l0 + 24L));
             i0 = F10839_dst_discard_out(m, 11422976L, j1, l0);
+            i0 = 0;
             return i0;
         }
     }
@@ -55968,7 +55973,7 @@ public sealed unsafe partial class Kernel
             if (l5 != 1) goto L0;
             L4:;
             i0 = F12282_ip_local_deliver_finish(m, l2, l0, l0);
-            l5 = i0;
+            l5 = 0;
             L0:;
             m.G0 = (l1 + 48L);
             return l5;
@@ -61399,6 +61404,7 @@ public sealed unsafe partial class Kernel
             *(short*)(M + (uint)(int)l4) = (short)(i1 | 32768);
             L1:;
             i0 = F10723_dev_loopback_xmit(m, l2);
+            i0 = 0;
             return i0;
         }
     }

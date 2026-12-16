@@ -31834,10 +31834,9 @@ public sealed unsafe partial class KernelSmp
             m.__stepsLeft = __sl;
             i0 = F396_proc_dostring(m, (l5 + 8L), l1, l2, l3, l4);
             __sl = m.__stepsLeft;
-            l9 = i0;
             m.G0 = (l5 + 832L);
             m.__stepsLeft = __sl;
-            return l9;
+            return 0;
         }
     }
 
@@ -43192,7 +43191,6 @@ public sealed unsafe partial class KernelSmp
             long l4 = 0L;
             long l5 = 0L;
             long l6 = 0L;
-            int l7 = 0;
             int i0 = 0, i1 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
@@ -43219,12 +43217,7 @@ public sealed unsafe partial class KernelSmp
             if (i0 != 1) goto L1;
             i1 = (int)*(ushort*)(M + (uint)(int)(l0 + 56L));
             i0 = F8476_cpu_rmap_update(m, l5, i1, l1);
-            l7 = i0;
-            if (l7 == 0) goto L1;
-            j0 = *(long*)(M + (uint)(int)l4);
-            l0 = j0;
-            *(int*)(M + (uint)(int)l2) = l7;
-            F11753_netdev_warn(m, l0, 831198L, l2);
+            goto L1;
             L1:;
             m.G0 = (l2 + 16L);
             return;
@@ -116358,6 +116351,33 @@ public sealed unsafe partial class KernelSmp
             W.Fill(m.Mem0, (uint)(int)(l1 + 8L), 0, (uint)200);
             j1 = F11843_dev_get_stats(m, (l0 - 1280L), (l1 + 8L));
             j1 = *(long*)(M + (uint)(int)(j1 + 176L));
+            *(long*)(M + (uint)(int)l1) = j1;
+            i0 = F5481_sysfs_emit(m, l2, 873101L, l1);
+            l3 = (long)i0;
+            L1:;
+            m.G0 = (l1 + 208L);
+            return l3;
+        }
+    }
+
+    internal static long F12447_rx_nohandler_show(KernelSmp m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            long l3 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            j0 = m.G0;
+            l1 = (j0 - 208L);
+            m.G0 = l1;
+            l3 = (-22L);
+            i0 = (int)*(byte*)(M + (uint)(int)(l0 - 32L));
+            if (!((uint)i0 <= (uint)1)) goto L1;
+            W.Fill(m.Mem0, (uint)(int)(l1 + 8L), 0, (uint)200);
+            j1 = F11843_dev_get_stats(m, (l0 - 1280L), (l1 + 8L));
+            j1 = *(long*)(M + (uint)(int)(j1 + 184L));
             *(long*)(M + (uint)(int)l1) = j1;
             i0 = F5481_sysfs_emit(m, l2, 873101L, l1);
             l3 = (long)i0;

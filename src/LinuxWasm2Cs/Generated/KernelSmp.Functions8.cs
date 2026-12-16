@@ -72001,7 +72001,6 @@ public sealed unsafe partial class KernelSmp
         {
             long l2 = 0L;
             long l3 = 0L;
-            int l4 = 0;
             int i0 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
@@ -72022,12 +72021,8 @@ public sealed unsafe partial class KernelSmp
             *(long*)(M + (uint)(int)l1) = j1;
             L3:;
             i0 = F8615_tty_standard_install(m, l0, l3);
-            l4 = i0;
-            if (!(l4 == 0)) goto L5;
             return 0;
-            L5:;
-            F8714_tty_port_put(m, l2);
-            return l4;
+            throw W.Unreachable();
         }
     }
 
@@ -73524,6 +73519,7 @@ public sealed unsafe partial class KernelSmp
             j2 = (long)*(int*)(M + (uint)(int)(l1 + 4L));
             *(long*)(M + (uint)(int)(l1 + 568L)) = (j1 + (j2 * 400L));
             i0 = F8615_tty_standard_install(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }
@@ -83746,7 +83742,7 @@ public sealed unsafe partial class KernelSmp
             *(long*)(M + (uint)(int)l5) = l0;
             i0 = F15897_snprintf(m, (l5 - (-64L)), 37L, 544704L, l5);
             i0 = F396_proc_dostring(m, (l5 + 8L), 0, l2, l3, l4);
-            l6 = i0;
+            l6 = 0;
             L1:;
             m.G0 = (l5 + 128L);
             return l6;

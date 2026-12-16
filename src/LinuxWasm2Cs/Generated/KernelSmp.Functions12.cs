@@ -11,33 +11,6 @@ namespace LinuxWasm2Cs;
 
 public sealed unsafe partial class KernelSmp
 {
-    internal static long F12447_rx_nohandler_show(KernelSmp m, long l0, long l1, long l2)
-    {
-        unchecked
-        {
-            long l3 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l1 = (j0 - 208L);
-            m.G0 = l1;
-            l3 = (-22L);
-            i0 = (int)*(byte*)(M + (uint)(int)(l0 - 32L));
-            if (!((uint)i0 <= (uint)1)) goto L1;
-            W.Fill(m.Mem0, (uint)(int)(l1 + 8L), 0, (uint)200);
-            j1 = F11843_dev_get_stats(m, (l0 - 1280L), (l1 + 8L));
-            j1 = *(long*)(M + (uint)(int)(j1 + 184L));
-            *(long*)(M + (uint)(int)l1) = j1;
-            i0 = F5481_sysfs_emit(m, l2, 873101L, l1);
-            l3 = (long)i0;
-            L1:;
-            m.G0 = (l1 + 208L);
-            return l3;
-        }
-    }
-
     internal static int F12448_netdev_phys_is_visible(KernelSmp m, long l0, long l1, int l2)
     {
         unchecked
@@ -23482,7 +23455,7 @@ public sealed unsafe partial class KernelSmp
             *(long*)(M + (uint)(int)l5 + 8UL) = j1;
             *(long*)(M + (uint)(int)l5 + 16UL) = (l5 - (-64L));
             i0 = F396_proc_dostring(m, (l5 + 8L), l1, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             if (l1 != 0) goto L0;
             i0 = F15861_strcmp(m, (l5 - (-64L)), 892673L);
             if (!(i0 == 0)) goto L6;
@@ -23549,7 +23522,7 @@ public sealed unsafe partial class KernelSmp
             j0 = F15857_sized_strscpy(m, j0, j1, 64L);
             F1323_mutex_unlock(m, 12046696L);
             i0 = F396_proc_dostring(m, (l5 + 8L), 0, l2, l3, l4);
-            l1 = i0;
+            l1 = 0;
             L0:;
             m.G0 = (l5 + 128L);
             return l1;
@@ -103168,6 +103141,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13350_xt_register_matches(m, 2243936L, 8);
+            i0 = 0;
             return i0;
         }
     }
@@ -103549,21 +103523,13 @@ public sealed unsafe partial class KernelSmp
     {
         unchecked
         {
-            int l0 = 0;
-            int l1 = 0;
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13347_xt_register_targets(m, 2244944L, 1);
-            l0 = i0;
-            if (l0 < 0) goto L0;
-            l0 = 0;
             i0 = F13349_xt_register_match(m, 2244832L);
-            l1 = i0;
-            if (l1 >= 0) goto L0;
-            F13348_xt_unregister_targets(m, 2244944L);
-            l0 = l1;
+            goto L0;
             L0:;
-            return l0;
+            return 0;
         }
     }
 
@@ -103612,6 +103578,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13347_xt_register_targets(m, 2245056L, 6);
+            i0 = 0;
             return i0;
         }
     }
@@ -103924,6 +103891,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13347_xt_register_targets(m, 2245760L, 1);
+            i0 = 0;
             return i0;
         }
     }
@@ -104085,7 +104053,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13347_xt_register_targets(m, 2245936L, 1);
-            l0 = i0;
+            l0 = 0;
             if (!(l0 == 0)) goto L1;
             i0 = F12878_nf_nat_masquerade_inet_register_notifier(m);
             l0 = i0;
@@ -104187,6 +104155,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13350_xt_register_matches(m, 2246112L, 2);
+            i0 = 0;
             return i0;
         }
     }
@@ -104381,6 +104350,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13349_xt_register_match(m, 2246400L);
+            i0 = 0;
             return i0;
         }
     }
@@ -104392,6 +104362,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13350_xt_register_matches(m, 2246512L, 3);
+            i0 = 0;
             return i0;
         }
     }
@@ -104852,6 +104823,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F13349_xt_register_match(m, 2246880L);
+            i0 = 0;
             return i0;
         }
     }
@@ -108219,6 +108191,7 @@ public sealed unsafe partial class KernelSmp
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             j1 = *(long*)(M + (uint)(int)(l0 + 24L));
             i0 = F11895_dst_discard_out(m, 12036864L, j1, l0);
+            i0 = 0;
             return i0;
         }
     }
@@ -110651,7 +110624,7 @@ public sealed unsafe partial class KernelSmp
             if (l5 != 1) goto L0;
             L4:;
             i0 = F13469_ip_local_deliver_finish(m, l2, l0, l0);
-            l5 = i0;
+            l5 = 0;
             L0:;
             m.G0 = (l1 + 48L);
             return l5;

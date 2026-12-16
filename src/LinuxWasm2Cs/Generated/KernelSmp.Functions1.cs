@@ -17123,6 +17123,7 @@ public sealed unsafe partial class KernelSmp
             j0 = *(long*)(M + (uint)(int)(j0 + 104L));
             F1291_psi_trigger_destroy(m, j0);
             i0 = F4317_single_release(m, l0, l1);
+            i0 = 0;
             return i0;
         }
     }
@@ -23877,7 +23878,7 @@ public sealed unsafe partial class KernelSmp
             *(long*)(M + (uint)(int)l5) = 0L;
             if (!(l1 == 0)) goto L2;
             i0 = F396_proc_dostring(m, l0, l1, l2, l3, l4);
-            l6 = i0;
+            l6 = 0;
             goto L0;
             L2:;
             l6 = (-22);
@@ -23886,7 +23887,7 @@ public sealed unsafe partial class KernelSmp
             if ((l7 & 4) != 0) goto L0;
             j0 = F15857_sized_strscpy(m, l5, 1689424L, 10L);
             i0 = F396_proc_dostring(m, l0, l1, l2, l3, l4);
-            l6 = i0;
+            l6 = 0;
             if (l6 != 0) goto L0;
             l6 = 0;
             i0 = F1399___control_devkmsg(m, 1689424L);
@@ -63353,15 +63354,13 @@ public sealed unsafe partial class KernelSmp
     {
         unchecked
         {
-            long l0 = 0L;
             long j0 = 0L;
             byte* M = m.Mem0.Base;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             F1320_mutex_lock(m, 11964760L);
             j0 = F1831_clocksource_default_clock(m);
-            l0 = j0;
             *(byte*)(M + (uint)11964752) = (byte)1;
-            *(long*)(M + (uint)11964744) = l0;
+            *(long*)(M + (uint)11964744) = 2153552L;
             F1820___clocksource_select(m, 0);
             F1323_mutex_unlock(m, 11964760L);
             return 0;
@@ -64285,6 +64284,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F398_proc_int_k2u_conv_kop(m, l1, l2, l0, 991L);
+            i0 = 0;
             return i0;
         }
     }
@@ -64329,6 +64329,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F398_proc_int_k2u_conv_kop(m, l1, l2, l0, 996L);
+            i0 = 0;
             return i0;
         }
     }
@@ -64373,6 +64374,7 @@ public sealed unsafe partial class KernelSmp
             int i0 = 0;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
             i0 = F398_proc_int_k2u_conv_kop(m, l1, l2, l0, 1001L);
+            i0 = 0;
             return i0;
         }
     }
