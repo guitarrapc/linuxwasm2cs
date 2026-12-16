@@ -52,6 +52,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <!-- The kernel's license (GPL-2.0) and the notices of what it carries (THIRD-PARTY.md, licenses/),
+         which go with every copy of it. -->
+    <None Include="../../LICENSE" Pack="true" PackagePath="/" />
+    <None Include="../../THIRD-PARTY.md" Pack="true" PackagePath="/" />
+    <None Include="../../licenses/**/*" Pack="true" PackagePath="licenses" />
     <!-- wasm2cs's guard helper per RID (scripts/build-guard.sh), and the targets that link it into a
          NativeAOT binary. -->
     <None Include="../../.cache/guard/linux-x64/libwasm2cs_guard.*" Pack="true" PackagePath="runtimes/linux-x64/native/" />

@@ -97,6 +97,7 @@ jobs:
           ls -la artifacts
           unzip -l artifacts/*.nupkg
           files="lib/net11.0/LinuxWasm2Cs.dll lib/net11.0/LinuxWasm2Cs.Smp.dll lib/net11.0/Wasm2Cs.Runtime.dll lib/net11.0/Wasm2Cs.Wasi.dll buildTransitive/LinuxWasm2Cs.targets
+              LICENSE THIRD-PARTY.md licenses/unkernel/THIRD-PARTY.md licenses/musl/COPYRIGHT licenses/zig/LICENSE
               runtimes/linux-x64/native/libwasm2cs_guard.so runtimes/linux-x64/native/libwasm2cs_guard.a
               runtimes/linux-arm64/native/libwasm2cs_guard.so runtimes/linux-arm64/native/libwasm2cs_guard.a"
           if [ "$WITH_OSX" = true ]; then
