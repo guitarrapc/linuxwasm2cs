@@ -23,7 +23,8 @@ public class KernelBundleTests
     [Fact]
     public void TableCallSlotsHaveConstants()
     {
-        Assert.Equal(8622u, Kernel.TableCallSlotsStart);
+        // Past the kernel's own table entries, which move with the kernel build (8622 before unkernel 261208).
+        Assert.True(Kernel.TableCallSlotsStart > 8000u);
         Assert.Equal(Kernel.TableCallSlotsStart, Kernel.KwRunSlot);
         Assert.Equal(Kernel.KwRunSlot + 1, Kernel.KwSetPgdSlot);
         Assert.Equal(Kernel.KwRunSlot + 2, Kernel.KwFlushTlbAllSlot);

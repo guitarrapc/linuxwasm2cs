@@ -6,7 +6,7 @@ namespace LinuxWasm2Cs;
 /// the digests of the wasm they were translated from. Both kernels carry the same initramfs and
 /// command line; the data disk template is taken from <see cref="Kernel"/>'s module.
 /// </summary>
-public static class KernelBundle
+public static partial class KernelBundle
 {
     private static readonly Lazy<byte[]> s_initrd = new(() =>
     {
