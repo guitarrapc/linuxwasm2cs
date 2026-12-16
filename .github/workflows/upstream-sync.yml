@@ -1,7 +1,8 @@
 name: upstream-sync
 
 # Watches the upstream projects listed in docs/comparison/upstream.json and
-# opens or updates an "upstream-sync" issue when they have new commits.
+# opens or updates an "upstream-sync" issue when they have new commits
+# (or, for pithings/unkernel, a new release newer than the one gen-kernel.sh pins).
 # It uses no actions (its actions.lock entry is empty); the checkout is plain git.
 
 on:
@@ -13,6 +14,7 @@ on:
       - .github/workflows/upstream-sync.yml
       - scripts/upstream-sync.sh
       - docs/comparison/upstream.json
+      - scripts/gen-kernel.sh
 
 permissions:
   contents: read

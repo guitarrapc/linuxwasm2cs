@@ -4,6 +4,11 @@
 # what changed. The issue is the work item for catching up: updating
 # docs/comparison, porting what applies, and moving the recorded commit forward.
 #
+# An upstream with "release_pin" is followed by its releases instead: the release in use
+# is the one that file pins (UNKERNEL_RELEASE in scripts/gen-kernel.sh for unkernel),
+# and a newer release (a tag v<ver>-<yymmdd>-<sha> whose kernel module is downloadable)
+# opens an issue to move the kernel to it.
+#
 # Usage: scripts/upstream-sync.sh [--dry-run]
 # Needs: gh (GH_TOKEN or GITHUB_TOKEN with issues: write), jq.
 # Env:   GITHUB_REPOSITORY (owner/name of this repository; defaults to the origin remote)
@@ -124,10 +129,126 @@ This issue is opened and updated by \`.github/workflows/upstream-sync.yml\`.
 MD
 }
 
+# The newest release tag of $1 that carries the asset $2 (tags v<ver>-<yymmdd>-<sha>, by date).
+newest_release() {
+  local up="$1" asset="$2" tag
+  for tag in $(git ls-remote --tags --refs "https://github.com/$up.git" |
+    sed -nE 's#^[0-9a-f]+\trefs/tags/(v[0-9.]+-([0-9]{6})-[0-9a-f]+)$#\2 \1#p' | sort -r | cut -d' ' -f2); do
+    if curl -fsIL -o /dev/null "https://github.com/$up/releases/download/$tag/$asset"; then
+      echo "$tag"
+      return
+    fi
+  done
+}
+
+# Writes the issue body for a new release of an upstream followed by its releases.
+render_release_body() {
+  local up="$1" base="$2" head="$3" cmp="$4" pin="$5"
+  local ahead
+  ahead="$(jq -r '.ahead_by' <<<"$cmp")"
+  cat <<MD
+<!-- upstream-sync: $up -->
+<!-- upstream-sync-head: $head -->
+\`$up\` has a **new release, [\`$head\`](https://github.com/$up/releases/tag/$head)**; this repository translates [\`$base\`](https://github.com/$up/releases/tag/$base) (pinned in [\`$pin\`](https://github.com/$repo/blob/main/$pin)). $ahead commit(s) between them: [\`$base...$head\`](https://github.com/$up/compare/$base...$head).
+
+MD
+  local hints
+  hints="$(jq -r '
+    [.files[].filename] as $f |
+    [ (if any($f[]; test("^kernel/")) then "- `kernel/` changed: kernel config or patches; the translated kernel changes." else empty end),
+      (if any($f[]; test("^src/")) then "- `src/` changed: kwemu, the guest CPU in the kernel (`kw_run`). New instructions or CPU features matter to cs-linux'"'"'s block JIT." else empty end),
+      (if any($f[]; test("^include/|^build\\.zig$")) then "- `include/` or `build.zig` changed: check the kernel'"'"'s imports and exports (the host contract)." else empty end),
+      (if any($f[]; test("^guest/")) then "- `guest/` changed: the base initramfs or the distro images may differ." else empty end),
+      (if any($f[]; test("^\\.agents/kernel/smp\\.md$")) then "- The SMP host contract (`.agents/kernel/smp.md`) changed." else empty end)
+    ] | .[]' <<<"$cmp")"
+  if [[ -n "$hints" ]]; then
+    echo "### What changed for us"
+    echo
+    echo "$hints"
+    echo
+  fi
+  echo "### Commits"
+  echo
+  echo "| Commit | Date | Subject |"
+  echo "| --- | --- | --- |"
+  jq -r --arg up "$up" --argjson n "$max_commits" '
+    .commits | reverse | .[:$n][] |
+    "| [`\(.sha[0:7])`](https://github.com/\($up)/commit/\(.sha)) | \(.commit.committer.date[0:10]) | " +
+    ((.commit.message | split("\n")[0]
+      | gsub("\\|"; "\\|")
+      | gsub("@"; "@​")
+      | gsub("\\(#(?<n>[0-9]+)\\)"; "(`#\(.n)`)")
+      | gsub("(?<!`)#(?<n>[0-9]+)"; "`#\(.n)`")) ) + " |"' <<<"$cmp"
+  echo
+  cat <<MD
+### How to close this issue
+
+1. In \`$pin\`, set \`UNKERNEL_RELEASE\` to \`$head\` and \`UNKERNEL_SHA256\` / \`UNKERNEL_SMP_SHA256\` to the new modules' digests.
+2. Compare the modules' imports and exports with the old ones (\`wasm-objdump -x\`); memory pages are generated into \`KernelBundle.ImagePages\`.
+3. Find the SMP kernel's inlined \`kw_run\` in \`user_mode_loop\` again and update \`--start\`/\`--end\`/\`--result\` of \`outline-call.py\` (the stretch begins after \`global.set kw_irq_flags\` = 1 and ends before the epilogue that restores \`__stack_pointer\` by 80; its liveness check must pass).
+4. Run \`scripts/gen-kernel.sh\` and \`scripts/verify-generated.sh --update\`, run the tests, bump the version, and write \`Closes #<this issue>\` in the pull request. After the release, move cs-linux to it (its distro images come from the same unkernel release).
+
+If a newer release comes before this is closed, this issue is updated in place.
+This issue is opened and updated by \`.github/workflows/upstream-sync.yml\`.
+MD
+}
+
+# The release a file pins: the default of UNKERNEL_RELEASE in it.
+pinned_release() {
+  sed -nE 's/^UNKERNEL_RELEASE=\$\{UNKERNEL_RELEASE:-([^}]+)\}$/\1/p' "$root/$1"
+}
+
+# Opens or updates the issue of upstream $1 (marker head $2) with title $3 and body $4.
+publish_issue() {
+  local up="$1" head="$2" title="$3" body="$4" marker existing number issue_head url
+  marker="<!-- upstream-sync: $up -->"
+  existing="$(gh api "repos/$repo/issues?labels=$label&state=open&per_page=100" |
+    jq -r --arg m "$marker" '[.[] | select(.pull_request | not) | select((.body // "") | contains($m))][0] | if . then "\(.number) \(.body | capture("upstream-sync-head: (?<h>[0-9A-Za-z._-]+)").h // "")" else "" end')"
+  number="${existing%% *}"
+  issue_head="${existing#* }"
+  if [[ -n "$number" && "$issue_head" == "$head" ]]; then
+    echo "  issue #$number already lists $head"
+    return
+  fi
+  if (( ${#body} > 60000 )); then
+    body="${body:0:60000}"$'\n\n(truncated)'
+  fi
+  if [[ $dry_run == 1 ]]; then
+    echo "  [dry run] would ${number:+update #$number}${number:-open an issue}: $title"
+    echo "----- body -----"
+    echo "$body"
+    echo "----------------"
+  elif [[ -n "$number" ]]; then
+    gh api -X PATCH "repos/$repo/issues/$number" -f title="$title" -f body="$body" --silent
+    echo "  updated #$number"
+  else
+    url="$(gh api "repos/$repo/issues" -f title="$title" -f body="$body" -f "labels[]=$label" --jq .html_url)"
+    echo "  opened $url"
+  fi
+}
+
 ensure_label
 count="$(jq '.upstreams | length' "$config")"
 for ((i = 0; i < count; i++)); do
   up="$(jq -r ".upstreams[$i].repository" "$config")"
+  pin="$(jq -r ".upstreams[$i].release_pin // empty" "$config")"
+  if [[ -n "$pin" ]]; then
+    asset="$(jq -r ".upstreams[$i].release_asset // empty" "$config")"
+    base="$(pinned_release "$pin")"
+    [[ -n "$base" ]] || { echo "$up: no release pinned in $pin" >&2; exit 1; }
+    head="$(newest_release "$up" "$asset")"
+    echo "$up releases: pinned $base, newest ${head:-(none)}"
+    if [[ -z "$head" || "$head" == "$base" ]] || [[ "$(printf '%s\n%s\n' "$base" "$head" | sort -t- -k2 | tail -1)" == "$base" ]]; then
+      echo "  up to date"
+      continue
+    fi
+    if ! cmp="$(gh api "repos/$up/compare/$base...$head")"; then
+      echo "  compare failed" >&2
+      cmp='{"ahead_by":"?","commits":[],"files":[]}'
+    fi
+    publish_issue "$up" "$head" "Move the kernel to $up $head (from $base)" "$(render_release_body "$up" "$base" "$head" "$cmp" "$pin")"
+    continue
+  fi
   base="$(jq -r ".upstreams[$i].commit" "$config")"
   branch="$(jq -r ".upstreams[$i].branch // empty" "$config")"
   [[ -z "$branch" ]] && branch="$(gh api "repos/$up" --jq .default_branch)"
