@@ -56514,8 +56514,9 @@ public sealed unsafe partial class Kernel
             l2 = (l0 + ((j1 & 15L) << (int)3L));
             i1 = *(int*)(M + (uint)(int)l2);
             l7 = i1;
-            i1 = (l7 & 16711935);
-            *(long*)(M + (uint)(int)l2) = (long)(uint)((int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))) | ((int)(((uint)l7 >> 24) | ((uint)l7 << (32 - 24))) & 16711935));
+            m.__stepsLeft = __sl;
+            *(long*)(M + (uint)(int)l2) = (long)(uint)System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l7);
+            __sl = m.__stepsLeft;
             goto L174;
             L175:;
             if (l7 != 64) goto L174;
@@ -56590,8 +56591,9 @@ public sealed unsafe partial class Kernel
             l2 = (l0 + ((j1 & 15L) << (int)3L));
             i1 = *(int*)(M + (uint)(int)l2);
             l7 = i1;
-            i1 = (l7 & 16711935);
-            *(long*)(M + (uint)(int)l2) = (long)(uint)((int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))) | ((int)(((uint)l7 >> 24) | ((uint)l7 << (32 - 24))) & 16711935));
+            m.__stepsLeft = __sl;
+            *(long*)(M + (uint)(int)l2) = (long)(uint)System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l7);
+            __sl = m.__stepsLeft;
             goto L181;
             L182:;
             if (l7 != 64) goto L181;
