@@ -14938,12 +14938,14 @@ public sealed unsafe partial class Kernel
             L985:;
             i0 = (int)*(byte*)(M + (uint)(int)(l10 + 3L));
             if (i0 != 82) goto L981;
-            i1 = (l6 & 16711935);
-            l6 = (((int)(((uint)l6 >> 24) | ((uint)l6 << (32 - 24))) & 16711935) | (int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))));
+            m.__stepsLeft = __sl;
+            l6 = System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l6);
+            __sl = m.__stepsLeft;
             goto L981;
             L984:;
-            i1 = (l6 & 16711935);
-            l6 = (((int)(((uint)l6 >> 24) | ((uint)l6 << (32 - 24))) & 16711935) | (int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))));
+            m.__stepsLeft = __sl;
+            l6 = System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l6);
+            __sl = m.__stepsLeft;
             goto L981;
             L983:;
             j1 = (long)*(ushort*)(M + (uint)(int)l12);

@@ -7485,8 +7485,9 @@ public sealed unsafe partial class Kernel
             if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
             i1 = *(int*)(M + (uint)(int)l1);
             l2 = i1;
-            i1 = (l2 & 16711935);
-            *(int*)(M + (uint)(int)l0) = ((int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))) | ((int)(((uint)l2 >> 24) | ((uint)l2 << (32 - 24))) & 16711935));
+            m.__stepsLeft = __sl;
+            *(int*)(M + (uint)(int)l0) = System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l2);
+            __sl = m.__stepsLeft;
             l0 = (l0 + 4L);
             l1 = (l1 + 4L);
             if ((ulong)l1 < (ulong)l3) goto L2;
@@ -7677,8 +7678,9 @@ public sealed unsafe partial class Kernel
             i1 = ((((l3 >>> 8) & 63488) | ((l3 >>> 5) & 2016)) | ((l3 >>> 3) & 31));
             l3 = i2;
             l3 = (i1 | (((((l3 >>> 8) & 63488) | ((l3 >>> 5) & 2016)) | ((l3 >>> 3) & 31)) << 16));
-            i1 = (l3 & 16711935);
-            *(int*)(M + (uint)(int)l0) = ((int)(((uint)i1 >> 8) | ((uint)i1 << (32 - 8))) | ((int)(((uint)l3 >> 24) | ((uint)l3 << (32 - 24))) & 16711935));
+            m.__stepsLeft = __sl;
+            *(int*)(M + (uint)(int)l0) = System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(l3);
+            __sl = m.__stepsLeft;
             l0 = (l0 + 4L);
             l1 = (l1 + 8L);
             if ((ulong)l1 < (ulong)l6) goto L5;

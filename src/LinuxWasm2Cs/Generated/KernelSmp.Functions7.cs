@@ -11,46 +11,6 @@ namespace LinuxWasm2Cs;
 
 public sealed unsafe partial class KernelSmp
 {
-    internal static int F7096_v9fs_refresh_inode(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            int l4 = 0;
-            int i0 = 0, i1 = 0, i3 = 0;
-            long j0 = 0L, j2 = 0L;
-            byte* M = m.Mem0.Base;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = m.G0;
-            l2 = (j0 - 16L);
-            m.G0 = l2;
-            j0 = *(long*)(M + (uint)(int)(l1 + 40L));
-            j0 = *(long*)(M + (uint)(int)(j0 + 912L));
-            l3 = j0;
-            j0 = F15579_p9_client_stat(m, l0);
-            l0 = j0;
-            if (!((ulong)l0 >= (ulong)(-4095L))) goto L2;
-            i0 = (int)l0;
-            goto L0;
-            L2:;
-            i0 = F7087_p9mode2unixmode(m, l3, l0, (l2 + 12L));
-            i1 = (int)*(ushort*)(M + (uint)(int)l1);
-            if (!((uint)(i0 ^ i1) <= (uint)4095)) goto L4;
-            j2 = *(long*)(M + (uint)(int)(l1 + 40L));
-            i3 = *(int*)(M + (uint)(int)(l3 + 12L));
-            F7088_v9fs_stat2inode(m, l0, l1, j2, ((i3 >>> 3) & 1));
-            L4:;
-            F15587_p9stat_free(m, l0);
-            F3244_kfree(m, l0);
-            i0 = 0;
-            L0:;
-            l4 = i0;
-            m.G0 = (l2 + 16L);
-            return l4;
-        }
-    }
-
     internal static int F7097_v9fs_vfs_create(KernelSmp m, long l0, long l1, long l2, int l3)
     {
         unchecked
@@ -116229,6 +116189,67 @@ public sealed unsafe partial class KernelSmp
             i1 = *(int*)(M + (uint)(int)l2);
             *(int*)(M + (uint)(int)l2) = (i1 & 536870911);
             m.__stepsLeft = __sl;
+            return;
+        }
+    }
+
+    internal static int F8231_sg_nents_for_len(KernelSmp m, long l0, long l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            long l3 = 0L;
+            long l4 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j2 = 0L;
+            byte* M = m.Mem0.Base;
+            long __sl = m.__stepsLeft;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            if (!(l1 == 0L)) goto L1;
+            m.__stepsLeft = __sl;
+            return 0;
+            L1:;
+            if (l0 == 0L) goto L2;
+            l2 = 1;
+            L3:;
+            if (--__sl < 0) __sl = m.__steps.Next(__sl, ref m.__stepsLeft);
+            j2 = (long)*(uint*)(M + (uint)(int)(l0 + 12L));
+            l3 = (l3 + j2);
+            if (!((ulong)l1 <= (ulong)l3)) goto L5;
+            m.__stepsLeft = __sl;
+            return l2;
+            L5:;
+            i0 = (int)*(byte*)(M + (uint)(int)l0);
+            if ((i0 & 2) != 0) goto L2;
+            l2 = (l2 + 1);
+            l0 = (l0 + 24L);
+            j0 = *(long*)(M + (uint)(int)l0);
+            l4 = j0;
+            if (!((int)(l4 & 1L) != 0)) goto L7;
+            l0 = (l4 & (-4L));
+            L7:;
+            if (l0 != 0L) goto L3;
+            L2:;
+            m.__stepsLeft = __sl;
+            return (-22);
+        }
+    }
+
+    internal static void F8232_sg_init_table(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            long l2 = 0L;
+            long j1 = 0L;
+            byte* M = m.Mem0.Base;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l2 = ((long)(uint)l1 * 24L);
+            if (!(l2 != 0L)) goto L1;
+            W.Fill(m.Mem0, (uint)(int)l0, 0, (uint)(int)l2);
+            L1:;
+            l0 = (l0 + ((long)(uint)(l1 - 1) * 24L));
+            j1 = *(long*)(M + (uint)(int)l0);
+            *(long*)(M + (uint)(int)l0) = ((j1 & (-4L)) | 2L);
             return;
         }
     }
