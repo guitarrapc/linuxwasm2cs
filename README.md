@@ -60,8 +60,11 @@ For linux-x64 the package also carries the assemblies ReadyToRun-compiled
 the JIT too (`dotnet run`, `dotnet test`, with or without a RID). Every other
 platform uses the IL in `lib/net11.0`, and NativeAOT compiles the IL.
 
-The kernel is translated with a step budget (`SetStepLimit`, `Steps`,
-`Interrupt()`). It can be saved and resumed (`SaveGlobals`,
+The kernel checks for `Interrupt()` at its loop headers (wasm2cs
+`--interrupt-checks`), which stops a runaway kernel from another thread at less
+cost than counting steps; `KernelSmp` is translated with a step budget
+(`SetStepLimit`, `Steps`, `Interrupt()`, `StepBudget.SliceEnd` for deterministic
+runs). It can be saved and resumed (`SaveGlobals`,
 `RestoreGlobals`, `new Kernel(imports, InstanceInit.Resume)`,
 `InstallDataSegments`), and its memory can be shared copy-on-write between
 instances with Wasm2Cs.Runtime's `MemoryImage` and `LinearMemory.Fork()`. The

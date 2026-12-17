@@ -53,7 +53,7 @@ mkdir -p "$out"
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$wasm" -o "$out" \
 	-n LinuxWasm2Cs -c Kernel \
-	--no-bounds-checks --data resource-deflate --step-budget --outer-loop-steps kw_run --wasi \
+	--no-bounds-checks --data resource-deflate --interrupt-checks --outer-loop-steps kw_run --wasi \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--cs-overrides "$root/overrides/cs-overrides.json" \

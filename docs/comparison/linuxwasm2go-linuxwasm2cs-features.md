@@ -26,7 +26,7 @@ What each package gives its user. How each is made is in [linuxwasm2go-linuxwasm
 | Copy-on-write images and fork | ✅ `SharedImage` (`NewSharedImage`, `NewSharedSnapshot`, `…InPlace`), `ForkMemory`, `MapMemory`, `UnmapMemory` (64-bit Linux uses memfd and `MAP_PRIVATE`) | ✅ Wasm2Cs.Runtime's `MemoryImage.Capture`, `NewMemory`, `LinearMemory.Fork()` (64-bit Linux uses memfd and `MAP_PRIVATE`; a copy elsewhere) |
 | Growing and releasing the memory from the host | ✅ `GrowMemory`, `ReleaseMemory`, `Memory` | ✅ through `LinearMemory` (`Grow`, `Dispose`, `Base`) |
 | Exports | `KwResume`, `RetFromFork`, `Start`, `WasmHostIrqs` and the other exported globals | `kw_resume()`, `ret_from_fork()`, `_start()`, `kw_abi_version()`, properties for the exported globals, `ExportedFunction(name)` / `ExportedGlobal(name)` |
-| Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ✅ compiled in (`SetStepLimit`, `Steps`, `Interrupt()`) |
+| Step budget and `Interrupt()` | ✅ compiled in (`StepBudget`, `StepsOut`, `(*Module).Interrupt`) | ✅ compiled in: `Interrupt()` checked at loop headers in `Kernel`; `SetStepLimit`, `Steps`, `Interrupt()` in `KernelSmp` |
 | Threads (wasm threads in the kernel) | `ThreadPool` and a memory lock are set up | ✅ v0.7.0: `KernelSmp`, the SMP kernel (`unkernel-smp`), one instance per CPU on a shared memory; `Kernel` stays single-core (`unkernel-up`) |
 
 ## Safety
