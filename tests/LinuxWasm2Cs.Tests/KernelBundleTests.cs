@@ -42,10 +42,20 @@ public class KernelBundleTests
     }
 
     [Fact]
-    public void KernelHasAStepBudget()
+    public void KernelChecksForInterrupts()
     {
-        Assert.NotNull(typeof(Kernel).GetMethod(nameof(Kernel.SetStepLimit)));
+        // The UP kernel checks for an Interrupt at its loop headers and counts no steps.
         Assert.NotNull(typeof(Kernel).GetMethod(nameof(Kernel.Interrupt)));
+        Assert.Null(typeof(Kernel).GetMethod("SetStepLimit"));
+    }
+
+    [Fact]
+    public void TheSmpKernelHasAStepBudget()
+    {
+        // Deterministic SMP runs pass control at the ends of slices of steps.
+        Assert.NotNull(typeof(KernelSmp).GetMethod(nameof(KernelSmp.SetStepLimit)));
+        Assert.NotNull(typeof(KernelSmp).GetProperty(nameof(KernelSmp.StepBudget)));
+        Assert.NotNull(typeof(KernelSmp).GetMethod(nameof(KernelSmp.Interrupt)));
     }
 
     [Fact]

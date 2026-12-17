@@ -250,22 +250,12 @@ public sealed unsafe partial class Kernel
     internal object?[]? E1;
     private readonly FuncRef?[] _refs = new FuncRef?[15932];
 
-    // ---------------------------------------------------------------- step budget
+    // ---------------------------------------------------------------- interrupt checks
 
-    internal long __stepsLeft;
     internal readonly StepBudget __steps = new();
 
-    /// <summary>The steps the code has taken: one per function entry and per pass through a loop header.</summary>
-    public ulong Steps => __steps.Steps(__stepsLeft);
-
-    /// <summary>Has the code trap with "step limit reached" once it has taken <paramref name="n"/> more steps; 0 removes the limit.</summary>
-    public void SetStepLimit(ulong n) => __steps.SetLimit(n, ref __stepsLeft);
-
-    /// <summary>Has the code trap with "interrupted" within the next 65536 steps it takes. Callable from any thread.</summary>
+    /// <summary>Has the code trap with "interrupted" at the next loop header it reaches (or in a wait). Callable from any thread.</summary>
     public void Interrupt() => __steps.Interrupt();
-
-    /// <summary>The step budget itself, for <see cref="StepBudget.SliceEnd"/>.</summary>
-    public StepBudget StepBudget => __steps;
 
     /// <summary>The imports the instance was made with, for the instances of more threads (wasi-threads).</summary>
     internal readonly Imports imports_;
