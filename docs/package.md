@@ -72,7 +72,8 @@ The kernel checks for `Interrupt()` at its loop headers (wasm2cs
 `--interrupt-checks`), which stops a runaway kernel from another thread at less
 cost than counting steps; `KernelSmp` is translated with a step budget
 (`SetStepLimit`, `Steps`, `Interrupt()`, `StepBudget.SliceEnd` for deterministic
-runs). It can be saved and resumed (`SaveGlobals`,
+runs) that counts passes of loop headers only (`--loop-steps-only`): function
+entries take no step. It can be saved and resumed (`SaveGlobals`,
 `RestoreGlobals`, `new Kernel(imports, InstanceInit.Resume)`,
 `InstallDataSegments`), and its memory can be shared copy-on-write between
 instances with Wasm2Cs.Runtime's `MemoryImage` and `LinearMemory.Fork()`. The
