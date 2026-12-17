@@ -18,8 +18,10 @@ jobs:
   # While the repository is private it runs only for a v* tag: a private repository's macOS
   # minutes count ten times against the Actions quota.
   guard-osx:
+    permissions:
+      contents: read
     if: ${{ !github.event.repository.private || startsWith(github.ref, 'refs/tags/v') }}
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7.0.1
@@ -36,9 +38,11 @@ jobs:
           if-no-files-found: error
 
   package:
+    permissions:
+      contents: read
     needs: guard-osx
     if: ${{ !cancelled() && (needs.guard-osx.result == 'success' || needs.guard-osx.result == 'skipped') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7.0.1
@@ -129,10 +133,11 @@ jobs:
           if-no-files-found: error
 
   release:
+    timeout-minutes: 30
     # A release always carries the osx RIDs: guard-osx must have run.
     if: ${{ startsWith(github.ref, 'refs/tags/v') && needs.guard-osx.result == 'success' }}
     needs: [guard-osx, package]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       id-token: write
@@ -169,6 +174,8 @@ jobs:
       # public only when a person promotes it on nuget.org. No API key is stored: NuGet/login trades
       # the job's OIDC token for a short-lived key under the trusted publishing policy for this
       # workflow (ci.yml), for the nuget.org account in the SYNCED_NUGET_USER secret (no secret, no push).
+      # The step tests only whether the secret is empty and never prints its value.
+      # seiton: disable-step unredacted-secrets
       - name: Check SYNCED_NUGET_USER
         id: nuget-user
         env:
@@ -176,13 +183,13 @@ jobs:
         run: |
           if [ -z "$SYNCED_NUGET_USER" ]; then echo "::warning::SYNCED_NUGET_USER is not set: nothing staged on nuget.org"; echo "set=false" >> "$GITHUB_OUTPUT"; else echo "set=true" >> "$GITHUB_OUTPUT"; fi
       - name: NuGet login (OIDC)
-        if: steps.nuget-user.outputs.set == 'true'
+        if: ${{ steps.nuget-user.outputs.set == 'true' }}
         id: nuget-login
         uses: NuGet/login@v1.2.0
         with:
           user: ${{ secrets.SYNCED_NUGET_USER }}
       - name: Stage on nuget.org
-        if: steps.nuget-user.outputs.set == 'true'
+        if: ${{ steps.nuget-user.outputs.set == 'true' }}
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           TAG: ${{ github.ref_name }}
