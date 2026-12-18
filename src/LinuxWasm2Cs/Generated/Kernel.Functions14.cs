@@ -7548,7 +7548,7 @@ public sealed unsafe partial class Kernel
             L25:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l2 = (l2 >> (int)7L);
-            i0 = ((l2 == (-1L)) ? l4 : 0);
+            i0 = (0 ^ ((l4 ^ 0) & -(((l2 == (-1L))) ? 1 : 0)));
             if (i0 != 0) goto L24;
             if (!((ulong)l1 <= (ulong)32767L)) goto L28;
             j0 = *(long*)(M + (uint)(int)l0);
@@ -7588,7 +7588,7 @@ public sealed unsafe partial class Kernel
             L32:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l8 = (l8 >> (int)7L);
-            i0 = ((l8 == (-1L)) ? l4 : 0);
+            i0 = (0 ^ ((l4 ^ 0) & -(((l8 == (-1L))) ? 1 : 0)));
             if (i0 != 0) goto L31;
             if (!((ulong)l1 <= (ulong)32767L)) goto L35;
             j0 = *(long*)(M + (uint)(int)l0);
@@ -23991,7 +23991,7 @@ public sealed unsafe partial class Kernel
             L8:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l1 = (l1 >> (int)7L);
-            i0 = ((l1 == (-1L)) ? l3 : 0);
+            i0 = (0 ^ ((l3 ^ 0) & -(((l1 == (-1L))) ? 1 : 0)));
             if (!(i0 == 0)) goto L10;
             if (!((ulong)l2 <= (ulong)32767L)) goto L13;
             j0 = *(long*)(M + (uint)(int)l0);
@@ -24618,7 +24618,7 @@ public sealed unsafe partial class Kernel
             L6:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l2 = (l2 >> (int)7L);
-            i0 = ((l2 == (-1L)) ? l4 : 0);
+            i0 = (0 ^ ((l4 ^ 0) & -(((l2 == (-1L))) ? 1 : 0)));
             if (i0 != 0) goto L5;
             if (!((ulong)l1 <= (ulong)32767L)) goto L9;
             j0 = *(long*)(M + (uint)(int)l0);
