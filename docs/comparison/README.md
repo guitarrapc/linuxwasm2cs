@@ -17,8 +17,8 @@ They are updated together with the code.
 | Project | Version |
 | --- | --- |
 | goccy/linuxwasm2go | v0.2.0 (079bc8c, 2026-12-12): the bundle of goccy/linux-wasm v0.2.0, translated by wasm2go v0.7.0 |
-| linuxwasm2cs | v0.2.0 (`LinuxWasm2Cs` 0.2.0, cb6ff97): wasm2cs 8b7e4ae. Rows marked v0.3.0 were updated for wasm2cs 526d803 |
-| The kernel | unkernel `unkernel-up.wasm` v0.3.0-261211-8c60aa6 for both |
+| linuxwasm2cs | v0.16.0 (`LinuxWasm2Cs` 0.16.0, 5f04b4b): wasm2cs dfcc65c. Measured numbers are from v0.2.0 (wasm2cs 8b7e4ae) unless a row names a later version |
+| The kernel | unkernel's kernel. linuxwasm2go: the single-CPU kernel as built by goccy/linux-wasm v0.2.0. linuxwasm2cs: the release assets `unkernel-up.wasm` and `unkernel-smp.wasm` of unkernel v0.3.0-261211-8c60aa6 |
 
 ## Symbols
 
