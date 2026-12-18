@@ -88,4 +88,12 @@
       <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' And ('%(ReferenceCopyLocalPaths.Extension)' == '.dll' Or '%(ReferenceCopyLocalPaths.Extension)' == '.xml')" />
     </ItemGroup>
   </Target>
+  <!-- No source generators either: RunAnalyzers=false keeps the SDK's generators (LibraryImport,
+       JSON, Regex, logging, ...), which the kernel does not use but which walk and hold its
+       syntax: without them csc takes about 1.7 GB less memory and a third less CPU time. -->
+  <Target Name="RemoveSourceGenerators" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" />
+    </ItemGroup>
+  </Target>
 </Project>
