@@ -13,7 +13,10 @@ public class OverrideTests
     public unsafe void Multi3IsThe128BitProduct(Type kernel)
     {
         // __multi3(ret, a_lo, a_hi, b_lo, b_hi) stores the low 128 bits of a * b at ret.
-        var body = kernel.GetMethods(BindingFlags.NonPublic | BindingFlags.Static).Single(m => m.Name.EndsWith("___multi3__any", StringComparison.Ordinal));
+        // The function's methods are in one of the kernel's nested classes (wasm2cs --nested-class-size).
+        var body = kernel.GetNestedTypes(BindingFlags.NonPublic).Prepend(kernel)
+            .SelectMany(t => t.GetMethods(BindingFlags.NonPublic | BindingFlags.Static))
+            .Single(m => m.Name.EndsWith("___multi3__any", StringComparison.Ordinal));
         var rng = new Random(1);
         byte[] mem = new byte[64];
         fixed (byte* p = mem)
