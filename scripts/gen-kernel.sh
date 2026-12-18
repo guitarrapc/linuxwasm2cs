@@ -75,6 +75,7 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
 	--no-bounds-checks --data resource-deflate --step-budget --loop-steps-only --outer-loop-steps kw_run --no-inline-calls \
+	--ordered-memory \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--cs-overrides "$root/overrides/cs-overrides.json"
