@@ -7,6 +7,8 @@
 # (faster under the JIT, e.g. `dotnet run`; slower in a published ReadyToRun build).
 # overrides/cs-overrides.json gives C# bodies to runtime helpers whose wasm is slow (wasm2cs
 # --cs-overrides), such as the shift-and-add __multi3.
+# --no-inline-calls: inlining small functions that call out on a slow path grows the kernel's C#
+# by 6% (AOT binary +2 MB) with no change in its speed.
 set -euo pipefail
 
 UNKERNEL_REPO=${UNKERNEL_REPO:-pithings/unkernel}
@@ -53,7 +55,7 @@ mkdir -p "$out"
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$wasm" -o "$out" \
 	-n LinuxWasm2Cs -c Kernel \
-	--no-bounds-checks --data resource-deflate --interrupt-checks --outer-loop-steps kw_run --wasi \
+	--no-bounds-checks --data resource-deflate --interrupt-checks --outer-loop-steps kw_run --wasi --no-inline-calls \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--cs-overrides "$root/overrides/cs-overrides.json" \
@@ -72,7 +74,7 @@ python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
-	--no-bounds-checks --data resource-deflate --step-budget --loop-steps-only --outer-loop-steps kw_run \
+	--no-bounds-checks --data resource-deflate --step-budget --loop-steps-only --outer-loop-steps kw_run --no-inline-calls \
 	--ordered-memory \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
