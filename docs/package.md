@@ -87,7 +87,12 @@ CPUs): one instance per CPU, each on threads of its own, on one shared
 boots; the kernel starts each other CPU through the import `wasm_cpu_start`,
 whose host makes a new instance on that memory and calls `kw_secondary_entry`.
 The CPUs signal each other with wasm's atomic wait and notify, which
-Wasm2Cs.Runtime's `Atomics` implements across threads. Its build inlines
+Wasm2Cs.Runtime's `Atomics` implements across threads. The kernel's wasm has no
+fences: its `smp_wmb`, `smp_store_release` and the like are compiler barriers
+around plain loads and stores, which keep their order on x86 hosts but not on
+arm64. `KernelSmp` is translated with wasm2cs `--ordered-memory`, so on arm64
+its plain loads are acquire loads and its plain stores release stores (on x86
+they stay plain). Its build inlines
 kwemu's run loop (`kw_run`) into the kernel's user-mode loop;
 `scripts/outline-call.py` moves it back into a function of its own before
 translating, after checking by liveness that the stretch takes only `cpu` and
