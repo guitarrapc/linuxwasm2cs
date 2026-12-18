@@ -24,4 +24,12 @@
     <EmbeddedResource Include="../LinuxWasm2Cs/Generated/kernel-smp.sha256" LogicalName="kernel-smp.sha256" />
     <ProjectReference Include="../../external/wasm2cs/src/Wasm2Cs.Runtime/Wasm2Cs.Runtime.csproj" PrivateAssets="all" />
   </ItemGroup>
+  <!-- No source generators either: RunAnalyzers=false keeps the SDK's generators (LibraryImport,
+       JSON, Regex, logging, ...), which the kernel does not use but which walk and hold its
+       syntax: without them csc takes about 1.7 GB less memory and a third less CPU time. -->
+  <Target Name="RemoveSourceGenerators" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" />
+    </ItemGroup>
+  </Target>
 </Project>
