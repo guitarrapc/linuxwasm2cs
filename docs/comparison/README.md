@@ -17,8 +17,8 @@ They are updated together with the code.
 | Project | Version |
 | --- | --- |
 | goccy/linuxwasm2go | v0.2.0 (079bc8c, 2026-12-12): the bundle of goccy/linux-wasm v0.2.0, translated by wasm2go v0.7.0 |
-| linuxwasm2cs | v0.2.0 (`LinuxWasm2Cs` 0.2.0, cb6ff97): wasm2cs 8b7e4ae. Rows marked v0.3.0 were updated for wasm2cs 526d803 |
-| The kernel | unkernel `unkernel-up.wasm` v0.3.0-261211-8c60aa6 for both |
+| linuxwasm2cs | v0.16.0 (`LinuxWasm2Cs` 0.16.0, 5f04b4b): wasm2cs dfcc65c. Measured numbers are from v0.2.0 (wasm2cs 8b7e4ae) unless a row names a later version |
+| The kernel | unkernel's kernel. linuxwasm2go: the single-CPU kernel as built by goccy/linux-wasm v0.2.0. linuxwasm2cs: the release assets `unkernel-up.wasm` and `unkernel-smp.wasm` of unkernel v0.3.0-261211-8c60aa6 |
 
 ## Symbols
 
@@ -31,4 +31,5 @@ They are updated together with the code.
 
 - A change that adds or changes a feature updates its rows in the same PR.
 - A new release of either package, or a move of the `external/wasm2cs` submodule, updates "Versions compared" above and the measured numbers.
+- A scheduled review, twice a week, reads the pull requests merged into this repository since `reviewed.commit` in `upstream.json`, fixes the rows they made stale (and rows for features no table has yet) in one pull request, and moves `reviewed` on to the commit it checked.
 - `upstream.json` records the upstream commit these documents were last checked against. When upstream moves, the `upstream-sync` workflow opens an issue labelled `upstream-sync` with the new commits; the pull request that closes it updates the rows they affect, `upstream.json` and "Versions compared" (see [docs/github-actions.md](../github-actions.md#following-upstream)).

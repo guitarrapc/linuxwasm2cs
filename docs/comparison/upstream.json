@@ -10,5 +10,10 @@
       "release_pin": "scripts/gen-kernel.sh",
       "release_asset": "unkernel-up.wasm"
     }
-  ]
+  ],
+  "reviewed": {
+    "commit": "5f04b4b53c4d7cbc3db735e430f9a1a8906c3a31",
+    "date": "2026-12-18",
+    "note": "this repository's main, up to which merged pull requests were checked against these documents"
+  }
 }
