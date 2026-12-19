@@ -26,7 +26,7 @@ scripts/verify-attestation.sh                        # check the release's build
 scripts/gen-kernel.sh                                # download the kernel, verify it, and translate it
 scripts/verify-generated.sh --update                 # record the generated code's digests in linuxwasm2cs.sha256
 scripts/build-guard.sh                               # the guard helper per RID: Linux RIDs on Linux (linux-arm64 needs aarch64-linux-gnu-gcc), osx RIDs on macOS
-dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o .cache/r2r
+for rid in linux-x64 linux-arm64; do dotnet publish src/LinuxWasm2Cs -c Release -r $rid --self-contained false -p:PublishReadyToRun=true -o .cache/r2r/$rid; done
 dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=$PWD/.cache/r2r # build the package
 ```
 

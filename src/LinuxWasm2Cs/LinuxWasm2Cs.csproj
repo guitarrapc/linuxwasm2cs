@@ -67,20 +67,31 @@
   </ItemGroup>
 
   <!--
-    With ReadyToRunDir (set by CI after a ReadyToRun publish), the package also carries the
-    ReadyToRun image compiled there for linux-x64, in runtimes/linux-x64/lib/net11.0. A
-    linux-x64 app (a RID-less one too: its deps.json lists the asset and the host picks it by
-    RID) then starts from native code under the JIT (dotnet run, dotnet test) instead of
-    compiling the kernel's 15,000 methods, the hottest of them with MinOpts only. Every other
-    platform gets the IL in lib/net11.0: CoreCLR refuses a linux-x64 image outright elsewhere.
-    NativeAOT compiles the IL either way.
+    With ReadyToRunDir (set by CI after ReadyToRun publishes), the package also carries the
+    ReadyToRun images compiled in ReadyToRunDir/<rid> for each RID of ReadyToRunRids, in
+    runtimes/<rid>/lib/net11.0. An app on such a RID (a RID-less one too: its deps.json lists
+    the asset and the host picks it by RID) then starts from native code under the JIT
+    (dotnet run, dotnet test, an embedding host) instead of compiling the kernel's 15,000
+    methods, the hottest of them with MinOpts only. linux-arm64 is there for AWS Lambda and
+    other Graviton hosts. Every other platform gets the IL in lib/net11.0: CoreCLR refuses
+    another RID's image outright. NativeAOT compiles the IL either way.
   -->
+  <PropertyGroup>
+    <ReadyToRunRids Condition="'$(ReadyToRunRids)' == ''">linux-x64;linux-arm64</ReadyToRunRids>
+  </PropertyGroup>
   <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
+    <ReadyToRunRid Include="$(ReadyToRunRids)">
+      <Pack>true</Pack>
+      <PackagePath>runtimes/%(Identity)/lib/$(TargetFramework)/</PackagePath>
+    </ReadyToRunRid>
     <!-- A RID's lib folder replaces lib/ whole, so the runtime goes there too. -->
-    <None Include="$(ReadyToRunDir)/LinuxWasm2Cs.dll;$(ReadyToRunDir)/LinuxWasm2Cs.Smp.dll;$(ReadyToRunDir)/Wasm2Cs.Runtime.dll;$(ReadyToRunDir)/Wasm2Cs.Wasi.dll" Pack="true" PackagePath="runtimes/linux-x64/lib/$(TargetFramework)/" />
+    <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/LinuxWasm2Cs.dll')" />
+    <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/LinuxWasm2Cs.Smp.dll')" />
+    <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/Wasm2Cs.Runtime.dll')" />
+    <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/Wasm2Cs.Wasi.dll')" />
   </ItemGroup>
   <Target Name="CheckReadyToRunKernel" BeforeTargets="GenerateNuspec" Condition="'$(ReadyToRunDir)' != ''">
-    <Error Condition="!Exists('$(ReadyToRunDir)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/LinuxWasm2Cs.Smp.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel in $(ReadyToRunDir)" />
+    <Error Condition="!Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/LinuxWasm2Cs.Smp.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel for %(ReadyToRunRid.Identity) in $(ReadyToRunDir)/%(ReadyToRunRid.Identity)" />
   </Target>
 
   <Target Name="IncludeWasm2CsRuntime" DependsOnTargets="ResolveReferences">
