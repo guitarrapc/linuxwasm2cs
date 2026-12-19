@@ -210,42 +210,6 @@ public sealed unsafe partial class Kernel
     internal long G3;
     internal long G4;
     internal long G5;
-    internal ReadOnlyMemory<byte> D0;
-    internal ReadOnlyMemory<byte> D1;
-    internal ReadOnlyMemory<byte> D2;
-    internal ReadOnlyMemory<byte> D3;
-    internal ReadOnlyMemory<byte> D4;
-    internal ReadOnlyMemory<byte> D5;
-    internal ReadOnlyMemory<byte> D6;
-    internal ReadOnlyMemory<byte> D7;
-    internal ReadOnlyMemory<byte> D8;
-    internal ReadOnlyMemory<byte> D9;
-    internal ReadOnlyMemory<byte> D10;
-    internal ReadOnlyMemory<byte> D11;
-    internal ReadOnlyMemory<byte> D12;
-    internal ReadOnlyMemory<byte> D13;
-    internal ReadOnlyMemory<byte> D14;
-    internal ReadOnlyMemory<byte> D15;
-    internal ReadOnlyMemory<byte> D16;
-    internal ReadOnlyMemory<byte> D17;
-    internal ReadOnlyMemory<byte> D18;
-    internal ReadOnlyMemory<byte> D19;
-    internal ReadOnlyMemory<byte> D20;
-    internal ReadOnlyMemory<byte> D21;
-    internal ReadOnlyMemory<byte> D22;
-    internal ReadOnlyMemory<byte> D23;
-    internal ReadOnlyMemory<byte> D24;
-    internal ReadOnlyMemory<byte> D25;
-    internal ReadOnlyMemory<byte> D26;
-    internal ReadOnlyMemory<byte> D27;
-    internal ReadOnlyMemory<byte> D28;
-    internal ReadOnlyMemory<byte> D29;
-    internal ReadOnlyMemory<byte> D30;
-    internal ReadOnlyMemory<byte> D31;
-    internal ReadOnlyMemory<byte> D32;
-    internal ReadOnlyMemory<byte> D33;
-    internal ReadOnlyMemory<byte> D34;
-    internal ReadOnlyMemory<byte> D35;
     internal object?[]? E0;
     internal object?[]? E1;
     private readonly FuncRef?[] _refs = new FuncRef?[15932];
@@ -845,42 +809,12 @@ public sealed unsafe partial class Kernel
             14678, 14677, 14676, 14675, 14674, 14673, 14672, 14671, 14670, 14669, 14668, 14667, 14666, 14665, 14664, 14663,
             14662, 14661, 14660, 14659, 14658, 14657, 14656, 14655, 14654, 14653, 14652, 14651]));
         W.TableInitActive(Tab0, unchecked((uint)(unchecked((int)8829))), Refs([15771, 15770, 15769, 15768]));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)65536))), data.AsSpan(0, 12812));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)78352))), data.AsSpan(12812, 4444));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)82816))), data.AsSpan(17256, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)83040))), data.AsSpan(17480, 2640));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)85680))), data.AsSpan(20120, 104));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)85784))), data.AsSpan(20224, 48));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)85832))), data.AsSpan(20272, 152));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)85984))), data.AsSpan(20424, 64));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)86048))), data.AsSpan(20488, 32));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)86080))), data.AsSpan(20520, 408));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)86488))), data.AsSpan(20928, 328));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)86816))), data.AsSpan(21256, 8));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)86824))), data.AsSpan(21264, 1008));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)87832))), data.AsSpan(22272, 232));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)88064))), data.AsSpan(22504, 16));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)88080))), data.AsSpan(22520, 16));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)88096))), data.AsSpan(22536, 512));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)88608))), data.AsSpan(23048, 8));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)90112))), data.AsSpan(23056, 859760));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)949888))), data.AsSpan(882816, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)950112))), data.AsSpan(883040, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)950336))), data.AsSpan(883264, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)950560))), data.AsSpan(883488, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)950784))), data.AsSpan(883712, 224));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)951008))), data.AsSpan(883936, 36013));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)987024))), data.AsSpan(919949, 4520));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)991544))), data.AsSpan(924469, 360));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)991904))), data.AsSpan(924829, 48));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1015808))), data.AsSpan(924877, 8560));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1024384))), data.AsSpan(933437, 654832));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1679216))), data.AsSpan(1588269, 3256));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1682496))), data.AsSpan(1591525, 784));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1683280))), data.AsSpan(1592309, 1822));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1685102))), data.AsSpan(1594131, 18));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1685120))), data.AsSpan(1594149, 56));
-        if (init == InstanceInit.Full) W.InitActive(Mem0, unchecked((uint)(unchecked((int)1685248))), data.AsSpan(1594205, 140));
+        if (init == InstanceInit.Full) W.InitActiveRun(Mem0, data.AsSpan(0, 1594345), [
+            65536, 12812, 78352, 4444, 82816, 224, 83040, 2640, 85680, 104, 85784, 48, 85832, 152, 85984, 64,
+            86048, 32, 86080, 408, 86488, 328, 86816, 8, 86824, 1008, 87832, 232, 88064, 16, 88080, 16,
+            88096, 512, 88608, 8, 90112, 859760, 949888, 224, 950112, 224, 950336, 224, 950560, 224, 950784, 224,
+            951008, 36013, 987024, 4520, 991544, 360, 991904, 48, 1015808, 8560, 1024384, 654832, 1679216, 3256, 1682496, 784,
+            1683280, 1822, 1685102, 18, 1685120, 56, 1685248, 140]);
         if (init != InstanceInit.Resume) F_0.F83___wasm_init_memory(this);
     }
 
@@ -919,42 +853,12 @@ public sealed unsafe partial class Kernel
         ArgumentNullException.ThrowIfNull(memory);
         if (memory.Is64 != false) throw new ArgumentException("the memory's index type does not match memory 0", nameof(memory));
         byte[] data = __Data();
-        W.InitActive(memory, unchecked((uint)(unchecked((int)65536))), data.AsSpan(0, 12812));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)78352))), data.AsSpan(12812, 4444));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)82816))), data.AsSpan(17256, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)83040))), data.AsSpan(17480, 2640));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)85680))), data.AsSpan(20120, 104));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)85784))), data.AsSpan(20224, 48));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)85832))), data.AsSpan(20272, 152));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)85984))), data.AsSpan(20424, 64));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)86048))), data.AsSpan(20488, 32));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)86080))), data.AsSpan(20520, 408));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)86488))), data.AsSpan(20928, 328));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)86816))), data.AsSpan(21256, 8));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)86824))), data.AsSpan(21264, 1008));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)87832))), data.AsSpan(22272, 232));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)88064))), data.AsSpan(22504, 16));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)88080))), data.AsSpan(22520, 16));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)88096))), data.AsSpan(22536, 512));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)88608))), data.AsSpan(23048, 8));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)90112))), data.AsSpan(23056, 859760));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)949888))), data.AsSpan(882816, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)950112))), data.AsSpan(883040, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)950336))), data.AsSpan(883264, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)950560))), data.AsSpan(883488, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)950784))), data.AsSpan(883712, 224));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)951008))), data.AsSpan(883936, 36013));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)987024))), data.AsSpan(919949, 4520));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)991544))), data.AsSpan(924469, 360));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)991904))), data.AsSpan(924829, 48));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1015808))), data.AsSpan(924877, 8560));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1024384))), data.AsSpan(933437, 654832));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1679216))), data.AsSpan(1588269, 3256));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1682496))), data.AsSpan(1591525, 784));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1683280))), data.AsSpan(1592309, 1822));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1685102))), data.AsSpan(1594131, 18));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1685120))), data.AsSpan(1594149, 56));
-        W.InitActive(memory, unchecked((uint)(unchecked((int)1685248))), data.AsSpan(1594205, 140));
+        W.InitActiveRun(memory, data.AsSpan(0, 1594345), [
+            65536, 12812, 78352, 4444, 82816, 224, 83040, 2640, 85680, 104, 85784, 48, 85832, 152, 85984, 64,
+            86048, 32, 86080, 408, 86488, 328, 86816, 8, 86824, 1008, 87832, 232, 88064, 16, 88080, 16,
+            88096, 512, 88608, 8, 90112, 859760, 949888, 224, 950112, 224, 950336, 224, 950560, 224, 950784, 224,
+            951008, 36013, 987024, 4520, 991544, 360, 991904, 48, 1015808, 8560, 1024384, 654832, 1679216, 3256, 1682496, 784,
+            1683280, 1822, 1685102, 18, 1685120, 56, 1685248, 140]);
     }
 
     // ---------------------------------------------------------------- table calls

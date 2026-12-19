@@ -49,6 +49,15 @@ if [ ! -f "$wasm2cs/src/Wasm2Cs.Cli/Wasm2Cs.Cli.csproj" ]; then
 	echo "gen-kernel: wasm2cs is missing: run git submodule update --init" >&2
 	exit 1
 fi
+# kwemu's own JIT compiles guest code to wasm modules for the host to compile (kw_host_jit_caps
+# bit 0). Its two ways in from kw_run, a block that got hot (candidate, install) and a region that
+# grows (install), are only taken where the host said it compiles: never under NativeAOT, which
+# cannot compile code at run time (cs-linux's region JIT emits IL), and never on the SMP kernel,
+# whose hosts offer no JIT. Gated, they trap; ILC drops the emitter they alone reach (~0.5 MB of
+# the UP kernel's machine code), and the SMP kernel's is left out of the C# (~0.8 MB).
+jit_candidate='.Lemu.jitcore.Jit(a64.jit.emit).candidate'
+jit_install='.Lemu.jitcore.Jit(a64.jit.emit).install'
+up_jit='System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported'
 dotnet build "$wasm2cs/src/Wasm2Cs.Cli" -c Release -v quiet -nologo -o "$cache/wasm2cs" >/dev/null
 rm -rf "$out"
 mkdir -p "$out"
@@ -58,6 +67,7 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--no-bounds-checks --data resource-deflate --interrupt-checks --outer-loop-steps kw_run --wasi --no-inline-calls \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
+	--gate "$jit_candidate=$up_jit" --gate "$jit_install=$up_jit" \
 	--cs-overrides "$root/overrides/cs-overrides.json" \
 	--custom-section unkernel.initrd="$out/initrd.cpio" \
 	--custom-section unkernel.cmdline="$out/cmdline" \
@@ -78,6 +88,7 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--ordered-memory \
 	--outline "${WASM2CS_OUTLINE:-0}" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
+	--gate "$jit_candidate=false" --gate "$jit_install=false" \
 	--cs-overrides "$root/overrides/cs-overrides.json"
 echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
 # The pages of memory each kernel image declares (the least memory a host may give it).

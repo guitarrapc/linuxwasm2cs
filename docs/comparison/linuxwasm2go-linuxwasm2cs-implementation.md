@@ -10,7 +10,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | Converter | wasm2go, chosen by linux-wasm | wasm2cs, from the `external/wasm2cs` submodule |
 | Kernels | unkernel UP | unkernel UP and SMP |
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
-| Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides; UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
+| Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides, `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
 | Compiled by | the consumer's `go build` | here, by Roslyn (under 2 min); consumers get IL |
 | Release | a commit and a module tag | a `v*` tag: CI packs, stages it on nuget.org (a person promotes it) and attests it |
 | Provenance | the release's attestation is verified | unkernel's attestation verified on input; each release attests its own `.nupkg` |
@@ -22,7 +22,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | Functions | 15,398 | 15,395 |
 | Layout | root package + `base` + `p0`–`p6` (Go packages are split at 1 MiB) | one class per kernel (`Kernel`, `KernelSmp`), split over files of ~4 MiB |
 | Per architecture | pure Go, amd64 assembly, arm64 assembly | one IL assembly for every platform |
-| Size | ~480 MB of Go and assembly (UP) | C# 61 MB (UP) + 72 MB (SMP); IL ~15 + 17 MB |
+| Size | ~480 MB of Go and assembly (UP) | C# 61 MB (UP) + 68 MB (SMP); IL ~15 + 17 MB |
 | Calls between parts | `//go:linkname` aliases | ordinary static calls |
 | Function shape | `FnN(m *base.Module, l0 int64, …)` | `static F{index}_{name}(Kernel m, long l0, …)` |
 | Control flow | if/else where possible, `goto` otherwise | labels and `goto`, `switch` for `br_table` |
