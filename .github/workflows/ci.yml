@@ -90,8 +90,11 @@ jobs:
           path: .cache/guard/
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
-      - name: Compile the kernel ahead of time (ReadyToRun, linux-x64)
-        run: dotnet publish src/LinuxWasm2Cs -c Release -r linux-x64 --self-contained false -p:PublishReadyToRun=true -o .cache/r2r
+      - name: Compile the kernel ahead of time (ReadyToRun, linux-x64 and linux-arm64)
+        run: |
+          for rid in linux-x64 linux-arm64; do
+            dotnet publish src/LinuxWasm2Cs -c Release -r $rid --self-contained false -p:PublishReadyToRun=true -o .cache/r2r/$rid
+          done
       - name: Pack
         run: dotnet pack src/LinuxWasm2Cs -c Release -o artifacts -p:ReadyToRunDir=${{ github.workspace }}/.cache/r2r
       - name: Check the package
@@ -113,15 +116,17 @@ jobs:
           for f in $files; do
             unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
           done
-          # lib/ holds the IL (every platform); runtimes/linux-x64/lib the ReadyToRun image, larger than its IL.
-          for f in runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.dll runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.Smp.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Runtime.dll runtimes/linux-x64/lib/net11.0/Wasm2Cs.Wasi.dll; do
-            unzip -l artifacts/*.nupkg | grep -q " $f\$" || { echo "::error::$f is not in the package"; exit 1; }
-          done
+          # lib/ holds the IL (every platform); runtimes/<rid>/lib the ReadyToRun images, larger than their IL.
           il=$(stat -c %s src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.dll)
           lib=$(unzip -l artifacts/*.nupkg | awk '$4 == "lib/net11.0/LinuxWasm2Cs.dll" {print $1}')
-          r2r=$(unzip -l artifacts/*.nupkg | awk '$4 == "runtimes/linux-x64/lib/net11.0/LinuxWasm2Cs.dll" {print $1}')
           [ "$lib" -eq "$il" ] || { echo "::error::lib/net11.0/LinuxWasm2Cs.dll ($lib bytes) is not the IL ($il bytes)"; exit 1; }
-          [ "$r2r" -gt "$il" ] || { echo "::error::the linux-x64 LinuxWasm2Cs.dll ($r2r bytes) is not ReadyToRun (IL is $il bytes)"; exit 1; }
+          for rid in linux-x64 linux-arm64; do
+            for f in LinuxWasm2Cs.dll LinuxWasm2Cs.Smp.dll Wasm2Cs.Runtime.dll Wasm2Cs.Wasi.dll; do
+              unzip -l artifacts/*.nupkg | grep -q " runtimes/$rid/lib/net11.0/$f\$" || { echo "::error::runtimes/$rid/lib/net11.0/$f is not in the package"; exit 1; }
+            done
+            r2r=$(unzip -l artifacts/*.nupkg | awk -v f="runtimes/$rid/lib/net11.0/LinuxWasm2Cs.dll" '$4 == f {print $1}')
+            [ "$r2r" -gt "$il" ] || { echo "::error::the $rid LinuxWasm2Cs.dll ($r2r bytes) is not ReadyToRun (IL is $il bytes)"; exit 1; }
+          done
       - name: Add the manifest of the generated code
         run: cp linuxwasm2cs.sha256 artifacts/
       - uses: actions/upload-artifact@v7.0.2

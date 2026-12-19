@@ -41,7 +41,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | Fault → trap | the Go runtime | `wasm2cs_guard` native helper (Linux, macOS; linked into NativeAOT) and a vectored handler on Windows |
 | Copy-on-write images | memfd on Linux, variants elsewhere | `MemoryImage`: memfd `MAP_PRIVATE` on Linux, a copy elsewhere |
 | WASI | generated per OS | `Wasm2Cs.Wasi` library; generated glue forwards the 13 functions the kernel imports |
-| Native code | assembly per architecture | ReadyToRun image for linux-x64 in the package; IL elsewhere (NativeAOT compiles it) |
+| Native code | assembly per architecture | ReadyToRun images for linux-x64 and linux-arm64 in the package; IL elsewhere (NativeAOT compiles it) |
 
 ## Gaps that come from wasm2cs
 
@@ -52,7 +52,7 @@ Where linuxwasm2cs had less than linuxwasm2go because of wasm2cs. wasm2cs's [was
 | Step budget and `Interrupt()` | ✅ v0.3.0 |
 | Copy-on-write images, fork, restore of globals | ✅ v0.3.0 (`MemoryImage`, `LinearMemory.Fork()`, `SaveGlobals`/`RestoreGlobals`) |
 | Optimization at translation time | ✅ wasm2cs tree passes (CSE left to RyuJIT/ILC); under the plain JIT the largest methods still get MinOpts |
-| Native code in the package | 🟡 v0.5.0: ReadyToRun for linux-x64 only (another RID adds ~13 MB); elsewhere use NativeAOT |
+| Native code in the package | 🟡 ReadyToRun for linux-x64 (v0.5.0) and linux-arm64 (v0.18.0; the package grows from 53 to 92 MB); osx and Windows use the IL under the JIT, NativeAOT everywhere |
 | Fault → trap beyond Linux | ✅ v0.4.0: macOS and Windows |
 | Pre-sized memory, data-segment installer | ✅ v0.3.0 |
 | Constants for the table-call slots | ✅ v0.3.0 |

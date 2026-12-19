@@ -61,10 +61,14 @@ package for linux-x64, linux-arm64, osx-arm64 and osx-x64:
 `PublishAot` gives one file. On Windows (win-x64, win-arm64) the trap needs
 no helper: Wasm2Cs.Runtime installs a vectored exception handler of its own.
 
-For linux-x64 the package also carries the assemblies ReadyToRun-compiled
-(`runtimes/linux-x64/lib/net11.0`), so the kernel runs from native code under
-the JIT too (`dotnet run`, `dotnet test`, with or without a RID). Every other
-platform uses the IL in `lib/net11.0`, and NativeAOT compiles the IL.
+For linux-x64 and linux-arm64 the package also carries the assemblies
+ReadyToRun-compiled (`runtimes/<rid>/lib/net11.0`), so the kernel runs from
+native code under the JIT too (`dotnet run`, `dotnet test`, an app hosted on
+AWS Lambda's Graviton, with or without a RID). Without it the JIT compiles
+some 1,500 of the kernel's methods before an embedded machine answers its
+first command (about 0.45 s from a cs-linux boot template, 1.2 s booting).
+Every other platform (osx, Windows) uses the IL in `lib/net11.0`, and
+NativeAOT compiles the IL everywhere.
 
 ## Interrupts, snapshots and copy-on-write
 
@@ -152,7 +156,7 @@ CI builds the guard helper for the osx RIDs on a macOS runner, then runs
 committed code, the tests and
 `dotnet pack` on every push and
 pull request, and checks that the package holds both assemblies (IL in
-`lib/`, ReadyToRun for linux-x64, and Wasm2Cs.Wasi), the guard helper for each RID and its
+`lib/`, ReadyToRun for linux-x64 and linux-arm64, and Wasm2Cs.Wasi), the guard helper for each RID and its
 targets.
 The workflows and how their actions are locked: [docs/github-actions.md](github-actions.md).
 How the package compares with linuxwasm2go, feature by feature and in its generated code:
