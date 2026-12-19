@@ -45069,6 +45069,7 @@ internal static partial class F_104
     {
         unchecked
         {
+            if (!(System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported)) throw W.Unreachable();
             long l4 = 0L;
             long l5 = 0L;
             long l6 = 0L;
@@ -45210,6 +45211,7 @@ internal static partial class F_104
     {
         unchecked
         {
+            if (!(System.Runtime.CompilerServices.RuntimeFeature.IsDynamicCodeSupported)) throw W.Unreachable();
             long l5 = 0L;
             long l6 = 0L;
             long l7 = 0L;
