@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Prints the minimum pages of the memory a wasm module imports (its image size).
 
-  memory-pages.py MODULE.wasm
+  memory-pages.py MODULE.wasm          the minimum
+  memory-pages.py MODULE.wasm --max    the maximum (65536, 4 GiB, for a 32-bit memory without one)
+  memory-pages.py MODULE.wasm --is64   true for a memory64 memory, else false
 """
 import sys
 
@@ -32,7 +34,9 @@ def main():
                 elif kind == 2: # memory
                     flags = b[p]; p += 1
                     mn, p = uleb(b, p)
-                    print(mn)
+                    mx = uleb(b, p)[0] if flags & 1 else (1 << 48 if flags & 4 else 65536)
+                    what = sys.argv[2] if len(sys.argv) > 2 else ""
+                    print({"": mn, "--max": mx, "--is64": "true" if flags & 4 else "false"}[what])
                     return
                 elif kind == 3: # global
                     p += 2

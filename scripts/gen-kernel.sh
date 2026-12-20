@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Downloads unkernel's Linux kernel modules (WebAssembly), checks their digests, and translates
-# them into C# with wasm2cs into src/LinuxWasm2Cs/Generated: the UP kernel (class Kernel), with
-# the initramfs and command line the module carries in its custom sections, and the SMP kernel of
-# the same release (class KernelSmp: one instance per CPU on one shared memory).
+# Downloads the wasm64 Linux kernel modules of unkernel's release UNKERNEL_RELEASE, checks their
+# digests, and translates them into C# with wasm2cs into src/LinuxWasm2Cs/Generated: the UP kernel
+# (class Kernel), with the initramfs and command line the module carries in its custom sections,
+# and the SMP kernel of the same release (class KernelSmp: one instance per CPU on one shared
+# memory). The kernels are vmlinux, memory64 and table64, as .github/workflows/kernel.yml builds
+# them from the release's source and publishes them as this repository's prerelease KERNEL_TAG
+# (unkernel's releases ship only copies lowered to a 32-bit memory, which cannot pass 4 GiB).
 # WASM2CS_OUTLINE=16000 outlines large blocks and loops
 # (faster under the JIT, e.g. `dotnet run`; slower in a published ReadyToRun build).
 # overrides/cs-overrides.json gives C# bodies to runtime helpers whose wasm is slow (wasm2cs
@@ -17,20 +20,32 @@ UNKERNEL_ASSET=${UNKERNEL_ASSET:-unkernel-up.wasm}
 UNKERNEL_SHA256=${UNKERNEL_SHA256:-00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69}
 UNKERNEL_SMP_ASSET=${UNKERNEL_SMP_ASSET:-unkernel-smp.wasm}
 UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-39989e29104ca630eeeecc370f903150cbed52e8d14d886deb19db63293f3c49}
+# The wasm64 kernels kernel.yml built from UNKERNEL_RELEASE's source (kernel-<release>-wasm64).
+KERNEL_REPO=${KERNEL_REPO:-guitarrapc/linuxwasm2cs}
+KERNEL_TAG=${KERNEL_TAG:-kernel-${UNKERNEL_RELEASE#v}-wasm64}
+KERNEL_ASSET=${KERNEL_ASSET:-unkernel-up-wasm64.wasm}
+KERNEL_SHA256=${KERNEL_SHA256:-64352a622dd70e52f7038d3082faa3b324a4342ad7124e6ab5dfc2ddb9d5bd09}
+KERNEL_SMP_ASSET=${KERNEL_SMP_ASSET:-unkernel-smp-wasm64.wasm}
+KERNEL_SMP_SHA256=${KERNEL_SMP_SHA256:-7a79672f059bc8a8f0935852199d98bf1048b0cad26ba81054584ee9432f4150}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="$root/.cache"
-wasm="$cache/$UNKERNEL_RELEASE/$UNKERNEL_ASSET"
+wasm="$cache/$KERNEL_TAG/$KERNEL_ASSET"
 out="$root/src/LinuxWasm2Cs/Generated"
 
 digest() { (command -v sha256sum >/dev/null && sha256sum "$1" || shasum -a 256 "$1") | cut -d' ' -f1; }
-# fetch ASSET SHA256: downloads a release asset into the cache once and checks its digest.
+# fetch ASSET SHA256: downloads an asset of KERNEL_TAG into the cache once and checks its digest.
+# With GH_TOKEN set (CI; the repository may be private) it goes through the API.
 fetch() {
-	local file="$cache/$UNKERNEL_RELEASE/$1"
+	local file="$cache/$KERNEL_TAG/$1"
 	if [ ! -f "$file" ]; then
 		mkdir -p "$(dirname "$file")"
-		curl -fSL --proto '=https' --tlsv1.2 -o "$file.download" \
-			"https://github.com/$UNKERNEL_REPO/releases/download/$UNKERNEL_RELEASE/$1"
+		if [ -n "${GH_TOKEN:-}" ]; then
+			gh release download "$KERNEL_TAG" -R "$KERNEL_REPO" -p "$1" -O "$file.download" --clobber
+		else
+			curl -fSL --proto '=https' --tlsv1.2 -o "$file.download" \
+				"https://github.com/$KERNEL_REPO/releases/download/$KERNEL_TAG/$1"
+		fi
 		mv "$file.download" "$file"
 	fi
 	local sum
@@ -40,9 +55,9 @@ fetch() {
 		exit 1
 	fi
 }
-fetch "$UNKERNEL_ASSET" "$UNKERNEL_SHA256"
-fetch "$UNKERNEL_SMP_ASSET" "$UNKERNEL_SMP_SHA256"
-smp="$cache/$UNKERNEL_RELEASE/$UNKERNEL_SMP_ASSET"
+fetch "$KERNEL_ASSET" "$KERNEL_SHA256"
+fetch "$KERNEL_SMP_ASSET" "$KERNEL_SMP_SHA256"
+smp="$cache/$KERNEL_TAG/$KERNEL_SMP_ASSET"
 
 wasm2cs="$root/external/wasm2cs"
 if [ ! -f "$wasm2cs/src/Wasm2Cs.Cli/Wasm2Cs.Cli.csproj" ]; then
@@ -74,13 +89,13 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--custom-section unkernel.datadisk="$out/datadisk.kwsparse.gz"
 # The package embeds the initramfs gzip-compressed (1.6 MB -> 0.9 MB); -n leaves out the name and time.
 gzip -9nf "$out/initrd.cpio"
-echo "$UNKERNEL_SHA256" > "$out/kernel.sha256"
+echo "$KERNEL_SHA256" > "$out/kernel.sha256"
 # The SMP kernel carries the same initramfs and command line. Its build inlines kw_run into the
 # kernel's user-mode loop; outline-call.py moves it back into a function of its own (and checks
 # that the stretch takes only cpu and regs and gives only the event), so a host can put its own
 # guest CPU in kw_run's slot as on the UP kernel.
 python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
-	--func user_mode_loop --start 0x2192f --end 0x2a329 --params 3,0 --result 60 --name kw_run
+	--func user_mode_loop --start 0x20d5e --end 0x291dd --params 3,0 --result 60 --name kw_run
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
@@ -90,7 +105,7 @@ dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	--table-calls kw_run,kw_set_pgd,kw_flush_tlb_all,kw_flush_tlb_range \
 	--gate "$jit_candidate=false" --gate "$jit_install=false" \
 	--cs-overrides "$root/overrides/cs-overrides.json"
-echo "$UNKERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
+echo "$KERNEL_SMP_SHA256" > "$out/kernel-smp.sha256"
 # The pages of memory each kernel image declares (the least memory a host may give it).
 cat > "$out/KernelPages.cs" <<CS
 // Generated by scripts/gen-kernel.sh from the kernels' memory imports.
@@ -103,5 +118,11 @@ public static partial class KernelBundle
 
     /// <summary>The 64 KiB pages of memory <see cref="KernelSmp"/>'s image declares: the least a host gives it.</summary>
     public const ulong SmpImagePages = $(python3 "$root/scripts/memory-pages.py" "$smp");
+
+    /// <summary>The most 64 KiB pages the kernels' memory may have: 64 GiB (kernel.yml raises unkernel's 16).</summary>
+    public const ulong MaxPages = $(python3 "$root/scripts/memory-pages.py" "$wasm" --max);
+
+    /// <summary>Whether the kernels' memory is a memory64 (64-bit addresses): a host makes it with <c>is64: true</c>.</summary>
+    public const bool Memory64 = $(python3 "$root/scripts/memory-pages.py" "$wasm" --is64);
 }
 CS

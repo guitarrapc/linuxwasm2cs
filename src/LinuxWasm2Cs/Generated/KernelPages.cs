@@ -8,4 +8,10 @@ public static partial class KernelBundle
 
     /// <summary>The 64 KiB pages of memory <see cref="KernelSmp"/>'s image declares: the least a host gives it.</summary>
     public const ulong SmpImagePages = 185;
+
+    /// <summary>The most 64 KiB pages the kernels' memory may have: 64 GiB (kernel.yml raises unkernel's 16).</summary>
+    public const ulong MaxPages = 1048576;
+
+    /// <summary>Whether the kernels' memory is a memory64 (64-bit addresses): a host makes it with <c>is64: true</c>.</summary>
+    public const bool Memory64 = true;
 }

@@ -16,14 +16,14 @@ public sealed unsafe class KernelWasiTests : IDisposable
     private const int ErrnoSuccess = 0, ErrnoBadf = 8;
     private const int Scratch = 0x1000;
 
-    private readonly LinearMemory _memory = new(KernelBundle.ImagePages, 65536, reservePages: 4096, guarded: true);
+    private readonly LinearMemory _memory = new(KernelBundle.ImagePages, KernelBundle.MaxPages, reservePages: 4096, guarded: true, is64: KernelBundle.Memory64);
 
     public void Dispose() => _memory.Dispose();
 
     [Fact]
     public void ImagePagesIsTheLeastMemoryTheKernelTakes()
     {
-        using var small = new LinearMemory(KernelBundle.ImagePages - 1, 65536, reservePages: 4096, guarded: true);
+        using var small = new LinearMemory(KernelBundle.ImagePages - 1, KernelBundle.MaxPages, reservePages: 4096, guarded: true, is64: KernelBundle.Memory64);
         using var wasi = new WasiPreview1(new WasiConfig());
         var e = Assert.Throws<ArgumentException>(() => new Kernel(new Kernel.Imports
         {
