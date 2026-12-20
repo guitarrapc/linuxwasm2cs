@@ -12,7 +12,9 @@ wasm2cs at the commit the `external/wasm2cs` submodule points at. The generated 
 (`src/LinuxWasm2Cs/Generated`) is committed, and `linuxwasm2cs.sha256` is the
 manifest of those files. What the package holds and how a host uses it (WASI,
 `KernelBundle`, guarded memory, snapshots, the SMP kernel) is in
-[docs/package.md](docs/package.md).
+[docs/package.md](docs/package.md). Where the kernel's time goes in cs-linux, per C
+function, and why `overrides/` replaces the functions it does:
+[docs/kernel-profile.md](docs/kernel-profile.md).
 
 ## Updating
 

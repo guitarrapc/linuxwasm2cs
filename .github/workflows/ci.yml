@@ -147,6 +147,28 @@ jobs:
             artifacts/linuxwasm2cs.sha256
           if-no-files-found: error
 
+  # The tests on arm64 too: overrides with an arm64 body (crc32c's CRC32C instructions) are
+  # checked only where the CPU has the feature. The generated code is the committed code (the
+  # package job checks it), so this job does not translate the kernel again.
+  test-arm64:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch wasm2cs (submodule)
+        run: git submodule update --init --depth 1
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: "11.0.x"
+      - name: Build the guard helper
+        run: GUARD_RIDS=linux-arm64 CC_LINUX_ARM64=gcc AR_LINUX_ARM64=ar scripts/build-guard.sh
+      - name: Test
+        run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
+
   release:
     timeout-minutes: 30
     # A release always carries the osx RIDs: guard-osx must have run.

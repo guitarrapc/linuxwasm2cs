@@ -6,6 +6,15 @@
       "function": "__multi3",
       "params": ["i64", "i64", "i64", "i64", "i64"],
       "bodies": [{"feature": "any", "file": "multi3.cs"}]
+    },
+    {
+      "function": "crc32c",
+      "params": ["i32", "i64", "i64"],
+      "result": "i32",
+      "bodies": [
+        {"feature": "sse42", "file": "crc32c-sse42.cs"},
+        {"feature": "crc32", "file": "crc32c-crc32.cs"}
+      ]
     }
   ]
 }
