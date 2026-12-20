@@ -1,0 +1,31 @@
+# scripts/minopts-calls: calls to [AggressiveInlining] methods in methods the JIT compiles with MinOpts.
+# Remade with --update; CI fails when a method's count grows or a method joins the list.
+1067 LinuxWasm2Cs!ZSTD_decompressBlock_internal
+1136 LinuxWasm2Cs!_La64_decode_exec
+280 LinuxWasm2Cs!_La64_jit_emit_blockUse
+9000 LinuxWasm2Cs!_La64_jit_emit_emitOp
+1443 LinuxWasm2Cs!_La64_jit_generic_fpFast
+1061 LinuxWasm2Cs!_La64_jit_vec_decode
+723 LinuxWasm2Cs!_Lemu_jitcore_Jit_a64_jit_emit__Emit_cha
+1134 LinuxWasm2Cs!_Lemu_jitcore_Jit_a64_jit_emit__emitModu
+1664 LinuxWasm2Cs!_start
+970 LinuxWasm2Cs!dev_ioctl
+1220 LinuxWasm2Cs!ext4_fill_super
+1168 LinuxWasm2Cs!ext4_ioctl
+945 LinuxWasm2Cs!ext4_mb_new_blocks
+1349 LinuxWasm2Cs!kernel_clone
+1261 LinuxWasm2Cs!kw_run
+1087 LinuxWasm2Cs!l2cap_recv_frame
+860 LinuxWasm2Cs!vsnprintf
+2625 LinuxWasm2Cs.Smp!ZSTD_decompressBlock_internal
+2954 LinuxWasm2Cs.Smp!_La64_decode_exec
+2806 LinuxWasm2Cs.Smp!_La64_jit_vec_decode
+4642 LinuxWasm2Cs.Smp!_start
+2906 LinuxWasm2Cs.Smp!copy_process
+2305 LinuxWasm2Cs.Smp!dev_ioctl
+2606 LinuxWasm2Cs.Smp!ext4_fill_super
+2740 LinuxWasm2Cs.Smp!ext4_ioctl
+2305 LinuxWasm2Cs.Smp!ext4_mb_new_blocks
+2981 LinuxWasm2Cs.Smp!kw_run
+2288 LinuxWasm2Cs.Smp!l2cap_recv_frame
+1925 LinuxWasm2Cs.Smp!vsnprintf
