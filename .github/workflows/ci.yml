@@ -100,6 +100,14 @@ jobs:
           path: .cache/guard/
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
+      # Under the JIT a method past its MinOpts limits (60,000 B of IL, 20,000 instructions, ...)
+      # calls its [AggressiveInlining] helpers instead of inlining them: 0.20.0's kw_run did so
+      # 1,260 times and its guest ran 3 times slower under the JIT (cs-linux #271). Fails when a
+      # method has more such calls than scripts/minopts-calls.baseline (docs/package.md).
+      - name: Helper calls the JIT will not inline
+        run: |
+          dotnet run -c Release --project scripts/minopts-calls -- --baseline scripts/minopts-calls.baseline --top 15 \
+            src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.dll src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.Smp.dll
       - name: Compile the kernel ahead of time (ReadyToRun, linux-x64 and linux-arm64)
         run: |
           for rid in linux-x64 linux-arm64; do

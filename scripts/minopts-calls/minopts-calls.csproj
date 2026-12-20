@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- scripts/minopts-calls/Program.cs: calls the JIT will not inline because their caller is too big to optimize. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>minopts-calls</AssemblyName>
+  </PropertyGroup>
+</Project>
