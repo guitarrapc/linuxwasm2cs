@@ -19,7 +19,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>LinuxWasm2Cs</PackageId>
-    <Version>0.19.0</Version>
+    <Version>0.20.0</Version>
     <Authors>guitarrapc</Authors>
     <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on and a WASI preview1 implementation (Wasm2Cs.Wasi) that gives the kernel nothing of the host unless configured.</Description>
     <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
@@ -78,6 +78,9 @@
   -->
   <PropertyGroup>
     <ReadyToRunRids Condition="'$(ReadyToRunRids)' == ''">linux-x64;linux-arm64</ReadyToRunRids>
+    <!-- As for NativeAOT (buildTransitive/LinuxWasm2Cs.targets): inline into KernelSmp's kw_run to
+         its end. -->
+    <PublishReadyToRunCrossgen2ExtraArgs>--codegenopt:JitMaxLocalsToTrack=16384</PublishReadyToRunCrossgen2ExtraArgs>
   </PropertyGroup>
   <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
     <ReadyToRunRid Include="$(ReadyToRunRids)">

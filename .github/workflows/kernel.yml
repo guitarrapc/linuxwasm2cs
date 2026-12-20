@@ -1,0 +1,205 @@
+name: Kernel
+
+# Builds unkernel's wasm64 kernels (vmlinux: memory64 and table64), UP and SMP, from the source of
+# the release gen-kernel.sh pins, as goccy/linux-wasm does for linuxwasm2go: unkernel's releases ship
+# only the copies lowered to a 32-bit memory (vmlinux32.wasm), which cannot pass 4 GiB. Each kernel
+# is
+#   1. built with unkernel's own build (kernel/build.sh kernel / smp: the patched wasm-ld, clang 22,
+#      Zig 0.16, kwemu for a baseline CPU, as its release.yml builds them),
+#   2. optimized with the Binaryen it pins as its build optimizes the kernel it ships (-g -O2), but
+#      without --memory64-lowering and --table64-lowering,
+#   3. given a memory import maximum of 64 GiB (scripts/memory-max.py; unkernel links 16 GiB, and the
+#      kernel reads only the size it is given), and
+#   4. given the release's unkernel.* sections (initramfs, command line, data disk template;
+#      scripts/graft-kernel.py), so gen-kernel.sh translates it as it does a release asset.
+# On a push to main or by hand, the kernels are published as the prerelease
+# kernel-<release>-wasm64 with a build-provenance attestation; gen-kernel.sh pins their digests.
+# The patched wasm-ld takes about an hour to build; it is cached by LLVM commit and patches.
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - scripts/graft-kernel.py
+      - scripts/memory-max.py
+      - .github/workflows/kernel.yml
+  pull_request:
+    paths:
+      - scripts/graft-kernel.py
+      - scripts/memory-max.py
+      - .github/workflows/kernel.yml
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the kernels as the prerelease kernel-<release>-wasm64
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kernel-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CLANG_PACKAGES: clang-22 lld-22 llvm-22 cmake ninja-build flex bison bc m4 e2fsprogs patch meson pkg-config
+  ZIG_VERSION: 0.16.0
+  # 64 GiB in 64 KiB pages, as linux-wasm's KERNEL_MAX_MEMORY.
+  KERNEL_MAX_PAGES: 1048576
+
+jobs:
+  toolchain:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      release: ${{ steps.pin.outputs.release }}
+      commit: ${{ steps.pin.outputs.commit }}
+      key: ${{ steps.pin.outputs.key }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find the pinned release and fetch its source
+        id: pin
+        run: |
+          eval "$(grep -E '^UNKERNEL_(REPO|RELEASE)=' scripts/gen-kernel.sh)"
+          git clone --filter=blob:none --no-checkout "https://github.com/$UNKERNEL_REPO" "$RUNNER_TEMP/unkernel"
+          git -C "$RUNNER_TEMP/unkernel" -c advice.detachedHead=false checkout "$UNKERNEL_RELEASE"
+          commit=$(git -C "$RUNNER_TEMP/unkernel" rev-parse HEAD)
+          llvm=$(sed -n 's/^LLVM_COMMIT=//p' "$RUNNER_TEMP/unkernel/kernel/build.sh")
+          patches=$(cat "$RUNNER_TEMP"/unkernel/kernel/patches/llvm/*.patch | sha256sum | cut -c1-16)
+          {
+            echo "release=$UNKERNEL_RELEASE"
+            echo "commit=$commit"
+            echo "key=wasm-ld-${{ runner.os }}-$llvm-$patches"
+          } >> "$GITHUB_OUTPUT"
+      - name: Cache the patched wasm-ld
+        id: cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/unkernel/vendor/build/lld22/bin/lld
+            ${{ runner.temp }}/unkernel/vendor/toolchain/bin
+          key: ${{ steps.pin.outputs.key }}
+      - name: Install clang 22 and host tools
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo install -d -m 0755 /etc/apt/keyrings
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/keyrings/apt.llvm.org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] http://apt.llvm.org/noble/ llvm-toolchain-noble-22 main" |
+            sudo tee /etc/apt/sources.list.d/llvm-22.list >/dev/null
+          sudo apt-get update -q
+          # shellcheck disable=SC2086
+          sudo apt-get install -y -q --no-install-recommends $CLANG_PACKAGES
+          echo /usr/lib/llvm-22/bin >> "$GITHUB_PATH"
+      - name: Build the patched wasm-ld
+        if: steps.cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}/unkernel
+        run: kernel/build.sh toolchain
+
+  kernel:
+    needs: toolchain
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      UNKERNEL_RELEASE: ${{ needs.toolchain.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the release's source
+        run: |
+          eval "$(grep -E '^UNKERNEL_REPO=' scripts/gen-kernel.sh)"
+          git clone --filter=blob:none --no-checkout "https://github.com/$UNKERNEL_REPO" "$RUNNER_TEMP/unkernel"
+          git -C "$RUNNER_TEMP/unkernel" -c advice.detachedHead=false checkout "${{ needs.toolchain.outputs.commit }}"
+      - name: Restore the patched wasm-ld
+        uses: actions/cache@v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/unkernel/vendor/build/lld22/bin/lld
+            ${{ runner.temp }}/unkernel/vendor/toolchain/bin
+          key: ${{ needs.toolchain.outputs.key }}
+          fail-on-cache-miss: true
+      - name: Install clang 22 and host tools
+        run: |
+          sudo install -d -m 0755 /etc/apt/keyrings
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/keyrings/apt.llvm.org.asc >/dev/null
+          echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.asc] http://apt.llvm.org/noble/ llvm-toolchain-noble-22 main" |
+            sudo tee /etc/apt/sources.list.d/llvm-22.list >/dev/null
+          sudo apt-get update -q
+          # shellcheck disable=SC2086
+          sudo apt-get install -y -q --no-install-recommends $CLANG_PACKAGES
+          echo /usr/lib/llvm-22/bin >> "$GITHUB_PATH"
+      - name: Install Zig
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/zig.tar.xz" "https://ziglang.org/download/$ZIG_VERSION/zig-x86_64-linux-$ZIG_VERSION.tar.xz"
+          mkdir -p "$RUNNER_TEMP/zig"
+          tar -xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP/zig" --strip-components 1
+          echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+      # As unkernel's release.yml: kwemu for a baseline CPU, then both kernels of the one tree.
+      - name: Build the kernels
+        working-directory: ${{ runner.temp }}/unkernel
+        run: |
+          # build.sh checks the toolchain against this stamp (llvm_patches_sum).
+          [ -f vendor/toolchain/bin/.llvm-patches ] ||
+            cat kernel/patches/llvm/*.patch | sha256sum | cut -d' ' -f1 > vendor/toolchain/bin/.llvm-patches
+          zig build -Dkwemu-jit=true -Dcpu=baseline
+          zig build -Dkwemu-jit=true -Dkwemu-atomics=true -Dcpu=baseline --prefix vendor/build/kwemu-smp
+          export KWEMU="$PWD/zig-out/lib/libkwemu.a" KWEMU_SMP="$PWD/vendor/build/kwemu-smp/lib/libkwemu.a"
+          kernel/build.sh kernel
+          kernel/build.sh smp
+          kernel/build.sh binaryen
+          ls -l vendor/build/kernel/vmlinux vendor/build/kernel-smp/vmlinux
+      - name: Optimize without lowering, raise the memory maximum, graft the release's sections
+        run: |
+          u="$RUNNER_TEMP/unkernel"
+          wasm_opt="$u/vendor/toolchain/binaryen/bin/wasm-opt"
+          mkdir -p out release work
+          for k in up smp; do
+            dir=kernel; [ "$k" = up ] || dir=kernel-smp
+            "$wasm_opt" "$u/vendor/build/$dir/vmlinux" -g -O2 -o "work/vmlinux-$k-O2.wasm"
+            python3 scripts/memory-max.py "work/vmlinux-$k-O2.wasm" "work/vmlinux-$k-max.wasm" "$KERNEL_MAX_PAGES" | tee -a out/build.txt
+            curl -fsSL -o "release/unkernel-$k.wasm" \
+              "https://github.com/pithings/unkernel/releases/download/$UNKERNEL_RELEASE/unkernel-$k.wasm"
+            python3 scripts/graft-kernel.py "work/vmlinux-$k-max.wasm" "release/unkernel-$k.wasm" "out/unkernel-$k-wasm64.wasm" | tee -a out/build.txt
+          done
+          "$wasm_opt" --version | tee -a out/build.txt
+          (cd out && sha256sum unkernel-up-wasm64.wasm unkernel-smp-wasm64.wasm | tee SHA256SUMS)
+          {
+            echo "### wasm64 kernels of $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }})"
+            echo '```'
+            cat out/build.txt out/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: kernel-wasm64
+          path: out/
+          if-no-files-found: error
+      - uses: actions/attest-build-provenance@v4.2.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || inputs.publish
+        with:
+          subject-path: out/unkernel-*-wasm64.wasm
+      - name: Publish the kernels as a prerelease
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="kernel-${UNKERNEL_RELEASE#v}-wasm64"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "$tag exists: its assets stay (a tag names one build)"
+            gh release download "$tag" -p SHA256SUMS -O - | diff - out/SHA256SUMS && echo "this build gave the same kernels"
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "$tag" \
+              --notes "unkernel $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }}): vmlinux (wasm64) of the UP and SMP builds, wasm-opt -g -O2 without lowering, memory maximum $KERNEL_MAX_PAGES pages, the release's unkernel.* sections; built by run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              out/unkernel-up-wasm64.wasm out/unkernel-smp-wasm64.wasm out/SHA256SUMS
+          fi
+          echo "published: $tag" >> "$GITHUB_STEP_SUMMARY"

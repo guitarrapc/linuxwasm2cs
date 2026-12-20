@@ -1,5 +1,19 @@
 <Project>
   <!--
+    NativeAOT: let the code generator track more locals in a method. It stops inlining into a method
+    once the method has 90% of JitMaxLocalsToTrack (default 1024) locals, its own and those its
+    inlined calls brought, and kwemu's interpreter loop (kw_run, some 7,000 lines) in KernelSmp
+    reaches that: its later memory accesses stayed calls (W.Ea64G, Ordered.Load/Store), and the
+    interpreter with two vCPUs ran 2-3x slower than with one. -p:LinuxWasm2CsJitMaxLocalsToTrack=false
+    leaves the code generator's default.
+  -->
+  <PropertyGroup>
+    <LinuxWasm2CsJitMaxLocalsToTrack Condition="'$(LinuxWasm2CsJitMaxLocalsToTrack)' == ''">16384</LinuxWasm2CsJitMaxLocalsToTrack>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PublishAot)' == 'true' And '$(LinuxWasm2CsJitMaxLocalsToTrack)' != 'false'">
+    <IlcArg Include="--codegenopt:JitMaxLocalsToTrack=$(LinuxWasm2CsJitMaxLocalsToTrack)" />
+  </ItemGroup>
+  <!--
     NativeAOT: link wasm2cs's guard helper into the binary, so that a fault in the kernel's guarded
     memory becomes a trap in a single file. The JIT loads runtimes/<rid>/native/libwasm2cs_guard.so
     (Linux) or libwasm2cs_guard.dylib (macOS). Windows needs no helper: Wasm2Cs.Runtime installs a

@@ -8,12 +8,12 @@ How each is made and what the generated code looks like, in short. What each giv
 | --- | --- | --- |
 | Where the kernel is translated | in goccy/linux-wasm's CI; this repository vendors the result | here: `scripts/gen-kernel.sh`, output committed and regenerated in CI to check it |
 | Converter | wasm2go, chosen by linux-wasm | wasm2cs, from the `external/wasm2cs` submodule |
-| Kernels | unkernel UP | unkernel UP and SMP |
+| Kernels | unkernel UP, wasm64, built from source by linux-wasm | unkernel UP and SMP, wasm64, built from source by `kernel.yml` |
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
 | Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides, `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
 | Compiled by | the consumer's `go build` | here, by Roslyn (under 2 min); consumers get IL |
 | Release | a commit and a module tag | a `v*` tag: CI packs, stages it on nuget.org (a person promotes it) and attests it |
-| Provenance | the release's attestation is verified | unkernel's attestation verified on input; each release attests its own `.nupkg` |
+| Provenance | the release's attestation is verified | unkernel's attestation verified on input, and `kernel.yml`'s on the wasm64 kernels it builds from that release's source; each release attests its own `.nupkg` |
 
 ## The generated code
 

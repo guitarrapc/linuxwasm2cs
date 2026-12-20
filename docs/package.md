@@ -5,9 +5,10 @@ built and checked is in the [README](../README.md).
 
 ## Translation
 
-`scripts/gen-kernel.sh` downloads the kernel modules (`unkernel-up.wasm` and
-`unkernel-smp.wasm`) of an unkernel release, checks their SHA-256, and
-translates them with wasm2cs at the
+`scripts/gen-kernel.sh` downloads the wasm64 kernel modules
+(`unkernel-up-wasm64.wasm` and `unkernel-smp-wasm64.wasm`) of this
+repository's prerelease `kernel-<unkernel release>-wasm64`, checks their
+SHA-256, and translates them with wasm2cs at the
 release (`v*` tag) the `external/wasm2cs` submodule points at
 (`scripts/check-wasm2cs-tag.sh` fails CI on an untagged commit; wasm2cs
 [docs/releasing.md](https://github.com/guitarrapc/wasm2cs/blob/main/docs/releasing.md)), into
@@ -16,6 +17,36 @@ can be read and diffed in the repository. The package carries the
 translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line),
 the `Wasm2Cs.Runtime.dll` it was generated against, and wasm2cs's WASI preview1
 implementation, `Wasm2Cs.Wasi.dll`.
+
+## The wasm64 kernels
+
+unkernel's releases ship kernels lowered to a 32-bit memory and table
+(`vmlinux32.wasm`, which every browser runs), so a machine could not have more
+than 4 GiB. As goccy/linux-wasm v0.3.0 does for linuxwasm2go v0.3.0,
+`.github/workflows/kernel.yml` builds `vmlinux` itself (memory64 and table64),
+UP and SMP, from the source of the release `gen-kernel.sh` pins, with
+unkernel's own build (its patched wasm-ld, clang 22, Zig 0.16, kwemu for a
+baseline CPU), then
+
+1. optimizes it with the Binaryen unkernel pins, `-g -O2` as unkernel's build
+   optimizes the kernel it ships, but without `--memory64-lowering` and
+   `--table64-lowering`;
+2. raises its memory import's maximum to 64 GiB (`scripts/memory-max.py`;
+   unkernel links 16 GiB, and the kernel reads only the size it is given);
+3. gives it the release's `unkernel.*` sections (initramfs, command line, data
+   disk template; `scripts/graft-kernel.py`);
+
+and publishes both kernels as the prerelease `kernel-<release>-wasm64` with a
+build-provenance attestation (on `main`, or by hand with `publish`). Two builds
+of the same commit gave the same digests. The patched wasm-ld takes about an
+hour to build the first time and is cached.
+
+A host makes the kernel's memory a memory64: `new LinearMemory(...,
+KernelBundle.MaxPages, ..., is64: KernelBundle.Memory64)`. The translated code
+compares each address with the memory's reservation (one compare per access;
+the guard after it covers offset and width), so a machine reserves only the
+memory it is given, whatever the maximum. The kernel's imports and exports
+are unchanged: they already passed pointers as i64.
 
 ## The kernel's WASI
 
@@ -72,6 +103,18 @@ first command (about 0.45 s from a cs-linux boot template, 1.2 s booting).
 Every other platform (osx, Windows) uses the IL in `lib/net11.0`, and
 NativeAOT compiles the IL everywhere.
 
+The same targets raise the code generator's `JitMaxLocalsToTrack` to 16384
+for NativeAOT (`--codegenopt`), and the ReadyToRun images are compiled with it.
+The code generator stops inlining into a method once the method holds 90% of
+that many locals (1024 by default), counting the ones its inlined calls bring.
+kwemu's interpreter loop in `KernelSmp` reaches it, and its later memory
+accesses stayed calls to `W.Ea64G` and `Ordered.Load`/`Store`. With two vCPUs
+the interpreter ran 2-4x slower than with one. With the setting, two vCPUs run
+as fast as one (cs-linux `--jit=none --cpus 2` on x64: loop 36.1 s to 10.9 s,
+gzip 44.7 s to 8.2 s). `-p:LinuxWasm2CsJitMaxLocalsToTrack=false` leaves the
+default. Under the JIT, the code generator reads the setting only from the
+environment (`DOTNET_JitMaxLocalsToTrack=16384`).
+
 ## Interrupts, snapshots and copy-on-write
 
 The kernel checks for `Interrupt()` at its loop headers (wasm2cs
@@ -104,7 +147,7 @@ kwemu's run loop (`kw_run`) into the kernel's user-mode loop;
 translating, after checking by liveness that the stretch takes only `cpu` and
 `regs` and gives only the event, so `KernelSmp` has the same four table-call
 slots as `Kernel` (`KernelSmp.KwRunSlot` and the rest, at other numbers).
-`KernelBundle.SmpKernelDigest` is the released wasm's SHA-256. The host contract is unkernel's
+`KernelBundle.SmpKernelDigest` is the translated wasm's SHA-256. The host contract is unkernel's
 `.agents/kernel/smp.md`. It is compiled into an assembly of its own,
 `LinuxWasm2Cs.Smp.dll`, in the same package and namespace, so that neither
 compilation needs the memory of both kernels at once.
@@ -139,8 +182,12 @@ dotnet test tests/LinuxWasm2Cs.Tests
   no self-hosted runner, the release's version and commit; no GitHub token),
   then `scripts/kernel-split.py` checks that `unkernel-up.wasm` is the bundle
   without its SMP patch section, byte for byte, and that `unkernel-smp.wasm` is
-  the module the patch makes (by the SHA-256 in the patch's header). CI runs it
-  before generating the kernel.
+  the module the patch makes (by the SHA-256 in the patch's header). Then the
+  wasm64 kernels: `gh attestation verify` against this repository's
+  attestations (signer `kernel.yml`, no self-hosted runner; online, with a
+  token while the repository is private), their pinned SHA-256, and
+  `scripts/graft-kernel.py --check`: their `unkernel.*` sections are the
+  release kernels', byte for byte. CI runs it before generating the kernel.
 - `scripts/gen-kernel.sh` — the kernel module matches its pinned SHA-256.
 - `scripts/verify-generated.sh` — the generated code matches
   `linuxwasm2cs.sha256`, file by file, and no file is outside it (the

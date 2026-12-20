@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Checks the provenance of the unkernel release gen-kernel.sh translates: that its two kernels
-# (UNKERNEL_ASSET, UNKERNEL_SMP_ASSET) were built by unkernel's own release workflow on a
-# GitHub-hosted runner.
+# Checks the provenance of the kernels gen-kernel.sh translates: that the two kernels of the
+# unkernel release (UNKERNEL_ASSET, UNKERNEL_SMP_ASSET) were built by unkernel's own release
+# workflow on a GitHub-hosted runner (steps 1-3), and that the wasm64 kernels built from that
+# release's source (KERNEL_ASSET, KERNEL_SMP_ASSET of KERNEL_TAG) were built by this repository's
+# kernel.yml on a GitHub-hosted runner and carry the release's unkernel.* sections (step 4).
 #
 # unkernel's release.yml signs a SLSA build-provenance attestation (npm trusted publishing with
 # --provenance, Sigstore) of its npm package unkernel.tgz, which it also attaches to the GitHub
@@ -16,13 +18,17 @@
 #   3. scripts/kernel-split.py checks that the kernels are the ones the attested bundle
 #      (dist/unkernel.wasm in the package) makes, byte for byte (the UP kernel) and by the hashes in
 #      its SMP patch's header (the SMP kernel), and the kernels have gen-kernel.sh's pinned digests.
+#   4. the wasm64 kernels are verified with `gh attestation verify` against KERNEL_REPO's
+#      attestations (signer .github/workflows/kernel.yml; online, so with a GitHub token while the
+#      repository is private), have gen-kernel.sh's pinned digests, and their unkernel.* sections
+#      (initramfs, command line, data disk template) are the release kernels', byte for byte.
 # Needs curl, jq, gh, python3 and tar. The release and digests are gen-kernel.sh's, or the same
 # environment variables.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 # gen-kernel.sh's UNKERNEL_* defaults (lines VAR=${VAR:-value}), unless the environment sets them.
-eval "$(grep -E '^UNKERNEL_[A-Z0-9_]+=\$\{UNKERNEL_[A-Z0-9_]+:-[^}]*\}$' "$root/scripts/gen-kernel.sh")"
+eval "$(grep -E '^(UN)?KERNEL_[A-Z0-9_]+=\$\{(UN)?KERNEL_[A-Z0-9_]+:-.*\}$' "$root/scripts/gen-kernel.sh")"
 UNKERNEL_WORKFLOW=${UNKERNEL_WORKFLOW:-$UNKERNEL_REPO/.github/workflows/release.yml}
 UNKERNEL_NPM=${UNKERNEL_NPM:-unkernel}
 
@@ -83,3 +89,31 @@ for pin in "$UNKERNEL_ASSET:$UNKERNEL_SHA256" "$UNKERNEL_SMP_ASSET:$UNKERNEL_SMP
 	[ "$sum" = "${pin#*:}" ] || { echo "verify-attestation: ${pin%%:*} has digest $sum, gen-kernel.sh pins ${pin#*:}" >&2; exit 1; }
 done
 echo "==> $UNKERNEL_ASSET and $UNKERNEL_SMP_ASSET come from the attested $UNKERNEL_RELEASE build"
+
+kdir="$root/.cache/$KERNEL_TAG"
+mkdir -p "$kdir"
+for asset in "$KERNEL_ASSET" "$KERNEL_SMP_ASSET"; do
+	if [ ! -f "$kdir/$asset" ]; then
+		if [ -n "${GH_TOKEN:-}" ]; then
+			gh release download "$KERNEL_TAG" -R "$KERNEL_REPO" -p "$asset" -O "$kdir/$asset.download" --clobber
+		else
+			curl -fsSL --proto '=https' --tlsv1.2 -o "$kdir/$asset.download" \
+				"https://github.com/$KERNEL_REPO/releases/download/$KERNEL_TAG/$asset"
+		fi
+		mv "$kdir/$asset.download" "$kdir/$asset"
+	fi
+done
+echo "==> verifying the wasm64 kernels of $KERNEL_TAG (signer $KERNEL_REPO/.github/workflows/kernel.yml)"
+for asset in "$KERNEL_ASSET" "$KERNEL_SMP_ASSET"; do
+	gh attestation verify "$kdir/$asset" -R "$KERNEL_REPO" \
+		--signer-workflow "$KERNEL_REPO/.github/workflows/kernel.yml" \
+		--deny-self-hosted-runners >/dev/null
+	echo "    $asset"
+done
+for pin in "$KERNEL_ASSET:$KERNEL_SHA256" "$KERNEL_SMP_ASSET:$KERNEL_SMP_SHA256"; do
+	sum=$(digest "$kdir/${pin%%:*}")
+	[ "$sum" = "${pin#*:}" ] || { echo "verify-attestation: ${pin%%:*} has digest $sum, gen-kernel.sh pins ${pin#*:}" >&2; exit 1; }
+done
+python3 "$root/scripts/graft-kernel.py" --check "$kdir/$KERNEL_ASSET" "$dir/$UNKERNEL_ASSET"
+python3 "$root/scripts/graft-kernel.py" --check "$kdir/$KERNEL_SMP_ASSET" "$dir/$UNKERNEL_SMP_ASSET"
+echo "==> $KERNEL_ASSET and $KERNEL_SMP_ASSET come from the attested kernel.yml build of $UNKERNEL_RELEASE's source"

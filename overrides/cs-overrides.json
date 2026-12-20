@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "memory64": false,
+  "memory64": true,
   "functions": [
     {
       "function": "__multi3",

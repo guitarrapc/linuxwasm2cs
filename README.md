@@ -5,10 +5,10 @@ for WebAssembly, translated into C# by
 [wasm2cs](https://github.com/guitarrapc/wasm2cs): the NuGet package
 `LinuxWasm2Cs`.
 
-`scripts/gen-kernel.sh` downloads the kernel modules (`unkernel-up.wasm` and
-`unkernel-smp.wasm`) of an unkernel release, checks their SHA-256 and their
-build provenance, and translates them with wasm2cs at the commit the
-`external/wasm2cs` submodule points at. The generated code
+`scripts/gen-kernel.sh` downloads the wasm64 kernel modules (UP and SMP) that
+`.github/workflows/kernel.yml` builds from the source of an unkernel release,
+checks their SHA-256 and their build provenance, and translates them with
+wasm2cs at the commit the `external/wasm2cs` submodule points at. The generated code
 (`src/LinuxWasm2Cs/Generated`) is committed, and `linuxwasm2cs.sha256` is the
 manifest of those files. What the package holds and how a host uses it (WASI,
 `KernelBundle`, guarded memory, snapshots, the SMP kernel) is in
@@ -17,9 +17,11 @@ manifest of those files. What the package holds and how a host uses it (WASI,
 ## Updating
 
 Set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh` to the
-unkernel release (or move the `external/wasm2cs` submodule to a wasm2cs
-release tag, `git -C external/wasm2cs checkout vX.Y.Z`), bump `<Version>`
-in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
+unkernel release, run `kernel.yml` (on `main`, or by hand with `publish`) and
+set `KERNEL_SHA256` and `KERNEL_SMP_SHA256` to the digests it publishes (or
+move the `external/wasm2cs` submodule to a wasm2cs release tag,
+`git -C external/wasm2cs checkout vX.Y.Z`), bump `<Version>` in
+`src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 
 ```sh
 git submodule update --init                          # fetch wasm2cs
@@ -44,7 +46,9 @@ dotnet test tests/LinuxWasm2Cs.Tests
 - `verify-attestation.sh` — the release's kernels come from unkernel's npm
   package, whose SLSA build-provenance attestation, signed by unkernel's
   `release.yml` on a GitHub-hosted runner, is checked offline with
-  `gh attestation verify --bundle`.
+  `gh attestation verify --bundle`; the wasm64 kernels carry the release's
+  initramfs and command line, and their attestation is signed by `kernel.yml`
+  on a GitHub-hosted runner.
 - `gen-kernel.sh` — the kernel modules match their pinned SHA-256.
 - `verify-generated.sh` — the generated code matches `linuxwasm2cs.sha256`,
   file by file, and nothing else is there.

@@ -40,6 +40,7 @@ jobs:
   package:
     permissions:
       contents: read
+      attestations: read
     needs: guard-osx
     if: ${{ !cancelled() && (needs.guard-osx.result == 'success' || needs.guard-osx.result == 'skipped') }}
     runs-on: ubuntu-26.04
@@ -62,11 +63,17 @@ jobs:
           path: .cache
           key: unkernel-${{ hashFiles('scripts/gen-kernel.sh') }}-${{ hashFiles('.gitmodules') }}
       # unkernel attests its release build (SLSA provenance of the npm package, which carries the
-      # bundle both kernels are split from): verify it offline before translating them.
+      # bundle both kernels are split from), and kernel.yml attests the wasm64 kernels it built from
+      # that release's source: verify both before translating them. The token reads this
+      # repository's prerelease and attestations while it is private.
       - name: Verify the kernel's build provenance
         run: scripts/verify-attestation.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Generate kernel
         run: scripts/gen-kernel.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Check the generated code against the manifest
         run: scripts/verify-generated.sh
       # The translation is deterministic: generating it again from the pinned kernel and the
