@@ -13,183 +13,6 @@ public sealed unsafe partial class KernelSmp
 {
 internal static partial class F_82
 {
-    internal static int F12945_nf_tables_module_init(KernelSmp m)
-    {
-        unchecked
-        {
-            int l0 = 0;
-            int l1 = 0;
-            int l2 = 0;
-            int l3 = 0;
-            long l4 = 0L;
-            long l5 = 0L;
-            long l6 = 0L;
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            ulong L = m.Mem0.Limit;
-            i0 = F_74.F11666_register_pernet_subsys(m, 2241264L);
-            l0 = i0;
-            if (!(l0 >= 0)) goto L1;
-            F_82.F12887_nft_register_chain_type(m, 906800L);
-            l0 = 0;
-            l1 = 1;
-            L3:;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l3 = l0;
-            if (!(l1 == 0)) goto L6;
-            l4 = 903064L;
-            l5 = 1L;
-            L8:;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            l6 = (l4 + 8L);
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8));
-            i0 = F_82.F12890_nft_register_expr(m, j0);
-            l2 = i0;
-            if (l2 != 0) goto L7;
-            l4 = l6;
-            l5 = (l5 + 1L);
-            if (l5 != 16L) goto L8;
-            i0 = 0;
-            goto L2;
-            L7:;
-            if (l5 == 1L) goto L4;
-            L9:;
-            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8));
-            F_82.F12891_nft_unregister_expr(m, j0);
-            l4 = (l4 - 8L);
-            l5 = (l5 - 1L);
-            if ((ulong)l5 > (ulong)1L) goto L9;
-            goto L4;
-            L6:;
-            l0 = 1;
-            l1 = 0;
-            i0 = F_82.F12922_nft_register_obj(m, 2242400L);
-            l2 = i0;
-            if (l2 == 0) goto L3;
-            L4:;
-            if (!((l3 & 1) != 0)) goto L11;
-            F_82.F12923_nft_unregister_obj(m, 2242400L);
-            L11:;
-            i0 = l2;
-            L2:;
-            l0 = i0;
-            if (!(l0 >= 0)) goto L13;
-            i0 = F_74.F11734_register_netdevice_notifier(m, 2241408L);
-            l0 = i0;
-            if (!(l0 >= 0)) goto L15;
-            i0 = F_74.F11734_register_netdevice_notifier(m, 2242704L);
-            l0 = i0;
-            if (!(l0 >= 0)) goto L17;
-            i0 = F_4.F804_blocking_notifier_chain_register(m, 12045024L, 2241384L);
-            l0 = i0;
-            if (!(l0 >= 0)) goto L19;
-            i0 = F_80.F12704_nfnetlink_subsys_register(m, 903680L);
-            l0 = i0;
-            if (!(l0 >= 0)) goto L21;
-            F_82.F12887_nft_register_chain_type(m, 912776L);
-            return l0;
-            L21:;
-            i0 = F_4.F806_blocking_notifier_chain_unregister(m, 12045024L, 2241384L);
-            L19:;
-            F_74.F11737_unregister_netdevice_notifier(m, 2242704L);
-            L17:;
-            F_74.F11737_unregister_netdevice_notifier(m, 2241408L);
-            L15:;
-            F_82.F12891_nft_unregister_expr(m, 2242624L);
-            F_82.F12891_nft_unregister_expr(m, 2242544L);
-            F_82.F12891_nft_unregister_expr(m, 2242464L);
-            F_82.F12891_nft_unregister_expr(m, 2242320L);
-            F_82.F12891_nft_unregister_expr(m, 2242240L);
-            F_82.F12891_nft_unregister_expr(m, 2242160L);
-            F_82.F12891_nft_unregister_expr(m, 2242080L);
-            F_82.F12891_nft_unregister_expr(m, 2241600L);
-            F_82.F12891_nft_unregister_expr(m, 2242000L);
-            F_82.F12891_nft_unregister_expr(m, 2241840L);
-            F_82.F12891_nft_unregister_expr(m, 2241760L);
-            F_82.F12891_nft_unregister_expr(m, 2241680L);
-            F_82.F12891_nft_unregister_expr(m, 2241920L);
-            F_82.F12891_nft_unregister_expr(m, 2241520L);
-            F_82.F12891_nft_unregister_expr(m, 2241440L);
-            F_82.F12923_nft_unregister_obj(m, 2242400L);
-            L13:;
-            F_7.F1320_mutex_lock(m, 12047744L);
-            j0 = (long)Ordered.Load((int*)W.Ea64G(M, L, (ulong)906812L, 0UL, 4));
-            j1 = (long)Ordered.Load((uint*)W.Ea64G(M, L, (ulong)906808L, 0UL, 4));
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)(((j0 * 24L) + (j1 << (int)3L)) + 12052512L), 0UL, 8), 0L);
-            F_7.F1323_mutex_unlock(m, 12047744L);
-            F_74.F11668_unregister_pernet_subsys(m, 2241264L);
-            L1:;
-            return l0;
-        }
-    }
-
-    internal static void F12946_rht_assign_unlock(KernelSmp m, long l0, long l1, long l2)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            ulong L = m.Mem0.Limit;
-            j1 = (((l1 & 1L) == 0L) ? l1 : 0L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8), j1);
-            if (l2 != 1L) goto L0;
-            j0 = m.G3;
-            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)j0, 0UL, 4));
-            if (i0 == 0) goto L0;
-            F_1.F163_kw_irq_enable_pending(m);
-            return;
-            L0:;
-            m.G2 = (int)l2;
-            return;
-        }
-    }
-
-    internal static int F12947_nft_chain_hash(KernelSmp m, long l0, int l1, int l2)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j1 = 0L;
-            j1 = F_104.F15858_strlen(m, l0);
-            i0 = F_4.F650_jhash(m, l0, (int)j1, l2);
-            return i0;
-        }
-    }
-
-    internal static int F12948_nft_chain_hash_obj(KernelSmp m, long l0, int l1, int l2)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            ulong L = m.Mem0.Limit;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l0 + 88L), 0UL, 8));
-            l0 = j0;
-            j1 = F_104.F15858_strlen(m, l0);
-            i0 = F_4.F650_jhash(m, l0, (int)j1, l2);
-            return i0;
-        }
-    }
-
-    internal static int F12949_nft_chain_hash_cmp(KernelSmp m, long l0, long l1)
-    {
-        unchecked
-        {
-            int i0 = 0;
-            long j0 = 0L, j1 = 0L;
-            byte* M = m.Mem0.Base;
-            ulong L = m.Mem0.Limit;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l1 + 88L), 0UL, 8));
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l0 + 8L), 0UL, 8));
-            i0 = F_104.F15859_strcmp(m, j0, j1);
-            return i0;
-        }
-    }
-
     internal static int F12950_nf_tables_fill_set(KernelSmp m, long l0, long l1, long l2, int l3, int l4)
     {
         unchecked
@@ -97841,6 +97664,125 @@ internal static partial class F_88
             Ordered.Store((int*)W.Ea64G(M, L, (ulong)(l0 + 2148L), 0UL, 4), i1);
             L9:;
             return;
+        }
+    }
+
+    internal static int F13686_tcp_try_undo_loss(KernelSmp m, long l0, int l1)
+    {
+        unchecked
+        {
+            int l2 = 0;
+            int l3 = 0;
+            int l4 = 0;
+            long l5 = 0L;
+            long l6 = 0L;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            if (l1 != 0) goto L1;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 2156L), 0UL, 4));
+            if (i0 == 0) goto L0;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 2160L), 0UL, 4));
+            if (i0 == 0) goto L1;
+            i0 = (int)Ordered.Load((ushort*)W.Ea64G(M, L, (ulong)(l0 + 1716L), 0UL, 2));
+            l3 = i0;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 2152L), 0UL, 4));
+            l4 = i0;
+            if (!(l4 != 0)) goto L3;
+            if ((l3 & 1) == 0) goto L0;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 1712L), 0UL, 4));
+            l3 = i0;
+            if (l3 == 0) goto L0;
+            if ((l3 - l4) < 0) goto L1;
+            goto L0;
+            L3:;
+            if (!((l3 & 112) == 0)) goto L5;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 1648L), 0UL, 4));
+            i1 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 2148L), 0UL, 4));
+            if ((i0 - i1) >= 0) goto L0;
+            L5:;
+            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)(l0 + 18L), 0UL, 1));
+            if (i0 == 2) goto L0;
+            L1:;
+            F_88.F13683_tcp_undo_cwnd_reduction(m, l0);
+            i0 = m.G2;
+            l2 = i0;
+            m.G2 = 0;
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l0 + 48L), 0UL, 8));
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(j0 + 800L), 0UL, 8));
+            j1 = m.G1;
+            l5 = j1;
+            j1 = (long)Ordered.Load((uint*)W.Ea64G(M, L, (ulong)(l5 + 12L), 0UL, 4));
+            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)((j1 << (int)3L) + 11969776L), 0UL, 8));
+            l6 = ((j0 + j1) + 296L);
+            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8));
+            Ordered.Store((long*)(M + (ulong)l6), (j1 + 1L));
+            if (l2 != 1) goto L7;
+            j0 = m.G3;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)j0, 0UL, 4));
+            if (i0 == 0) goto L7;
+            F_1.F163_kw_irq_enable_pending(m);
+            goto L6;
+            L7:;
+            m.G2 = l2;
+            L6:;
+            if (l1 == 0) goto L8;
+            i0 = m.G2;
+            l2 = i0;
+            m.G2 = 0;
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l0 + 48L), 0UL, 8));
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(j0 + 800L), 0UL, 8));
+            j1 = (long)Ordered.Load((uint*)W.Ea64G(M, L, (ulong)(l5 + 12L), 0UL, 4));
+            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)((j1 << (int)3L) + 11969776L), 0UL, 8));
+            l5 = ((j0 + j1) + 520L);
+            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8));
+            Ordered.Store((long*)(M + (ulong)l5), (j1 + 1L));
+            if (l2 != 1) goto L9;
+            j0 = m.G3;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)j0, 0UL, 4));
+            if (i0 == 0) goto L9;
+            F_1.F163_kw_irq_enable_pending(m);
+            goto L8;
+            L9:;
+            m.G2 = l2;
+            L8:;
+            Ordered.Store((byte*)W.Ea64G(M, L, (ulong)(l0 + 1169L), 0UL, 1), (byte)0);
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 1648L), 0UL, 4));
+            i1 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 2148L), 0UL, 4));
+            if (i0 != i1) goto L10;
+            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)(l0 + 1716L), 0UL, 1));
+            if ((i0 & 112) != 0) goto L10;
+            l2 = 1;
+            i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)(l0 + 1400L), 0UL, 4));
+            if (i0 != 0) goto L0;
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l0 + 344L), 0UL, 8));
+            l5 = j0;
+            if (!(l5 != 0L)) goto L12;
+            L13:;
+            if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
+            l6 = l5;
+            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)(l6 + 16L), 0UL, 8));
+            l5 = j0;
+            if (l5 != 0L) goto L13;
+            i0 = (int)Ordered.Load((sbyte*)W.Ea64G(M, L, (ulong)(l6 + 54L), 0UL, 1));
+            if (i0 < 0) goto L0;
+            L12:;
+            Ordered.Store((int*)W.Ea64G(M, L, (ulong)(l0 + 2152L), 0UL, 4), 0);
+            return 1;
+            L10:;
+            if (!(l1 == 0)) goto L16;
+            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)(l0 + 1716L), 0UL, 1));
+            if ((i0 & 112) == 0) goto L14;
+            L16:;
+            F_90.F13779_tcp_set_ca_state(m, l0, 0);
+            l0 = (l0 + 1383L);
+            i1 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1));
+            Ordered.Store((byte*)(M + (ulong)l0), (byte)(i1 & 251));
+            L14:;
+            l2 = 1;
+            L0:;
+            return l2;
         }
     }
 

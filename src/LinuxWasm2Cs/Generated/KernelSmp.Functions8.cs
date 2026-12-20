@@ -44721,6 +44721,69 @@ internal static partial class F_53
 
     internal static int F8361_crc32c(KernelSmp m, int l0, long l1, long l2)
     {
+        if (System.Runtime.Intrinsics.X86.Sse42.X64.IsSupported) { return F8361_crc32c__sse42(m.Mem0.Base, m.Mem0.Size, l0, l1, l2); }
+        if (System.Runtime.Intrinsics.Arm.Crc32.Arm64.IsSupported) { return F8361_crc32c__crc32(m.Mem0.Base, m.Mem0.Size, l0, l1, l2); }
+        return F8361_crc32c__Wasm(m, l0, l1, l2);
+    }
+
+    // crc32c, sse42: crc32c-sse42.cs
+    private static int F8361_crc32c__sse42(byte* mem, ulong size, int l0, long l1, long l2)
+    {
+        unchecked
+        {
+            // crc32c(crc, p, len): the kernel's CRC-32C (Castagnoli, reflected, no pre- or post-inversion:
+            // callers pass ~0 and invert themselves), used by ext4 and jbd2 metadata checksums on every
+            // inode, directory block, bitmap and journal block they write or read. unkernel's build
+            // computes it with the generic slice-by-8 tables; x64 has the CRC32 instruction for it.
+            ulong p = (ulong)l1, n = (ulong)l2;
+            if (n != 0 && (p > size || size - p < n)) goto ovr_oob;
+            byte* s = mem + p;
+            ulong c = (uint)l0;
+            for (; n >= 8; n -= 8, s += 8)
+                c = System.Runtime.Intrinsics.X86.Sse42.X64.Crc32(c, System.Runtime.CompilerServices.Unsafe.ReadUnaligned<ulong>(s));
+            uint r = (uint)c;
+            if (n >= 4)
+            {
+                r = System.Runtime.Intrinsics.X86.Sse42.Crc32(r, System.Runtime.CompilerServices.Unsafe.ReadUnaligned<uint>(s));
+                s += 4;
+                n -= 4;
+            }
+            for (; n > 0; n--, s++)
+                r = System.Runtime.Intrinsics.X86.Sse42.Crc32(r, *s);
+            return (int)r;
+        }
+    ovr_oob:
+        throw new WasmTrap(WasmTrap.MemoryOutOfBounds);
+    }
+
+    // crc32c, crc32: crc32c-crc32.cs
+    private static int F8361_crc32c__crc32(byte* mem, ulong size, int l0, long l1, long l2)
+    {
+        unchecked
+        {
+            // crc32c(crc, p, len) with arm64's CRC32C instructions: see crc32c-sse42.cs.
+            ulong p = (ulong)l1, n = (ulong)l2;
+            if (n != 0 && (p > size || size - p < n)) goto ovr_oob;
+            byte* s = mem + p;
+            uint r = (uint)l0;
+            for (; n >= 8; n -= 8, s += 8)
+                r = System.Runtime.Intrinsics.Arm.Crc32.Arm64.ComputeCrc32C(r, System.Runtime.CompilerServices.Unsafe.ReadUnaligned<ulong>(s));
+            if (n >= 4)
+            {
+                r = System.Runtime.Intrinsics.Arm.Crc32.ComputeCrc32C(r, System.Runtime.CompilerServices.Unsafe.ReadUnaligned<uint>(s));
+                s += 4;
+                n -= 4;
+            }
+            for (; n > 0; n--, s++)
+                r = System.Runtime.Intrinsics.Arm.Crc32.ComputeCrc32C(r, *s);
+            return (int)r;
+        }
+    ovr_oob:
+        throw new WasmTrap(WasmTrap.MemoryOutOfBounds);
+    }
+
+    internal static int F8361_crc32c__Wasm(KernelSmp m, int l0, long l1, long l2)
+    {
         unchecked
         {
             long l3 = 0L;
