@@ -8,7 +8,9 @@ built and checked is in the [README](../README.md).
 `scripts/gen-kernel.sh` downloads the kernel modules (`unkernel-up.wasm` and
 `unkernel-smp.wasm`) of an unkernel release, checks their SHA-256, and
 translates them with wasm2cs at the
-commit the `external/wasm2cs` submodule points at, into
+release (`v*` tag) the `external/wasm2cs` submodule points at
+(`scripts/check-wasm2cs-tag.sh` fails CI on an untagged commit; wasm2cs
+[docs/releasing.md](https://github.com/guitarrapc/wasm2cs/blob/main/docs/releasing.md)), into
 `src/LinuxWasm2Cs/Generated`, which is committed so that the translated kernel
 can be read and diffed in the repository. The package carries the
 translated kernel (`LinuxWasm2Cs.dll`, with its initramfs and command line),

@@ -50,6 +50,9 @@ jobs:
           persist-credentials: false
       - name: Fetch wasm2cs (submodule)
         run: git submodule update --init --depth 1
+      # The submodule pins a wasm2cs release (a v* tag), not an arbitrary commit.
+      - name: Check wasm2cs is a tagged release
+        run: scripts/check-wasm2cs-tag.sh
       - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: "11.0.x"
