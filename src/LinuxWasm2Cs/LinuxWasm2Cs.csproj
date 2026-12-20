@@ -78,6 +78,9 @@
   -->
   <PropertyGroup>
     <ReadyToRunRids Condition="'$(ReadyToRunRids)' == ''">linux-x64;linux-arm64</ReadyToRunRids>
+    <!-- As for NativeAOT (buildTransitive/LinuxWasm2Cs.targets): inline into KernelSmp's kw_run to
+         its end. -->
+    <PublishReadyToRunCrossgen2ExtraArgs>--codegenopt:JitMaxLocalsToTrack=16384</PublishReadyToRunCrossgen2ExtraArgs>
   </PropertyGroup>
   <ItemGroup Condition="'$(ReadyToRunDir)' != ''">
     <ReadyToRunRid Include="$(ReadyToRunRids)">

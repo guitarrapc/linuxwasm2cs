@@ -103,6 +103,18 @@ first command (about 0.45 s from a cs-linux boot template, 1.2 s booting).
 Every other platform (osx, Windows) uses the IL in `lib/net11.0`, and
 NativeAOT compiles the IL everywhere.
 
+The same targets raise the code generator's `JitMaxLocalsToTrack` to 16384
+for NativeAOT (`--codegenopt`), and the ReadyToRun images are compiled with it.
+The code generator stops inlining into a method once the method holds 90% of
+that many locals (1024 by default), counting the ones its inlined calls bring.
+kwemu's interpreter loop in `KernelSmp` reaches it, and its later memory
+accesses stayed calls to `W.Ea64G` and `Ordered.Load`/`Store`. With two vCPUs
+the interpreter ran 2-4x slower than with one. With the setting, two vCPUs run
+as fast as one (cs-linux `--jit=none --cpus 2` on x64: loop 36.1 s to 10.9 s,
+gzip 44.7 s to 8.2 s). `-p:LinuxWasm2CsJitMaxLocalsToTrack=false` leaves the
+default. Under the JIT, the code generator reads the setting only from the
+environment (`DOTNET_JitMaxLocalsToTrack=16384`).
+
 ## Interrupts, snapshots and copy-on-write
 
 The kernel checks for `Interrupt()` at its loop headers (wasm2cs
