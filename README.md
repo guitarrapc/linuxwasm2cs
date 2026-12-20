@@ -17,7 +17,8 @@ manifest of those files. What the package holds and how a host uses it (WASI,
 ## Updating
 
 Set `UNKERNEL_RELEASE` and `UNKERNEL_SHA256` in `scripts/gen-kernel.sh` to the
-unkernel release (or move the `external/wasm2cs` submodule), bump `<Version>`
+unkernel release (or move the `external/wasm2cs` submodule to a wasm2cs
+release tag, `git -C external/wasm2cs checkout vX.Y.Z`), bump `<Version>`
 in `src/LinuxWasm2Cs/LinuxWasm2Cs.csproj`, then:
 
 ```sh
