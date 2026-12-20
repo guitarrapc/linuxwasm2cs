@@ -2,11 +2,13 @@
 //
 // .NET's JIT compiles a method with minimal optimization (MinOpts: no inlining, no register
 // allocation across blocks) when it is past any of its size limits: 60,000 bytes of IL, 20,000 IL
-// instructions, 2,000 basic blocks, 2,000 locals or 8,000 local references. ReadyToRun and NativeAOT
-// compile ahead of time and never drop to MinOpts, but under the JIT (an app that references the
-// package, tier 1 of a ReadyToRun method included) such a method calls each [AggressiveInlining]
-// helper it uses (W.Ea64G, W.Load, ...) for real: the wasm64 kernel's kw_run did that 1,260 times
-// and ran its guest at half speed (cs-linux #271).
+// instructions, 2,000 basic blocks, 2,000 locals or 8,000 local references. NativeAOT and
+// ReadyToRun compile ahead of time and never drop to MinOpts. So on a RID without the package's
+// ReadyToRun images (only IL), such a method calls each [AggressiveInlining] helper it uses
+// (W.Ea64G, Ordered.Load, ...) for real: the wasm64 kernel's kw_run has 1,260 W.Ea64G calls.
+// Where the package has ReadyToRun images, the JIT keeps their code for such methods, and what
+// inlines there is crossgen2's choice (across assemblies only inside one version bubble; cs-linux
+// #271's slowdown on linux-x64 was that): cs-linux's scripts/bench/regress.sh measures that one.
 //
 //   dotnet run --project scripts/minopts-calls -- [--baseline FILE] [--update] [--top N] ASSEMBLY.dll...
 //

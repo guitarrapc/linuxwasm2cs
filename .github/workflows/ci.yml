@@ -100,10 +100,10 @@ jobs:
           path: .cache/guard/
       - name: Test
         run: dotnet test tests/LinuxWasm2Cs.Tests -c Release
-      # Under the JIT a method past its MinOpts limits (60,000 B of IL, 20,000 instructions, ...)
-      # calls its [AggressiveInlining] helpers instead of inlining them: 0.20.0's kw_run did so
-      # 1,260 times and its guest ran 3 times slower under the JIT (cs-linux #271). Fails when a
-      # method has more such calls than scripts/minopts-calls.baseline (docs/package.md).
+      # Under the JIT on IL (RIDs without the ReadyToRun images), a method past the JIT's MinOpts
+      # limits (60,000 B of IL, 20,000 instructions, ...) calls its [AggressiveInlining] helpers
+      # instead of inlining them (wasm64 kw_run: 1,260 W.Ea64G calls). Fails when a method has
+      # more such calls than scripts/minopts-calls.baseline (docs/package.md, "Under the JIT").
       - name: Helper calls the JIT will not inline
         run: |
           dotnet run -c Release --project scripts/minopts-calls -- --baseline scripts/minopts-calls.baseline --top 15 \

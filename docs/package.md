@@ -154,25 +154,29 @@ compilation needs the memory of both kernels at once.
 
 ## Under the JIT
 
-NativeAOT and ReadyToRun compile the kernel ahead of time with full optimization. Under the JIT
-(an app on a RID without the package's ReadyToRun images, and tier 1 of a ReadyToRun method), a
-method past any of the JIT's MinOpts limits (60,000 bytes of IL, 20,000 IL instructions, 2,000
-basic blocks, 2,000 locals, 8,000 local references) is compiled with minimal optimization, and
-every `[AggressiveInlining]` helper it uses (`W.Ea64G`, `Ordered.Load`, ...) becomes a real call.
-0.20.0's `kw_run`, the guest CPU's interpreter loop, called `W.Ea64G` 1,260 times that way, and
-cs-linux's interpreter ran 3 times slower under the JIT while NativeAOT did not change (cs-linux
-#271). `scripts/minopts-calls` lists such methods and their helper calls from the built IL; CI
-fails when a method has more of them than `scripts/minopts-calls.baseline` says, or a new method
-joins the list with any:
+NativeAOT compiles the kernel ahead of time with full optimization, and so does ReadyToRun, but
+under the JIT two things can turn the `[AggressiveInlining]` helpers the kernel's code calls on
+every memory access (`W.Ea64G`, `Ordered.Load`, ... in Wasm2Cs.Runtime) back into real calls:
+
+- ReadyToRun (linux-x64, linux-arm64): crossgen2 inlines across assemblies only inside one
+  version bubble. 0.20.0's images had none, so the wasm64 kernel's `kw_run` called `W.Ea64G`
+  1,260 times, and cs-linux's interpreter ran 3 times slower under the JIT while NativeAOT did
+  not change (cs-linux #271). The tiered JIT does not replace that code for the largest
+  methods: their tier-1 recompile switches to MinOpts and is dropped.
+- IL only (every other RID): a method past any of the JIT's MinOpts limits (60,000 bytes of IL,
+  20,000 IL instructions, 2,000 basic blocks, 2,000 locals, 8,000 local references) is compiled
+  without optimization or inlining.
+
+cs-linux's `scripts/bench/regress.sh` (its workflow `perf.yml`) measures the first as time, under
+the JIT and NativeAOT. For the second, `scripts/minopts-calls` lists the methods past the limits
+and their helper calls from the built IL; CI fails when a method has more of them than
+`scripts/minopts-calls.baseline` says, or a new method joins the list with any:
 
 ```sh
 dotnet run -c Release --project scripts/minopts-calls -- --baseline scripts/minopts-calls.baseline \
   src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.dll src/LinuxWasm2Cs/bin/Release/net11.0/LinuxWasm2Cs.Smp.dll
 # after a change that lowers the counts (or an intended rise): add --update and commit the file
 ```
-
-cs-linux's `scripts/bench/regress.sh` (its workflow `perf.yml`) measures the same thing as time,
-under the JIT and NativeAOT.
 
 ## Releases
 
