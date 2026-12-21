@@ -10,8 +10,8 @@ How each is made and what the generated code looks like, in short. What each giv
 | Converter | wasm2go, chosen by linux-wasm | wasm2cs, from the `external/wasm2cs` submodule |
 | Kernels | unkernel UP, wasm64, built from source by linux-wasm | unkernel UP and SMP, wasm64, built from source by `kernel.yml` |
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
-| Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides, `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
-| Compiled by | the consumer's `go build` | here, by Roslyn (under 2 min); consumers get IL |
+| Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides (`__multi3`; `crc32c` with the CRC32 instructions on x64 and arm64, #65), `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
+| Compiled by | the consumer's `go build` | here, by Roslyn without analyzers or source generators (#52), functions in nested classes compiled in parallel (#53); consumers get IL and ReadyToRun images |
 | Release | a commit and a module tag | a `v*` tag: CI packs, stages it on nuget.org (a person promotes it) and attests it |
 | Provenance | the release's attestation is verified | unkernel's attestation verified on input, and `kernel.yml`'s on the wasm64 kernels it builds from that release's source; each release attests its own `.nupkg` |
 
@@ -20,16 +20,16 @@ How each is made and what the generated code looks like, in short. What each giv
 | | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
 | Functions | 15,398 | 15,395 |
-| Layout | root package + `base` + `p0`–`p6` (Go packages are split at 1 MiB) | one class per kernel (`Kernel`, `KernelSmp`), split over files of ~4 MiB |
+| Layout | root package + `base` + `p0`–`p6` (Go packages are split at 1 MiB) | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
 | Per architecture | pure Go, amd64 assembly, arm64 assembly | one IL assembly for every platform |
-| Size | ~480 MB of Go and assembly (UP) | C# 61 MB (UP) + 68 MB (SMP); IL ~15 + 17 MB |
+| Size | ~480 MB of Go and assembly (UP) | C# 66 MB (UP) + 72 MB (SMP); IL ~18 + 19 MB (v0.21.1) |
 | Calls between parts | `//go:linkname` aliases | ordinary static calls |
-| Function shape | `FnN(m *base.Module, l0 int64, …)` | `static F{index}_{name}(Kernel m, long l0, …)` |
+| Function shape | `FnN(m *base.Module, l0 int64, …)` | `static F{index}_{name}(Kernel m, long l0, …)`; memory accesses through `W.Ea64G` (wasm64) |
 | Control flow | if/else where possible, `goto` otherwise | labels and `goto`, `switch` for `br_table` |
 | Memory access | `unsafe.Add` on a base re-read after calls | `*(T*)(M + addr)`; base loaded once (the reservation never moves) |
 | Wrap-around arithmetic | identity helpers stop Go's constant folding | `unchecked` C# operators |
 | Steps | counted in every function | UP: interrupt flag at loop headers only; SMP: steps at loop headers |
-| Table 0 | 39 `InitElemSeg_*` functions | constant data turned into entries in a loop |
+| Table 0 | 39 `InitElemSeg_*` functions | constant data; an entry's reference is made on its first use (wasm2cs's `Table.InitLazy`, #58) |
 | Data segments | `data.bin` via `//go:embed` | deflate-compressed embedded resource (1.5 → 0.23 MB) |
 | Faults in exports | `SetPanicOnFault` + `recover` | the guard helper's `NullReferenceException` → `WasmTrap` |
 
@@ -41,7 +41,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | Fault → trap | the Go runtime | `wasm2cs_guard` native helper (Linux, macOS; linked into NativeAOT) and a vectored handler on Windows |
 | Copy-on-write images | memfd on Linux, variants elsewhere | `MemoryImage`: memfd `MAP_PRIVATE` on Linux, a copy elsewhere |
 | WASI | generated per OS | `Wasm2Cs.Wasi` library; generated glue forwards the 13 functions the kernel imports |
-| Native code | assembly per architecture | ReadyToRun images for linux-x64 and linux-arm64 in the package; IL elsewhere (NativeAOT compiles it) |
+| Native code | assembly per architecture | ReadyToRun images for linux-x64 and linux-arm64 in the package, the four assemblies in one version bubble (#67); IL elsewhere (NativeAOT compiles it) |
 
 ## Gaps that come from wasm2cs
 
@@ -52,7 +52,7 @@ Where linuxwasm2cs had less than linuxwasm2go because of wasm2cs. wasm2cs's [was
 | Step budget and `Interrupt()` | ✅ v0.3.0 |
 | Copy-on-write images, fork, restore of globals | ✅ v0.3.0 (`MemoryImage`, `LinearMemory.Fork()`, `SaveGlobals`/`RestoreGlobals`) |
 | Optimization at translation time | ✅ wasm2cs tree passes (CSE left to RyuJIT/ILC); under the plain JIT the largest methods still get MinOpts |
-| Native code in the package | 🟡 ReadyToRun for linux-x64 (v0.5.0) and linux-arm64 (v0.18.0; the package grows from 53 to 92 MB); osx and Windows use the IL under the JIT, NativeAOT everywhere |
+| Native code in the package | 🟡 ReadyToRun for linux-x64 (v0.5.0) and linux-arm64 (v0.18.0; the package grows from 53 to 92 MB; 107 MB with the wasm64 kernels); osx and Windows use the IL under the JIT, NativeAOT everywhere |
 | Fault → trap beyond Linux | ✅ v0.4.0: macOS and Windows |
 | Pre-sized memory, data-segment installer | ✅ v0.3.0 |
 | Constants for the table-call slots | ✅ v0.3.0 |
