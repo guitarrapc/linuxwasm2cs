@@ -19,7 +19,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>LinuxWasm2Cs</PackageId>
-    <Version>0.21.0</Version>
+    <Version>0.21.1</Version>
     <Authors>guitarrapc</Authors>
     <Description>The Linux kernel that unkernel builds for WebAssembly, translated into C# by wasm2cs, with the Wasm2Cs.Runtime it runs on and a WASI preview1 implementation (Wasm2Cs.Wasi) that gives the kernel nothing of the host unless configured.</Description>
     <PackageLicenseExpression>GPL-2.0-only</PackageLicenseExpression>
@@ -93,6 +93,25 @@
     <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/Wasm2Cs.Runtime.dll')" />
     <None Include="@(ReadyToRunRid->'$(ReadyToRunDir)/%(Identity)/Wasm2Cs.Wasi.dll')" />
   </ItemGroup>
+  <!--
+    The package's four assemblies form one ReadyToRun version bubble (crossgen2 inputbubble), so
+    the kernels' code inlines Wasm2Cs.Runtime's helpers as NativeAOT does. Across a bubble's edge
+    crossgen2 inlines nothing, and every memory access of the wasm64 kernels is a call to
+    W.Ea64G: kw_run alone makes 1,260 of them, and under the JIT (dotnet run, dotnet test, an
+    embedding host) a C# program in the playground sample ran in 1.15 s instead of 0.55 s. The
+    tiered JIT keeps this code for the largest functions such as kw_run: it compiles them with
+    MinOpts only, and drops such a recompile. The four assemblies ship and load together from
+    one package folder, which a bubble needs.
+  -->
+  <Target Name="LinuxWasm2CsReadyToRunBubble" AfterTargets="_PrepareForReadyToRunCompilation" BeforeTargets="_CreateR2RImages">
+    <ItemGroup>
+      <_LinuxWasm2CsBubble Include="@(_ReadyToRunCompileList)" Condition="'%(Filename)' == 'LinuxWasm2Cs' Or '%(Filename)' == 'LinuxWasm2Cs.Smp' Or '%(Filename)' == 'Wasm2Cs.Runtime' Or '%(Filename)' == 'Wasm2Cs.Wasi'" />
+    </ItemGroup>
+    <Error Condition="'@(_LinuxWasm2CsBubble->Count())' != '4'" Text="The ReadyToRun bubble needs the package's 4 assemblies, found: @(_LinuxWasm2CsBubble->'%(Filename)')" />
+    <PropertyGroup>
+      <PublishReadyToRunCrossgen2ExtraArgs>$(PublishReadyToRunCrossgen2ExtraArgs);--inputbubble;@(_LinuxWasm2CsBubble->'--inputbubbleref:%(FullPath)')</PublishReadyToRunCrossgen2ExtraArgs>
+    </PropertyGroup>
+  </Target>
   <Target Name="CheckReadyToRunKernel" BeforeTargets="GenerateNuspec" Condition="'$(ReadyToRunDir)' != ''">
     <Error Condition="!Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/LinuxWasm2Cs.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/LinuxWasm2Cs.Smp.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/Wasm2Cs.Runtime.dll') Or !Exists('$(ReadyToRunDir)/%(ReadyToRunRid.Identity)/Wasm2Cs.Wasi.dll')" Text="No ReadyToRun kernel for %(ReadyToRunRid.Identity) in $(ReadyToRunDir)/%(ReadyToRunRid.Identity)" />
   </Target>
