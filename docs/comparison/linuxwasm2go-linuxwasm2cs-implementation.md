@@ -20,9 +20,9 @@ How each is made and what the generated code looks like, in short. What each giv
 | | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
 | Functions | 15,398 | 15,395 |
-| Layout | root package + `base` + `p0`–`p6` (Go packages are split at 1 MiB) | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
+| Layout | root package + `base` + `p0`–`p105` (v0.3.1: a package holds at most 64 KiB of wasm function bodies), one Go module again | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
 | Per architecture | pure Go, amd64 assembly, arm64 assembly | one IL assembly for every platform |
-| Size | ~480 MB of Go and assembly (UP) | C# 66 MB (UP) + 72 MB (SMP); IL ~18 + 19 MB (v0.21.1) |
+| Size | ~480 MiB of Go and assembly (UP; 679 MiB before wasm2go v0.8.1 shrank it) | C# 66 MB (UP) + 72 MB (SMP); IL ~18 + 19 MB (v0.21.1) |
 | Calls between parts | `//go:linkname` aliases | ordinary static calls |
 | Function shape | `FnN(m *base.Module, l0 int64, …)` | `static F{index}_{name}(Kernel m, long l0, …)`; memory accesses through `W.Ea64G` (wasm64) |
 | Control flow | if/else where possible, `goto` otherwise | labels and `goto`, `switch` for `br_table` |

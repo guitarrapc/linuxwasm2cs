@@ -276,8 +276,15 @@ for ((i = 0; i < count; i++)); do
   fi
 
   if ! cmp="$(gh api "repos/$up/compare/$base...$head")"; then
-    echo "  compare failed (was the recorded commit rewritten upstream?)" >&2
+    echo "  compare failed (was the recorded commit rewritten upstream, or is the diff too large?)" >&2
     cmp='{"ahead_by":"?","commits":[],"files":[]}'
+    # A diff too large to compare (a vendored bundle, goccy/linuxwasm2go eac3c37) still has its
+    # commits: list them from head back to the recorded one, without files.
+    if log="$(gh api "repos/$up/commits?sha=$head&per_page=100")" &&
+       listed="$(jq -c --arg b "$base" 'map(.sha) | index($b) as $i | if $i then {ahead_by: $i, commits: (.[:$i] | reverse | map({sha: .})), files: []} else empty end' <<<"$log")" &&
+       [[ -n "$listed" ]]; then
+      cmp="$(jq -c --argjson log "$log" '.commits |= map(.sha as $s | ($log[] | select(.sha == $s)))' <<<"$listed")"
+    fi
   fi
   ahead="$(jq -r '.ahead_by' <<<"$cmp")"
   status="$(jq -r '.status // "ahead"' <<<"$cmp")"
