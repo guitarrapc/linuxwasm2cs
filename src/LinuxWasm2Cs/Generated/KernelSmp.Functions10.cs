@@ -2397,7 +2397,7 @@ internal static partial class F_63
             L7:;
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12022560L, 0UL, 8));
             if (!(j0 == 0L)) goto L9;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)11980240L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)11980240L));
             Ordered.Store((long*)(M + (ulong)12022560L), j1);
             L9:;
             l2 = (l1 & (-4096L));
@@ -3371,7 +3371,7 @@ internal static partial class F_63
             l15 = (((ulong)l8 <= (ulong)2147483647L) ? 1 : 0);
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015264L, 0UL, 4));
             if (!(i0 > 0)) goto L55;
-            j3 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12012496L, 0UL, 8));
+            j3 = Ordered.Load((long*)(M + (ulong)12012496L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j3, Tlii_i); i0 = ((delegate*<object, long, int, int, int>)ce.Fn)(ce.Instance, l6, 5, l15); }
             l13 = i0;
             if (l13 != 0) goto L53;
@@ -3379,7 +3379,7 @@ internal static partial class F_63
             l13 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015268L, 0UL, 4));
             if (i0 <= 0) goto L53;
-            j3 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12012504L, 0UL, 8));
+            j3 = Ordered.Load((long*)(M + (ulong)12012504L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j3, Tlii_i); i0 = ((delegate*<object, long, int, int, int>)ce.Fn)(ce.Instance, l6, 5, l15); }
             l13 = i0;
             L53:;
@@ -3428,7 +3428,7 @@ internal static partial class F_63
             l7 = j0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015272L, 0UL, 4));
             if (!(i0 > 0)) goto L62;
-            j4 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12012512L, 0UL, 8));
+            j4 = Ordered.Load((long*)(M + (ulong)12012512L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j4, Tllli_i); i0 = ((delegate*<object, long, long, long, int, int>)ce.Fn)(ce.Instance, l6, l7, l8, 5); }
             l13 = i0;
             if (l13 != 0) goto L60;
@@ -3436,7 +3436,7 @@ internal static partial class F_63
             l13 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015276L, 0UL, 4));
             if (i0 <= 0) goto L60;
-            j4 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12012520L, 0UL, 8));
+            j4 = Ordered.Load((long*)(M + (ulong)12012520L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j4, Tllli_i); i0 = ((delegate*<object, long, long, long, int, int>)ce.Fn)(ce.Instance, l6, l7, l8, 5); }
             l13 = i0;
             L60:;
@@ -6386,10 +6386,10 @@ internal static partial class F_63
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)11970016L, 0UL, 8));
             l1 = j0;
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12022584L, 0UL, 8), 12022584L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12022576L, 0UL, 8), 4503599625273344L);
+            Ordered.Store((long*)(M + (ulong)12022576L), 4503599625273344L);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12022600L, 0UL, 8), 4775L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12022568L, 0UL, 8), (l1 >>> (int)1L));
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12022592L, 0UL, 8), 12022584L);
+            Ordered.Store((long*)(M + (ulong)12022568L), (l1 >>> (int)1L));
+            Ordered.Store((long*)(M + (ulong)12022592L), 12022584L);
             i0 = F_8.F1508_request_threaded_irq(m, 7, 4776L, 2097152L, 648163L, 12022576L);
             l0 = i0;
             if (!(l0 != 0)) goto L3;
@@ -6479,7 +6479,7 @@ internal static partial class F_63
             L3:;
             j0 = (long)Ordered.Load((uint*)W.Ea64G(M, L, (ulong)12022616L, 0UL, 4));
             l10 = j0;
-            j1 = (long)Ordered.Load((uint*)W.Ea64G(M, L, (ulong)2219160L, 0UL, 4));
+            j1 = (long)Ordered.Load((uint*)(M + (ulong)2219160L));
             l10 = (l10 - j1);
             l11 = 2219152L;
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l11, 0UL, 8));
@@ -6842,7 +6842,7 @@ internal static partial class F_63
             l7 = j0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12022620L, 0UL, 4));
             l8 = i0;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)1029968L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)1029968L));
             Ordered.Store((long*)(M + (ulong)l6), j1);
             l1 = (-22L);
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)12022632L, 0UL, 1));
@@ -13615,9 +13615,9 @@ internal static partial class F_64
             Ordered.Store((long*)(M + (ulong)l7 + 40UL), j1);
             j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)650760L, 0UL, 8));
             Ordered.Store((long*)(M + (ulong)l7 + 48UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)650728L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)650728L));
             Ordered.Store((long*)(M + (ulong)l7 + 16UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)650720L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)650720L));
             Ordered.Store((long*)(M + (ulong)l7 + 8UL), j1);
             Ordered.Store((long*)(M + (ulong)l7 + 24UL), 650776L);
             Ordered.Store((int*)(M + (ulong)l7 + 40UL), 2);
@@ -17765,7 +17765,7 @@ internal static partial class F_64
             l2 = j0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015992L, 0UL, 4));
             if (!(i0 > 0)) goto L18;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013952L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013952L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
             l1 = i0;
             if (l1 != 0) goto L16;
@@ -17773,7 +17773,7 @@ internal static partial class F_64
             l1 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015996L, 0UL, 4));
             if (i0 <= 0) goto L16;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013960L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013960L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
             l1 = i0;
             L16:;
@@ -17929,7 +17929,7 @@ internal static partial class F_64
             l4 = j0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12016008L, 0UL, 4));
             if (!(i0 > 0)) goto L54;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013984L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013984L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l4); }
             l1 = i0;
             if (l1 != 0) goto L52;
@@ -17937,7 +17937,7 @@ internal static partial class F_64
             l1 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12016012L, 0UL, 4));
             if (i0 <= 0) goto L52;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013992L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013992L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l4); }
             l1 = i0;
             L52:;
@@ -17971,7 +17971,7 @@ internal static partial class F_64
             }
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015984L, 0UL, 4));
             if (!(i0 > 0)) goto L58;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013936L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)12013936L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j0, T_i); i0 = ((delegate*<object, int>)ce.Fn)(ce.Instance); }
             l1 = i0;
             if (l1 != 0) goto L56;
@@ -17979,7 +17979,7 @@ internal static partial class F_64
             l1 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015988L, 0UL, 4));
             if (i0 <= 0) goto L56;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013944L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)12013944L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j0, T_i); i0 = ((delegate*<object, int>)ce.Fn)(ce.Instance); }
             l1 = i0;
             L56:;
@@ -19426,7 +19426,7 @@ internal static partial class F_64
             l8 = j0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12016000L, 0UL, 4));
             if (!(i0 > 0)) goto L2;
-            j2 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013968L, 0UL, 8));
+            j2 = Ordered.Load((long*)(M + (ulong)12013968L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l1, l8); }
             l18 = i0;
             if (l18 != 0) goto L0;
@@ -19434,7 +19434,7 @@ internal static partial class F_64
             l18 = 0;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12016004L, 0UL, 4));
             if (i0 <= 0) goto L0;
-            j2 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013976L, 0UL, 8));
+            j2 = Ordered.Load((long*)(M + (ulong)12013976L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, l1, l8); }
             l18 = i0;
             L0:;
@@ -20677,7 +20677,7 @@ internal static partial class F_64
             l1 = i0;
             if (l1 == 0) goto L0;
             if (l8 <= 0) goto L0;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)1124408L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)1124408L));
             l2 = j0;
             if (l2 == 0L) goto L7;
             l2 = ((l2 & (-32L)) + ((long)(uint)(l1 & (((-1) << (int)l2) ^ (-1))) << (int)2L));
@@ -21338,7 +21338,7 @@ internal static partial class F_64
             L3:;
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015976L, 0UL, 4));
             if (!(i0 > 0)) goto L8;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013920L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013920L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, l2); }
             l7 = i0;
             if (l7 != 0) goto L6;
@@ -21347,7 +21347,7 @@ internal static partial class F_64
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12015980L, 0UL, 4));
             if (i0 <= 0) goto L2;
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8));
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12013928L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)12013928L));
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j1, Tl_i); i0 = ((delegate*<object, long, int>)ce.Fn)(ce.Instance, j0); }
             l7 = i0;
             if (l7 == 0) goto L2;
@@ -26237,7 +26237,7 @@ internal static partial class F_64
             l4 = (i0 << 24);
             if (!(l4 != (-184549376))) goto L3;
             if (l4 != (-134217728)) goto L1;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275387L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275387L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275387L), (byte)1);
             F_2.F322_warn_slowpath_fmt(m, 659869L, 2179, 0L, 0L);
@@ -26491,11 +26491,11 @@ internal static partial class F_64
             if (l1 != 1) goto L0;
             j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)660872L, 0UL, 8));
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l2, 24UL, 8), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)660864L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)660864L));
             Ordered.Store((long*)(M + (ulong)l2 + 16UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)660856L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)660856L));
             Ordered.Store((long*)(M + (ulong)l2 + 8UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)660848L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)660848L));
             Ordered.Store((long*)(M + (ulong)l2), j1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 152UL, 8), (l2 + 32L));
             l2 = (l0 + 212L);
@@ -27448,7 +27448,7 @@ internal static partial class F_65
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8), l1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l13 + 48L), 0UL, 8), l1);
             if (!(l10 == 0)) goto L42;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)1029288L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)1029288L));
             j0 = F_19.F3269___kmalloc_cache_noprof(m, j0, 2080, 96L);
             l14 = j0;
             if (!(l14 == 0L)) goto L44;
@@ -30417,7 +30417,7 @@ internal static partial class F_65
             m.G0 = l3;
             j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)827944L, 0UL, 8));
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)827936L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)827936L));
             Ordered.Store((long*)(M + (ulong)l3), j1);
             i0 = F_75.F11803___netdev_upper_dev_link(m, l5, l0, 0, l3, l2);
             l7 = i0;
@@ -32209,7 +32209,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L2;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275390L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275390L));
             if (i0 != 0) goto L2;
             Ordered.Store((byte*)(M + (ulong)2275390L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 32UL, 8), 661472L);
@@ -32257,7 +32257,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L13;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275391L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275391L));
             if (i0 != 0) goto L13;
             Ordered.Store((byte*)(M + (ulong)2275391L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 16UL, 8), 661472L);
@@ -32456,7 +32456,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L37;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275796L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275796L));
             if (i0 != 0) goto L37;
             Ordered.Store((byte*)(M + (ulong)2275796L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8), 958290L);
@@ -32596,7 +32596,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L55;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275398L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275398L));
             if (i0 != 0) goto L55;
             Ordered.Store((byte*)(M + (ulong)2275398L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8), 667768L);
@@ -32635,7 +32635,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L61;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275392L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275392L));
             if (i0 != 0) goto L61;
             Ordered.Store((byte*)(M + (ulong)2275392L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8), 661472L);
@@ -32709,7 +32709,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L3;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275399L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275399L));
             if (i0 != 0) goto L3;
             Ordered.Store((byte*)(M + (ulong)2275399L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8), 667768L);
@@ -32746,7 +32746,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L11;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275393L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275393L));
             if (i0 != 0) goto L11;
             Ordered.Store((byte*)(M + (ulong)2275393L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l6, 16UL, 8), 661472L);
@@ -32767,7 +32767,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L15;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275394L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275394L));
             if (i0 != 0) goto L15;
             Ordered.Store((byte*)(M + (ulong)2275394L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8), 661472L);
@@ -32807,7 +32807,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L22;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275797L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275797L));
             if (i0 != 0) goto L22;
             Ordered.Store((byte*)(M + (ulong)2275797L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8), 958290L);
@@ -36151,7 +36151,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275395L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275395L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275395L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8), 661472L);
@@ -36365,7 +36365,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275397L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275397L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275397L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8), 667688L);
@@ -38692,7 +38692,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L149;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275400L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275400L));
             if (i0 != 0) goto L149;
             Ordered.Store((byte*)(M + (ulong)2275400L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l12, 48UL, 8), 667768L);
@@ -38920,7 +38920,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L192;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275400L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275400L));
             if (i0 != 0) goto L192;
             Ordered.Store((byte*)(M + (ulong)2275400L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8), 667768L);
@@ -39125,7 +39125,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275401L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275401L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275401L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8), 668612L);
@@ -39498,7 +39498,7 @@ internal static partial class F_65
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275402L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275402L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275402L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8), 668612L);
@@ -41540,7 +41540,7 @@ internal static partial class F_66
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275403L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275403L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275403L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8), 668612L);
@@ -41599,7 +41599,7 @@ internal static partial class F_66
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275404L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275404L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275404L), (byte)1);
             Ordered.Store((long*)(M + (ulong)l3), 668612L);
@@ -41921,7 +41921,7 @@ internal static partial class F_66
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12043336L, 0UL, 8));
             i0 = (((ulong)j0 > (ulong)7L) ? 1 : 0);
             if (i0 != 0) goto L0;
-            i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)2275405L, 0UL, 1));
+            i0 = (int)Ordered.Load((byte*)(M + (ulong)2275405L));
             if (i0 != 0) goto L0;
             Ordered.Store((byte*)(M + (ulong)2275405L), (byte)1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8), 668612L);
@@ -42885,7 +42885,7 @@ internal static partial class F_66
             m.G0 = l3;
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)12023088L, 0UL, 1));
             if (!(i0 != 0)) goto L10;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2221272L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)2221272L));
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8), j1);
             F_8.F1400__printk(m, 672178L, l3);
             goto L8;
@@ -43012,19 +43012,19 @@ internal static partial class F_66
             l4 = (-19);
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)12023088L, 0UL, 1));
             if (i0 != 0) goto L26;
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224592L, 0UL, 8), 5024L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224576L, 0UL, 8), 5023L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224528L, 0UL, 8), 677312L);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2224456L, 0UL, 8));
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224520L, 0UL, 8), j1);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224536L, 0UL, 8), 0L);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2224512L, 0UL, 8));
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)2224632L, 0UL, 8), j1);
+            Ordered.Store((long*)(M + (ulong)2224592L), 5024L);
+            Ordered.Store((long*)(M + (ulong)2224576L), 5023L);
+            Ordered.Store((long*)(M + (ulong)2224528L), 677312L);
+            j1 = Ordered.Load((long*)(M + (ulong)2224456L));
+            Ordered.Store((long*)(M + (ulong)2224520L), j1);
+            Ordered.Store((long*)(M + (ulong)2224536L), 0L);
+            j1 = Ordered.Load((long*)(M + (ulong)2224512L));
+            Ordered.Store((long*)(M + (ulong)2224632L), j1);
             i0 = F_62.F9702_driver_register(m, 2224520L);
             l4 = i0;
             j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2224456L, 0UL, 8));
             l1 = j0;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2221272L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)2221272L));
             l2 = j0;
             if (!(l4 == 0)) goto L28;
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8), l1);
@@ -46969,7 +46969,7 @@ internal static partial class F_66
             i0 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)12025512L, 0UL, 4));
             l6 = i0;
             if (!(l6 != 0)) goto L82;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12025504L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)12025504L));
             l4 = j0;
             L83:;
             if (--m.__stepsLeft < 0) m.__steps.Out(ref m.__stepsLeft);
@@ -48979,7 +48979,7 @@ internal static partial class F_66
             if (i0 == 0) goto L98;
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)(l9 + 1005L), 0UL, 1));
             if ((i0 & 1) != 0) goto L98;
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)1029312L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)1029312L));
             j0 = F_19.F3269___kmalloc_cache_noprof(m, j0, 3264, 10L);
             l14 = j0;
             if (l14 == 0L) goto L98;
@@ -49861,7 +49861,7 @@ internal static partial class F_66
             if ((i0 & 64) == 0) goto L48;
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)12023120L, 0UL, 1));
             if ((i0 & 1) == 0) goto L48;
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)1028760L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)1028760L));
             F_3.F571_queue_delayed_work_on(m, 16, j1, (l0 + 264L), 66L);
             L48:;
             F_66.F10276_kick_hub_wq(m, l0);
@@ -51764,7 +51764,7 @@ internal static partial class F_66
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l4 + 232L), 0UL, 8), l3);
             i1 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)694112L, 0UL, 4));
             Ordered.Store((int*)W.Ea64G(M, L, (ulong)(l4 + 136L), 0UL, 4), (i1 & 112));
-            j2 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)694088L, 0UL, 8));
+            j2 = Ordered.Load((long*)(M + (ulong)694088L));
             l3 = j2;
             j1 = ((l3 == 0L) ? 675151L : l3);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l4 + 128L), 0UL, 8), j1);
@@ -65501,7 +65501,7 @@ internal static partial class F_67
             ulong L = m.Mem0.Limit;
             i0 = (int)Ordered.Load((byte*)W.Ea64G(M, L, (ulong)12025312L, 0UL, 1));
             if (i0 != 1) goto L1;
-            i1 = Ordered.Load((int*)W.Ea64G(M, L, (ulong)2224152L, 0UL, 4));
+            i1 = Ordered.Load((int*)(M + (ulong)2224152L));
             l2 = i1;
             i0 = (((uint)l1 < (uint)l2) ? l1 : l2);
             l1 = i0;
@@ -66386,7 +66386,7 @@ internal static partial class F_67
             l3 = i0;
             if (!(l3 == 0)) goto L5;
             Ordered.Store((int*)W.Ea64G(M, L, (ulong)12025512L, 0UL, 4), 0);
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)12025504L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)12025504L));
             F_19.F3244_kfree(m, j0);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025504L, 0UL, 8), 0L);
             goto L3;
@@ -68177,11 +68177,11 @@ internal static partial class F_67
             l3 = i0;
             if (l3 <= 0) goto L0;
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025688L, 0UL, 8), 12025688L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025680L, 0UL, 8), 4503599625273344L);
+            Ordered.Store((long*)(M + (ulong)12025680L), 4503599625273344L);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025704L, 0UL, 8), 5145L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025696L, 0UL, 8), 12025688L);
+            Ordered.Store((long*)(M + (ulong)12025696L), 12025688L);
             i1 = (((uint)l3 >= (uint)8) ? 8 : l3);
-            Ordered.Store((int*)W.Ea64G(M, L, (ulong)12025672L, 0UL, 4), i1);
+            Ordered.Store((int*)(M + (ulong)12025672L), i1);
             i0 = F_62.F9725___platform_driver_register(m, 2225240L, 694024L);
             l2 = i0;
             if (!(l2 == 0)) goto L3;
@@ -68392,7 +68392,7 @@ internal static partial class F_67
             l4 = i0;
             if (!(l4 == 0)) goto L12;
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025872L, 0UL, 8), l0);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12025720L, 0UL, 8), l1);
+            Ordered.Store((long*)(M + (ulong)12025720L), l1);
             i0 = F_8.F1508_request_threaded_irq(m, 13, 5146L, 2097152L, 694024L, 12025744L);
             l4 = i0;
             if (!(l4 == 0)) goto L14;
@@ -82510,7 +82510,7 @@ internal static partial class F_68
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l0 + 112L), 0UL, 8), l1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8), 2227984L);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8), l4);
-            j0 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)2227968L, 0UL, 8));
+            j0 = Ordered.Load((long*)(M + (ulong)2227968L));
             l1 = j0;
             if (!(l1 != 2227968L)) goto L6;
             L7:;
@@ -87040,8 +87040,8 @@ internal static partial class F_68
             F_68.F10669_input_set_capability(m, l2, 1, 273);
             F_68.F10669_input_set_capability(m, l2, 1, 274);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12027008L, 0UL, 8), l2);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12027000L, 0UL, 8), l0);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12026992L, 0UL, 8), l1);
+            Ordered.Store((long*)(M + (ulong)12027000L), l0);
+            Ordered.Store((long*)(M + (ulong)12026992L), l1);
             i0 = F_8.F1508_request_threaded_irq(m, 5, 5345L, 2097152L, 740840L, 0L);
             l6 = i0;
             if (l6 != 0) goto L7;
@@ -87077,8 +87077,8 @@ internal static partial class F_68
             l3 = l0;
             L6:;
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)12027008L, 0UL, 8), 0L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12026992L, 0UL, 8), 0L);
-            Ordered.Store((long*)W.Ea64G(M, L, (ulong)12027000L, 0UL, 8), 0L);
+            Ordered.Store((long*)(M + (ulong)12026992L), 0L);
+            Ordered.Store((long*)(M + (ulong)12027000L), 0L);
             F_68.F10682_input_free_device(m, l1);
             F_68.F10682_input_free_device(m, l3);
             F_68.F10682_input_free_device(m, l2);
@@ -97444,19 +97444,19 @@ internal static partial class F_69
             L26:;
             j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779768L, 0UL, 8));
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)l4, 56UL, 8), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779760L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779760L));
             Ordered.Store((long*)(M + (ulong)l4 + 48UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779752L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779752L));
             Ordered.Store((long*)(M + (ulong)l4 + 40UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779744L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779744L));
             Ordered.Store((long*)(M + (ulong)l4 + 32UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779736L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779736L));
             Ordered.Store((long*)(M + (ulong)l4 + 24UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779728L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779728L));
             Ordered.Store((long*)(M + (ulong)l4 + 16UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779720L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779720L));
             Ordered.Store((long*)(M + (ulong)l4 + 8UL), j1);
-            j1 = Ordered.Load((long*)W.Ea64G(M, L, (ulong)779712L, 0UL, 8));
+            j1 = Ordered.Load((long*)(M + (ulong)779712L));
             Ordered.Store((long*)(M + (ulong)l4), j1);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l4 - (-64L)), 0UL, 8), 1157442765409226768L);
             Ordered.Store((long*)W.Ea64G(M, L, (ulong)(l4 + 72L), 0UL, 8), 1157442765409226768L);
