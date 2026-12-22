@@ -1,14 +1,15 @@
-From 1bb545b8fbb1400a05e53f613c4c77be258df6a2 Mon Sep 17 00:00:00 2001
-From: c <c@c.co>
-Date: Tue, 22 Dec 2026 09:56:07 +0000
-Subject: [PATCH] tty: KWPUSH/KWQUEUE/KWFLUSH/KWFW/KWEIO trace for pty
- tail-loss (DO NOT MERGE)
+From 9bf69428ed4642efa976b196f0d822626a5dc0ff Mon Sep 17 00:00:00 2001
+From: c <c@x>
+Date: Tue, 22 Dec 2026 10:31:06 +0000
+Subject: [PATCH] tty+wq: KW pty tail-loss trace (KWRUN/KWBARR/KWENTER/KWEXIT
+ 4th round, DO NOT MERGE)
 
 ---
  drivers/tty/n_tty.c      |  8 +++++++-
  drivers/tty/pty.c        |  7 ++++++-
- drivers/tty/tty_buffer.c | 11 +++++++++--
- 3 files changed, 22 insertions(+), 4 deletions(-)
+ drivers/tty/tty_buffer.c | 19 +++++++++++++++++--
+ kernel/workqueue.c       | 14 ++++++++++++++
+ 4 files changed, 44 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
 index e6a0f5b..d31b2fa 100644
@@ -49,7 +50,7 @@ index cc7f709..b6b6a66 100644
  
  /**
 diff --git a/drivers/tty/tty_buffer.c b/drivers/tty/tty_buffer.c
-index 96be90d..5310d73 100644
+index 96be90d..038dc3e 100644
 --- a/drivers/tty/tty_buffer.c
 +++ b/drivers/tty/tty_buffer.c
 @@ -62,8 +62,11 @@ EXPORT_SYMBOL_GPL(tty_buffer_lock_exclusive);
@@ -65,7 +66,25 @@ index 96be90d..5310d73 100644
  }
  
  /**
-@@ -491,6 +494,8 @@ static void flush_to_ldisc(struct work_struct *work)
+@@ -466,11 +469,17 @@ receive_buf(struct tty_port *port, struct tty_buffer *head, size_t count)
+  *
+  * Locking: takes buffer lock to ensure single-threaded flip buffer 'consumer'.
+  */
++int kw_trace_on;
++EXPORT_SYMBOL(kw_trace_on);
++
+ static void flush_to_ldisc(struct work_struct *work)
+ {
+ 	struct tty_port *port = container_of(work, struct tty_port, buf.work);
+ 	struct tty_bufhead *buf = &port->buf;
+ 
++	kw_trace_on = 1;
++	printk(KERN_EMERG "KWENTER flush_to_ldisc work=%px commit=%lld read=%lld\n",
++	       work, (long long)buf->head->commit, (long long)buf->head->read);
+ 	mutex_lock(&buf->lock);
+ 
+ 	while (1) {
+@@ -491,6 +500,8 @@ static void flush_to_ldisc(struct work_struct *work)
  		 * tty_buffer_flush(); ensures we see the committed buffer data
  		 */
  		count = smp_load_acquire(&head->commit) - head->read;
@@ -74,7 +93,16 @@ index 96be90d..5310d73 100644
  		if (!count) {
  			if (next == NULL)
  				break;
-@@ -630,5 +635,7 @@ bool tty_buffer_cancel_work(struct tty_port *port)
+@@ -509,6 +520,8 @@ static void flush_to_ldisc(struct work_struct *work)
+ 		cond_resched();
+ 	}
+ 
++	printk(KERN_EMERG "KWEXIT flush_to_ldisc work=%px commit=%lld read=%lld\n",
++	       work, (long long)buf->head->commit, (long long)buf->head->read);
+ 	mutex_unlock(&buf->lock);
+ 
+ }
+@@ -630,5 +643,7 @@ bool tty_buffer_cancel_work(struct tty_port *port)
  
  void tty_buffer_flush_work(struct tty_port *port)
  {
@@ -83,6 +111,38 @@ index 96be90d..5310d73 100644
 +	printk(KERN_EMERG "KWFW ret=%d commit=%lld read=%lld\n", kwr,
 +	       (long long)port->buf.head->commit, (long long)port->buf.head->read);
  }
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index e545a34..ff1ec82 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -3328,6 +3328,13 @@ __acquires(&pool->lock)
+ 
+ 	list_del_init(&work->entry);
+ 
++	{
++		extern int kw_trace_on;
++		if (kw_trace_on)
++			printk(KERN_EMERG "KWRUN work=%px func=%ps\n",
++			       work, worker->current_func);
++	}
++
+ 	/*
+ 	 * CPU intensive works don't participate in concurrency management.
+ 	 * They're the scheduler's responsibility.  This takes @worker out
+@@ -4011,6 +4018,13 @@ static void insert_wq_barrier(struct pool_workqueue *pwq,
+ 	pwq->nr_in_flight[work_color]++;
+ 	work_flags |= work_color_to_flags(work_color);
+ 
++	{
++		extern int kw_trace_on;
++		if (kw_trace_on)
++			printk(KERN_EMERG "KWBARR target=%px barr=%px worker=%d head=%px\n",
++			       target, &barr->work, worker ? 1 : 0, head);
++	}
++
+ 	insert_work(pwq, &barr->work, head, work_flags);
+ }
+ 
 -- 
 2.43.0
 
