@@ -5,33 +5,38 @@ name: Kernel
 # only the copies lowered to a 32-bit memory (vmlinux32.wasm), which cannot pass 4 GiB. Each kernel
 # is
 #   1. built with unkernel's own build (kernel/build.sh kernel / smp: the patched wasm-ld, clang 22,
-#      Zig 0.16, kwemu for a baseline CPU, as its release.yml builds them),
+#      Zig 0.16, kwemu for a baseline CPU, as its release.yml builds them), after this repository's
+#      patches (kernel/patches/linux and kwemu, on both kernels) and, on the SMP kernel only, the
+#      options Android needs (kernel/android.config; scripts/patch-unkernel.sh),
 #   2. optimized with the Binaryen it pins as its build optimizes the kernel it ships (-g -O2), but
 #      without --memory64-lowering and --table64-lowering,
 #   3. given a memory import maximum of 64 GiB (scripts/memory-max.py; unkernel links 16 GiB, and the
 #      kernel reads only the size it is given), and
 #   4. given the release's unkernel.* sections (initramfs, command line, data disk template;
 #      scripts/graft-kernel.py), so gen-kernel.sh translates it as it does a release asset.
-# On a push to main or by hand, the kernels are published as the prerelease
-# kernel-<release>-wasm64 with a build-provenance attestation; gen-kernel.sh pins their digests.
+# On a push to main or by hand, the kernels are published as the prerelease gen-kernel.sh names
+# (KERNEL_TAG: kernel-<release>-wasm64-<KERNEL_BUILD>, a new KERNEL_BUILD for each change under
+# kernel/) with a build-provenance attestation; gen-kernel.sh pins their digests.
 # The patched wasm-ld takes about an hour to build; it is cached by LLVM commit and patches.
 
 on:
   push:
     branches: [main, "claude/**"]
     paths:
+      - kernel/**
       - scripts/graft-kernel.py
       - scripts/memory-max.py
       - .github/workflows/kernel.yml
   pull_request:
     paths:
+      - kernel/**
       - scripts/graft-kernel.py
       - scripts/memory-max.py
       - .github/workflows/kernel.yml
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish the kernels as the prerelease kernel-<release>-wasm64
+        description: Publish the kernels as the prerelease gen-kernel.sh names (KERNEL_TAG)
         type: boolean
         default: false
 
@@ -56,6 +61,7 @@ jobs:
     timeout-minutes: 150
     outputs:
       release: ${{ steps.pin.outputs.release }}
+      tag: ${{ steps.pin.outputs.tag }}
       commit: ${{ steps.pin.outputs.commit }}
       key: ${{ steps.pin.outputs.key }}
     steps:
@@ -65,7 +71,7 @@ jobs:
       - name: Find the pinned release and fetch its source
         id: pin
         run: |
-          eval "$(grep -E '^UNKERNEL_(REPO|RELEASE)=' scripts/gen-kernel.sh)"
+          eval "$(grep -E '^(UNKERNEL_(REPO|RELEASE)|KERNEL_(BUILD|TAG))=' scripts/gen-kernel.sh)"
           git clone --filter=blob:none --no-checkout "https://github.com/$UNKERNEL_REPO" "$RUNNER_TEMP/unkernel"
           git -C "$RUNNER_TEMP/unkernel" -c advice.detachedHead=false checkout "$UNKERNEL_RELEASE"
           commit=$(git -C "$RUNNER_TEMP/unkernel" rev-parse HEAD)
@@ -73,6 +79,7 @@ jobs:
           patches=$(cat "$RUNNER_TEMP"/unkernel/kernel/patches/llvm/*.patch | sha256sum | cut -c1-16)
           {
             echo "release=$UNKERNEL_RELEASE"
+            echo "tag=$KERNEL_TAG"
             echo "commit=$commit"
             echo "key=wasm-ld-${{ runner.os }}-$llvm-$patches"
           } >> "$GITHUB_OUTPUT"
@@ -143,6 +150,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/zig"
           tar -xJf "$RUNNER_TEMP/zig.tar.xz" -C "$RUNNER_TEMP/zig" --strip-components 1
           echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
+      - name: Apply this repository's patches and options
+        run: scripts/patch-unkernel.sh "$RUNNER_TEMP/unkernel"
       # As unkernel's release.yml: kwemu for a baseline CPU, then both kernels of the one tree.
       - name: Build the kernels
         working-directory: ${{ runner.temp }}/unkernel
@@ -171,6 +180,8 @@ jobs:
             python3 scripts/graft-kernel.py "work/vmlinux-$k-max.wasm" "release/unkernel-$k.wasm" "out/unkernel-$k-wasm64.wasm" | tee -a out/build.txt
           done
           "$wasm_opt" --version | tee -a out/build.txt
+          cp "$u/vendor/build/kernel/.config" out/config-up.txt
+          cp "$u/vendor/build/kernel-smp/.config" out/config-smp.txt
           (cd out && sha256sum unkernel-up-wasm64.wasm unkernel-smp-wasm64.wasm | tee SHA256SUMS)
           {
             echo "### wasm64 kernels of $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }})"
@@ -192,14 +203,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          tag: ${{ needs.toolchain.outputs.tag }}
         run: |
-          tag="kernel-${UNKERNEL_RELEASE#v}-wasm64"
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "$tag exists: its assets stay (a tag names one build)"
             gh release download "$tag" -p SHA256SUMS -O - | diff - out/SHA256SUMS && echo "this build gave the same kernels"
           else
             gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "$tag" \
-              --notes "unkernel $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }}): vmlinux (wasm64) of the UP and SMP builds, wasm-opt -g -O2 without lowering, memory maximum $KERNEL_MAX_PAGES pages, the release's unkernel.* sections; built by run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-              out/unkernel-up-wasm64.wasm out/unkernel-smp-wasm64.wasm out/SHA256SUMS
+              --notes "unkernel $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }}): vmlinux (wasm64) of the UP and SMP builds with this repository's kernel/ (patches; Android's options on the SMP kernel), wasm-opt -g -O2 without lowering, memory maximum $KERNEL_MAX_PAGES pages, the release's unkernel.* sections; built by run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              out/unkernel-up-wasm64.wasm out/unkernel-smp-wasm64.wasm out/SHA256SUMS out/config-up.txt out/config-smp.txt
           fi
           echo "published: $tag" >> "$GITHUB_STEP_SUMMARY"

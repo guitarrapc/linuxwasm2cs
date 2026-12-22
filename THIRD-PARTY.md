@@ -40,16 +40,20 @@ Its complete source, at the revisions built:
   [8c60aa6](https://github.com/pithings/unkernel/tree/8c60aa603a3e57e385b2abc7217702faf9a6cf81)),
   whose source `.github/workflows/kernel.yml` builds the kernels translated
   (`vmlinux`, wasm64, UP and SMP; this repository's prerelease
-  `kernel-0.3.0-261211-8c60aa6-wasm64`: `unkernel-up-wasm64.wasm`, SHA-256
-  `64352a622dd70e52f7038d3082faa3b324a4342ad7124e6ab5dfc2ddb9d5bd09`, and
+  `kernel-0.3.0-261211-8c60aa6-wasm64-2`: `unkernel-up-wasm64.wasm`, SHA-256
+  `5e9a47221387c3df2449477d5a7f461de59138cd44ad6187c8e36f2291c93229`, and
   `unkernel-smp-wasm64.wasm`, SHA-256
-  `7a79672f059bc8a8f0935852199d98bf1048b0cad26ba81054584ee9432f4150`), with
+  `54a3eaffcd7a980332873cdff8d7415065eb3adc4c478036d349532ad7fae0fb`), with
   the initramfs and command line of its assets `unkernel-up.wasm` (SHA-256
   `00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69`) and
   `unkernel-smp.wasm` (SHA-256
   `39989e29104ca630eeeecc370f903150cbed52e8d14d886deb19db63293f3c49`). Its tree has the kernel's patches
   (`kernel/patches/linux`), unkernel's own code, and how the kernel and
   its initramfs are built (`kernel/build.sh`, `guest/base/pins.sh`).
+- This repository's changes to that source, GPL-2.0 as what they change:
+  `kernel/patches/linux` and `kernel/patches/kwemu` (both kernels) and
+  `kernel/android.config` (the SMP kernel's options), applied by
+  `scripts/patch-unkernel.sh`.
 - Linux at the stable commit
   [5c986616994475d0e5f56f22dfddd2fadcd2c07b](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?id=5c986616994475d0e5f56f22dfddd2fadcd2c07b)
   (v7.3.8), from kernel.org, which unkernel's build patches.

@@ -4,7 +4,7 @@ namespace LinuxWasm2Cs;
 public static partial class KernelBundle
 {
     /// <summary>The 64 KiB pages of memory <see cref="Kernel"/>'s image declares: the least a host gives it.</summary>
-    public const ulong ImagePages = 179;
+    public const ulong ImagePages = 175;
 
     /// <summary>The 64 KiB pages of memory <see cref="KernelSmp"/>'s image declares: the least a host gives it.</summary>
     public const ulong SmpImagePages = 185;

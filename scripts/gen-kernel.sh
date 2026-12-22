@@ -20,13 +20,16 @@ UNKERNEL_ASSET=${UNKERNEL_ASSET:-unkernel-up.wasm}
 UNKERNEL_SHA256=${UNKERNEL_SHA256:-00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69}
 UNKERNEL_SMP_ASSET=${UNKERNEL_SMP_ASSET:-unkernel-smp.wasm}
 UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-39989e29104ca630eeeecc370f903150cbed52e8d14d886deb19db63293f3c49}
-# The wasm64 kernels kernel.yml built from UNKERNEL_RELEASE's source (kernel-<release>-wasm64).
+# The wasm64 kernels kernel.yml built from UNKERNEL_RELEASE's source with this repository's kernel/
+# (patches and options). KERNEL_BUILD counts the builds of one release: a change under kernel/ takes
+# the next number, since a tag names one build.
 KERNEL_REPO=${KERNEL_REPO:-guitarrapc/linuxwasm2cs}
-KERNEL_TAG=${KERNEL_TAG:-kernel-${UNKERNEL_RELEASE#v}-wasm64}
+KERNEL_BUILD=${KERNEL_BUILD:-2}
+KERNEL_TAG=${KERNEL_TAG:-kernel-${UNKERNEL_RELEASE#v}-wasm64-${KERNEL_BUILD}}
 KERNEL_ASSET=${KERNEL_ASSET:-unkernel-up-wasm64.wasm}
-KERNEL_SHA256=${KERNEL_SHA256:-64352a622dd70e52f7038d3082faa3b324a4342ad7124e6ab5dfc2ddb9d5bd09}
+KERNEL_SHA256=${KERNEL_SHA256:-5e9a47221387c3df2449477d5a7f461de59138cd44ad6187c8e36f2291c93229}
 KERNEL_SMP_ASSET=${KERNEL_SMP_ASSET:-unkernel-smp-wasm64.wasm}
-KERNEL_SMP_SHA256=${KERNEL_SMP_SHA256:-7a79672f059bc8a8f0935852199d98bf1048b0cad26ba81054584ee9432f4150}
+KERNEL_SMP_SHA256=${KERNEL_SMP_SHA256:-54a3eaffcd7a980332873cdff8d7415065eb3adc4c478036d349532ad7fae0fb}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="$root/.cache"
@@ -95,7 +98,7 @@ echo "$KERNEL_SHA256" > "$out/kernel.sha256"
 # that the stretch takes only cpu and regs and gives only the event), so a host can put its own
 # guest CPU in kw_run's slot as on the UP kernel.
 python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
-	--func user_mode_loop --start 0x20d5e --end 0x291dd --params 3,0 --result 60 --name kw_run
+	--func user_mode_loop --start 0x238b5 --end 0x2bd35 --params 3,0 --result 60 --name kw_run
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \
