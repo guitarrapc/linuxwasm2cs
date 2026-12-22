@@ -1,13 +1,14 @@
-From a99319af11b0c61bebdcfe438b1c2b6040b23fb9 Mon Sep 17 00:00:00 2001
+From 3ce74e7e0627df1f18044de079271495f84a5818 Mon Sep 17 00:00:00 2001
 From: c <c@c.co>
-Date: Tue, 22 Dec 2026 08:13:47 +0000
-Subject: [PATCH] tty: KWEIO/KWPUSH trace for pty tail-loss investigation (DO
+Date: Tue, 22 Dec 2026 09:27:34 +0000
+Subject: [PATCH] tty: KWPUSH/KWQUEUE/KWFLUSH/KWEIO trace for pty tail-loss (DO
  NOT MERGE)
 
 ---
- drivers/tty/n_tty.c | 8 +++++++-
- drivers/tty/pty.c   | 7 ++++++-
- 2 files changed, 13 insertions(+), 2 deletions(-)
+ drivers/tty/n_tty.c      | 8 +++++++-
+ drivers/tty/pty.c        | 7 ++++++-
+ drivers/tty/tty_buffer.c | 7 ++++++-
+ 3 files changed, 19 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
 index e6a0f5b..d31b2fa 100644
@@ -47,6 +48,32 @@ index cc7f709..b6b6a66 100644
  }
  
  /**
+diff --git a/drivers/tty/tty_buffer.c b/drivers/tty/tty_buffer.c
+index 96be90d..d8752ec 100644
+--- a/drivers/tty/tty_buffer.c
++++ b/drivers/tty/tty_buffer.c
+@@ -62,8 +62,11 @@ EXPORT_SYMBOL_GPL(tty_buffer_lock_exclusive);
+ static bool tty_buffer_queue_work(struct tty_bufhead *buf)
+ {
+ 	struct workqueue_struct *flip_wq = READ_ONCE(buf->flip_wq);
++	bool kwq = queue_work(flip_wq ?: system_dfl_wq, &buf->work);
+ 
+-	return queue_work(flip_wq ?: system_dfl_wq, &buf->work);
++	printk(KERN_EMERG "KWQUEUE q=%d commit=%lld read=%lld\n", kwq,
++	       (long long)buf->head->commit, (long long)buf->head->read);
++	return kwq;
+ }
+ 
+ /**
+@@ -491,6 +494,8 @@ static void flush_to_ldisc(struct work_struct *work)
+ 		 * tty_buffer_flush(); ensures we see the committed buffer data
+ 		 */
+ 		count = smp_load_acquire(&head->commit) - head->read;
++		printk(KERN_EMERG "KWFLUSH commit=%lld read=%lld count=%zu\n",
++		       (long long)head->commit, (long long)head->read, count);
+ 		if (!count) {
+ 			if (next == NULL)
+ 				break;
 -- 
 2.43.0
 
