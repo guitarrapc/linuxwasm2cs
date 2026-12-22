@@ -27,9 +27,9 @@ KERNEL_REPO=${KERNEL_REPO:-guitarrapc/linuxwasm2cs}
 KERNEL_BUILD=${KERNEL_BUILD:-2}
 KERNEL_TAG=${KERNEL_TAG:-kernel-${UNKERNEL_RELEASE#v}-wasm64-${KERNEL_BUILD}}
 KERNEL_ASSET=${KERNEL_ASSET:-unkernel-up-wasm64.wasm}
-KERNEL_SHA256=${KERNEL_SHA256:-5e9a47221387c3df2449477d5a7f461de59138cd44ad6187c8e36f2291c93229}
+KERNEL_SHA256=${KERNEL_SHA256:-b829cc586b1f17a4a3afd2bba845e9119e28a16327733d1966a23212b9b39e54}
 KERNEL_SMP_ASSET=${KERNEL_SMP_ASSET:-unkernel-smp-wasm64.wasm}
-KERNEL_SMP_SHA256=${KERNEL_SMP_SHA256:-54a3eaffcd7a980332873cdff8d7415065eb3adc4c478036d349532ad7fae0fb}
+KERNEL_SMP_SHA256=${KERNEL_SMP_SHA256:-6b5c5e89cb4f8dab1e8ec7aa9b8afc022829301303044ba945a6ca1368515ae3}
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 cache="$root/.cache"
@@ -98,7 +98,7 @@ echo "$KERNEL_SHA256" > "$out/kernel.sha256"
 # that the stretch takes only cpu and regs and gives only the event), so a host can put its own
 # guest CPU in kw_run's slot as on the UP kernel.
 python3 "$root/scripts/outline-call.py" "$smp" "$cache/smp-outlined.wasm" \
-	--func user_mode_loop --start 0x238b5 --end 0x2bd35 --params 3,0 --result 60 --name kw_run
+	--func user_mode_loop --start 0x2381c --end 0x2bc9c --params 3,0 --result 60 --name kw_run
 dotnet "$cache/wasm2cs/Wasm2Cs.Cli.dll" \
 	-i "$cache/smp-outlined.wasm" -o "$out" \
 	-n LinuxWasm2Cs -c KernelSmp \

@@ -63,7 +63,7 @@ are unchanged: they already passed pointers as i64.
 - `kernel/android.config`, on the SMP kernel only: Binder and binderfs, dma-buf
   heaps, BPF system calls, cgroup controllers, IPv6, IPsec, traffic control,
   legacy iptables and uinput, which AOSP's init, netd and framework ask for.
-  It adds 2.1 MB to the SMP kernel's wasm (11.94 to 14.01 MB); the one-CPU
+  It adds 2.0 MB to the SMP kernel's wasm (11.94 to 13.99 MB); the one-CPU
   kernel, which is what most machines run, grows by 20 KB for the patches.
 
 ## The kernel's WASI

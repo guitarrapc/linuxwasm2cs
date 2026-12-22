@@ -13,7 +13,1893 @@ public sealed unsafe partial class Kernel
 {
 internal static partial class F_95
 {
-    internal static long F14756__Lemu_jitcore_Stub_916__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static int F14646___xa_alloc(Kernel m, long l0, long l1, long l2, long l3, int l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long l8 = 0L;
+            long l9 = 0L;
+            long l10 = 0L;
+            int l11 = 0;
+            long l12 = 0L;
+            long l13 = 0L;
+            long l14 = 0L;
+            long l15 = 0L;
+            long l16 = 0L;
+            long l17 = 0L;
+            int l18 = 0;
+            int l19 = 0;
+            int l20 = 0;
+            int l21 = 0;
+            int l22 = 0;
+            int l23 = 0;
+            int l24 = 0;
+            int l25 = 0;
+            long l26 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L, j2 = 0L, j3 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l5 = (j0 + (-64L));
+            m.G0 = l5;
+            *(long*)W.Ea64G(M, L, (ulong)l5, 56UL, 8) = 0L;
+            *(long*)(M + (ulong)l5 + 48UL) = 0L;
+            *(long*)(M + (ulong)l5 + 40UL) = 0L;
+            *(long*)(M + (ulong)l5 + 24UL) = 0L;
+            *(long*)(M + (ulong)l5 + 8UL) = l0;
+            *(long*)(M + (ulong)l5 + 32UL) = 3L;
+            if ((ulong)l2 > (ulong)1026L) goto L1;
+            if ((l2 & 3L) != 2L) goto L1;
+            l4 = (-22);
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)1685100L, 0UL, 1);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (ulong)1685100L) = (byte)1;
+            F_1.F266_warn_slowpath_fmt(m, 938173L, 1995, 0L, 0L);
+            goto L0;
+            L1:;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1);
+            if (!((i0 & 4) == 0)) goto L3;
+            l4 = (-22);
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)1685101L, 0UL, 1);
+            if (i0 != 0) goto L0;
+            *(byte*)(M + (ulong)1685101L) = (byte)1;
+            F_1.F266_warn_slowpath_fmt(m, 938173L, 1997, 0L, 0L);
+            goto L0;
+            L3:;
+            l6 = (l5 + 26L);
+            j0 = ((l2 == 0L) ? 1030L : l2);
+            l7 = j0;
+            j0 = (long)*(uint*)W.Ea64G(M, L, (ulong)l3, 0UL, 4);
+            l8 = j0;
+            j0 = (long)*(uint*)(M + (ulong)l3 + 4UL);
+            l9 = j0;
+            L4:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            *(long*)W.Ea64G(M, L, (ulong)l5, 16UL, 8) = l9;
+            l12 = (l5 + 8L);
+            l13 = 0L;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l12 + 24L), 0UL, 8);
+            l14 = j0;
+            if ((l14 & 17179869180L) == 0L) goto L7;
+            if ((ulong)l14 < (ulong)(-16378L)) goto L7;
+            if ((l14 & 3L) == 2L) goto L6;
+            L7:;
+            l26 = (l12 + 24L);
+            j0 = l26;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)(l12 + 8L), 0UL, 8);
+            l15 = j1;
+            if ((ulong)l15 > (ulong)l8) goto L10;
+            if (!(l14 != 0L)) goto L13;
+            if (!(!((ulong)l14 > (ulong)3L))) goto L16;
+            l21 = 0;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
+            l14 = j1;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)(l14 + 8L), 0UL, 8);
+            l13 = j1;
+            *(long*)W.Ea64G(M, L, (ulong)(l12 + 24L), 0UL, 8) = 0L;
+            if ((ulong)l13 < (ulong)4097L) goto L14;
+            if ((l13 & 3L) != 2L) goto L14;
+            l14 = (l13 - 2L);
+            j3 = (long)*(byte*)W.Ea64G(M, L, (ulong)l14, 0UL, 1);
+            if ((ulong)l15 > (ulong)((64L << (int)j3) - 1L)) goto L11;
+            *(long*)(M + (ulong)(l12 + 24L)) = l14;
+            j3 = (long)*(byte*)(M + (ulong)l14);
+            *(byte*)W.Ea64G(M, L, (ulong)(l12 + 18L), 0UL, 1) = (byte)(l15 >>> (int)j3);
+            goto L15;
+            L16:;
+            l21 = 1;
+            L15:;
+            l16 = (l12 + 18L);
+            i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)l16, 0UL, 1);
+            l19 = i1;
+            l17 = (l12 + 24L);
+            L17:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l22 = (l19 & 255);
+            if (!(l22 == 64)) goto L20;
+            i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l14 + 1L), 0UL, 1);
+            l19 = (i2 + 1);
+            *(byte*)W.Ea64G(M, L, (ulong)l16, 0UL, 1) = (byte)l19;
+            j2 = *(long*)W.Ea64G(M, L, (ulong)(l14 + 8L), 0UL, 8);
+            l14 = j2;
+            *(long*)W.Ea64G(M, L, (ulong)l17, 0UL, 8) = l14;
+            l21 = 0;
+            if (l14 != 0L) goto L18;
+            goto L11;
+            L20:;
+            l20 = l21;
+            if (!(l20 == 0)) goto L22;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)((l14 + (((long)(uint)l19 & 255L) << (int)3L)) + 40L), 0UL, 8);
+            L22:;
+            l18 = 64;
+            l20 = (l21 + l22);
+            if ((uint)l20 > (uint)63) goto L23;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)(l14 + 552L), 0UL, 8);
+            l13 = (j1 & ((-1L) << (int)(long)(uint)l20));
+            if (l13 == 0L) goto L23;
+            l18 = (int)l13;
+            j1 = ((l18 != 0) ? l13 : (l13 >>> (int)32L));
+            l13 = j1;
+            l20 = (((l13 & 65535L) == 0L) ? 1 : 0);
+            j1 = ((l20 != 0) ? (l13 >>> (int)16L) : l13);
+            l13 = j1;
+            l23 = (((l13 & 255L) == 0L) ? 1 : 0);
+            j1 = ((l23 != 0) ? (l13 >>> (int)8L) : l13);
+            l13 = j1;
+            l24 = (((l13 & 15L) == 0L) ? 1 : 0);
+            j1 = ((l24 != 0) ? (l13 >>> (int)4L) : l13);
+            l13 = j1;
+            l25 = (((l13 & 3L) == 0L) ? 1 : 0);
+            j1 = ((l25 != 0) ? (l13 >>> (int)2L) : l13);
+            i2 = (32 ^ ((0 ^ 32) & -(((l18 != 0)) ? 1 : 0)));
+            l18 = i2;
+            i2 = ((l20 != 0) ? (l18 | 16) : l18);
+            l18 = i2;
+            i2 = ((l23 != 0) ? (l18 | 8) : l18);
+            l18 = i2;
+            i2 = ((l24 != 0) ? (l18 | 4) : l18);
+            l18 = i2;
+            i2 = ((l25 != 0) ? (l18 + 2) : l18);
+            l18 = ((((int)j1 ^ (-1)) & 1) + i2);
+            L23:;
+            if (!((uint)l18 <= (uint)l22)) goto L26;
+            l18 = l19;
+            goto L24;
+            L26:;
+            j3 = (long)*(byte*)W.Ea64G(M, L, (ulong)l14, 0UL, 1);
+            l13 = j3;
+            l15 = ((((-64L) << (int)l13) & l15) + ((long)(uint)l18 << (int)l13));
+            *(long*)W.Ea64G(M, L, (ulong)(l12 + 8L), 0UL, 8) = l15;
+            if ((ulong)(l15 - 1L) >= (ulong)l8) goto L10;
+            *(byte*)W.Ea64G(M, L, (ulong)l16, 0UL, 1) = (byte)l18;
+            l19 = 64;
+            l21 = 0;
+            if (l18 == 64) goto L18;
+            L24:;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)((l14 + (((long)(uint)l18 & 255L) << (int)3L)) + 40L), 0UL, 8);
+            l13 = j1;
+            if (!(l13 == 0L)) goto L28;
+            l19 = l18;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
+            i1 = *(int*)W.Ea64G(M, L, (ulong)j1, 0UL, 4);
+            if ((i1 & 4) == 0) goto L18;
+            goto L8;
+            L28:;
+            if ((ulong)l13 < (ulong)4097L) goto L6;
+            if ((l13 & 3L) != 2L) goto L6;
+            l14 = (l13 - 2L);
+            *(long*)W.Ea64G(M, L, (ulong)l17, 0UL, 8) = l14;
+            j3 = (long)*(byte*)W.Ea64G(M, L, (ulong)l14, 0UL, 1);
+            l19 = ((int)(l15 >>> (int)j3) & 63);
+            *(byte*)W.Ea64G(M, L, (ulong)l16, 0UL, 1) = (byte)l19;
+            L18:;
+            if ((ulong)l8 >= (ulong)l15) goto L17;
+            goto L11;
+            L14:;
+            if (l15 != 0L) goto L11;
+            i1 = *(int*)W.Ea64G(M, L, (ulong)l14, 0UL, 4);
+            if ((i1 & 16777216) != 0) goto L6;
+            L13:;
+            l15 = 1L;
+            *(long*)W.Ea64G(M, L, (ulong)(l12 + 8L), 0UL, 8) = 1L;
+            L11:;
+            if ((ulong)l8 >= (ulong)l15)
+            {
+                j1 = 1L;
+                goto L9;
+            }
+            L10:;
+            j1 = 3L;
+            L9:;
+            *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = j1;
+            L8:;
+            l13 = 0L;
+            L6:;
+            j0 = l13;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
+            if (!(j0 == 3L)) goto L31;
+            *(long*)(M + (ulong)l5 + 32UL) = (-62L);
+            goto L29;
+            L31:;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 16UL, 8);
+            *(int*)W.Ea64G(M, L, (ulong)l1, 0UL, 4) = (int)j1;
+            L29:;
+            j0 = F_95.F14629_xas_store(m, (l5 + 8L), l7);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
+            l2 = j0;
+            if ((l2 & 3L) != 0L) goto L32;
+            if (!(l2 != 0L)) goto L34;
+            l0 = l6;
+            L35:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l10 = (l2 + 552L);
+            j1 = (long)*(byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1);
+            l0 = j1;
+            l3 = (l10 + ((l0 >>> (int)3L) & 24L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
+            j0 = l3;
+            l3 = j1;
+            *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = (l3 & (long)BitOperations.RotateLeft((ulong)(-2L), (int)l0));
+            if (((l3 >>> (int)l0) & 1L) == 0L) goto L32;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
+            if (j0 != 0L) goto L32;
+            l0 = (l2 + 1L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 8L), 0UL, 8);
+            l2 = j0;
+            if (l2 != 0L) goto L35;
+            L34:;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
+            l2 = j0;
+            i0 = *(int*)W.Ea64G(M, L, (ulong)l2, 0UL, 4);
+            l11 = i0;
+            if ((l11 & 16777216) == 0) goto L32;
+            *(int*)(M + (ulong)l2) = (l11 & (-16777217));
+            L32:;
+            i0 = F_95.F14642___xas_nomem(m, (l5 + 8L), l4);
+            if (i0 != 0) goto L4;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
+            l2 = j0;
+            i0 = (((l2 & 3L) == 2L) ? (int)(l2 >>> (int)2L) : 0);
+            i0 = (((ulong)l2 > (ulong)(-16379L)) ? i0 : 0);
+            l4 = i0;
+            L0:;
+            m.G0 = (l5 - (-64L));
+            return l4;
+        }
+    }
+
+    internal static int F14647___xa_alloc_cyclic(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    {
+        unchecked
+        {
+            int l5 = 0;
+            int l6 = 0;
+            int l7 = 0;
+            int l8 = 0;
+            long l9 = 0L;
+            int i0 = 0, i1 = 0, i2 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l9 = (j0 - 16L);
+            m.G0 = l9;
+            i1 = *(int*)W.Ea64G(M, L, (ulong)l3, 4UL, 4);
+            l6 = i1;
+            i2 = *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4);
+            l7 = i2;
+            i1 = (((uint)l6 > (uint)l7) ? l6 : l7);
+            *(int*)(M + (ulong)l3 + 4UL) = i1;
+            j1 = *(long*)(M + (ulong)l3);
+            *(long*)W.Ea64G(M, L, (ulong)l9, 8UL, 8) = j1;
+            i0 = F_95.F14646___xa_alloc(m, l0, l1, l2, (l9 + 8L), 3264);
+            l5 = i0;
+            i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 0UL, 4);
+            l8 = i0;
+            if ((l8 & 16) == 0) goto L2;
+            if (l5 != 0) goto L2;
+            *(int*)(M + (ulong)l0) = (l8 & (-17));
+            l5 = 1;
+            goto L1;
+            L2:;
+            if (l5 >= 0) goto L3;
+            if ((uint)l6 >= (uint)l7) goto L3;
+            *(int*)W.Ea64G(M, L, (ulong)l3, 4UL, 4) = l6;
+            j1 = *(long*)(M + (ulong)l3);
+            *(long*)W.Ea64G(M, L, (ulong)l9, 0UL, 8) = j1;
+            i1 = F_95.F14646___xa_alloc(m, l0, l1, l2, l9, 3264);
+            l5 = i1;
+            i0 = (((uint)l5 <= (uint)1) ? 1 : l5);
+            l5 = i0;
+            L3:;
+            if (l5 < 0) goto L0;
+            L1:;
+            i1 = *(int*)W.Ea64G(M, L, (ulong)l1, 0UL, 4);
+            l6 = (i1 + 1);
+            *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4) = l6;
+            if (l6 != 0) goto L0;
+            i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 0UL, 4);
+            *(int*)(M + (ulong)l0) = (i1 | 16);
+            L0:;
+            m.G0 = (l9 + 16L);
+            return l5;
+        }
+    }
+
+    internal static long F14648_xa_find(Kernel m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            long l3 = 0L;
+            long l4 = 0L;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l3 = (j0 + (-64L));
+            m.G0 = l3;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8) = l0;
+            *(long*)(M + (ulong)l3 + 56UL) = 0L;
+            *(long*)(M + (ulong)l3 + 48UL) = 0L;
+            *(long*)(M + (ulong)l3 + 40UL) = 0L;
+            *(long*)(M + (ulong)l3 + 32UL) = 3L;
+            *(long*)(M + (ulong)l3 + 24UL) = 0L;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
+            *(long*)(M + (ulong)l3 + 16UL) = j1;
+            L0:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            j0 = F_95.F14636_xas_find(m, (l3 + 8L), l2);
+            l0 = j0;
+            l4 = (l0 - 1026L);
+            if ((ulong)l4 > (ulong)4L) goto L1;
+            switch (((int)l4 - 1))
+            {
+            case 0: case 1: case 2:
+            {
+                goto L1;
+            }
+            case 3:
+            {
+                goto L0;
+            }
+            default:
+            {
+                goto L2;
+            }
+            }
+            L2:;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 32UL, 8) = 3L;
+            goto L0;
+            L1:;
+            if (!(l0 != 0L)) goto L4;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 16UL, 8);
+            *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
+            L4:;
+            m.G0 = (l3 - (-64L));
+            return l0;
+        }
+    }
+
+    internal static long F14649_xa_find_after(Kernel m, long l0, long l1, long l2)
+    {
+        unchecked
+        {
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l3 = (j0 + (-64L));
+            m.G0 = l3;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8) = l0;
+            *(long*)(M + (ulong)l3 + 56UL) = 0L;
+            *(long*)(M + (ulong)l3 + 48UL) = 0L;
+            *(long*)(M + (ulong)l3 + 40UL) = 0L;
+            *(long*)(M + (ulong)l3 + 32UL) = 3L;
+            *(long*)(M + (ulong)l3 + 24UL) = 0L;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
+            l0 = (j1 + 1L);
+            *(long*)(M + (ulong)l3 + 16UL) = l0;
+            if (l0 == 0L) goto L0;
+            L1:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            j0 = F_95.F14636_xas_find(m, (l3 + 8L), l2);
+            l0 = j0;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 32UL, 1);
+            if ((i0 & 3) != 0) goto L2;
+            l4 = (l0 - 1026L);
+            if ((ulong)l4 > (ulong)4L) goto L2;
+            switch (((int)l4 - 1))
+            {
+            case 0: case 1: case 2:
+            {
+                goto L2;
+            }
+            case 3:
+            {
+                goto L1;
+            }
+            default:
+            {
+                goto L3;
+            }
+            }
+            L3:;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 32UL, 8) = 3L;
+            goto L1;
+            L2:;
+            if (l0 == 0L) goto L0;
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 16UL, 8);
+            *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
+            l5 = l0;
+            L0:;
+            m.G0 = (l3 - (-64L));
+            return l5;
+        }
+    }
+
+    internal static void F14650_xa_destroy(Kernel m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            int l6 = 0;
+            long l7 = 0L;
+            long l8 = 0L;
+            int i0 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l2 = (j0 + (-64L));
+            m.G0 = l2;
+            *(long*)W.Ea64G(M, L, (ulong)l2, 56UL, 8) = 0L;
+            *(long*)(M + (ulong)l2 + 48UL) = 0L;
+            *(long*)(M + (ulong)l2 + 40UL) = 0L;
+            *(long*)(M + (ulong)l2 + 24UL) = 0L;
+            *(long*)(M + (ulong)l2 + 16UL) = 0L;
+            *(long*)(M + (ulong)l2 + 8UL) = l0;
+            *(long*)(M + (ulong)l2 + 32UL) = 0L;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)1691768L, 0UL, 8);
+            l4 = j0;
+            *(long*)(M + (ulong)1691768L) = 0L;
+            l3 = (l0 + 8L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
+            l1 = j0;
+            *(long*)(M + (ulong)l3) = 0L;
+            F_95.F14630_xas_init_marks(m, (l2 + 8L));
+            i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 0UL, 4);
+            l6 = i0;
+            if (!((l6 & 16777224) == 16777224)) goto L1;
+            *(int*)(M + (ulong)l0) = (l6 & (-16777217));
+            L1:;
+            if ((ulong)l1 < (ulong)4097L) goto L2;
+            if ((l1 & 3L) != 2L) goto L2;
+            l3 = (l1 - 2L);
+            l0 = l3;
+            L3:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l6 = 0;
+            L4:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l5 = ((l0 + ((long)(uint)l6 << (int)3L)) + 40L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
+            l1 = j0;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1);
+            if (i0 == 0) goto L5;
+            if ((ulong)l1 < (ulong)4097L) goto L5;
+            if ((l1 & 3L) != 2L) goto L5;
+            l0 = (l1 - 2L);
+            goto L3;
+            L5:;
+            if (!(l1 != 0L)) goto L7;
+            *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = 1026L;
+            L7:;
+            L8:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l6 = (l6 + 1);
+            if (l6 != 64) goto L4;
+            *(long*)W.Ea64G(M, L, (ulong)(l0 + 16L), 0UL, 8) = 1L;
+            *(short*)W.Ea64G(M, L, (ulong)(l0 + 2L), 0UL, 2) = (short)0;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l0 + 1L), 0UL, 1);
+            l6 = i0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l0 + 8L), 0UL, 8);
+            l1 = j0;
+            l7 = (l0 + 24L);
+            *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l7 + 8L), 0UL, 8) = 7793L;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)1691768L, 0UL, 8);
+            l8 = j0;
+            *(long*)(M + (ulong)1691768L) = 0L;
+            j0 = *(long*)(M + (ulong)1562592L);
+            *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = l7;
+            *(long*)(M + (ulong)1691768L) = l8;
+            *(long*)(M + (ulong)1562592L) = l7;
+            j0 = m.G1;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(j0 + 44L), 0UL, 1);
+            if (!((i0 & 2) != 0)) goto L10;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)1691768L, 0UL, 8);
+            l8 = j0;
+            *(long*)(M + (ulong)1691768L) = 0L;
+            j0 = *(long*)(M + (ulong)1090320L);
+            l7 = j0;
+            i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l7, 0UL, 1);
+            if (!((i0 & 16) == 0)) goto L12;
+            j1 = *(long*)(M + (ulong)l7);
+            *(long*)(M + (ulong)l7) = (j1 | 16L);
+            L12:;
+            *(long*)W.Ea64G(M, L, (ulong)1691768L, 0UL, 8) = l8;
+            L10:;
+            if (!(l0 != l3)) goto L14;
+            l0 = l1;
+            goto L8;
+            L14:;
+            L2:;
+            *(long*)W.Ea64G(M, L, (ulong)1691768L, 0UL, 8) = l4;
+            m.G0 = (l2 - (-64L));
+            return;
+        }
+    }
+
+    internal static void F14651___delay(Kernel m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long j0 = 0L;
+            j0 = F_1.F198_wasm_cpu_clock_get_monotonic(m);
+            l1 = j0;
+            j0 = F_1.F198_wasm_cpu_clock_get_monotonic(m);
+            l0 = (l0 + l1);
+            if (!((ulong)j0 < (ulong)l0)) goto L1;
+            L2:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            j0 = F_1.F198_wasm_cpu_clock_get_monotonic(m);
+            if ((ulong)j0 < (ulong)l0) goto L2;
+            L1:;
+            return;
+        }
+    }
+
+    internal static void F14652___multi3(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    {
+        { F14652___multi3__any(m.Mem0.Base, m.Mem0.Size, l0, l1, l2, l3, l4); return; }
+    }
+
+    // __multi3, any: multi3.cs
+    private static void F14652___multi3__any(byte* mem, ulong size, long l0, long l1, long l2, long l3, long l4)
+    {
+        unchecked
+        {
+            // __multi3(ret, a_lo, a_hi, b_lo, b_hi): the low 128 bits of a * b, stored at ret.
+            // unkernel's build implements it as a shift-and-add loop of up to 64 iterations, and the
+            // scheduler (EEVDF's entity_eligible, pick_next_entity) calls it on every pick.
+            ulong p = (ulong)l0; // the wasm64 kernel: a 64-bit address
+            if (p > size || size - p < 16) goto ovr_oob;
+            ulong hi = Math.BigMul((ulong)l1, (ulong)l3, out ulong lo);
+            hi += (ulong)l1 * (ulong)l4 + (ulong)l2 * (ulong)l3;
+            *(ulong*)(mem + p) = lo;
+            *(ulong*)(mem + p + 8) = hi;
+            return;
+        }
+    ovr_oob:
+        throw new WasmTrap(WasmTrap.MemoryOutOfBounds);
+    }
+
+    internal static void F14652___multi3__Wasm(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    {
+        unchecked
+        {
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            if ((l1 | l2) == 0L) goto L0;
+            L1:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l7 = (l3 >>> (int)63L);
+            j0 = l5;
+            l5 = (0L - (l1 & 1L));
+            j0 = (j0 + (l5 & l4));
+            l5 = (l3 & l5);
+            l6 = (l5 + l6);
+            l5 = (j0 + (long)(uint)(((ulong)l6 < (ulong)l5) ? 1 : 0));
+            l3 = (l3 << (int)1L);
+            l4 = (l7 | (l4 << (int)1L));
+            l1 = ((l2 << (int)63L) | (l1 >>> (int)1L));
+            l2 = (l2 >>> (int)1L);
+            if ((l1 | l2) != 0L) goto L1;
+            L0:;
+            *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8) = l6;
+            *(long*)(M + (ulong)l0 + 8UL) = l5;
+            return;
+        }
+    }
+
+    internal static void F14653__Lemu_kwemu_Cpu_resetCache(Kernel m, long l0)
+    {
+        unchecked
+        {
+            long l1 = 0L;
+            long l2 = 0L;
+            long l3 = 0L;
+            long l4 = 0L;
+            long l5 = 0L;
+            long l6 = 0L;
+            long l7 = 0L;
+            int l8 = 0;
+            int i0 = 0, i1 = 0;
+            long j0 = 0L, j1 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            l4 = (l0 + 9298400L);
+            L0:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l6 = ((l0 + 9294304L) + (l3 << (int)2L));
+            i0 = *(int*)W.Ea64G(M, L, (ulong)l6, 0UL, 4);
+            if (!(i0 != 0)) goto L2;
+            l5 = (l3 + 1L);
+            l1 = 0L;
+            L3:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l2 = (l1 + l4);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 0UL, 2);
+            l8 = i0;
+            if (l8 == 0) goto L4;
+            l7 = ((l0 + 674112L) + (((long)(uint)(l8 - 1) & 65535L) * 56L));
+            i0 = *(int*)W.Ea64G(M, L, (ulong)l7, 0UL, 4);
+            l8 = i0;
+            if (!((long)(uint)((l8 >> 31) & ((l8 & 65535) + 1)) != l5)) goto L6;
+            *(short*)(M + (ulong)l2) = (short)0;
+            goto L4;
+            L6:;
+            i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9292116UL, 4);
+            *(int*)W.Ea64G(M, L, (ulong)l7, 0UL, 4) = i1;
+            *(short*)W.Ea64G(M, L, (ulong)l2, 0UL, 2) = (short)0;
+            L4:;
+            l1 = (l1 + 2L);
+            if (l1 != 32L) goto L3;
+            *(int*)W.Ea64G(M, L, (ulong)l6, 0UL, 4) = 0;
+            i0 = *(int*)W.Ea64G(M, L, (ulong)(l3 << (int)3L), 939016UL, 4);
+            F81_kw_host_jit_free_unkernel(m, i0);
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l0, 9294248UL, 8);
+            *(long*)(M + (ulong)l0 + 9294248UL) = (j1 + 1L);
+            j0 = l5;
+            goto L1;
+            L2:;
+            j0 = (l3 + 1L);
+            L1:;
+            l3 = j0;
+            l4 = (l4 + 32L);
+            if (l3 != 1024L) goto L0;
+            l2 = (-1835008L);
+            L7:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l1 = (l0 + l2);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509072L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509080L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509128L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509136L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509184L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509192L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509240L), 0UL, 8) = (-1L);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 2509248L), 0UL, 8) = (-1L);
+            l2 = (l2 + 224L);
+            if (l2 != 0L) goto L7;
+            l2 = (-65536L);
+            L8:;
+            if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
+            l1 = (l0 + l2);
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674064L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674072L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674080L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674088L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674096L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674104L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674112L), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(l1 + 674120L), 0UL, 8) = 0L;
+            l2 = (l2 - (-64L));
+            if (l2 != 0L) goto L8;
+            *(long*)W.Ea64G(M, L, (ulong)l0, 136UL, 8) = 0L;
+            j1 = *(long*)(M + (ulong)l0 + 144UL);
+            l1 = j1;
+            *(long*)(M + (ulong)l0 + 160UL) = l1;
+            *(long*)(M + (ulong)l0 + 152UL) = l1;
+            return;
+        }
+    }
+
+    internal static long F14654__Lemu_jitcore_Stub_1023__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1023;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14655__Lemu_jitcore_Stub_1022__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1022;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14656__Lemu_jitcore_Stub_1021__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1021;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14657__Lemu_jitcore_Stub_1020__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1020;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14658__Lemu_jitcore_Stub_1019__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1019;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14659__Lemu_jitcore_Stub_1018__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1018;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14660__Lemu_jitcore_Stub_1017__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1017;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14661__Lemu_jitcore_Stub_1016__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1016;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14662__Lemu_jitcore_Stub_1015__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1015;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14663__Lemu_jitcore_Stub_1014__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1014;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14664__Lemu_jitcore_Stub_1013__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1013;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14665__Lemu_jitcore_Stub_1012__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1012;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14666__Lemu_jitcore_Stub_1011__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1011;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14667__Lemu_jitcore_Stub_1010__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1010;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14668__Lemu_jitcore_Stub_1009__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1009;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14669__Lemu_jitcore_Stub_1008__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1008;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14670__Lemu_jitcore_Stub_1007__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1007;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14671__Lemu_jitcore_Stub_1006__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1006;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14672__Lemu_jitcore_Stub_1005__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1005;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14673__Lemu_jitcore_Stub_1004__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1004;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14674__Lemu_jitcore_Stub_1003__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1003;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14675__Lemu_jitcore_Stub_1002__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1002;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14676__Lemu_jitcore_Stub_1001__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1001;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14677__Lemu_jitcore_Stub_1000__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 1000;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14678__Lemu_jitcore_Stub_999__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 999;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14679__Lemu_jitcore_Stub_998__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 998;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14680__Lemu_jitcore_Stub_997__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 997;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14681__Lemu_jitcore_Stub_996__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 996;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14682__Lemu_jitcore_Stub_995__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 995;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14683__Lemu_jitcore_Stub_994__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 994;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14684__Lemu_jitcore_Stub_993__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 993;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14685__Lemu_jitcore_Stub_992__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 992;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14686__Lemu_jitcore_Stub_991__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 991;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14687__Lemu_jitcore_Stub_990__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 990;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14688__Lemu_jitcore_Stub_989__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 989;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14689__Lemu_jitcore_Stub_988__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 988;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14690__Lemu_jitcore_Stub_987__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 987;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14691__Lemu_jitcore_Stub_986__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 986;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14692__Lemu_jitcore_Stub_985__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 985;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14693__Lemu_jitcore_Stub_984__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 984;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14694__Lemu_jitcore_Stub_983__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 983;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14695__Lemu_jitcore_Stub_982__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 982;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14696__Lemu_jitcore_Stub_981__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 981;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14697__Lemu_jitcore_Stub_980__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 980;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14698__Lemu_jitcore_Stub_979__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 979;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14699__Lemu_jitcore_Stub_978__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 978;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14700__Lemu_jitcore_Stub_977__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 977;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14701__Lemu_jitcore_Stub_976__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 976;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14702__Lemu_jitcore_Stub_975__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 975;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14703__Lemu_jitcore_Stub_974__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 974;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14704__Lemu_jitcore_Stub_973__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 973;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14705__Lemu_jitcore_Stub_972__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 972;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14706__Lemu_jitcore_Stub_971__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 971;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14707__Lemu_jitcore_Stub_970__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 970;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14708__Lemu_jitcore_Stub_969__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 969;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14709__Lemu_jitcore_Stub_968__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 968;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14710__Lemu_jitcore_Stub_967__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 967;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14711__Lemu_jitcore_Stub_966__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 966;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14712__Lemu_jitcore_Stub_965__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 965;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14713__Lemu_jitcore_Stub_964__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 964;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14714__Lemu_jitcore_Stub_963__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 963;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14715__Lemu_jitcore_Stub_962__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 962;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14716__Lemu_jitcore_Stub_961__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 961;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14717__Lemu_jitcore_Stub_960__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 960;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14718__Lemu_jitcore_Stub_959__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 959;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14719__Lemu_jitcore_Stub_958__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 958;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14720__Lemu_jitcore_Stub_957__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 957;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14721__Lemu_jitcore_Stub_956__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 956;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14722__Lemu_jitcore_Stub_955__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 955;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14723__Lemu_jitcore_Stub_954__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 954;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14724__Lemu_jitcore_Stub_953__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 953;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14725__Lemu_jitcore_Stub_952__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 952;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14726__Lemu_jitcore_Stub_951__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 951;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14727__Lemu_jitcore_Stub_950__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 950;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14728__Lemu_jitcore_Stub_949__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 949;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14729__Lemu_jitcore_Stub_948__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 948;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14730__Lemu_jitcore_Stub_947__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 947;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14731__Lemu_jitcore_Stub_946__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 946;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14732__Lemu_jitcore_Stub_945__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 945;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14733__Lemu_jitcore_Stub_944__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 944;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14734__Lemu_jitcore_Stub_943__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 943;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14735__Lemu_jitcore_Stub_942__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 942;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14736__Lemu_jitcore_Stub_941__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 941;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14737__Lemu_jitcore_Stub_940__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 940;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14738__Lemu_jitcore_Stub_939__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 939;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14739__Lemu_jitcore_Stub_938__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 938;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14740__Lemu_jitcore_Stub_937__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 937;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14741__Lemu_jitcore_Stub_936__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 936;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14742__Lemu_jitcore_Stub_935__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 935;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14743__Lemu_jitcore_Stub_934__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 934;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14744__Lemu_jitcore_Stub_933__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 933;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14745__Lemu_jitcore_Stub_932__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 932;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14746__Lemu_jitcore_Stub_931__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 931;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14747__Lemu_jitcore_Stub_930__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 930;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14748__Lemu_jitcore_Stub_929__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 929;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14749__Lemu_jitcore_Stub_928__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 928;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14750__Lemu_jitcore_Stub_927__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 927;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14751__Lemu_jitcore_Stub_926__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 926;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14752__Lemu_jitcore_Stub_925__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 925;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14753__Lemu_jitcore_Stub_924__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 924;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14754__Lemu_jitcore_Stub_923__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 923;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14755__Lemu_jitcore_Stub_922__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 922;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14756__Lemu_jitcore_Stub_921__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 921;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14757__Lemu_jitcore_Stub_920__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 920;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14758__Lemu_jitcore_Stub_919__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 919;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14759__Lemu_jitcore_Stub_918__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 918;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14760__Lemu_jitcore_Stub_917__f(Kernel m, long l0, long l1, long l2, long l3)
+    {
+        unchecked
+        {
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            *(int*)W.Ea64G(M, L, (ulong)l1, 9292124UL, 4) = 917;
+            return (l3 << (int)8L);
+        }
+    }
+
+    internal static long F14761__Lemu_jitcore_Stub_916__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -24,7 +1910,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14757__Lemu_jitcore_Stub_915__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14762__Lemu_jitcore_Stub_915__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -35,7 +1921,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14758__Lemu_jitcore_Stub_914__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14763__Lemu_jitcore_Stub_914__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -46,7 +1932,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14759__Lemu_jitcore_Stub_913__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14764__Lemu_jitcore_Stub_913__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -57,7 +1943,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14760__Lemu_jitcore_Stub_912__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14765__Lemu_jitcore_Stub_912__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -68,7 +1954,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14761__Lemu_jitcore_Stub_911__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14766__Lemu_jitcore_Stub_911__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -79,7 +1965,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14762__Lemu_jitcore_Stub_910__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14767__Lemu_jitcore_Stub_910__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -90,7 +1976,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14763__Lemu_jitcore_Stub_909__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14768__Lemu_jitcore_Stub_909__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -101,7 +1987,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14764__Lemu_jitcore_Stub_908__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14769__Lemu_jitcore_Stub_908__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -112,7 +1998,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14765__Lemu_jitcore_Stub_907__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14770__Lemu_jitcore_Stub_907__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -123,7 +2009,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14766__Lemu_jitcore_Stub_906__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14771__Lemu_jitcore_Stub_906__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -134,7 +2020,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14767__Lemu_jitcore_Stub_905__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14772__Lemu_jitcore_Stub_905__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -145,7 +2031,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14768__Lemu_jitcore_Stub_904__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14773__Lemu_jitcore_Stub_904__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -156,7 +2042,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14769__Lemu_jitcore_Stub_903__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14774__Lemu_jitcore_Stub_903__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -167,7 +2053,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14770__Lemu_jitcore_Stub_902__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14775__Lemu_jitcore_Stub_902__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -178,7 +2064,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14771__Lemu_jitcore_Stub_901__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14776__Lemu_jitcore_Stub_901__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -189,7 +2075,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14772__Lemu_jitcore_Stub_900__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14777__Lemu_jitcore_Stub_900__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -200,7 +2086,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14773__Lemu_jitcore_Stub_899__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14778__Lemu_jitcore_Stub_899__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -211,7 +2097,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14774__Lemu_jitcore_Stub_898__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14779__Lemu_jitcore_Stub_898__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -222,7 +2108,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14775__Lemu_jitcore_Stub_897__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14780__Lemu_jitcore_Stub_897__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -233,7 +2119,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14776__Lemu_jitcore_Stub_896__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14781__Lemu_jitcore_Stub_896__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -244,7 +2130,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14777__Lemu_jitcore_Stub_895__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14782__Lemu_jitcore_Stub_895__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -255,7 +2141,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14778__Lemu_jitcore_Stub_894__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14783__Lemu_jitcore_Stub_894__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -266,7 +2152,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14779__Lemu_jitcore_Stub_893__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14784__Lemu_jitcore_Stub_893__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -277,7 +2163,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14780__Lemu_jitcore_Stub_892__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14785__Lemu_jitcore_Stub_892__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -288,7 +2174,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14781__Lemu_jitcore_Stub_891__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14786__Lemu_jitcore_Stub_891__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -299,7 +2185,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14782__Lemu_jitcore_Stub_890__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14787__Lemu_jitcore_Stub_890__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -310,7 +2196,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14783__Lemu_jitcore_Stub_889__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14788__Lemu_jitcore_Stub_889__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -321,7 +2207,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14784__Lemu_jitcore_Stub_888__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14789__Lemu_jitcore_Stub_888__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -332,7 +2218,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14785__Lemu_jitcore_Stub_887__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14790__Lemu_jitcore_Stub_887__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -343,7 +2229,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14786__Lemu_jitcore_Stub_886__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14791__Lemu_jitcore_Stub_886__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -354,7 +2240,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14787__Lemu_jitcore_Stub_885__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14792__Lemu_jitcore_Stub_885__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -365,7 +2251,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14788__Lemu_jitcore_Stub_884__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14793__Lemu_jitcore_Stub_884__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -376,7 +2262,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14789__Lemu_jitcore_Stub_883__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14794__Lemu_jitcore_Stub_883__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -387,7 +2273,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14790__Lemu_jitcore_Stub_882__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14795__Lemu_jitcore_Stub_882__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -398,7 +2284,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14791__Lemu_jitcore_Stub_881__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14796__Lemu_jitcore_Stub_881__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -409,7 +2295,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14792__Lemu_jitcore_Stub_880__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14797__Lemu_jitcore_Stub_880__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -420,7 +2306,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14793__Lemu_jitcore_Stub_879__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14798__Lemu_jitcore_Stub_879__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -431,7 +2317,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14794__Lemu_jitcore_Stub_878__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14799__Lemu_jitcore_Stub_878__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -442,7 +2328,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14795__Lemu_jitcore_Stub_877__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14800__Lemu_jitcore_Stub_877__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -453,7 +2339,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14796__Lemu_jitcore_Stub_876__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14801__Lemu_jitcore_Stub_876__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -464,7 +2350,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14797__Lemu_jitcore_Stub_875__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14802__Lemu_jitcore_Stub_875__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -475,7 +2361,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14798__Lemu_jitcore_Stub_874__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14803__Lemu_jitcore_Stub_874__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -486,7 +2372,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14799__Lemu_jitcore_Stub_873__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14804__Lemu_jitcore_Stub_873__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -497,7 +2383,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14800__Lemu_jitcore_Stub_872__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14805__Lemu_jitcore_Stub_872__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -508,7 +2394,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14801__Lemu_jitcore_Stub_871__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14806__Lemu_jitcore_Stub_871__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -519,7 +2405,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14802__Lemu_jitcore_Stub_870__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14807__Lemu_jitcore_Stub_870__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -530,7 +2416,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14803__Lemu_jitcore_Stub_869__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14808__Lemu_jitcore_Stub_869__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -541,7 +2427,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14804__Lemu_jitcore_Stub_868__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14809__Lemu_jitcore_Stub_868__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -552,7 +2438,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14805__Lemu_jitcore_Stub_867__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14810__Lemu_jitcore_Stub_867__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -563,7 +2449,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14806__Lemu_jitcore_Stub_866__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14811__Lemu_jitcore_Stub_866__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -574,7 +2460,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14807__Lemu_jitcore_Stub_865__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14812__Lemu_jitcore_Stub_865__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -585,7 +2471,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14808__Lemu_jitcore_Stub_864__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14813__Lemu_jitcore_Stub_864__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -596,7 +2482,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14809__Lemu_jitcore_Stub_863__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14814__Lemu_jitcore_Stub_863__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -607,7 +2493,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14810__Lemu_jitcore_Stub_862__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14815__Lemu_jitcore_Stub_862__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -618,7 +2504,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14811__Lemu_jitcore_Stub_861__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14816__Lemu_jitcore_Stub_861__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -629,7 +2515,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14812__Lemu_jitcore_Stub_860__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14817__Lemu_jitcore_Stub_860__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -640,7 +2526,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14813__Lemu_jitcore_Stub_859__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14818__Lemu_jitcore_Stub_859__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -651,7 +2537,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14814__Lemu_jitcore_Stub_858__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14819__Lemu_jitcore_Stub_858__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -662,7 +2548,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14815__Lemu_jitcore_Stub_857__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14820__Lemu_jitcore_Stub_857__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -673,7 +2559,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14816__Lemu_jitcore_Stub_856__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14821__Lemu_jitcore_Stub_856__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -684,7 +2570,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14817__Lemu_jitcore_Stub_855__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14822__Lemu_jitcore_Stub_855__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -695,7 +2581,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14818__Lemu_jitcore_Stub_854__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14823__Lemu_jitcore_Stub_854__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -706,7 +2592,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14819__Lemu_jitcore_Stub_853__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14824__Lemu_jitcore_Stub_853__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -717,7 +2603,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14820__Lemu_jitcore_Stub_852__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14825__Lemu_jitcore_Stub_852__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -728,7 +2614,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14821__Lemu_jitcore_Stub_851__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14826__Lemu_jitcore_Stub_851__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -739,7 +2625,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14822__Lemu_jitcore_Stub_850__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14827__Lemu_jitcore_Stub_850__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -750,7 +2636,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14823__Lemu_jitcore_Stub_849__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14828__Lemu_jitcore_Stub_849__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -761,7 +2647,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14824__Lemu_jitcore_Stub_848__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14829__Lemu_jitcore_Stub_848__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -772,7 +2658,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14825__Lemu_jitcore_Stub_847__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14830__Lemu_jitcore_Stub_847__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -783,7 +2669,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14826__Lemu_jitcore_Stub_846__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14831__Lemu_jitcore_Stub_846__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -794,7 +2680,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14827__Lemu_jitcore_Stub_845__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14832__Lemu_jitcore_Stub_845__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -805,7 +2691,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14828__Lemu_jitcore_Stub_844__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14833__Lemu_jitcore_Stub_844__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -816,7 +2702,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14829__Lemu_jitcore_Stub_843__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14834__Lemu_jitcore_Stub_843__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -827,7 +2713,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14830__Lemu_jitcore_Stub_842__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14835__Lemu_jitcore_Stub_842__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -838,7 +2724,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14831__Lemu_jitcore_Stub_841__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14836__Lemu_jitcore_Stub_841__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -849,7 +2735,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14832__Lemu_jitcore_Stub_840__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14837__Lemu_jitcore_Stub_840__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -860,7 +2746,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14833__Lemu_jitcore_Stub_839__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14838__Lemu_jitcore_Stub_839__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -871,7 +2757,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14834__Lemu_jitcore_Stub_838__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14839__Lemu_jitcore_Stub_838__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -882,7 +2768,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14835__Lemu_jitcore_Stub_837__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14840__Lemu_jitcore_Stub_837__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -893,7 +2779,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14836__Lemu_jitcore_Stub_836__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14841__Lemu_jitcore_Stub_836__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -904,7 +2790,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14837__Lemu_jitcore_Stub_835__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14842__Lemu_jitcore_Stub_835__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -915,7 +2801,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14838__Lemu_jitcore_Stub_834__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14843__Lemu_jitcore_Stub_834__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -926,7 +2812,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14839__Lemu_jitcore_Stub_833__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14844__Lemu_jitcore_Stub_833__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -937,7 +2823,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14840__Lemu_jitcore_Stub_832__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14845__Lemu_jitcore_Stub_832__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -948,7 +2834,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14841__Lemu_jitcore_Stub_831__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14846__Lemu_jitcore_Stub_831__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -959,7 +2845,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14842__Lemu_jitcore_Stub_830__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14847__Lemu_jitcore_Stub_830__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -970,7 +2856,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14843__Lemu_jitcore_Stub_829__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14848__Lemu_jitcore_Stub_829__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -981,7 +2867,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14844__Lemu_jitcore_Stub_828__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14849__Lemu_jitcore_Stub_828__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -992,7 +2878,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14845__Lemu_jitcore_Stub_827__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14850__Lemu_jitcore_Stub_827__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1003,7 +2889,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14846__Lemu_jitcore_Stub_826__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14851__Lemu_jitcore_Stub_826__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1014,7 +2900,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14847__Lemu_jitcore_Stub_825__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14852__Lemu_jitcore_Stub_825__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1025,7 +2911,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14848__Lemu_jitcore_Stub_824__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14853__Lemu_jitcore_Stub_824__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1036,7 +2922,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14849__Lemu_jitcore_Stub_823__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14854__Lemu_jitcore_Stub_823__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1047,7 +2933,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14850__Lemu_jitcore_Stub_822__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14855__Lemu_jitcore_Stub_822__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1058,7 +2944,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14851__Lemu_jitcore_Stub_821__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14856__Lemu_jitcore_Stub_821__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1069,7 +2955,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14852__Lemu_jitcore_Stub_820__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14857__Lemu_jitcore_Stub_820__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1080,7 +2966,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14853__Lemu_jitcore_Stub_819__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14858__Lemu_jitcore_Stub_819__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1091,7 +2977,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14854__Lemu_jitcore_Stub_818__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14859__Lemu_jitcore_Stub_818__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1102,7 +2988,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14855__Lemu_jitcore_Stub_817__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14860__Lemu_jitcore_Stub_817__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1113,7 +2999,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14856__Lemu_jitcore_Stub_816__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14861__Lemu_jitcore_Stub_816__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1124,7 +3010,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14857__Lemu_jitcore_Stub_815__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14862__Lemu_jitcore_Stub_815__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1135,7 +3021,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14858__Lemu_jitcore_Stub_814__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14863__Lemu_jitcore_Stub_814__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1146,7 +3032,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14859__Lemu_jitcore_Stub_813__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14864__Lemu_jitcore_Stub_813__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1157,7 +3043,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14860__Lemu_jitcore_Stub_812__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14865__Lemu_jitcore_Stub_812__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1168,7 +3054,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14861__Lemu_jitcore_Stub_811__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14866__Lemu_jitcore_Stub_811__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1179,7 +3065,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14862__Lemu_jitcore_Stub_810__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14867__Lemu_jitcore_Stub_810__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1190,7 +3076,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14863__Lemu_jitcore_Stub_809__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14868__Lemu_jitcore_Stub_809__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1201,7 +3087,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14864__Lemu_jitcore_Stub_808__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14869__Lemu_jitcore_Stub_808__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1212,7 +3098,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14865__Lemu_jitcore_Stub_807__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14870__Lemu_jitcore_Stub_807__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1223,7 +3109,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14866__Lemu_jitcore_Stub_806__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14871__Lemu_jitcore_Stub_806__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1234,7 +3120,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14867__Lemu_jitcore_Stub_805__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14872__Lemu_jitcore_Stub_805__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1245,7 +3131,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14868__Lemu_jitcore_Stub_804__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14873__Lemu_jitcore_Stub_804__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1256,7 +3142,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14869__Lemu_jitcore_Stub_803__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14874__Lemu_jitcore_Stub_803__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1267,7 +3153,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14870__Lemu_jitcore_Stub_802__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14875__Lemu_jitcore_Stub_802__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1278,7 +3164,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14871__Lemu_jitcore_Stub_801__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14876__Lemu_jitcore_Stub_801__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1289,7 +3175,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14872__Lemu_jitcore_Stub_800__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14877__Lemu_jitcore_Stub_800__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1300,7 +3186,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14873__Lemu_jitcore_Stub_799__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14878__Lemu_jitcore_Stub_799__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1311,7 +3197,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14874__Lemu_jitcore_Stub_798__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14879__Lemu_jitcore_Stub_798__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1322,7 +3208,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14875__Lemu_jitcore_Stub_797__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14880__Lemu_jitcore_Stub_797__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1333,7 +3219,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14876__Lemu_jitcore_Stub_796__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14881__Lemu_jitcore_Stub_796__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1344,7 +3230,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14877__Lemu_jitcore_Stub_795__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14882__Lemu_jitcore_Stub_795__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1355,7 +3241,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14878__Lemu_jitcore_Stub_794__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14883__Lemu_jitcore_Stub_794__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1366,7 +3252,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14879__Lemu_jitcore_Stub_793__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14884__Lemu_jitcore_Stub_793__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1377,7 +3263,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14880__Lemu_jitcore_Stub_792__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14885__Lemu_jitcore_Stub_792__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1388,7 +3274,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14881__Lemu_jitcore_Stub_791__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14886__Lemu_jitcore_Stub_791__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1399,7 +3285,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14882__Lemu_jitcore_Stub_790__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14887__Lemu_jitcore_Stub_790__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1410,7 +3296,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14883__Lemu_jitcore_Stub_789__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14888__Lemu_jitcore_Stub_789__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1421,7 +3307,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14884__Lemu_jitcore_Stub_788__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14889__Lemu_jitcore_Stub_788__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1432,7 +3318,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14885__Lemu_jitcore_Stub_787__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14890__Lemu_jitcore_Stub_787__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1443,7 +3329,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14886__Lemu_jitcore_Stub_786__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14891__Lemu_jitcore_Stub_786__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1454,7 +3340,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14887__Lemu_jitcore_Stub_785__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14892__Lemu_jitcore_Stub_785__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1465,7 +3351,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14888__Lemu_jitcore_Stub_784__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14893__Lemu_jitcore_Stub_784__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1476,7 +3362,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14889__Lemu_jitcore_Stub_783__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14894__Lemu_jitcore_Stub_783__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1487,7 +3373,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14890__Lemu_jitcore_Stub_782__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14895__Lemu_jitcore_Stub_782__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1498,7 +3384,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14891__Lemu_jitcore_Stub_781__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14896__Lemu_jitcore_Stub_781__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1509,7 +3395,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14892__Lemu_jitcore_Stub_780__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14897__Lemu_jitcore_Stub_780__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1520,7 +3406,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14893__Lemu_jitcore_Stub_779__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14898__Lemu_jitcore_Stub_779__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1531,7 +3417,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14894__Lemu_jitcore_Stub_778__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14899__Lemu_jitcore_Stub_778__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1542,7 +3428,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14895__Lemu_jitcore_Stub_777__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14900__Lemu_jitcore_Stub_777__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1553,7 +3439,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14896__Lemu_jitcore_Stub_776__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14901__Lemu_jitcore_Stub_776__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1564,7 +3450,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14897__Lemu_jitcore_Stub_775__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14902__Lemu_jitcore_Stub_775__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1575,7 +3461,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14898__Lemu_jitcore_Stub_774__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14903__Lemu_jitcore_Stub_774__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1586,7 +3472,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14899__Lemu_jitcore_Stub_773__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14904__Lemu_jitcore_Stub_773__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1597,7 +3483,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14900__Lemu_jitcore_Stub_772__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14905__Lemu_jitcore_Stub_772__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1608,7 +3494,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14901__Lemu_jitcore_Stub_771__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14906__Lemu_jitcore_Stub_771__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1619,7 +3505,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14902__Lemu_jitcore_Stub_770__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14907__Lemu_jitcore_Stub_770__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1630,7 +3516,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14903__Lemu_jitcore_Stub_769__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14908__Lemu_jitcore_Stub_769__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1641,7 +3527,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14904__Lemu_jitcore_Stub_768__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14909__Lemu_jitcore_Stub_768__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1652,7 +3538,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14905__Lemu_jitcore_Stub_767__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14910__Lemu_jitcore_Stub_767__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1663,7 +3549,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14906__Lemu_jitcore_Stub_766__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14911__Lemu_jitcore_Stub_766__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1674,7 +3560,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14907__Lemu_jitcore_Stub_765__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14912__Lemu_jitcore_Stub_765__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1685,7 +3571,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14908__Lemu_jitcore_Stub_764__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14913__Lemu_jitcore_Stub_764__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1696,7 +3582,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14909__Lemu_jitcore_Stub_763__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14914__Lemu_jitcore_Stub_763__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1707,7 +3593,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14910__Lemu_jitcore_Stub_762__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14915__Lemu_jitcore_Stub_762__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1718,7 +3604,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14911__Lemu_jitcore_Stub_761__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14916__Lemu_jitcore_Stub_761__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1729,7 +3615,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14912__Lemu_jitcore_Stub_760__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14917__Lemu_jitcore_Stub_760__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1740,7 +3626,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14913__Lemu_jitcore_Stub_759__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14918__Lemu_jitcore_Stub_759__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1751,7 +3637,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14914__Lemu_jitcore_Stub_758__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14919__Lemu_jitcore_Stub_758__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1762,7 +3648,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14915__Lemu_jitcore_Stub_757__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14920__Lemu_jitcore_Stub_757__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1773,7 +3659,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14916__Lemu_jitcore_Stub_756__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14921__Lemu_jitcore_Stub_756__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1784,7 +3670,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14917__Lemu_jitcore_Stub_755__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14922__Lemu_jitcore_Stub_755__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1795,7 +3681,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14918__Lemu_jitcore_Stub_754__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14923__Lemu_jitcore_Stub_754__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1806,7 +3692,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14919__Lemu_jitcore_Stub_753__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14924__Lemu_jitcore_Stub_753__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1817,7 +3703,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14920__Lemu_jitcore_Stub_752__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14925__Lemu_jitcore_Stub_752__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1828,7 +3714,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14921__Lemu_jitcore_Stub_751__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14926__Lemu_jitcore_Stub_751__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1839,7 +3725,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14922__Lemu_jitcore_Stub_750__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14927__Lemu_jitcore_Stub_750__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1850,7 +3736,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14923__Lemu_jitcore_Stub_749__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14928__Lemu_jitcore_Stub_749__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1861,7 +3747,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14924__Lemu_jitcore_Stub_748__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14929__Lemu_jitcore_Stub_748__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1872,7 +3758,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14925__Lemu_jitcore_Stub_747__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14930__Lemu_jitcore_Stub_747__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1883,7 +3769,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14926__Lemu_jitcore_Stub_746__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14931__Lemu_jitcore_Stub_746__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1894,7 +3780,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14927__Lemu_jitcore_Stub_745__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14932__Lemu_jitcore_Stub_745__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1905,7 +3791,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14928__Lemu_jitcore_Stub_744__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14933__Lemu_jitcore_Stub_744__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1916,7 +3802,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14929__Lemu_jitcore_Stub_743__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14934__Lemu_jitcore_Stub_743__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1927,7 +3813,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14930__Lemu_jitcore_Stub_742__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14935__Lemu_jitcore_Stub_742__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1938,7 +3824,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14931__Lemu_jitcore_Stub_741__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14936__Lemu_jitcore_Stub_741__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1949,7 +3835,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14932__Lemu_jitcore_Stub_740__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14937__Lemu_jitcore_Stub_740__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1960,7 +3846,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14933__Lemu_jitcore_Stub_739__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14938__Lemu_jitcore_Stub_739__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1971,7 +3857,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14934__Lemu_jitcore_Stub_738__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14939__Lemu_jitcore_Stub_738__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1982,7 +3868,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14935__Lemu_jitcore_Stub_737__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14940__Lemu_jitcore_Stub_737__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -1993,7 +3879,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14936__Lemu_jitcore_Stub_736__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14941__Lemu_jitcore_Stub_736__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2004,7 +3890,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14937__Lemu_jitcore_Stub_735__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14942__Lemu_jitcore_Stub_735__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2015,7 +3901,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14938__Lemu_jitcore_Stub_734__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14943__Lemu_jitcore_Stub_734__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2026,7 +3912,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14939__Lemu_jitcore_Stub_733__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14944__Lemu_jitcore_Stub_733__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2037,7 +3923,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14940__Lemu_jitcore_Stub_732__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14945__Lemu_jitcore_Stub_732__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2048,7 +3934,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14941__Lemu_jitcore_Stub_731__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14946__Lemu_jitcore_Stub_731__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2059,7 +3945,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14942__Lemu_jitcore_Stub_730__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14947__Lemu_jitcore_Stub_730__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2070,7 +3956,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14943__Lemu_jitcore_Stub_729__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14948__Lemu_jitcore_Stub_729__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2081,7 +3967,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14944__Lemu_jitcore_Stub_728__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14949__Lemu_jitcore_Stub_728__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2092,7 +3978,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14945__Lemu_jitcore_Stub_727__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14950__Lemu_jitcore_Stub_727__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2103,7 +3989,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14946__Lemu_jitcore_Stub_726__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14951__Lemu_jitcore_Stub_726__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2114,7 +4000,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14947__Lemu_jitcore_Stub_725__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14952__Lemu_jitcore_Stub_725__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2125,7 +4011,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14948__Lemu_jitcore_Stub_724__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14953__Lemu_jitcore_Stub_724__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2136,7 +4022,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14949__Lemu_jitcore_Stub_723__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14954__Lemu_jitcore_Stub_723__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2147,7 +4033,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14950__Lemu_jitcore_Stub_722__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14955__Lemu_jitcore_Stub_722__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2158,7 +4044,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14951__Lemu_jitcore_Stub_721__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14956__Lemu_jitcore_Stub_721__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2169,7 +4055,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14952__Lemu_jitcore_Stub_720__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14957__Lemu_jitcore_Stub_720__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2180,7 +4066,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14953__Lemu_jitcore_Stub_719__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14958__Lemu_jitcore_Stub_719__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2191,7 +4077,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14954__Lemu_jitcore_Stub_718__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14959__Lemu_jitcore_Stub_718__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2202,7 +4088,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14955__Lemu_jitcore_Stub_717__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14960__Lemu_jitcore_Stub_717__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2213,7 +4099,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14956__Lemu_jitcore_Stub_716__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14961__Lemu_jitcore_Stub_716__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2224,7 +4110,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14957__Lemu_jitcore_Stub_715__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14962__Lemu_jitcore_Stub_715__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2235,7 +4121,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14958__Lemu_jitcore_Stub_714__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14963__Lemu_jitcore_Stub_714__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2246,7 +4132,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14959__Lemu_jitcore_Stub_713__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14964__Lemu_jitcore_Stub_713__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2257,7 +4143,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14960__Lemu_jitcore_Stub_712__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14965__Lemu_jitcore_Stub_712__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2268,7 +4154,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14961__Lemu_jitcore_Stub_711__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14966__Lemu_jitcore_Stub_711__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2279,7 +4165,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14962__Lemu_jitcore_Stub_710__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14967__Lemu_jitcore_Stub_710__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2290,7 +4176,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14963__Lemu_jitcore_Stub_709__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14968__Lemu_jitcore_Stub_709__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2301,7 +4187,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14964__Lemu_jitcore_Stub_708__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14969__Lemu_jitcore_Stub_708__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2312,7 +4198,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14965__Lemu_jitcore_Stub_707__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14970__Lemu_jitcore_Stub_707__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2323,7 +4209,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14966__Lemu_jitcore_Stub_706__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14971__Lemu_jitcore_Stub_706__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2334,7 +4220,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14967__Lemu_jitcore_Stub_705__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14972__Lemu_jitcore_Stub_705__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2345,7 +4231,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14968__Lemu_jitcore_Stub_704__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14973__Lemu_jitcore_Stub_704__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2356,7 +4242,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14969__Lemu_jitcore_Stub_703__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14974__Lemu_jitcore_Stub_703__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2367,7 +4253,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14970__Lemu_jitcore_Stub_702__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14975__Lemu_jitcore_Stub_702__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2378,7 +4264,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14971__Lemu_jitcore_Stub_701__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14976__Lemu_jitcore_Stub_701__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2389,7 +4275,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14972__Lemu_jitcore_Stub_700__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14977__Lemu_jitcore_Stub_700__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2400,7 +4286,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14973__Lemu_jitcore_Stub_699__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14978__Lemu_jitcore_Stub_699__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2411,7 +4297,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14974__Lemu_jitcore_Stub_698__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14979__Lemu_jitcore_Stub_698__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2422,7 +4308,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14975__Lemu_jitcore_Stub_697__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14980__Lemu_jitcore_Stub_697__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2433,7 +4319,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14976__Lemu_jitcore_Stub_696__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14981__Lemu_jitcore_Stub_696__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2444,7 +4330,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14977__Lemu_jitcore_Stub_695__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14982__Lemu_jitcore_Stub_695__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2455,7 +4341,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14978__Lemu_jitcore_Stub_694__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14983__Lemu_jitcore_Stub_694__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2466,7 +4352,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14979__Lemu_jitcore_Stub_693__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14984__Lemu_jitcore_Stub_693__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2477,7 +4363,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14980__Lemu_jitcore_Stub_692__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14985__Lemu_jitcore_Stub_692__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2488,7 +4374,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14981__Lemu_jitcore_Stub_691__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14986__Lemu_jitcore_Stub_691__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2499,7 +4385,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14982__Lemu_jitcore_Stub_690__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14987__Lemu_jitcore_Stub_690__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2510,7 +4396,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14983__Lemu_jitcore_Stub_689__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14988__Lemu_jitcore_Stub_689__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2521,7 +4407,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14984__Lemu_jitcore_Stub_688__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14989__Lemu_jitcore_Stub_688__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2532,7 +4418,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14985__Lemu_jitcore_Stub_687__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14990__Lemu_jitcore_Stub_687__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2543,7 +4429,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14986__Lemu_jitcore_Stub_686__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14991__Lemu_jitcore_Stub_686__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2554,7 +4440,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14987__Lemu_jitcore_Stub_685__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14992__Lemu_jitcore_Stub_685__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2565,7 +4451,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14988__Lemu_jitcore_Stub_684__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14993__Lemu_jitcore_Stub_684__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2576,7 +4462,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14989__Lemu_jitcore_Stub_683__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14994__Lemu_jitcore_Stub_683__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2587,7 +4473,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14990__Lemu_jitcore_Stub_682__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14995__Lemu_jitcore_Stub_682__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2598,7 +4484,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14991__Lemu_jitcore_Stub_681__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14996__Lemu_jitcore_Stub_681__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2609,7 +4495,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14992__Lemu_jitcore_Stub_680__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14997__Lemu_jitcore_Stub_680__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2620,7 +4506,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14993__Lemu_jitcore_Stub_679__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14998__Lemu_jitcore_Stub_679__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2631,7 +4517,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14994__Lemu_jitcore_Stub_678__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F14999__Lemu_jitcore_Stub_678__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2642,7 +4528,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14995__Lemu_jitcore_Stub_677__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15000__Lemu_jitcore_Stub_677__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2653,7 +4539,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14996__Lemu_jitcore_Stub_676__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15001__Lemu_jitcore_Stub_676__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2664,7 +4550,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14997__Lemu_jitcore_Stub_675__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15002__Lemu_jitcore_Stub_675__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2675,7 +4561,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14998__Lemu_jitcore_Stub_674__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15003__Lemu_jitcore_Stub_674__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2686,7 +4572,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F14999__Lemu_jitcore_Stub_673__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15004__Lemu_jitcore_Stub_673__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2697,7 +4583,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15000__Lemu_jitcore_Stub_672__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15005__Lemu_jitcore_Stub_672__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2708,7 +4594,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15001__Lemu_jitcore_Stub_671__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15006__Lemu_jitcore_Stub_671__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2719,7 +4605,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15002__Lemu_jitcore_Stub_670__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15007__Lemu_jitcore_Stub_670__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2730,7 +4616,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15003__Lemu_jitcore_Stub_669__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15008__Lemu_jitcore_Stub_669__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2741,7 +4627,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15004__Lemu_jitcore_Stub_668__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15009__Lemu_jitcore_Stub_668__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2752,7 +4638,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15005__Lemu_jitcore_Stub_667__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15010__Lemu_jitcore_Stub_667__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2763,7 +4649,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15006__Lemu_jitcore_Stub_666__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15011__Lemu_jitcore_Stub_666__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2774,7 +4660,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15007__Lemu_jitcore_Stub_665__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15012__Lemu_jitcore_Stub_665__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2785,7 +4671,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15008__Lemu_jitcore_Stub_664__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15013__Lemu_jitcore_Stub_664__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2796,7 +4682,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15009__Lemu_jitcore_Stub_663__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15014__Lemu_jitcore_Stub_663__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2807,7 +4693,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15010__Lemu_jitcore_Stub_662__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15015__Lemu_jitcore_Stub_662__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2818,7 +4704,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15011__Lemu_jitcore_Stub_661__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15016__Lemu_jitcore_Stub_661__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2829,7 +4715,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15012__Lemu_jitcore_Stub_660__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15017__Lemu_jitcore_Stub_660__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2840,7 +4726,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15013__Lemu_jitcore_Stub_659__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15018__Lemu_jitcore_Stub_659__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2851,7 +4737,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15014__Lemu_jitcore_Stub_658__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15019__Lemu_jitcore_Stub_658__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2862,7 +4748,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15015__Lemu_jitcore_Stub_657__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15020__Lemu_jitcore_Stub_657__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2873,7 +4759,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15016__Lemu_jitcore_Stub_656__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15021__Lemu_jitcore_Stub_656__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2884,7 +4770,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15017__Lemu_jitcore_Stub_655__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15022__Lemu_jitcore_Stub_655__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2895,7 +4781,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15018__Lemu_jitcore_Stub_654__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15023__Lemu_jitcore_Stub_654__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2906,7 +4792,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15019__Lemu_jitcore_Stub_653__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15024__Lemu_jitcore_Stub_653__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2917,7 +4803,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15020__Lemu_jitcore_Stub_652__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15025__Lemu_jitcore_Stub_652__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2928,7 +4814,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15021__Lemu_jitcore_Stub_651__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15026__Lemu_jitcore_Stub_651__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2939,7 +4825,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15022__Lemu_jitcore_Stub_650__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15027__Lemu_jitcore_Stub_650__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2950,7 +4836,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15023__Lemu_jitcore_Stub_649__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15028__Lemu_jitcore_Stub_649__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2961,7 +4847,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15024__Lemu_jitcore_Stub_648__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15029__Lemu_jitcore_Stub_648__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2972,7 +4858,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15025__Lemu_jitcore_Stub_647__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15030__Lemu_jitcore_Stub_647__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2983,7 +4869,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15026__Lemu_jitcore_Stub_646__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15031__Lemu_jitcore_Stub_646__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -2994,7 +4880,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15027__Lemu_jitcore_Stub_645__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15032__Lemu_jitcore_Stub_645__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3005,7 +4891,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15028__Lemu_jitcore_Stub_644__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15033__Lemu_jitcore_Stub_644__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3016,7 +4902,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15029__Lemu_jitcore_Stub_643__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15034__Lemu_jitcore_Stub_643__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3027,7 +4913,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15030__Lemu_jitcore_Stub_642__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15035__Lemu_jitcore_Stub_642__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3038,7 +4924,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15031__Lemu_jitcore_Stub_641__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15036__Lemu_jitcore_Stub_641__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3049,7 +4935,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15032__Lemu_jitcore_Stub_640__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15037__Lemu_jitcore_Stub_640__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3060,7 +4946,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15033__Lemu_jitcore_Stub_639__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15038__Lemu_jitcore_Stub_639__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3071,7 +4957,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15034__Lemu_jitcore_Stub_638__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15039__Lemu_jitcore_Stub_638__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3082,7 +4968,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15035__Lemu_jitcore_Stub_637__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15040__Lemu_jitcore_Stub_637__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3093,7 +4979,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15036__Lemu_jitcore_Stub_636__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15041__Lemu_jitcore_Stub_636__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3104,7 +4990,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15037__Lemu_jitcore_Stub_635__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15042__Lemu_jitcore_Stub_635__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3115,7 +5001,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15038__Lemu_jitcore_Stub_634__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15043__Lemu_jitcore_Stub_634__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3126,7 +5012,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15039__Lemu_jitcore_Stub_633__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15044__Lemu_jitcore_Stub_633__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3137,7 +5023,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15040__Lemu_jitcore_Stub_632__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15045__Lemu_jitcore_Stub_632__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3148,7 +5034,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15041__Lemu_jitcore_Stub_631__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15046__Lemu_jitcore_Stub_631__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3159,7 +5045,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15042__Lemu_jitcore_Stub_630__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15047__Lemu_jitcore_Stub_630__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3170,7 +5056,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15043__Lemu_jitcore_Stub_629__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15048__Lemu_jitcore_Stub_629__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3181,7 +5067,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15044__Lemu_jitcore_Stub_628__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15049__Lemu_jitcore_Stub_628__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3192,7 +5078,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15045__Lemu_jitcore_Stub_627__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15050__Lemu_jitcore_Stub_627__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3203,7 +5089,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15046__Lemu_jitcore_Stub_626__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15051__Lemu_jitcore_Stub_626__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3214,7 +5100,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15047__Lemu_jitcore_Stub_625__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15052__Lemu_jitcore_Stub_625__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3225,7 +5111,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15048__Lemu_jitcore_Stub_624__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15053__Lemu_jitcore_Stub_624__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3236,7 +5122,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15049__Lemu_jitcore_Stub_623__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15054__Lemu_jitcore_Stub_623__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3247,7 +5133,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15050__Lemu_jitcore_Stub_622__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15055__Lemu_jitcore_Stub_622__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3258,7 +5144,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15051__Lemu_jitcore_Stub_621__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15056__Lemu_jitcore_Stub_621__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3269,7 +5155,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15052__Lemu_jitcore_Stub_620__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15057__Lemu_jitcore_Stub_620__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3280,7 +5166,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15053__Lemu_jitcore_Stub_619__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15058__Lemu_jitcore_Stub_619__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3291,7 +5177,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15054__Lemu_jitcore_Stub_618__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15059__Lemu_jitcore_Stub_618__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3302,7 +5188,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15055__Lemu_jitcore_Stub_617__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15060__Lemu_jitcore_Stub_617__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3313,7 +5199,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15056__Lemu_jitcore_Stub_616__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15061__Lemu_jitcore_Stub_616__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3324,7 +5210,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15057__Lemu_jitcore_Stub_615__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15062__Lemu_jitcore_Stub_615__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3335,7 +5221,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15058__Lemu_jitcore_Stub_614__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15063__Lemu_jitcore_Stub_614__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3346,7 +5232,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15059__Lemu_jitcore_Stub_613__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15064__Lemu_jitcore_Stub_613__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3357,7 +5243,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15060__Lemu_jitcore_Stub_612__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15065__Lemu_jitcore_Stub_612__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3368,7 +5254,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15061__Lemu_jitcore_Stub_611__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15066__Lemu_jitcore_Stub_611__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3379,7 +5265,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15062__Lemu_jitcore_Stub_610__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15067__Lemu_jitcore_Stub_610__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3390,7 +5276,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15063__Lemu_jitcore_Stub_609__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15068__Lemu_jitcore_Stub_609__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3401,7 +5287,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15064__Lemu_jitcore_Stub_608__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15069__Lemu_jitcore_Stub_608__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3412,7 +5298,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15065__Lemu_jitcore_Stub_607__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15070__Lemu_jitcore_Stub_607__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3423,7 +5309,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15066__Lemu_jitcore_Stub_606__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15071__Lemu_jitcore_Stub_606__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3434,7 +5320,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15067__Lemu_jitcore_Stub_605__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15072__Lemu_jitcore_Stub_605__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3445,7 +5331,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15068__Lemu_jitcore_Stub_604__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15073__Lemu_jitcore_Stub_604__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3456,7 +5342,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15069__Lemu_jitcore_Stub_603__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15074__Lemu_jitcore_Stub_603__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3467,7 +5353,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15070__Lemu_jitcore_Stub_602__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15075__Lemu_jitcore_Stub_602__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3478,7 +5364,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15071__Lemu_jitcore_Stub_601__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15076__Lemu_jitcore_Stub_601__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3489,7 +5375,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15072__Lemu_jitcore_Stub_600__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15077__Lemu_jitcore_Stub_600__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3500,7 +5386,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15073__Lemu_jitcore_Stub_599__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15078__Lemu_jitcore_Stub_599__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3511,7 +5397,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15074__Lemu_jitcore_Stub_598__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15079__Lemu_jitcore_Stub_598__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3522,7 +5408,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15075__Lemu_jitcore_Stub_597__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15080__Lemu_jitcore_Stub_597__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3533,7 +5419,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15076__Lemu_jitcore_Stub_596__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15081__Lemu_jitcore_Stub_596__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3544,7 +5430,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15077__Lemu_jitcore_Stub_595__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15082__Lemu_jitcore_Stub_595__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3555,7 +5441,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15078__Lemu_jitcore_Stub_594__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15083__Lemu_jitcore_Stub_594__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3566,7 +5452,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15079__Lemu_jitcore_Stub_593__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15084__Lemu_jitcore_Stub_593__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3577,7 +5463,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15080__Lemu_jitcore_Stub_592__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15085__Lemu_jitcore_Stub_592__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3588,7 +5474,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15081__Lemu_jitcore_Stub_591__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15086__Lemu_jitcore_Stub_591__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3599,7 +5485,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15082__Lemu_jitcore_Stub_590__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15087__Lemu_jitcore_Stub_590__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3610,7 +5496,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15083__Lemu_jitcore_Stub_589__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15088__Lemu_jitcore_Stub_589__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3621,7 +5507,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15084__Lemu_jitcore_Stub_588__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15089__Lemu_jitcore_Stub_588__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3632,7 +5518,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15085__Lemu_jitcore_Stub_587__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15090__Lemu_jitcore_Stub_587__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3643,7 +5529,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15086__Lemu_jitcore_Stub_586__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15091__Lemu_jitcore_Stub_586__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3654,7 +5540,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15087__Lemu_jitcore_Stub_585__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15092__Lemu_jitcore_Stub_585__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3665,7 +5551,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15088__Lemu_jitcore_Stub_584__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15093__Lemu_jitcore_Stub_584__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3676,7 +5562,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15089__Lemu_jitcore_Stub_583__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15094__Lemu_jitcore_Stub_583__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3687,7 +5573,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15090__Lemu_jitcore_Stub_582__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15095__Lemu_jitcore_Stub_582__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3698,7 +5584,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15091__Lemu_jitcore_Stub_581__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15096__Lemu_jitcore_Stub_581__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3709,7 +5595,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15092__Lemu_jitcore_Stub_580__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15097__Lemu_jitcore_Stub_580__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3720,7 +5606,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15093__Lemu_jitcore_Stub_579__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15098__Lemu_jitcore_Stub_579__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3731,7 +5617,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15094__Lemu_jitcore_Stub_578__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15099__Lemu_jitcore_Stub_578__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3742,7 +5628,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15095__Lemu_jitcore_Stub_577__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15100__Lemu_jitcore_Stub_577__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3753,7 +5639,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15096__Lemu_jitcore_Stub_576__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15101__Lemu_jitcore_Stub_576__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3764,7 +5650,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15097__Lemu_jitcore_Stub_575__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15102__Lemu_jitcore_Stub_575__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3775,7 +5661,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15098__Lemu_jitcore_Stub_574__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15103__Lemu_jitcore_Stub_574__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3786,7 +5672,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15099__Lemu_jitcore_Stub_573__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15104__Lemu_jitcore_Stub_573__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3797,7 +5683,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15100__Lemu_jitcore_Stub_572__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15105__Lemu_jitcore_Stub_572__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3808,7 +5694,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15101__Lemu_jitcore_Stub_571__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15106__Lemu_jitcore_Stub_571__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3819,7 +5705,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15102__Lemu_jitcore_Stub_570__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15107__Lemu_jitcore_Stub_570__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3830,7 +5716,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15103__Lemu_jitcore_Stub_569__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15108__Lemu_jitcore_Stub_569__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3841,7 +5727,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15104__Lemu_jitcore_Stub_568__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15109__Lemu_jitcore_Stub_568__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3852,7 +5738,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15105__Lemu_jitcore_Stub_567__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15110__Lemu_jitcore_Stub_567__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3863,7 +5749,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15106__Lemu_jitcore_Stub_566__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15111__Lemu_jitcore_Stub_566__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3874,7 +5760,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15107__Lemu_jitcore_Stub_565__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15112__Lemu_jitcore_Stub_565__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3885,7 +5771,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15108__Lemu_jitcore_Stub_564__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15113__Lemu_jitcore_Stub_564__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3896,7 +5782,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15109__Lemu_jitcore_Stub_563__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15114__Lemu_jitcore_Stub_563__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3907,7 +5793,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15110__Lemu_jitcore_Stub_562__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15115__Lemu_jitcore_Stub_562__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3918,7 +5804,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15111__Lemu_jitcore_Stub_561__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15116__Lemu_jitcore_Stub_561__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3929,7 +5815,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15112__Lemu_jitcore_Stub_560__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15117__Lemu_jitcore_Stub_560__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3940,7 +5826,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15113__Lemu_jitcore_Stub_559__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15118__Lemu_jitcore_Stub_559__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3951,7 +5837,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15114__Lemu_jitcore_Stub_558__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15119__Lemu_jitcore_Stub_558__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3962,7 +5848,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15115__Lemu_jitcore_Stub_557__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15120__Lemu_jitcore_Stub_557__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3973,7 +5859,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15116__Lemu_jitcore_Stub_556__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15121__Lemu_jitcore_Stub_556__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3984,7 +5870,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15117__Lemu_jitcore_Stub_555__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15122__Lemu_jitcore_Stub_555__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -3995,7 +5881,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15118__Lemu_jitcore_Stub_554__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15123__Lemu_jitcore_Stub_554__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4006,7 +5892,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15119__Lemu_jitcore_Stub_553__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15124__Lemu_jitcore_Stub_553__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4017,7 +5903,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15120__Lemu_jitcore_Stub_552__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15125__Lemu_jitcore_Stub_552__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4028,7 +5914,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15121__Lemu_jitcore_Stub_551__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15126__Lemu_jitcore_Stub_551__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4039,7 +5925,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15122__Lemu_jitcore_Stub_550__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15127__Lemu_jitcore_Stub_550__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4050,7 +5936,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15123__Lemu_jitcore_Stub_549__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15128__Lemu_jitcore_Stub_549__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4061,7 +5947,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15124__Lemu_jitcore_Stub_548__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15129__Lemu_jitcore_Stub_548__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4072,7 +5958,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15125__Lemu_jitcore_Stub_547__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15130__Lemu_jitcore_Stub_547__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4083,7 +5969,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15126__Lemu_jitcore_Stub_546__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15131__Lemu_jitcore_Stub_546__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4094,7 +5980,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15127__Lemu_jitcore_Stub_545__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15132__Lemu_jitcore_Stub_545__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4105,7 +5991,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15128__Lemu_jitcore_Stub_544__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15133__Lemu_jitcore_Stub_544__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4116,7 +6002,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15129__Lemu_jitcore_Stub_543__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15134__Lemu_jitcore_Stub_543__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4127,7 +6013,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15130__Lemu_jitcore_Stub_542__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15135__Lemu_jitcore_Stub_542__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4138,7 +6024,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15131__Lemu_jitcore_Stub_541__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15136__Lemu_jitcore_Stub_541__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4149,7 +6035,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15132__Lemu_jitcore_Stub_540__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15137__Lemu_jitcore_Stub_540__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4160,7 +6046,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15133__Lemu_jitcore_Stub_539__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15138__Lemu_jitcore_Stub_539__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4171,7 +6057,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15134__Lemu_jitcore_Stub_538__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15139__Lemu_jitcore_Stub_538__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4182,7 +6068,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15135__Lemu_jitcore_Stub_537__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15140__Lemu_jitcore_Stub_537__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4193,7 +6079,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15136__Lemu_jitcore_Stub_536__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15141__Lemu_jitcore_Stub_536__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4204,7 +6090,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15137__Lemu_jitcore_Stub_535__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15142__Lemu_jitcore_Stub_535__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4215,7 +6101,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15138__Lemu_jitcore_Stub_534__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15143__Lemu_jitcore_Stub_534__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4226,7 +6112,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15139__Lemu_jitcore_Stub_533__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15144__Lemu_jitcore_Stub_533__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4237,7 +6123,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15140__Lemu_jitcore_Stub_532__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15145__Lemu_jitcore_Stub_532__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4248,7 +6134,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15141__Lemu_jitcore_Stub_531__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15146__Lemu_jitcore_Stub_531__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4259,7 +6145,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15142__Lemu_jitcore_Stub_530__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15147__Lemu_jitcore_Stub_530__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4270,7 +6156,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15143__Lemu_jitcore_Stub_529__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15148__Lemu_jitcore_Stub_529__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4281,7 +6167,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15144__Lemu_jitcore_Stub_528__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15149__Lemu_jitcore_Stub_528__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4292,7 +6178,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15145__Lemu_jitcore_Stub_527__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15150__Lemu_jitcore_Stub_527__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4303,7 +6189,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15146__Lemu_jitcore_Stub_526__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15151__Lemu_jitcore_Stub_526__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4314,7 +6200,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15147__Lemu_jitcore_Stub_525__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15152__Lemu_jitcore_Stub_525__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4325,7 +6211,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15148__Lemu_jitcore_Stub_524__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15153__Lemu_jitcore_Stub_524__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4336,7 +6222,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15149__Lemu_jitcore_Stub_523__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15154__Lemu_jitcore_Stub_523__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4347,7 +6233,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15150__Lemu_jitcore_Stub_522__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15155__Lemu_jitcore_Stub_522__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4358,7 +6244,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15151__Lemu_jitcore_Stub_521__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15156__Lemu_jitcore_Stub_521__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4369,7 +6255,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15152__Lemu_jitcore_Stub_520__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15157__Lemu_jitcore_Stub_520__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4380,7 +6266,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15153__Lemu_jitcore_Stub_519__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15158__Lemu_jitcore_Stub_519__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4391,7 +6277,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15154__Lemu_jitcore_Stub_518__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15159__Lemu_jitcore_Stub_518__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4402,7 +6288,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15155__Lemu_jitcore_Stub_517__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15160__Lemu_jitcore_Stub_517__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4413,7 +6299,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15156__Lemu_jitcore_Stub_516__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15161__Lemu_jitcore_Stub_516__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4424,7 +6310,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15157__Lemu_jitcore_Stub_515__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15162__Lemu_jitcore_Stub_515__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4435,7 +6321,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15158__Lemu_jitcore_Stub_514__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15163__Lemu_jitcore_Stub_514__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4446,7 +6332,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15159__Lemu_jitcore_Stub_513__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15164__Lemu_jitcore_Stub_513__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4457,7 +6343,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15160__Lemu_jitcore_Stub_512__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15165__Lemu_jitcore_Stub_512__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4468,7 +6354,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15161__Lemu_jitcore_Stub_511__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15166__Lemu_jitcore_Stub_511__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4479,7 +6365,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15162__Lemu_jitcore_Stub_510__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15167__Lemu_jitcore_Stub_510__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4490,7 +6376,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15163__Lemu_jitcore_Stub_509__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15168__Lemu_jitcore_Stub_509__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4501,7 +6387,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15164__Lemu_jitcore_Stub_508__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15169__Lemu_jitcore_Stub_508__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4512,7 +6398,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15165__Lemu_jitcore_Stub_507__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15170__Lemu_jitcore_Stub_507__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4523,7 +6409,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15166__Lemu_jitcore_Stub_506__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15171__Lemu_jitcore_Stub_506__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4534,7 +6420,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15167__Lemu_jitcore_Stub_505__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15172__Lemu_jitcore_Stub_505__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4545,7 +6431,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15168__Lemu_jitcore_Stub_504__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15173__Lemu_jitcore_Stub_504__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4556,7 +6442,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15169__Lemu_jitcore_Stub_503__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15174__Lemu_jitcore_Stub_503__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4567,7 +6453,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15170__Lemu_jitcore_Stub_502__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15175__Lemu_jitcore_Stub_502__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4578,7 +6464,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15171__Lemu_jitcore_Stub_501__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15176__Lemu_jitcore_Stub_501__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4589,7 +6475,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15172__Lemu_jitcore_Stub_500__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15177__Lemu_jitcore_Stub_500__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4600,7 +6486,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15173__Lemu_jitcore_Stub_499__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15178__Lemu_jitcore_Stub_499__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4611,7 +6497,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15174__Lemu_jitcore_Stub_498__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15179__Lemu_jitcore_Stub_498__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4622,7 +6508,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15175__Lemu_jitcore_Stub_497__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15180__Lemu_jitcore_Stub_497__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4633,7 +6519,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15176__Lemu_jitcore_Stub_496__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15181__Lemu_jitcore_Stub_496__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4644,7 +6530,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15177__Lemu_jitcore_Stub_495__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15182__Lemu_jitcore_Stub_495__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4655,7 +6541,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15178__Lemu_jitcore_Stub_494__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15183__Lemu_jitcore_Stub_494__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4666,7 +6552,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15179__Lemu_jitcore_Stub_493__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15184__Lemu_jitcore_Stub_493__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4677,7 +6563,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15180__Lemu_jitcore_Stub_492__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15185__Lemu_jitcore_Stub_492__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4688,7 +6574,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15181__Lemu_jitcore_Stub_491__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15186__Lemu_jitcore_Stub_491__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4699,7 +6585,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15182__Lemu_jitcore_Stub_490__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15187__Lemu_jitcore_Stub_490__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4710,7 +6596,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15183__Lemu_jitcore_Stub_489__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15188__Lemu_jitcore_Stub_489__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4721,7 +6607,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15184__Lemu_jitcore_Stub_488__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15189__Lemu_jitcore_Stub_488__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4732,7 +6618,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15185__Lemu_jitcore_Stub_487__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15190__Lemu_jitcore_Stub_487__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4743,7 +6629,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15186__Lemu_jitcore_Stub_486__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15191__Lemu_jitcore_Stub_486__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4754,7 +6640,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15187__Lemu_jitcore_Stub_485__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15192__Lemu_jitcore_Stub_485__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4765,7 +6651,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15188__Lemu_jitcore_Stub_484__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15193__Lemu_jitcore_Stub_484__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4776,7 +6662,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15189__Lemu_jitcore_Stub_483__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15194__Lemu_jitcore_Stub_483__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4787,7 +6673,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15190__Lemu_jitcore_Stub_482__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15195__Lemu_jitcore_Stub_482__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4798,7 +6684,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15191__Lemu_jitcore_Stub_481__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15196__Lemu_jitcore_Stub_481__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4809,7 +6695,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15192__Lemu_jitcore_Stub_480__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15197__Lemu_jitcore_Stub_480__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4820,7 +6706,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15193__Lemu_jitcore_Stub_479__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15198__Lemu_jitcore_Stub_479__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4831,7 +6717,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15194__Lemu_jitcore_Stub_478__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15199__Lemu_jitcore_Stub_478__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4842,7 +6728,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15195__Lemu_jitcore_Stub_477__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15200__Lemu_jitcore_Stub_477__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4853,7 +6739,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15196__Lemu_jitcore_Stub_476__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15201__Lemu_jitcore_Stub_476__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4864,7 +6750,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15197__Lemu_jitcore_Stub_475__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15202__Lemu_jitcore_Stub_475__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4875,7 +6761,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15198__Lemu_jitcore_Stub_474__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15203__Lemu_jitcore_Stub_474__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4886,7 +6772,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15199__Lemu_jitcore_Stub_473__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15204__Lemu_jitcore_Stub_473__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4897,7 +6783,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15200__Lemu_jitcore_Stub_472__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15205__Lemu_jitcore_Stub_472__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4908,7 +6794,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15201__Lemu_jitcore_Stub_471__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15206__Lemu_jitcore_Stub_471__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4919,7 +6805,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15202__Lemu_jitcore_Stub_470__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15207__Lemu_jitcore_Stub_470__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4930,7 +6816,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15203__Lemu_jitcore_Stub_469__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15208__Lemu_jitcore_Stub_469__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4941,7 +6827,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15204__Lemu_jitcore_Stub_468__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15209__Lemu_jitcore_Stub_468__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4952,7 +6838,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15205__Lemu_jitcore_Stub_467__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15210__Lemu_jitcore_Stub_467__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4963,7 +6849,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15206__Lemu_jitcore_Stub_466__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15211__Lemu_jitcore_Stub_466__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4974,7 +6860,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15207__Lemu_jitcore_Stub_465__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15212__Lemu_jitcore_Stub_465__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4985,7 +6871,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15208__Lemu_jitcore_Stub_464__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15213__Lemu_jitcore_Stub_464__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -4996,7 +6882,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15209__Lemu_jitcore_Stub_463__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15214__Lemu_jitcore_Stub_463__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5007,7 +6893,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15210__Lemu_jitcore_Stub_462__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15215__Lemu_jitcore_Stub_462__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5018,7 +6904,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15211__Lemu_jitcore_Stub_461__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15216__Lemu_jitcore_Stub_461__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5029,7 +6915,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15212__Lemu_jitcore_Stub_460__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15217__Lemu_jitcore_Stub_460__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5040,7 +6926,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15213__Lemu_jitcore_Stub_459__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15218__Lemu_jitcore_Stub_459__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5051,7 +6937,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15214__Lemu_jitcore_Stub_458__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15219__Lemu_jitcore_Stub_458__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5062,7 +6948,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15215__Lemu_jitcore_Stub_457__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15220__Lemu_jitcore_Stub_457__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5073,7 +6959,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15216__Lemu_jitcore_Stub_456__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15221__Lemu_jitcore_Stub_456__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5084,7 +6970,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15217__Lemu_jitcore_Stub_455__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15222__Lemu_jitcore_Stub_455__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5095,7 +6981,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15218__Lemu_jitcore_Stub_454__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15223__Lemu_jitcore_Stub_454__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5106,7 +6992,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15219__Lemu_jitcore_Stub_453__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15224__Lemu_jitcore_Stub_453__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5117,7 +7003,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15220__Lemu_jitcore_Stub_452__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15225__Lemu_jitcore_Stub_452__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5128,7 +7014,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15221__Lemu_jitcore_Stub_451__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15226__Lemu_jitcore_Stub_451__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5139,7 +7025,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15222__Lemu_jitcore_Stub_450__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15227__Lemu_jitcore_Stub_450__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5150,7 +7036,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15223__Lemu_jitcore_Stub_449__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15228__Lemu_jitcore_Stub_449__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5161,7 +7047,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15224__Lemu_jitcore_Stub_448__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15229__Lemu_jitcore_Stub_448__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5172,7 +7058,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15225__Lemu_jitcore_Stub_447__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15230__Lemu_jitcore_Stub_447__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5183,7 +7069,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15226__Lemu_jitcore_Stub_446__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15231__Lemu_jitcore_Stub_446__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5194,7 +7080,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15227__Lemu_jitcore_Stub_445__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15232__Lemu_jitcore_Stub_445__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5205,7 +7091,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15228__Lemu_jitcore_Stub_444__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15233__Lemu_jitcore_Stub_444__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5216,7 +7102,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15229__Lemu_jitcore_Stub_443__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15234__Lemu_jitcore_Stub_443__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5227,7 +7113,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15230__Lemu_jitcore_Stub_442__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15235__Lemu_jitcore_Stub_442__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5238,7 +7124,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15231__Lemu_jitcore_Stub_441__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15236__Lemu_jitcore_Stub_441__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5249,7 +7135,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15232__Lemu_jitcore_Stub_440__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15237__Lemu_jitcore_Stub_440__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5260,7 +7146,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15233__Lemu_jitcore_Stub_439__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15238__Lemu_jitcore_Stub_439__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5271,7 +7157,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15234__Lemu_jitcore_Stub_438__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15239__Lemu_jitcore_Stub_438__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5282,7 +7168,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15235__Lemu_jitcore_Stub_437__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15240__Lemu_jitcore_Stub_437__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5293,7 +7179,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15236__Lemu_jitcore_Stub_436__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15241__Lemu_jitcore_Stub_436__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5304,7 +7190,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15237__Lemu_jitcore_Stub_435__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15242__Lemu_jitcore_Stub_435__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5315,7 +7201,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15238__Lemu_jitcore_Stub_434__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15243__Lemu_jitcore_Stub_434__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5326,7 +7212,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15239__Lemu_jitcore_Stub_433__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15244__Lemu_jitcore_Stub_433__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5337,7 +7223,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15240__Lemu_jitcore_Stub_432__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15245__Lemu_jitcore_Stub_432__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5348,7 +7234,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15241__Lemu_jitcore_Stub_431__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15246__Lemu_jitcore_Stub_431__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5359,7 +7245,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15242__Lemu_jitcore_Stub_430__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15247__Lemu_jitcore_Stub_430__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5370,7 +7256,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15243__Lemu_jitcore_Stub_429__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15248__Lemu_jitcore_Stub_429__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5381,7 +7267,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15244__Lemu_jitcore_Stub_428__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15249__Lemu_jitcore_Stub_428__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5392,7 +7278,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15245__Lemu_jitcore_Stub_427__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15250__Lemu_jitcore_Stub_427__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5403,7 +7289,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15246__Lemu_jitcore_Stub_426__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15251__Lemu_jitcore_Stub_426__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5414,7 +7300,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15247__Lemu_jitcore_Stub_425__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15252__Lemu_jitcore_Stub_425__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5425,7 +7311,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15248__Lemu_jitcore_Stub_424__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15253__Lemu_jitcore_Stub_424__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5436,7 +7322,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15249__Lemu_jitcore_Stub_423__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15254__Lemu_jitcore_Stub_423__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5447,7 +7333,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15250__Lemu_jitcore_Stub_422__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15255__Lemu_jitcore_Stub_422__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5458,7 +7344,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15251__Lemu_jitcore_Stub_421__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15256__Lemu_jitcore_Stub_421__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5469,7 +7355,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15252__Lemu_jitcore_Stub_420__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15257__Lemu_jitcore_Stub_420__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5480,7 +7366,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15253__Lemu_jitcore_Stub_419__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15258__Lemu_jitcore_Stub_419__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5491,7 +7377,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15254__Lemu_jitcore_Stub_418__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15259__Lemu_jitcore_Stub_418__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5502,7 +7388,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15255__Lemu_jitcore_Stub_417__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15260__Lemu_jitcore_Stub_417__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5513,7 +7399,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15256__Lemu_jitcore_Stub_416__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15261__Lemu_jitcore_Stub_416__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5524,7 +7410,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15257__Lemu_jitcore_Stub_415__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15262__Lemu_jitcore_Stub_415__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5535,7 +7421,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15258__Lemu_jitcore_Stub_414__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15263__Lemu_jitcore_Stub_414__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5546,7 +7432,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15259__Lemu_jitcore_Stub_413__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15264__Lemu_jitcore_Stub_413__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5557,7 +7443,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15260__Lemu_jitcore_Stub_412__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15265__Lemu_jitcore_Stub_412__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5568,7 +7454,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15261__Lemu_jitcore_Stub_411__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15266__Lemu_jitcore_Stub_411__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5579,7 +7465,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15262__Lemu_jitcore_Stub_410__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15267__Lemu_jitcore_Stub_410__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5590,7 +7476,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15263__Lemu_jitcore_Stub_409__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15268__Lemu_jitcore_Stub_409__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5601,7 +7487,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15264__Lemu_jitcore_Stub_408__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15269__Lemu_jitcore_Stub_408__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5612,7 +7498,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15265__Lemu_jitcore_Stub_407__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15270__Lemu_jitcore_Stub_407__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5623,7 +7509,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15266__Lemu_jitcore_Stub_406__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15271__Lemu_jitcore_Stub_406__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5634,7 +7520,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15267__Lemu_jitcore_Stub_405__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15272__Lemu_jitcore_Stub_405__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5645,7 +7531,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15268__Lemu_jitcore_Stub_404__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15273__Lemu_jitcore_Stub_404__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5656,7 +7542,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15269__Lemu_jitcore_Stub_403__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15274__Lemu_jitcore_Stub_403__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5667,7 +7553,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15270__Lemu_jitcore_Stub_402__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15275__Lemu_jitcore_Stub_402__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5678,7 +7564,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15271__Lemu_jitcore_Stub_401__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15276__Lemu_jitcore_Stub_401__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5689,7 +7575,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15272__Lemu_jitcore_Stub_400__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15277__Lemu_jitcore_Stub_400__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5700,7 +7586,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15273__Lemu_jitcore_Stub_399__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15278__Lemu_jitcore_Stub_399__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5711,7 +7597,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15274__Lemu_jitcore_Stub_398__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15279__Lemu_jitcore_Stub_398__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5722,7 +7608,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15275__Lemu_jitcore_Stub_397__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15280__Lemu_jitcore_Stub_397__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5733,7 +7619,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15276__Lemu_jitcore_Stub_396__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15281__Lemu_jitcore_Stub_396__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5744,7 +7630,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15277__Lemu_jitcore_Stub_395__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15282__Lemu_jitcore_Stub_395__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5755,7 +7641,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15278__Lemu_jitcore_Stub_394__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15283__Lemu_jitcore_Stub_394__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5766,7 +7652,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15279__Lemu_jitcore_Stub_393__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15284__Lemu_jitcore_Stub_393__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5777,7 +7663,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15280__Lemu_jitcore_Stub_392__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15285__Lemu_jitcore_Stub_392__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5788,7 +7674,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15281__Lemu_jitcore_Stub_391__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15286__Lemu_jitcore_Stub_391__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5799,7 +7685,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15282__Lemu_jitcore_Stub_390__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15287__Lemu_jitcore_Stub_390__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5810,7 +7696,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15283__Lemu_jitcore_Stub_389__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15288__Lemu_jitcore_Stub_389__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5821,7 +7707,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15284__Lemu_jitcore_Stub_388__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15289__Lemu_jitcore_Stub_388__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5832,7 +7718,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15285__Lemu_jitcore_Stub_387__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15290__Lemu_jitcore_Stub_387__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5843,7 +7729,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15286__Lemu_jitcore_Stub_386__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15291__Lemu_jitcore_Stub_386__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5854,7 +7740,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15287__Lemu_jitcore_Stub_385__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15292__Lemu_jitcore_Stub_385__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5865,7 +7751,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15288__Lemu_jitcore_Stub_384__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15293__Lemu_jitcore_Stub_384__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5876,7 +7762,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15289__Lemu_jitcore_Stub_383__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15294__Lemu_jitcore_Stub_383__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5887,7 +7773,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15290__Lemu_jitcore_Stub_382__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15295__Lemu_jitcore_Stub_382__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5898,7 +7784,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15291__Lemu_jitcore_Stub_381__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15296__Lemu_jitcore_Stub_381__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5909,7 +7795,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15292__Lemu_jitcore_Stub_380__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15297__Lemu_jitcore_Stub_380__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5920,7 +7806,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15293__Lemu_jitcore_Stub_379__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15298__Lemu_jitcore_Stub_379__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5931,7 +7817,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15294__Lemu_jitcore_Stub_378__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15299__Lemu_jitcore_Stub_378__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5942,7 +7828,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15295__Lemu_jitcore_Stub_377__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15300__Lemu_jitcore_Stub_377__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5953,7 +7839,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15296__Lemu_jitcore_Stub_376__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15301__Lemu_jitcore_Stub_376__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5964,7 +7850,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15297__Lemu_jitcore_Stub_375__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15302__Lemu_jitcore_Stub_375__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5975,7 +7861,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15298__Lemu_jitcore_Stub_374__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15303__Lemu_jitcore_Stub_374__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5986,7 +7872,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15299__Lemu_jitcore_Stub_373__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15304__Lemu_jitcore_Stub_373__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -5997,7 +7883,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15300__Lemu_jitcore_Stub_372__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15305__Lemu_jitcore_Stub_372__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6008,7 +7894,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15301__Lemu_jitcore_Stub_371__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15306__Lemu_jitcore_Stub_371__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6019,7 +7905,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15302__Lemu_jitcore_Stub_370__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15307__Lemu_jitcore_Stub_370__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6030,7 +7916,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15303__Lemu_jitcore_Stub_369__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15308__Lemu_jitcore_Stub_369__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6041,7 +7927,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15304__Lemu_jitcore_Stub_368__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15309__Lemu_jitcore_Stub_368__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6052,7 +7938,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15305__Lemu_jitcore_Stub_367__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15310__Lemu_jitcore_Stub_367__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6063,7 +7949,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15306__Lemu_jitcore_Stub_366__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15311__Lemu_jitcore_Stub_366__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6074,7 +7960,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15307__Lemu_jitcore_Stub_365__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15312__Lemu_jitcore_Stub_365__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6085,7 +7971,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15308__Lemu_jitcore_Stub_364__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15313__Lemu_jitcore_Stub_364__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6096,7 +7982,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15309__Lemu_jitcore_Stub_363__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15314__Lemu_jitcore_Stub_363__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6107,7 +7993,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15310__Lemu_jitcore_Stub_362__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15315__Lemu_jitcore_Stub_362__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6118,7 +8004,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15311__Lemu_jitcore_Stub_361__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15316__Lemu_jitcore_Stub_361__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6129,7 +8015,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15312__Lemu_jitcore_Stub_360__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15317__Lemu_jitcore_Stub_360__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6140,7 +8026,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15313__Lemu_jitcore_Stub_359__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15318__Lemu_jitcore_Stub_359__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6151,7 +8037,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15314__Lemu_jitcore_Stub_358__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15319__Lemu_jitcore_Stub_358__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6162,7 +8048,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15315__Lemu_jitcore_Stub_357__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15320__Lemu_jitcore_Stub_357__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6173,7 +8059,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15316__Lemu_jitcore_Stub_356__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15321__Lemu_jitcore_Stub_356__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6184,7 +8070,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15317__Lemu_jitcore_Stub_355__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15322__Lemu_jitcore_Stub_355__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6195,7 +8081,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15318__Lemu_jitcore_Stub_354__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15323__Lemu_jitcore_Stub_354__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6206,7 +8092,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15319__Lemu_jitcore_Stub_353__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15324__Lemu_jitcore_Stub_353__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6217,7 +8103,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15320__Lemu_jitcore_Stub_352__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15325__Lemu_jitcore_Stub_352__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6228,7 +8114,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15321__Lemu_jitcore_Stub_351__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15326__Lemu_jitcore_Stub_351__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6239,7 +8125,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15322__Lemu_jitcore_Stub_350__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15327__Lemu_jitcore_Stub_350__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6250,7 +8136,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15323__Lemu_jitcore_Stub_349__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15328__Lemu_jitcore_Stub_349__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6261,7 +8147,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15324__Lemu_jitcore_Stub_348__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15329__Lemu_jitcore_Stub_348__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6272,7 +8158,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15325__Lemu_jitcore_Stub_347__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15330__Lemu_jitcore_Stub_347__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6283,7 +8169,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15326__Lemu_jitcore_Stub_346__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15331__Lemu_jitcore_Stub_346__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6294,7 +8180,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15327__Lemu_jitcore_Stub_345__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15332__Lemu_jitcore_Stub_345__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6305,7 +8191,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15328__Lemu_jitcore_Stub_344__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15333__Lemu_jitcore_Stub_344__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6316,7 +8202,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15329__Lemu_jitcore_Stub_343__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15334__Lemu_jitcore_Stub_343__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6327,7 +8213,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15330__Lemu_jitcore_Stub_342__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15335__Lemu_jitcore_Stub_342__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6338,7 +8224,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15331__Lemu_jitcore_Stub_341__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15336__Lemu_jitcore_Stub_341__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6349,7 +8235,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15332__Lemu_jitcore_Stub_340__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15337__Lemu_jitcore_Stub_340__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6360,7 +8246,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15333__Lemu_jitcore_Stub_339__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15338__Lemu_jitcore_Stub_339__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6371,7 +8257,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15334__Lemu_jitcore_Stub_338__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15339__Lemu_jitcore_Stub_338__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6382,7 +8268,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15335__Lemu_jitcore_Stub_337__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15340__Lemu_jitcore_Stub_337__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6393,7 +8279,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15336__Lemu_jitcore_Stub_336__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15341__Lemu_jitcore_Stub_336__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6404,7 +8290,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15337__Lemu_jitcore_Stub_335__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15342__Lemu_jitcore_Stub_335__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6415,7 +8301,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15338__Lemu_jitcore_Stub_334__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15343__Lemu_jitcore_Stub_334__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6426,7 +8312,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15339__Lemu_jitcore_Stub_333__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15344__Lemu_jitcore_Stub_333__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6437,7 +8323,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15340__Lemu_jitcore_Stub_332__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15345__Lemu_jitcore_Stub_332__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6448,7 +8334,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15341__Lemu_jitcore_Stub_331__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15346__Lemu_jitcore_Stub_331__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6459,7 +8345,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15342__Lemu_jitcore_Stub_330__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15347__Lemu_jitcore_Stub_330__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6470,7 +8356,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15343__Lemu_jitcore_Stub_329__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15348__Lemu_jitcore_Stub_329__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6481,7 +8367,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15344__Lemu_jitcore_Stub_328__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15349__Lemu_jitcore_Stub_328__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6492,7 +8378,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15345__Lemu_jitcore_Stub_327__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15350__Lemu_jitcore_Stub_327__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6503,7 +8389,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15346__Lemu_jitcore_Stub_326__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15351__Lemu_jitcore_Stub_326__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6514,7 +8400,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15347__Lemu_jitcore_Stub_325__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15352__Lemu_jitcore_Stub_325__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6525,7 +8411,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15348__Lemu_jitcore_Stub_324__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15353__Lemu_jitcore_Stub_324__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6536,7 +8422,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15349__Lemu_jitcore_Stub_323__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15354__Lemu_jitcore_Stub_323__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6547,7 +8433,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15350__Lemu_jitcore_Stub_322__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15355__Lemu_jitcore_Stub_322__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6558,7 +8444,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15351__Lemu_jitcore_Stub_321__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15356__Lemu_jitcore_Stub_321__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6569,7 +8455,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15352__Lemu_jitcore_Stub_320__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15357__Lemu_jitcore_Stub_320__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6580,7 +8466,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15353__Lemu_jitcore_Stub_319__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15358__Lemu_jitcore_Stub_319__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6591,7 +8477,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15354__Lemu_jitcore_Stub_318__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15359__Lemu_jitcore_Stub_318__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6602,7 +8488,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15355__Lemu_jitcore_Stub_317__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15360__Lemu_jitcore_Stub_317__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6613,7 +8499,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15356__Lemu_jitcore_Stub_316__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15361__Lemu_jitcore_Stub_316__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6624,7 +8510,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15357__Lemu_jitcore_Stub_315__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15362__Lemu_jitcore_Stub_315__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6635,7 +8521,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15358__Lemu_jitcore_Stub_314__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15363__Lemu_jitcore_Stub_314__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6646,7 +8532,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15359__Lemu_jitcore_Stub_313__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15364__Lemu_jitcore_Stub_313__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6657,7 +8543,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15360__Lemu_jitcore_Stub_312__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15365__Lemu_jitcore_Stub_312__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6668,7 +8554,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15361__Lemu_jitcore_Stub_311__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15366__Lemu_jitcore_Stub_311__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6679,7 +8565,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15362__Lemu_jitcore_Stub_310__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15367__Lemu_jitcore_Stub_310__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6690,7 +8576,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15363__Lemu_jitcore_Stub_309__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15368__Lemu_jitcore_Stub_309__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6701,7 +8587,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15364__Lemu_jitcore_Stub_308__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15369__Lemu_jitcore_Stub_308__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6712,7 +8598,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15365__Lemu_jitcore_Stub_307__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15370__Lemu_jitcore_Stub_307__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6723,7 +8609,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15366__Lemu_jitcore_Stub_306__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15371__Lemu_jitcore_Stub_306__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6734,7 +8620,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15367__Lemu_jitcore_Stub_305__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15372__Lemu_jitcore_Stub_305__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6745,7 +8631,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15368__Lemu_jitcore_Stub_304__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15373__Lemu_jitcore_Stub_304__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6756,7 +8642,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15369__Lemu_jitcore_Stub_303__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15374__Lemu_jitcore_Stub_303__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6767,7 +8653,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15370__Lemu_jitcore_Stub_302__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15375__Lemu_jitcore_Stub_302__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6778,7 +8664,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15371__Lemu_jitcore_Stub_301__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15376__Lemu_jitcore_Stub_301__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6789,7 +8675,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15372__Lemu_jitcore_Stub_300__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15377__Lemu_jitcore_Stub_300__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6800,7 +8686,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15373__Lemu_jitcore_Stub_299__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15378__Lemu_jitcore_Stub_299__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6811,7 +8697,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15374__Lemu_jitcore_Stub_298__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15379__Lemu_jitcore_Stub_298__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6822,7 +8708,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15375__Lemu_jitcore_Stub_297__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15380__Lemu_jitcore_Stub_297__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6833,7 +8719,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15376__Lemu_jitcore_Stub_296__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15381__Lemu_jitcore_Stub_296__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6844,7 +8730,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15377__Lemu_jitcore_Stub_295__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15382__Lemu_jitcore_Stub_295__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6855,7 +8741,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15378__Lemu_jitcore_Stub_294__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15383__Lemu_jitcore_Stub_294__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6866,7 +8752,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15379__Lemu_jitcore_Stub_293__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15384__Lemu_jitcore_Stub_293__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6877,7 +8763,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15380__Lemu_jitcore_Stub_292__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15385__Lemu_jitcore_Stub_292__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6888,7 +8774,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15381__Lemu_jitcore_Stub_291__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15386__Lemu_jitcore_Stub_291__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6899,7 +8785,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15382__Lemu_jitcore_Stub_290__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15387__Lemu_jitcore_Stub_290__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6910,7 +8796,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15383__Lemu_jitcore_Stub_289__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15388__Lemu_jitcore_Stub_289__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6921,7 +8807,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15384__Lemu_jitcore_Stub_288__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15389__Lemu_jitcore_Stub_288__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6932,7 +8818,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15385__Lemu_jitcore_Stub_287__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15390__Lemu_jitcore_Stub_287__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6943,7 +8829,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15386__Lemu_jitcore_Stub_286__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15391__Lemu_jitcore_Stub_286__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6954,7 +8840,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15387__Lemu_jitcore_Stub_285__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15392__Lemu_jitcore_Stub_285__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6965,7 +8851,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15388__Lemu_jitcore_Stub_284__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15393__Lemu_jitcore_Stub_284__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6976,7 +8862,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15389__Lemu_jitcore_Stub_283__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15394__Lemu_jitcore_Stub_283__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6987,7 +8873,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15390__Lemu_jitcore_Stub_282__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15395__Lemu_jitcore_Stub_282__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -6998,7 +8884,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15391__Lemu_jitcore_Stub_281__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15396__Lemu_jitcore_Stub_281__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7009,7 +8895,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15392__Lemu_jitcore_Stub_280__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15397__Lemu_jitcore_Stub_280__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7020,7 +8906,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15393__Lemu_jitcore_Stub_279__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15398__Lemu_jitcore_Stub_279__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7031,7 +8917,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15394__Lemu_jitcore_Stub_278__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15399__Lemu_jitcore_Stub_278__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7042,7 +8928,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15395__Lemu_jitcore_Stub_277__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15400__Lemu_jitcore_Stub_277__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7053,7 +8939,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15396__Lemu_jitcore_Stub_276__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15401__Lemu_jitcore_Stub_276__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7064,7 +8950,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15397__Lemu_jitcore_Stub_275__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15402__Lemu_jitcore_Stub_275__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7075,7 +8961,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15398__Lemu_jitcore_Stub_274__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15403__Lemu_jitcore_Stub_274__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7086,7 +8972,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15399__Lemu_jitcore_Stub_273__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15404__Lemu_jitcore_Stub_273__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7097,7 +8983,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15400__Lemu_jitcore_Stub_272__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15405__Lemu_jitcore_Stub_272__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7108,7 +8994,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15401__Lemu_jitcore_Stub_271__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15406__Lemu_jitcore_Stub_271__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7119,7 +9005,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15402__Lemu_jitcore_Stub_270__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15407__Lemu_jitcore_Stub_270__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7130,7 +9016,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15403__Lemu_jitcore_Stub_269__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15408__Lemu_jitcore_Stub_269__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7141,7 +9027,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15404__Lemu_jitcore_Stub_268__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15409__Lemu_jitcore_Stub_268__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7152,7 +9038,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15405__Lemu_jitcore_Stub_267__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15410__Lemu_jitcore_Stub_267__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7163,7 +9049,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15406__Lemu_jitcore_Stub_266__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15411__Lemu_jitcore_Stub_266__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7174,7 +9060,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15407__Lemu_jitcore_Stub_265__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15412__Lemu_jitcore_Stub_265__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7185,7 +9071,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15408__Lemu_jitcore_Stub_264__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15413__Lemu_jitcore_Stub_264__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7196,7 +9082,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15409__Lemu_jitcore_Stub_263__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15414__Lemu_jitcore_Stub_263__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7207,7 +9093,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15410__Lemu_jitcore_Stub_262__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15415__Lemu_jitcore_Stub_262__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7218,7 +9104,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15411__Lemu_jitcore_Stub_261__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15416__Lemu_jitcore_Stub_261__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7229,7 +9115,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15412__Lemu_jitcore_Stub_260__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15417__Lemu_jitcore_Stub_260__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7240,7 +9126,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15413__Lemu_jitcore_Stub_259__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15418__Lemu_jitcore_Stub_259__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7251,7 +9137,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15414__Lemu_jitcore_Stub_258__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15419__Lemu_jitcore_Stub_258__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7262,7 +9148,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15415__Lemu_jitcore_Stub_257__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15420__Lemu_jitcore_Stub_257__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7273,7 +9159,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15416__Lemu_jitcore_Stub_256__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15421__Lemu_jitcore_Stub_256__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7284,7 +9170,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15417__Lemu_jitcore_Stub_255__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15422__Lemu_jitcore_Stub_255__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7295,7 +9181,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15418__Lemu_jitcore_Stub_254__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15423__Lemu_jitcore_Stub_254__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7306,7 +9192,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15419__Lemu_jitcore_Stub_253__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15424__Lemu_jitcore_Stub_253__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7317,7 +9203,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15420__Lemu_jitcore_Stub_252__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15425__Lemu_jitcore_Stub_252__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7328,7 +9214,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15421__Lemu_jitcore_Stub_251__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15426__Lemu_jitcore_Stub_251__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7339,7 +9225,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15422__Lemu_jitcore_Stub_250__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15427__Lemu_jitcore_Stub_250__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7350,7 +9236,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15423__Lemu_jitcore_Stub_249__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15428__Lemu_jitcore_Stub_249__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7361,7 +9247,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15424__Lemu_jitcore_Stub_248__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15429__Lemu_jitcore_Stub_248__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7372,7 +9258,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15425__Lemu_jitcore_Stub_247__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15430__Lemu_jitcore_Stub_247__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7383,7 +9269,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15426__Lemu_jitcore_Stub_246__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15431__Lemu_jitcore_Stub_246__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7394,7 +9280,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15427__Lemu_jitcore_Stub_245__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15432__Lemu_jitcore_Stub_245__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7405,7 +9291,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15428__Lemu_jitcore_Stub_244__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15433__Lemu_jitcore_Stub_244__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7416,7 +9302,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15429__Lemu_jitcore_Stub_243__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15434__Lemu_jitcore_Stub_243__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7427,7 +9313,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15430__Lemu_jitcore_Stub_242__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15435__Lemu_jitcore_Stub_242__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7438,7 +9324,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15431__Lemu_jitcore_Stub_241__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15436__Lemu_jitcore_Stub_241__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7449,7 +9335,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15432__Lemu_jitcore_Stub_240__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15437__Lemu_jitcore_Stub_240__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7460,7 +9346,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15433__Lemu_jitcore_Stub_239__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15438__Lemu_jitcore_Stub_239__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7471,7 +9357,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15434__Lemu_jitcore_Stub_238__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15439__Lemu_jitcore_Stub_238__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7482,7 +9368,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15435__Lemu_jitcore_Stub_237__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15440__Lemu_jitcore_Stub_237__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7493,7 +9379,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15436__Lemu_jitcore_Stub_236__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15441__Lemu_jitcore_Stub_236__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7504,7 +9390,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15437__Lemu_jitcore_Stub_235__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15442__Lemu_jitcore_Stub_235__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7515,7 +9401,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15438__Lemu_jitcore_Stub_234__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15443__Lemu_jitcore_Stub_234__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7526,7 +9412,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15439__Lemu_jitcore_Stub_233__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15444__Lemu_jitcore_Stub_233__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7537,7 +9423,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15440__Lemu_jitcore_Stub_232__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15445__Lemu_jitcore_Stub_232__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7548,7 +9434,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15441__Lemu_jitcore_Stub_231__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15446__Lemu_jitcore_Stub_231__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7559,7 +9445,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15442__Lemu_jitcore_Stub_230__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15447__Lemu_jitcore_Stub_230__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7570,7 +9456,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15443__Lemu_jitcore_Stub_229__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15448__Lemu_jitcore_Stub_229__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7581,7 +9467,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15444__Lemu_jitcore_Stub_228__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15449__Lemu_jitcore_Stub_228__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7592,7 +9478,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15445__Lemu_jitcore_Stub_227__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15450__Lemu_jitcore_Stub_227__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7603,7 +9489,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15446__Lemu_jitcore_Stub_226__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15451__Lemu_jitcore_Stub_226__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7614,7 +9500,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15447__Lemu_jitcore_Stub_225__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15452__Lemu_jitcore_Stub_225__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7625,7 +9511,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15448__Lemu_jitcore_Stub_224__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15453__Lemu_jitcore_Stub_224__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7636,7 +9522,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15449__Lemu_jitcore_Stub_223__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15454__Lemu_jitcore_Stub_223__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7647,7 +9533,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15450__Lemu_jitcore_Stub_222__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15455__Lemu_jitcore_Stub_222__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7658,7 +9544,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15451__Lemu_jitcore_Stub_221__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15456__Lemu_jitcore_Stub_221__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7669,7 +9555,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15452__Lemu_jitcore_Stub_220__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15457__Lemu_jitcore_Stub_220__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7680,7 +9566,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15453__Lemu_jitcore_Stub_219__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15458__Lemu_jitcore_Stub_219__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7691,7 +9577,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15454__Lemu_jitcore_Stub_218__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15459__Lemu_jitcore_Stub_218__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7702,7 +9588,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15455__Lemu_jitcore_Stub_217__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15460__Lemu_jitcore_Stub_217__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7713,7 +9599,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15456__Lemu_jitcore_Stub_216__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15461__Lemu_jitcore_Stub_216__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7724,7 +9610,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15457__Lemu_jitcore_Stub_215__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15462__Lemu_jitcore_Stub_215__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7735,7 +9621,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15458__Lemu_jitcore_Stub_214__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15463__Lemu_jitcore_Stub_214__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7746,7 +9632,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15459__Lemu_jitcore_Stub_213__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15464__Lemu_jitcore_Stub_213__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7757,7 +9643,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15460__Lemu_jitcore_Stub_212__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15465__Lemu_jitcore_Stub_212__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7768,7 +9654,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15461__Lemu_jitcore_Stub_211__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15466__Lemu_jitcore_Stub_211__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7779,7 +9665,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15462__Lemu_jitcore_Stub_210__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15467__Lemu_jitcore_Stub_210__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7790,7 +9676,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15463__Lemu_jitcore_Stub_209__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15468__Lemu_jitcore_Stub_209__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7801,7 +9687,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15464__Lemu_jitcore_Stub_208__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15469__Lemu_jitcore_Stub_208__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7812,7 +9698,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15465__Lemu_jitcore_Stub_207__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15470__Lemu_jitcore_Stub_207__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7823,7 +9709,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15466__Lemu_jitcore_Stub_206__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15471__Lemu_jitcore_Stub_206__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7834,7 +9720,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15467__Lemu_jitcore_Stub_205__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15472__Lemu_jitcore_Stub_205__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7845,7 +9731,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15468__Lemu_jitcore_Stub_204__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15473__Lemu_jitcore_Stub_204__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7856,7 +9742,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15469__Lemu_jitcore_Stub_203__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15474__Lemu_jitcore_Stub_203__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7867,7 +9753,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15470__Lemu_jitcore_Stub_202__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15475__Lemu_jitcore_Stub_202__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7878,7 +9764,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15471__Lemu_jitcore_Stub_201__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15476__Lemu_jitcore_Stub_201__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7889,7 +9775,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15472__Lemu_jitcore_Stub_200__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15477__Lemu_jitcore_Stub_200__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7900,7 +9786,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15473__Lemu_jitcore_Stub_199__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15478__Lemu_jitcore_Stub_199__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7911,7 +9797,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15474__Lemu_jitcore_Stub_198__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15479__Lemu_jitcore_Stub_198__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7922,7 +9808,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15475__Lemu_jitcore_Stub_197__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15480__Lemu_jitcore_Stub_197__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7933,7 +9819,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15476__Lemu_jitcore_Stub_196__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15481__Lemu_jitcore_Stub_196__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7944,7 +9830,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15477__Lemu_jitcore_Stub_195__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15482__Lemu_jitcore_Stub_195__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7955,7 +9841,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15478__Lemu_jitcore_Stub_194__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15483__Lemu_jitcore_Stub_194__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7966,7 +9852,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15479__Lemu_jitcore_Stub_193__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15484__Lemu_jitcore_Stub_193__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7977,7 +9863,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15480__Lemu_jitcore_Stub_192__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15485__Lemu_jitcore_Stub_192__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7988,7 +9874,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15481__Lemu_jitcore_Stub_191__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15486__Lemu_jitcore_Stub_191__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -7999,7 +9885,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15482__Lemu_jitcore_Stub_190__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15487__Lemu_jitcore_Stub_190__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8010,7 +9896,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15483__Lemu_jitcore_Stub_189__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15488__Lemu_jitcore_Stub_189__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8021,7 +9907,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15484__Lemu_jitcore_Stub_188__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15489__Lemu_jitcore_Stub_188__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8032,7 +9918,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15485__Lemu_jitcore_Stub_187__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15490__Lemu_jitcore_Stub_187__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8043,7 +9929,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15486__Lemu_jitcore_Stub_186__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15491__Lemu_jitcore_Stub_186__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8054,7 +9940,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15487__Lemu_jitcore_Stub_185__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15492__Lemu_jitcore_Stub_185__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8065,7 +9951,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15488__Lemu_jitcore_Stub_184__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15493__Lemu_jitcore_Stub_184__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8076,7 +9962,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15489__Lemu_jitcore_Stub_183__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15494__Lemu_jitcore_Stub_183__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8087,7 +9973,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15490__Lemu_jitcore_Stub_182__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15495__Lemu_jitcore_Stub_182__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8098,7 +9984,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15491__Lemu_jitcore_Stub_181__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15496__Lemu_jitcore_Stub_181__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8109,7 +9995,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15492__Lemu_jitcore_Stub_180__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15497__Lemu_jitcore_Stub_180__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8120,7 +10006,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15493__Lemu_jitcore_Stub_179__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15498__Lemu_jitcore_Stub_179__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8131,7 +10017,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15494__Lemu_jitcore_Stub_178__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15499__Lemu_jitcore_Stub_178__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8142,7 +10028,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15495__Lemu_jitcore_Stub_177__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15500__Lemu_jitcore_Stub_177__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8153,7 +10039,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15496__Lemu_jitcore_Stub_176__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15501__Lemu_jitcore_Stub_176__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8164,7 +10050,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15497__Lemu_jitcore_Stub_175__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15502__Lemu_jitcore_Stub_175__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8175,7 +10061,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15498__Lemu_jitcore_Stub_174__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15503__Lemu_jitcore_Stub_174__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8186,7 +10072,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15499__Lemu_jitcore_Stub_173__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15504__Lemu_jitcore_Stub_173__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8197,7 +10083,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15500__Lemu_jitcore_Stub_172__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15505__Lemu_jitcore_Stub_172__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8208,7 +10094,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15501__Lemu_jitcore_Stub_171__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15506__Lemu_jitcore_Stub_171__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8219,7 +10105,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15502__Lemu_jitcore_Stub_170__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15507__Lemu_jitcore_Stub_170__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8230,7 +10116,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15503__Lemu_jitcore_Stub_169__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15508__Lemu_jitcore_Stub_169__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8241,7 +10127,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15504__Lemu_jitcore_Stub_168__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15509__Lemu_jitcore_Stub_168__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8252,7 +10138,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15505__Lemu_jitcore_Stub_167__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15510__Lemu_jitcore_Stub_167__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8263,7 +10149,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15506__Lemu_jitcore_Stub_166__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15511__Lemu_jitcore_Stub_166__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8274,7 +10160,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15507__Lemu_jitcore_Stub_165__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15512__Lemu_jitcore_Stub_165__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8285,7 +10171,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15508__Lemu_jitcore_Stub_164__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15513__Lemu_jitcore_Stub_164__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8296,7 +10182,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15509__Lemu_jitcore_Stub_163__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15514__Lemu_jitcore_Stub_163__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8307,7 +10193,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15510__Lemu_jitcore_Stub_162__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15515__Lemu_jitcore_Stub_162__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8318,7 +10204,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15511__Lemu_jitcore_Stub_161__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15516__Lemu_jitcore_Stub_161__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8329,7 +10215,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15512__Lemu_jitcore_Stub_160__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15517__Lemu_jitcore_Stub_160__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8340,7 +10226,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15513__Lemu_jitcore_Stub_159__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15518__Lemu_jitcore_Stub_159__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8351,7 +10237,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15514__Lemu_jitcore_Stub_158__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15519__Lemu_jitcore_Stub_158__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8362,7 +10248,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15515__Lemu_jitcore_Stub_157__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15520__Lemu_jitcore_Stub_157__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8373,7 +10259,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15516__Lemu_jitcore_Stub_156__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15521__Lemu_jitcore_Stub_156__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8384,7 +10270,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15517__Lemu_jitcore_Stub_155__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15522__Lemu_jitcore_Stub_155__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8395,7 +10281,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15518__Lemu_jitcore_Stub_154__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15523__Lemu_jitcore_Stub_154__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8406,7 +10292,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15519__Lemu_jitcore_Stub_153__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15524__Lemu_jitcore_Stub_153__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8417,7 +10303,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15520__Lemu_jitcore_Stub_152__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15525__Lemu_jitcore_Stub_152__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8428,7 +10314,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15521__Lemu_jitcore_Stub_151__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15526__Lemu_jitcore_Stub_151__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8439,7 +10325,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15522__Lemu_jitcore_Stub_150__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15527__Lemu_jitcore_Stub_150__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8450,7 +10336,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15523__Lemu_jitcore_Stub_149__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15528__Lemu_jitcore_Stub_149__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8461,7 +10347,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15524__Lemu_jitcore_Stub_148__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15529__Lemu_jitcore_Stub_148__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8472,7 +10358,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15525__Lemu_jitcore_Stub_147__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15530__Lemu_jitcore_Stub_147__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8483,7 +10369,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15526__Lemu_jitcore_Stub_146__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15531__Lemu_jitcore_Stub_146__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8494,7 +10380,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15527__Lemu_jitcore_Stub_145__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15532__Lemu_jitcore_Stub_145__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8505,7 +10391,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15528__Lemu_jitcore_Stub_144__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15533__Lemu_jitcore_Stub_144__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8516,7 +10402,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15529__Lemu_jitcore_Stub_143__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15534__Lemu_jitcore_Stub_143__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8527,7 +10413,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15530__Lemu_jitcore_Stub_142__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15535__Lemu_jitcore_Stub_142__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8538,7 +10424,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15531__Lemu_jitcore_Stub_141__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15536__Lemu_jitcore_Stub_141__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8549,7 +10435,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15532__Lemu_jitcore_Stub_140__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15537__Lemu_jitcore_Stub_140__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8560,7 +10446,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15533__Lemu_jitcore_Stub_139__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15538__Lemu_jitcore_Stub_139__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8571,7 +10457,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15534__Lemu_jitcore_Stub_138__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15539__Lemu_jitcore_Stub_138__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8582,7 +10468,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15535__Lemu_jitcore_Stub_137__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15540__Lemu_jitcore_Stub_137__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8593,7 +10479,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15536__Lemu_jitcore_Stub_136__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15541__Lemu_jitcore_Stub_136__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8604,7 +10490,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15537__Lemu_jitcore_Stub_135__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15542__Lemu_jitcore_Stub_135__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8615,7 +10501,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15538__Lemu_jitcore_Stub_134__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15543__Lemu_jitcore_Stub_134__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8626,7 +10512,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15539__Lemu_jitcore_Stub_133__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15544__Lemu_jitcore_Stub_133__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8637,7 +10523,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15540__Lemu_jitcore_Stub_132__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15545__Lemu_jitcore_Stub_132__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8648,7 +10534,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15541__Lemu_jitcore_Stub_131__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15546__Lemu_jitcore_Stub_131__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8659,7 +10545,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15542__Lemu_jitcore_Stub_130__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15547__Lemu_jitcore_Stub_130__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8670,7 +10556,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15543__Lemu_jitcore_Stub_129__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15548__Lemu_jitcore_Stub_129__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8681,7 +10567,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15544__Lemu_jitcore_Stub_128__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15549__Lemu_jitcore_Stub_128__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8692,7 +10578,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15545__Lemu_jitcore_Stub_127__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15550__Lemu_jitcore_Stub_127__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8703,7 +10589,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15546__Lemu_jitcore_Stub_126__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15551__Lemu_jitcore_Stub_126__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8714,7 +10600,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15547__Lemu_jitcore_Stub_125__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15552__Lemu_jitcore_Stub_125__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8725,7 +10611,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15548__Lemu_jitcore_Stub_124__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15553__Lemu_jitcore_Stub_124__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8736,7 +10622,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15549__Lemu_jitcore_Stub_123__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15554__Lemu_jitcore_Stub_123__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8747,7 +10633,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15550__Lemu_jitcore_Stub_122__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15555__Lemu_jitcore_Stub_122__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8758,7 +10644,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15551__Lemu_jitcore_Stub_121__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15556__Lemu_jitcore_Stub_121__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8769,7 +10655,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15552__Lemu_jitcore_Stub_120__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15557__Lemu_jitcore_Stub_120__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8780,7 +10666,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15553__Lemu_jitcore_Stub_119__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15558__Lemu_jitcore_Stub_119__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8791,7 +10677,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15554__Lemu_jitcore_Stub_118__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15559__Lemu_jitcore_Stub_118__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8802,7 +10688,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15555__Lemu_jitcore_Stub_117__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15560__Lemu_jitcore_Stub_117__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8813,7 +10699,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15556__Lemu_jitcore_Stub_116__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15561__Lemu_jitcore_Stub_116__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8824,7 +10710,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15557__Lemu_jitcore_Stub_115__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15562__Lemu_jitcore_Stub_115__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8835,7 +10721,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15558__Lemu_jitcore_Stub_114__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15563__Lemu_jitcore_Stub_114__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8846,7 +10732,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15559__Lemu_jitcore_Stub_113__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15564__Lemu_jitcore_Stub_113__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8857,7 +10743,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15560__Lemu_jitcore_Stub_112__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15565__Lemu_jitcore_Stub_112__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8868,7 +10754,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15561__Lemu_jitcore_Stub_111__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15566__Lemu_jitcore_Stub_111__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8879,7 +10765,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15562__Lemu_jitcore_Stub_110__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15567__Lemu_jitcore_Stub_110__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8890,7 +10776,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15563__Lemu_jitcore_Stub_109__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15568__Lemu_jitcore_Stub_109__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8901,7 +10787,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15564__Lemu_jitcore_Stub_108__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15569__Lemu_jitcore_Stub_108__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8912,7 +10798,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15565__Lemu_jitcore_Stub_107__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15570__Lemu_jitcore_Stub_107__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8923,7 +10809,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15566__Lemu_jitcore_Stub_106__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15571__Lemu_jitcore_Stub_106__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8934,7 +10820,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15567__Lemu_jitcore_Stub_105__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15572__Lemu_jitcore_Stub_105__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8945,7 +10831,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15568__Lemu_jitcore_Stub_104__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15573__Lemu_jitcore_Stub_104__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8956,7 +10842,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15569__Lemu_jitcore_Stub_103__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15574__Lemu_jitcore_Stub_103__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8967,7 +10853,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15570__Lemu_jitcore_Stub_102__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15575__Lemu_jitcore_Stub_102__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8978,7 +10864,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15571__Lemu_jitcore_Stub_101__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15576__Lemu_jitcore_Stub_101__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -8989,7 +10875,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15572__Lemu_jitcore_Stub_100__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15577__Lemu_jitcore_Stub_100__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9000,7 +10886,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15573__Lemu_jitcore_Stub_99__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15578__Lemu_jitcore_Stub_99__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9011,7 +10897,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15574__Lemu_jitcore_Stub_98__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15579__Lemu_jitcore_Stub_98__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9022,7 +10908,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15575__Lemu_jitcore_Stub_97__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15580__Lemu_jitcore_Stub_97__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9033,7 +10919,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15576__Lemu_jitcore_Stub_96__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15581__Lemu_jitcore_Stub_96__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9044,7 +10930,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15577__Lemu_jitcore_Stub_95__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15582__Lemu_jitcore_Stub_95__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9055,7 +10941,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15578__Lemu_jitcore_Stub_94__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15583__Lemu_jitcore_Stub_94__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9066,7 +10952,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15579__Lemu_jitcore_Stub_93__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15584__Lemu_jitcore_Stub_93__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9077,7 +10963,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15580__Lemu_jitcore_Stub_92__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15585__Lemu_jitcore_Stub_92__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9088,7 +10974,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15581__Lemu_jitcore_Stub_91__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15586__Lemu_jitcore_Stub_91__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9099,7 +10985,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15582__Lemu_jitcore_Stub_90__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15587__Lemu_jitcore_Stub_90__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9110,7 +10996,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15583__Lemu_jitcore_Stub_89__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15588__Lemu_jitcore_Stub_89__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9121,7 +11007,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15584__Lemu_jitcore_Stub_88__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15589__Lemu_jitcore_Stub_88__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9132,7 +11018,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15585__Lemu_jitcore_Stub_87__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15590__Lemu_jitcore_Stub_87__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9143,7 +11029,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15586__Lemu_jitcore_Stub_86__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15591__Lemu_jitcore_Stub_86__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9154,7 +11040,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15587__Lemu_jitcore_Stub_85__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15592__Lemu_jitcore_Stub_85__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9165,7 +11051,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15588__Lemu_jitcore_Stub_84__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15593__Lemu_jitcore_Stub_84__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9176,7 +11062,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15589__Lemu_jitcore_Stub_83__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15594__Lemu_jitcore_Stub_83__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9187,7 +11073,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15590__Lemu_jitcore_Stub_82__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15595__Lemu_jitcore_Stub_82__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9198,7 +11084,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15591__Lemu_jitcore_Stub_81__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15596__Lemu_jitcore_Stub_81__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9209,7 +11095,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15592__Lemu_jitcore_Stub_80__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15597__Lemu_jitcore_Stub_80__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9220,7 +11106,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15593__Lemu_jitcore_Stub_79__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15598__Lemu_jitcore_Stub_79__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9231,7 +11117,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15594__Lemu_jitcore_Stub_78__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15599__Lemu_jitcore_Stub_78__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9242,7 +11128,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15595__Lemu_jitcore_Stub_77__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15600__Lemu_jitcore_Stub_77__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9253,7 +11139,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15596__Lemu_jitcore_Stub_76__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15601__Lemu_jitcore_Stub_76__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9264,7 +11150,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15597__Lemu_jitcore_Stub_75__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15602__Lemu_jitcore_Stub_75__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9275,7 +11161,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15598__Lemu_jitcore_Stub_74__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15603__Lemu_jitcore_Stub_74__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9286,7 +11172,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15599__Lemu_jitcore_Stub_73__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15604__Lemu_jitcore_Stub_73__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9297,7 +11183,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15600__Lemu_jitcore_Stub_72__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15605__Lemu_jitcore_Stub_72__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9308,7 +11194,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15601__Lemu_jitcore_Stub_71__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15606__Lemu_jitcore_Stub_71__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9319,7 +11205,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15602__Lemu_jitcore_Stub_70__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15607__Lemu_jitcore_Stub_70__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9330,7 +11216,11 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15603__Lemu_jitcore_Stub_69__f(Kernel m, long l0, long l1, long l2, long l3)
+}
+
+internal static partial class F_96
+{
+    internal static long F15608__Lemu_jitcore_Stub_69__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9341,7 +11231,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15604__Lemu_jitcore_Stub_68__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15609__Lemu_jitcore_Stub_68__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9352,7 +11242,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15605__Lemu_jitcore_Stub_67__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15610__Lemu_jitcore_Stub_67__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9363,7 +11253,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15606__Lemu_jitcore_Stub_66__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15611__Lemu_jitcore_Stub_66__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9374,7 +11264,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15607__Lemu_jitcore_Stub_65__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15612__Lemu_jitcore_Stub_65__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9385,7 +11275,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15608__Lemu_jitcore_Stub_64__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15613__Lemu_jitcore_Stub_64__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9396,7 +11286,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15609__Lemu_jitcore_Stub_63__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15614__Lemu_jitcore_Stub_63__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9407,7 +11297,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15610__Lemu_jitcore_Stub_62__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15615__Lemu_jitcore_Stub_62__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9418,7 +11308,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15611__Lemu_jitcore_Stub_61__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15616__Lemu_jitcore_Stub_61__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9429,7 +11319,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15612__Lemu_jitcore_Stub_60__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15617__Lemu_jitcore_Stub_60__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9440,7 +11330,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15613__Lemu_jitcore_Stub_59__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15618__Lemu_jitcore_Stub_59__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9451,7 +11341,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15614__Lemu_jitcore_Stub_58__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15619__Lemu_jitcore_Stub_58__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9462,7 +11352,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15615__Lemu_jitcore_Stub_57__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15620__Lemu_jitcore_Stub_57__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9473,7 +11363,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15616__Lemu_jitcore_Stub_56__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15621__Lemu_jitcore_Stub_56__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9484,7 +11374,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15617__Lemu_jitcore_Stub_55__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15622__Lemu_jitcore_Stub_55__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9495,7 +11385,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15618__Lemu_jitcore_Stub_54__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15623__Lemu_jitcore_Stub_54__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9506,7 +11396,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15619__Lemu_jitcore_Stub_53__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15624__Lemu_jitcore_Stub_53__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9517,7 +11407,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15620__Lemu_jitcore_Stub_52__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15625__Lemu_jitcore_Stub_52__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9528,7 +11418,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15621__Lemu_jitcore_Stub_51__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15626__Lemu_jitcore_Stub_51__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9539,7 +11429,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15622__Lemu_jitcore_Stub_50__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15627__Lemu_jitcore_Stub_50__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9550,7 +11440,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15623__Lemu_jitcore_Stub_49__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15628__Lemu_jitcore_Stub_49__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9561,7 +11451,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15624__Lemu_jitcore_Stub_48__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15629__Lemu_jitcore_Stub_48__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9572,7 +11462,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15625__Lemu_jitcore_Stub_47__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15630__Lemu_jitcore_Stub_47__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9583,7 +11473,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15626__Lemu_jitcore_Stub_46__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15631__Lemu_jitcore_Stub_46__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9594,7 +11484,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15627__Lemu_jitcore_Stub_45__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15632__Lemu_jitcore_Stub_45__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9605,7 +11495,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15628__Lemu_jitcore_Stub_44__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15633__Lemu_jitcore_Stub_44__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9616,7 +11506,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15629__Lemu_jitcore_Stub_43__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15634__Lemu_jitcore_Stub_43__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9627,7 +11517,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15630__Lemu_jitcore_Stub_42__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15635__Lemu_jitcore_Stub_42__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9638,7 +11528,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15631__Lemu_jitcore_Stub_41__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15636__Lemu_jitcore_Stub_41__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9649,7 +11539,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15632__Lemu_jitcore_Stub_40__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15637__Lemu_jitcore_Stub_40__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9660,7 +11550,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15633__Lemu_jitcore_Stub_39__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15638__Lemu_jitcore_Stub_39__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9671,7 +11561,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15634__Lemu_jitcore_Stub_38__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15639__Lemu_jitcore_Stub_38__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9682,7 +11572,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15635__Lemu_jitcore_Stub_37__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15640__Lemu_jitcore_Stub_37__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9693,7 +11583,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15636__Lemu_jitcore_Stub_36__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15641__Lemu_jitcore_Stub_36__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9704,7 +11594,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15637__Lemu_jitcore_Stub_35__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15642__Lemu_jitcore_Stub_35__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9715,7 +11605,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15638__Lemu_jitcore_Stub_34__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15643__Lemu_jitcore_Stub_34__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9726,7 +11616,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15639__Lemu_jitcore_Stub_33__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15644__Lemu_jitcore_Stub_33__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9737,7 +11627,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15640__Lemu_jitcore_Stub_32__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15645__Lemu_jitcore_Stub_32__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9748,7 +11638,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15641__Lemu_jitcore_Stub_31__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15646__Lemu_jitcore_Stub_31__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9759,7 +11649,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15642__Lemu_jitcore_Stub_30__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15647__Lemu_jitcore_Stub_30__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9770,7 +11660,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15643__Lemu_jitcore_Stub_29__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15648__Lemu_jitcore_Stub_29__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9781,7 +11671,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15644__Lemu_jitcore_Stub_28__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15649__Lemu_jitcore_Stub_28__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9792,7 +11682,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15645__Lemu_jitcore_Stub_27__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15650__Lemu_jitcore_Stub_27__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9803,7 +11693,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15646__Lemu_jitcore_Stub_26__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15651__Lemu_jitcore_Stub_26__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9814,7 +11704,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15647__Lemu_jitcore_Stub_25__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15652__Lemu_jitcore_Stub_25__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9825,7 +11715,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15648__Lemu_jitcore_Stub_24__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15653__Lemu_jitcore_Stub_24__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9836,7 +11726,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15649__Lemu_jitcore_Stub_23__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15654__Lemu_jitcore_Stub_23__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9847,7 +11737,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15650__Lemu_jitcore_Stub_22__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15655__Lemu_jitcore_Stub_22__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9858,7 +11748,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15651__Lemu_jitcore_Stub_21__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15656__Lemu_jitcore_Stub_21__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9869,7 +11759,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15652__Lemu_jitcore_Stub_20__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15657__Lemu_jitcore_Stub_20__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9880,7 +11770,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15653__Lemu_jitcore_Stub_19__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15658__Lemu_jitcore_Stub_19__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9891,7 +11781,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15654__Lemu_jitcore_Stub_18__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15659__Lemu_jitcore_Stub_18__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9902,7 +11792,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15655__Lemu_jitcore_Stub_17__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15660__Lemu_jitcore_Stub_17__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9913,7 +11803,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15656__Lemu_jitcore_Stub_16__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15661__Lemu_jitcore_Stub_16__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9924,7 +11814,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15657__Lemu_jitcore_Stub_15__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15662__Lemu_jitcore_Stub_15__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9935,7 +11825,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15658__Lemu_jitcore_Stub_14__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15663__Lemu_jitcore_Stub_14__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9946,7 +11836,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15659__Lemu_jitcore_Stub_13__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15664__Lemu_jitcore_Stub_13__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9957,7 +11847,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15660__Lemu_jitcore_Stub_12__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15665__Lemu_jitcore_Stub_12__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9968,7 +11858,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15661__Lemu_jitcore_Stub_11__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15666__Lemu_jitcore_Stub_11__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9979,7 +11869,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15662__Lemu_jitcore_Stub_10__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15667__Lemu_jitcore_Stub_10__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -9990,7 +11880,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15663__Lemu_jitcore_Stub_9__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15668__Lemu_jitcore_Stub_9__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10001,7 +11891,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15664__Lemu_jitcore_Stub_8__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15669__Lemu_jitcore_Stub_8__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10012,7 +11902,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15665__Lemu_jitcore_Stub_7__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15670__Lemu_jitcore_Stub_7__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10023,7 +11913,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15666__Lemu_jitcore_Stub_6__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15671__Lemu_jitcore_Stub_6__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10034,7 +11924,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15667__Lemu_jitcore_Stub_5__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15672__Lemu_jitcore_Stub_5__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10045,7 +11935,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15668__Lemu_jitcore_Stub_4__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15673__Lemu_jitcore_Stub_4__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10056,7 +11946,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15669__Lemu_jitcore_Stub_3__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15674__Lemu_jitcore_Stub_3__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10067,7 +11957,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15670__Lemu_jitcore_Stub_2__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15675__Lemu_jitcore_Stub_2__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10078,7 +11968,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15671__Lemu_jitcore_Stub_1__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15676__Lemu_jitcore_Stub_1__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10089,7 +11979,7 @@ internal static partial class F_95
         }
     }
 
-    internal static long F15672__Lemu_jitcore_Stub_0__f(Kernel m, long l0, long l1, long l2, long l3)
+    internal static long F15677__Lemu_jitcore_Stub_0__f(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -10100,7 +11990,7 @@ internal static partial class F_95
         }
     }
 
-    internal static void F15673__Lemu_kwemu_Cpu_translate(Kernel m, long l0, long l1, long l2, int l3)
+    internal static void F15678__Lemu_kwemu_Cpu_translate(Kernel m, long l0, long l1, long l2, int l3)
     {
         unchecked
         {
@@ -10326,7 +12216,7 @@ internal static partial class F_95
         }
     }
 
-    internal static void F15674__La64_decode_exec(Kernel m, long l0, long l1, int l2)
+    internal static void F15679__La64_decode_exec(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -10491,7 +12381,7 @@ internal static partial class F_95
             j6 = ((l2 < 0) ? l3 : (l3 & 4294967295L));
             l3 = (long)(uint)((l2 >>> 10) & 4095);
             j7 = (((l2 & 4194304) != 0) ? (l3 << (int)12L) : l3);
-            F_96.F15675__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, j7, ((l2 & 1073741824) >>> 30));
+            F_96.F15680__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, j7, ((l2 & 1073741824) >>> 30));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 144UL, 8);
             l3 = j4;
             if ((l2 & 536870912) == 0) goto L88;
@@ -10512,7 +12402,7 @@ internal static partial class F_95
             goto L8;
             L113:;
             i9 = ((l2 >= 0) ? 32 : (-64));
-            F_96.F15676__La64_common_decodeBitMasks(m, (l4 + 144L), ((l2 & 4194304) >>> 22), (l2 >>> 10), (l2 >>> 16), 1, i9);
+            F_96.F15681__La64_common_decodeBitMasks(m, (l4 + 144L), ((l2 & 4194304) >>> 22), (l2 >>> 10), (l2 >>> 16), 1, i9);
             i4 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 160UL, 1);
             if (i4 == 0) goto L87;
             l24 = ((l2 >>> 5) & 31);
@@ -11275,7 +13165,7 @@ internal static partial class F_95
             l26 = ((l2 >>> 16) & 31);
             if (!((l2 & 8388608) != 0)) goto L224;
             if (!(l24 != 0)) goto L226;
-            F_96.F15677__La64_lse_compareSwap(m, (l4 + 112L), l1, l2);
+            F_96.F15682__La64_lse_compareSwap(m, (l4 + 112L), l1, l2);
             i5 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 114UL, 1);
             *(byte*)(M + (ulong)l4 + 94UL) = (byte)i5;
             i4 = (int)*(ushort*)(M + (ulong)l4 + 112UL);
@@ -11304,7 +13194,7 @@ internal static partial class F_95
             i0 = i4;
             goto L21;
             L230:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, l27, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, l27, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (!(l23 != 0)) goto L232;
@@ -11317,7 +13207,7 @@ internal static partial class F_95
             l30 = (l23 & 31);
             if (!(l24 != 0)) goto L234;
             if (!(l2 >= 0)) goto L236;
-            F_96.F15677__La64_lse_compareSwap(m, (l4 + 208L), l1, l2);
+            F_96.F15682__La64_lse_compareSwap(m, (l4 + 208L), l1, l2);
             i5 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 210UL, 1);
             *(byte*)(M + (ulong)l4 + 94UL) = (byte)i5;
             i4 = (int)*(ushort*)(M + (ulong)l4 + 208UL);
@@ -11366,7 +13256,7 @@ internal static partial class F_95
             goto L25;
             L243:;
             if (l2 != 0) goto L27;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, 3, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, 3, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (!(l23 != 0)) goto L245;
@@ -11428,7 +13318,7 @@ internal static partial class F_95
             i3 = (l23 & (-65536));
             goto L30;
             L254:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, l27, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, l27, l3);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i5;
             if (l23 != 0)
@@ -11497,7 +13387,7 @@ internal static partial class F_95
             l6 = (l7 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(j4 != ((l5 + 7L) >>> (int)12L))) goto L274;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 80L), l9, l5);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 80L), l9, l5);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 88UL, 2);
             l2 = i5;
             if (l2 == 0)
@@ -11516,14 +13406,14 @@ internal static partial class F_95
             l7 = (l7 + ((l8 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
             if (j4 == ((l5 + 15L) >>> (int)12L)) goto L269;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 96L), l9, l8);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 96L), l9, l8);
             l5 = (l3 + 96L);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 104UL, 2);
             l2 = i4;
             if (l2 != 0) goto L258;
             goto L268;
             L271:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l3 - (-64L)), l1, l2, l5);
+            F_96.F15683__La64_excl_loadAtomic(m, (l3 - (-64L)), l1, l2, l5);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 72UL, 2);
             l2 = i4;
             if (l2 != 0) goto L258;
@@ -11551,7 +13441,7 @@ internal static partial class F_95
             l9 = (l6 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l9, 1800UL, 8);
             if (!(j4 != ((l5 + 3L) >>> (int)12L))) goto L277;
-            F_98.F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l3 + 16L), l6, l5);
+            F_98.F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(m, (l3 + 16L), l6, l5);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 20UL, 2);
             l2 = i5;
             if (l2 == 0)
@@ -11577,7 +13467,7 @@ internal static partial class F_95
             l9 = (l6 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l9, 1800UL, 8);
             if (!(j4 != ((l5 + 7L) >>> (int)12L))) goto L280;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 32L), l6, l5);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 32L), l6, l5);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 40UL, 2);
             l2 = i5;
             if (l2 == 0)
@@ -11603,7 +13493,7 @@ internal static partial class F_95
             l9 = (l6 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l9, 1800UL, 8);
             if (!(j4 != ((l5 + 3L) >>> (int)12L))) goto L283;
-            F_98.F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l3 + 56L), l6, l5);
+            F_98.F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(m, (l3 + 56L), l6, l5);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 60UL, 2);
             l2 = i5;
             if (l2 == 0)
@@ -11697,13 +13587,13 @@ internal static partial class F_95
             l2 = ((l2 >>> 10) & 31);
             if (!(l26 != 0)) goto L299;
             if (l25 != 0) goto L297;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 224L), l1, l30, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 224L), l1, l30, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
             j4 = *(long*)(M + (ulong)l4 + 224UL);
             l5 = j4;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, l30, (l3 + l6));
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, l30, (l3 + l6));
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
@@ -11722,20 +13612,22 @@ internal static partial class F_95
             }
             L299:;
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
-            l9 = j4;
-            l12 = (l9 + 263944L);
-            j4 = *(long*)W.Ea64G(M, L, (ulong)(l12 + ((l3 >>> (int)8L) & 262128L)), 0UL, 8);
-            if (!((j4 & 9223372036854775807L) != (l3 >>> (int)12L))) goto L301;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l9, l3, 1);
+            l12 = j4;
+            l13 = (l12 + 263944L);
+            l9 = (((l3 << (int)8L) >> (int)8L) & l3);
+            j4 = *(long*)W.Ea64G(M, L, (ulong)(l13 + ((l9 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j4 & 9223372036854775807L) != (l9 >>> (int)12L))) goto L301;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l12, l9, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
             L301:;
             l5 = (((2L << (int)l5) + l3) - 1L);
             if ((ulong)(l5 ^ l3) < (ulong)4096L) goto L302;
-            j4 = *(long*)W.Ea64G(M, L, (ulong)(l12 + ((l5 >>> (int)8L) & 262128L)), 0UL, 8);
+            l5 = (((l5 << (int)8L) >> (int)8L) & l5);
+            j4 = *(long*)W.Ea64G(M, L, (ulong)(l13 + ((l5 >>> (int)8L) & 262128L)), 0UL, 8);
             if ((j4 & 9223372036854775807L) == (l5 >>> (int)12L)) goto L302;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l9, l5, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l12, l5, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
@@ -11746,13 +13638,13 @@ internal static partial class F_95
             goto L35;
             L297:;
             if (l28 == 4) goto L292;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 224L), l1, l28, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 224L), l1, l28, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
             j4 = *(long*)(M + (ulong)l4 + 224UL);
             l5 = j4;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 224L), l1, l28, (l3 + l6));
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 224L), l1, l28, (l3 + l6));
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l23 = i4;
             if (l23 != 0) goto L33;
@@ -11775,7 +13667,7 @@ internal static partial class F_95
             l12 = (l1 + 16L);
             j4 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
             j7 = *(long*)(M + (ulong)l9 + 296UL);
-            i4 = F_96.F15679__La64_common_store128(m, j4, l3, l5, j7);
+            i4 = F_96.F15684__La64_common_store128(m, j4, l3, l5, j7);
             l23 = i4;
             if ((l23 & 65535) != 0) goto L33;
             j4 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
@@ -11784,15 +13676,15 @@ internal static partial class F_95
             l3 = (j6 + ((long)(uint)l2 << (int)4L));
             j6 = *(long*)W.Ea64G(M, L, (ulong)l3, 288UL, 8);
             j7 = *(long*)(M + (ulong)l3 + 296UL);
-            i4 = F_96.F15679__La64_common_store128(m, j4, j5, j6, j7);
+            i4 = F_96.F15684__La64_common_store128(m, j4, j5, j6, j7);
             goto L303;
             L305:;
-            i4 = F_96.F15680__La64_ldst_storeN(m, l1, l28, l3, l5);
+            i4 = F_96.F15685__La64_ldst_storeN(m, l1, l28, l3, l5);
             l23 = i4;
             if ((l23 & 65535) != 0) goto L33;
             j7 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
             j7 = *(long*)W.Ea64G(M, L, (ulong)(j7 + ((long)(uint)l2 << (int)4L)), 288UL, 8);
-            i4 = F_96.F15680__La64_ldst_storeN(m, l1, l28, (l3 + l6), j7);
+            i4 = F_96.F15685__La64_ldst_storeN(m, l1, l28, (l3 + l6), j7);
             L303:;
             l23 = i4;
             if ((l23 & 65535) != 0) goto L33;
@@ -11805,7 +13697,7 @@ internal static partial class F_95
             L292:;
             l12 = (l1 + 16L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
-            F_96.F15681__La64_common_load128(m, (l4 + 144L), j5, l3);
+            F_96.F15686__La64_common_load128(m, (l4 + 144L), j5, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 160UL, 2);
             l23 = i4;
             if (l23 == 0) goto L37;
@@ -11826,7 +13718,7 @@ internal static partial class F_95
             i4 = (l23 & (-65536));
             goto L39;
             L312:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, l24, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, l24, l3);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i5;
             if (l23 != 0)
@@ -11935,7 +13827,7 @@ internal static partial class F_95
             l1 = (l3 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l1, 263944UL, 8);
             if (j4 == (l5 >>> (int)12L)) goto L326;
-            i4 = F_98.F15760__Lemu_kwemu_Cpu_storeSlow__anon_23755(m, l3, l5, l27);
+            i4 = F_98.F15765__Lemu_kwemu_Cpu_storeSlow__anon_23757(m, l3, l5, l27);
             l27 = i4;
             if ((l27 & 65535) == 0) goto L325;
             *(short*)W.Ea64G(M, L, (ulong)l6, 0UL, 2) = (short)l27;
@@ -11947,7 +13839,7 @@ internal static partial class F_95
             l1 = (l3 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l1, 263944UL, 8);
             if (j4 == ((l5 + 1L) >>> (int)12L)) goto L327;
-            i4 = F_98.F15759__Lemu_kwemu_Cpu_storeSlow__anon_23759(m, l3, l5, l27);
+            i4 = F_98.F15764__Lemu_kwemu_Cpu_storeSlow__anon_23761(m, l3, l5, l27);
             l27 = i4;
             if ((l27 & 65535) == 0) goto L325;
             *(short*)W.Ea64G(M, L, (ulong)l6, 0UL, 2) = (short)l27;
@@ -11959,7 +13851,7 @@ internal static partial class F_95
             l1 = (l3 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l1, 263944UL, 8);
             if (j4 == ((l5 + 3L) >>> (int)12L)) goto L328;
-            i4 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l3, l5, l27);
+            i4 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l3, l5, l27);
             l27 = i4;
             if ((l27 & 65535) == 0) goto L325;
             *(short*)W.Ea64G(M, L, (ulong)l6, 0UL, 2) = (short)l27;
@@ -11970,7 +13862,7 @@ internal static partial class F_95
             l1 = (l3 + ((l5 >>> (int)8L) & 262128L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l1, 263944UL, 8);
             if (!(j4 != ((l5 + 7L) >>> (int)12L))) goto L334;
-            i4 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, l9);
+            i4 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, l9);
             l27 = i4;
             if ((l27 & 65535) == 0) goto L325;
             *(short*)W.Ea64G(M, L, (ulong)l6, 0UL, 2) = (short)l27;
@@ -12208,7 +14100,7 @@ internal static partial class F_95
             l1 = (l9 + ((l3 >>> (int)8L) & 262128L));
             j5 = *(long*)W.Ea64G(M, L, (ulong)l1, 1800UL, 8);
             if (!(j5 != ((l3 + 7L) >>> (int)12L))) goto L369;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l5 - (-64L)), l9, l3);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l5 - (-64L)), l9, l3);
             i6 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 72UL, 2);
             l2 = i6;
             if (l2 == 0)
@@ -12581,9 +14473,10 @@ internal static partial class F_95
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 16L), 0UL, 8);
             l3 = j4;
             l8 = (l3 + 263944L);
-            j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l7 >>> (int)8L) & 262128L)), 0UL, 8);
-            if ((j4 & 9223372036854775807L) == (l7 >>> (int)12L)) goto L406;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l5 + 80L), l3, l7, 1);
+            l6 = (((l7 << (int)8L) >> (int)8L) & l7);
+            j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
+            if ((j4 & 9223372036854775807L) == (l6 >>> (int)12L)) goto L406;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 80L), l3, l6, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 88UL, 2);
             l2 = i4;
             if (l2 == 0) goto L406;
@@ -12594,9 +14487,10 @@ internal static partial class F_95
             l15 = (l16 << (int)3L);
             l6 = ((l7 + l15) - 1L);
             if ((ulong)(l6 ^ l7) < (ulong)4096L) goto L409;
+            l6 = (((l6 << (int)8L) >> (int)8L) & l6);
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
             if ((j4 & 9223372036854775807L) == (l6 >>> (int)12L)) goto L409;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l5 + 80L), l3, l6, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 80L), l3, l6, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 88UL, 2);
             l2 = i4;
             if (l2 != 0) goto L408;
@@ -12618,7 +14512,7 @@ internal static partial class F_95
             *(long*)W.Ea64G(M, L, (ulong)(l6 + j5), 0UL, 8) = l9;
             goto L411;
             L413:;
-            i4 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l1, l6, l9);
+            i4 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l1, l6, l9);
             l2 = i4;
             if ((l2 & 65535) == 0) goto L411;
             *(short*)W.Ea64G(M, L, (ulong)l14, 0UL, 2) = (short)l2;
@@ -13361,13 +15255,13 @@ internal static partial class F_95
             j4 = (j4 | ((long)(uint)(i5 | ((i6 << 24) | (i7 << 16))) << (int)32L));
             goto L488;
             L491:;
-            F_96.F15682__La64_simd_move_permuteOp__anon_22940(m, (l4 + 48L), l24, (((uint)l2 > (uint)1073741823) ? 1 : 0), l7, l5, l3, l1);
+            F_96.F15687__La64_simd_move_permuteOp__anon_22940(m, (l4 + 48L), l24, (((uint)l2 > (uint)1073741823) ? 1 : 0), l7, l5, l3, l1);
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 48UL, 8);
             l3 = j4;
             j4 = *(long*)(M + (ulong)l4 + 56UL);
             goto L488;
             L490:;
-            F_96.F15683__La64_simd_move_permuteOp__anon_22941(m, (l4 - (-64L)), l24, (((uint)l2 > (uint)1073741823) ? 1 : 0), l7, l5, l3, l1);
+            F_96.F15688__La64_simd_move_permuteOp__anon_22941(m, (l4 - (-64L)), l24, (((uint)l2 > (uint)1073741823) ? 1 : 0), l7, l5, l3, l1);
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 64UL, 8);
             l3 = j4;
             j4 = *(long*)(M + (ulong)l4 + 72UL);
@@ -13547,7 +15441,7 @@ internal static partial class F_95
             L519:;
             l23 = (l2 & 536870912);
             l24 = (l2 >>> 12);
-            F_96.F15684__La64_simd_move_expandImm(m, (l4 + 144L), (l23 >>> 29), l24, (((l2 >>> 11) & 224) | ((l2 >>> 5) & 31)), (((uint)l2 > (uint)1073741823) ? 1 : 0));
+            F_96.F15689__La64_simd_move_expandImm(m, (l4 + 144L), (l23 >>> 29), l24, (((l2 >>> 11) & 224) | ((l2 >>> 5) & 31)), (((uint)l2 > (uint)1073741823) ? 1 : 0));
             i4 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 152UL, 1);
             if (!(i4 != 0)) goto L523;
             l26 = (l2 & 31);
@@ -13765,8 +15659,8 @@ internal static partial class F_95
             *(short*)(M + (ulong)l4 + 230UL) = (short)(((l2 >>> 16) & 65280) | (l23 >>> 24));
             *(short*)(M + (ulong)l4 + 228UL) = (short)(((l2 >>> 8) & 65280) | ((l23 >>> 16) & 255));
             *(short*)(M + (ulong)l4 + 226UL) = (short)((l2 & 65280) | ((l23 & 65280) >>> 8));
-            F_96.F15685__La64_crypto_sbox(m, (l4 + 144L), (l4 + 224L));
-            F_96.F15686__La64_crypto_fromPlanes(m, l4, (l4 + 144L));
+            F_96.F15690__La64_crypto_sbox(m, (l4 + 144L), (l4 + 224L));
+            F_96.F15691__La64_crypto_fromPlanes(m, l4, (l4 + 144L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
             l1 = j4;
             j4 = *(long*)(M + (ulong)l4);
@@ -13818,7 +15712,7 @@ internal static partial class F_95
             *(short*)(M + (ulong)l4 + 210UL) = (short)(l23 ^ l31);
             *(short*)(M + (ulong)l4 + 212UL) = (short)((l29 ^ l32) ^ (-1));
             *(short*)(M + (ulong)l4 + 208UL) = (short)((l26 ^ l33) ^ (-1));
-            F_96.F15685__La64_crypto_sbox(m, (l4 + 224L), (l4 + 208L));
+            F_96.F15690__La64_crypto_sbox(m, (l4 + 224L), (l4 + 208L));
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 236UL, 2);
             l2 = i5;
             i6 = (int)*(ushort*)(M + (ulong)l4 + 232UL);
@@ -13847,7 +15741,7 @@ internal static partial class F_95
             *(short*)(M + (ulong)l4 + 146UL) = (short)(l2 ^ l30);
             *(short*)(M + (ulong)l4 + 148UL) = (short)((l23 ^ l25) ^ (-1));
             *(short*)(M + (ulong)l4 + 144UL) = (short)((l23 ^ l26) ^ (-1));
-            F_96.F15686__La64_crypto_fromPlanes(m, (l4 + 16L), (l4 + 144L));
+            F_96.F15691__La64_crypto_fromPlanes(m, (l4 + 16L), (l4 + 144L));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 24UL, 8);
             l1 = j4;
             j4 = *(long*)(M + (ulong)l4 + 16UL);
@@ -14400,7 +16294,7 @@ internal static partial class F_95
             l3 = (l4 + 224L);
             goto L5;
             L90:;
-            F_96.F15687__La64_fp_exec(m, (l4 + 80L), l1, l2);
+            F_96.F15692__La64_fp_exec(m, (l4 + 80L), l1, l2);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 80UL, 2);
             l2 = i4;
             if (!(l2 != 0)) goto L604;
@@ -15493,7 +17387,7 @@ internal static partial class F_95
             L743:;
             j7 = ((l2 < 0) ? l3 : (l3 & 4294967295L));
             L740:;
-            F_96.F15675__La64_dp_imm_addSub(m, j4, i5, j6, j7, ((l2 & 1073741824) >>> 30));
+            F_96.F15680__La64_dp_imm_addSub(m, j4, i5, j6, j7, ((l2 & 1073741824) >>> 30));
             i5 = *(int*)W.Ea64G(M, L, (ulong)l4, 152UL, 4);
             *(int*)W.Ea64G(M, L, (ulong)l10, 264UL, 4) = i5;
             i4 = 0;
@@ -15674,7 +17568,7 @@ internal static partial class F_95
             j6 = *(long*)W.Ea64G(M, L, (ulong)(l10 + ((long)(uint)((l2 >>> 5) & 31) << (int)3L)), 0UL, 8);
             l5 = j6;
             j6 = ((l2 < 0) ? l5 : (l5 & 4294967295L));
-            F_96.F15675__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, (l3 << (int)(long)(uint)(l24 & 7)), ((l2 & 1073741824) >>> 30));
+            F_96.F15680__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, (l3 << (int)(long)(uint)(l24 & 7)), ((l2 & 1073741824) >>> 30));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 144UL, 8);
             l3 = j4;
             if (!((l2 & 536870912) != 0)) goto L770;
@@ -15774,7 +17668,7 @@ internal static partial class F_95
             l3 = j4;
             L784:;
             j6 = ((l2 < 0) ? l3 : (l3 & 4294967295L));
-            F_96.F15675__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, l5, ((l2 & 1073741824) >>> 30));
+            F_96.F15680__La64_dp_imm_addSub(m, (l4 + 144L), (l2 >>> 31), j6, l5, ((l2 & 1073741824) >>> 30));
             j4 = *(long*)W.Ea64G(M, L, (ulong)l4, 144UL, 8);
             l3 = j4;
             if (!((l2 & 536870912) != 0)) goto L788;
@@ -15942,7 +17836,7 @@ internal static partial class F_95
             l5 = (l4 + 144L);
             L818:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 96L), l1, l23, ((l3 << (int)l7) + l6));
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 96L), l1, l23, ((l3 << (int)l7) + l6));
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 104UL, 2);
             l24 = i5;
             if (l24 != 0) goto L47;
@@ -16164,18 +18058,20 @@ internal static partial class F_95
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l5 = j4;
             l8 = (l5 + 263944L);
-            j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
-            if (!((j4 & 9223372036854775807L) != (l6 >>> (int)12L))) goto L838;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l4 + 224L), l5, l6, 1);
+            l3 = (((l6 << (int)8L) >> (int)8L) & l6);
+            j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l3 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j4 & 9223372036854775807L) != (l3 >>> (int)12L))) goto L838;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l4 + 224L), l5, l3, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l24 = i4;
             if (l24 != 0) goto L47;
             L838:;
             l3 = ((l6 + (l12 << (int)l7)) - 1L);
             if ((ulong)(l3 ^ l6) < (ulong)4096L) goto L821;
+            l3 = (((l3 << (int)8L) >> (int)8L) & l3);
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l3 >>> (int)8L) & 262128L)), 0UL, 8);
             if ((j4 & 9223372036854775807L) == (l3 >>> (int)12L)) goto L821;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l4 + 224L), l5, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l4 + 224L), l5, l3, 1);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l24 = i4;
             if (l24 != 0) goto L47;
@@ -16186,7 +18082,7 @@ internal static partial class F_95
             L839:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             j7 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
-            i4 = F_96.F15680__La64_ldst_storeN(m, l1, l23, ((l3 << (int)l7) + l6), j7);
+            i4 = F_96.F15685__La64_ldst_storeN(m, l1, l23, ((l3 << (int)l7) + l6), j7);
             l24 = i4;
             if ((l24 & 65535) != 0) goto L47;
             l5 = (l5 + 8L);
@@ -16645,10 +18541,10 @@ internal static partial class F_95
             if (!((l23 & 7) == 4)) goto L903;
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             j7 = *(long*)(M + (ulong)l8 + 296UL);
-            i4 = F_96.F15679__La64_common_store128(m, j4, l3, l7, j7);
+            i4 = F_96.F15684__La64_common_store128(m, j4, l3, l7, j7);
             goto L901;
             L903:;
-            i4 = F_96.F15680__La64_ldst_storeN(m, l1, l23, l3, l7);
+            i4 = F_96.F15685__La64_ldst_storeN(m, l1, l23, l3, l7);
             L901:;
             l23 = i4;
             if ((l23 & 65535) != 0) goto L43;
@@ -16663,7 +18559,7 @@ internal static partial class F_95
             l26 = i4;
             if (!(l29 != 0)) goto L905;
             if (!((l26 & 7) != 4)) goto L908;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 224L), l1, l26, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 224L), l1, l26, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l23 = i4;
             if (l23 != 0) goto L43;
@@ -16671,7 +18567,7 @@ internal static partial class F_95
             goto L906;
             L908:;
             j5 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
-            F_96.F15681__La64_common_load128(m, (l4 + 144L), j5, l3);
+            F_96.F15686__La64_common_load128(m, (l4 + 144L), j5, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 160UL, 2);
             l23 = i4;
             if (l23 != 0) goto L43;
@@ -16701,7 +18597,7 @@ internal static partial class F_95
             *(long*)(M + (ulong)l1 + 288UL) = l3;
             goto L894;
             L905:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, l26, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, l26, l3);
             i4 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i4;
             if (l23 != 0) goto L43;
@@ -16751,7 +18647,7 @@ internal static partial class F_95
             *(long*)W.Ea64G(M, L, (ulong)(j4 + ((long)(uint)l2 << (int)3L)), 0UL, 8) = l3;
             goto L894;
             L896:;
-            i4 = F_96.F15680__La64_ldst_storeN(m, l1, l23, l3, l7);
+            i4 = F_96.F15685__La64_ldst_storeN(m, l1, l23, l3, l7);
             l23 = i4;
             if ((l23 & 65535) != 0) goto L43;
             L895:;
@@ -16833,6 +18729,7 @@ internal static partial class F_95
             j5 = m.G0;
             l7 = (j5 - 16L);
             m.G0 = l7;
+            l5 = (((l5 << (int)8L) >> (int)8L) & l5);
             l9 = (l3 + ((l5 >>> (int)8L) & 262128L));
             l6 = (l9 + 263944L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
@@ -16848,7 +18745,7 @@ internal static partial class F_95
             l5 = (j5 + l5);
             goto L945;
             L947:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l7, 8UL, 2);
             l25 = i5;
             if (l25 != 0) goto L941;
@@ -16857,7 +18754,7 @@ internal static partial class F_95
             j5 = *(long*)(M + (ulong)l6);
             if (j5 >= 0L) goto L942;
             L945:;
-            i5 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 1L);
+            i5 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 1L);
             if ((i5 & 1) != 0) goto L942;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l9;
             L942:;
@@ -16957,6 +18854,7 @@ internal static partial class F_95
             j5 = m.G0;
             l7 = (j5 - 16L);
             m.G0 = l7;
+            l5 = (((l5 << (int)8L) >> (int)8L) & l5);
             l9 = (l3 + ((l5 >>> (int)8L) & 262128L));
             l6 = (l9 + 263944L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
@@ -16972,7 +18870,7 @@ internal static partial class F_95
             l5 = (j5 + l5);
             goto L962;
             L964:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l7, 8UL, 2);
             l25 = i5;
             if (l25 != 0) goto L958;
@@ -16981,7 +18879,7 @@ internal static partial class F_95
             j5 = *(long*)(M + (ulong)l6);
             if (j5 >= 0L) goto L959;
             L962:;
-            i5 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 2L);
+            i5 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 2L);
             if ((i5 & 1) != 0) goto L959;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l9;
             L959:;
@@ -17079,6 +18977,7 @@ internal static partial class F_95
             j5 = m.G0;
             l7 = (j5 - 16L);
             m.G0 = l7;
+            l5 = (((l5 << (int)8L) >> (int)8L) & l5);
             l9 = (l3 + ((l5 >>> (int)8L) & 262128L));
             l6 = (l9 + 263944L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
@@ -17094,7 +18993,7 @@ internal static partial class F_95
             l5 = (j5 + l5);
             goto L979;
             L981:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l7, l3, l5, 1);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l7, 8UL, 2);
             l25 = i5;
             if (l25 != 0) goto L975;
@@ -17103,7 +19002,7 @@ internal static partial class F_95
             j5 = *(long*)(M + (ulong)l6);
             if (j5 >= 0L) goto L976;
             L979:;
-            i5 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 4L);
+            i5 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 4L);
             if ((i5 & 1) != 0) goto L976;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l9;
             L976:;
@@ -17194,6 +19093,7 @@ internal static partial class F_95
             j5 = m.G0;
             l8 = (j5 - 16L);
             m.G0 = l8;
+            l5 = (((l5 << (int)8L) >> (int)8L) & l5);
             l11 = (l3 + ((l5 >>> (int)8L) & 262128L));
             l9 = (l11 + 263944L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
@@ -17209,7 +19109,7 @@ internal static partial class F_95
             l5 = (j5 + l5);
             goto L996;
             L998:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l3, l5, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l3, l5, 1);
             i5 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             l23 = i5;
             if (l23 != 0) goto L992;
@@ -17218,7 +19118,7 @@ internal static partial class F_95
             j5 = *(long*)(M + (ulong)l9);
             if (j5 >= 0L) goto L993;
             L996:;
-            i5 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 8L);
+            i5 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l3, l5, 8L);
             if ((i5 & 1) != 0) goto L993;
             *(long*)W.Ea64G(M, L, (ulong)l9, 0UL, 8) = l11;
             L993:;
@@ -17351,7 +19251,7 @@ internal static partial class F_95
             j3 = *(long*)(M + (ulong)l4 + 144UL);
             l5 = j3;
             j4 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
-            F_96.F15681__La64_common_load128(m, (l4 + 144L), j4, (l3 + l6));
+            F_96.F15686__La64_common_load128(m, (l4 + 144L), j4, (l3 + l6));
             i3 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 160UL, 2);
             l23 = i3;
             if (l23 != 0) goto L33;
@@ -17385,7 +19285,7 @@ internal static partial class F_95
             *(long*)(M + (ulong)l1 + 288UL) = l3;
             goto L32;
             L35:;
-            i3 = F_96.F15680__La64_ldst_storeN(m, l1, l30, l3, l5);
+            i3 = F_96.F15685__La64_ldst_storeN(m, l1, l30, l3, l5);
             l23 = i3;
             if ((l23 & 65535) != 0) goto L33;
             l41 = (l3 + l6);
@@ -17399,7 +19299,7 @@ internal static partial class F_95
             L1004:;
             j6 = 0L;
             L1003:;
-            i3 = F_96.F15680__La64_ldst_storeN(m, j3, i4, j5, j6);
+            i3 = F_96.F15685__La64_ldst_storeN(m, j3, i4, j5, j6);
             l23 = i3;
             if ((l23 & 65535) != 0) goto L33;
             L34:;
@@ -17443,7 +19343,7 @@ internal static partial class F_95
             j2 = *(long*)W.Ea64G(M, L, (ulong)l1, 16UL, 8);
             i2 = *(int*)W.Ea64G(M, L, (ulong)j2, 9427944UL, 4);
             if (i2 != l2) goto L1006;
-            F_96.F15688__La64_excl_storeConditional(m, (l4 + 144L), l1, l27, l5, l6);
+            F_96.F15693__La64_excl_storeConditional(m, (l4 + 144L), l1, l27, l5, l6);
             i3 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 144UL, 2);
             l23 = i3;
             if (l23 != 0)
@@ -17468,14 +19368,14 @@ internal static partial class F_95
             *(byte*)W.Ea64G(M, L, (ulong)j1, 94UL, 1) = (byte)(i2 >>> 16);
             goto L20;
             L27:;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 224L), l1, 3, l3);
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 224L), l1, 3, l3);
             l2 = 0;
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 232UL, 2);
             l23 = i1;
             if (l23 != 0) goto L25;
             j1 = *(long*)(M + (ulong)l4 + 224UL);
             l5 = j1;
-            F_96.F15678__La64_excl_loadAtomic(m, (l4 + 144L), l1, 3, (l3 + 8L));
+            F_96.F15683__La64_excl_loadAtomic(m, (l4 + 144L), l1, 3, (l3 + 8L));
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l23 = i1;
             if (l23 != 0) goto L25;
@@ -17521,13 +19421,13 @@ internal static partial class F_95
             i2 = ((l2 != 0) ? 16 : 8);
             if (i1 != i2) goto L1015;
             if (!(l27 == 3)) goto L1019;
-            i1 = F_96.F15679__La64_common_store128(m, l3, l5, l7, l6);
+            i1 = F_96.F15684__La64_common_store128(m, l3, l5, l7, l6);
             l23 = i1;
             if ((l23 & 65535) == 0) goto L1017;
             i1 = 0;
             goto L23;
             L1019:;
-            F_96.F15688__La64_excl_storeConditional(m, (l4 + 144L), l1, 3, l5, ((l7 & 4294967295L) | (l6 << (int)32L)));
+            F_96.F15693__La64_excl_storeConditional(m, (l4 + 144L), l1, 3, l5, ((l7 & 4294967295L) | (l6 << (int)32L)));
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 144UL, 2);
             l23 = i1;
             if (l23 == 0) goto L1016;
@@ -17641,10 +19541,11 @@ internal static partial class F_95
             }
             }
             L1033:;
-            l3 = (l6 >>> (int)12L);
-            l1 = ((l5 + ((l6 >>> (int)6L) & 16320L)) + 592144L);
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
-            if (l3 != j1) goto L1028;
+            l3 = (((l6 << (int)8L) >> (int)8L) & l6);
+            l1 = ((l5 + ((l3 >>> (int)6L) & 16320L)) + 592144L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
+            l6 = (l3 >>> (int)12L);
+            if (j0 != l6) goto L1028;
             j0 = *(long*)(M + (ulong)l1 + 16UL);
             if (j0 == 0L) goto L1028;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 128UL, 8);
@@ -17653,9 +19554,10 @@ internal static partial class F_95
             *(long*)(M + (ulong)l5 + 128UL) = l7;
             goto L1028;
             L1032:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l5 + ((l6 >>> (int)8L) & 262128L)), 1800UL, 8);
-            if (j0 == (l6 >>> (int)12L)) goto L1027;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l5, l6, 0);
+            l1 = (((l6 << (int)8L) >> (int)8L) & l6);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l5 + ((l1 >>> (int)8L) & 262128L)), 1800UL, 8);
+            if (j0 == (l1 >>> (int)12L)) goto L1027;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l4 + 144L), l5, l1, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 152UL, 2);
             l2 = i0;
             if (l2 != 0) goto L1029;
@@ -17671,129 +19573,129 @@ internal static partial class F_95
             j0 = m.G0;
             l8 = (j0 - 16L);
             m.G0 = l8;
-            l9 = (l6 & (-64L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l5 = j0;
-            l6 = (l6 >>> (int)12L);
-            l7 = (l6 & 16383L);
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l5 + (l7 << (int)4L)), 263944UL, 8);
-            l3 = j0;
-            if (!((l3 & 9223372036854775807L) != l6)) goto L1036;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l5, l9, 1);
+            l11 = (l6 & (-64L));
+            l7 = (l11 & ((l6 << (int)8L) >> (int)8L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l5 + ((l7 >>> (int)8L) & 262128L)), 263944UL, 8);
+            if (!((j0 & 9223372036854775807L) != (l7 >>> (int)12L))) goto L1036;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l5, l7, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             l2 = i0;
             if (l2 != 0) goto L1034;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l5 = j0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l5 + (l7 << (int)4L)), 263944UL, 8);
-            l3 = j0;
             L1036:;
-            if (!(l3 == l6)) goto L1039;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)((l5 + (l7 << (int)4L)) + 263952L), 0UL, 8);
-            *(long*)W.Ea64G(M, L, (ulong)(j0 + l9), 0UL, 8) = 0L;
+            l6 = (l6 >>> (int)12L);
+            l7 = (l6 & 16383L);
+            l3 = (l5 + (l7 << (int)4L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 263944UL, 8);
+            if (!(j0 == l6)) goto L1039;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l3 + 263944L), 8UL, 8);
+            *(long*)W.Ea64G(M, L, (ulong)(j0 + l11), 0UL, 8) = 0L;
             goto L1037;
             L1039:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l5, l9, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l5, l11, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             L1037:;
-            l5 = (l9 | 8L);
+            l5 = (l11 | 8L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1042;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) == 0) goto L1040;
             goto L1034;
             L1042:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1040:;
-            l5 = (l9 | 16L);
+            l5 = (l11 | 16L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1045;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1043;
             L1045:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1043:;
-            l5 = (l9 | 24L);
+            l5 = (l11 | 24L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1048;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1046;
             L1048:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1046:;
-            l5 = (l9 | 32L);
+            l5 = (l11 | 32L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1051;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1049;
             L1051:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1049:;
-            l5 = (l9 | 40L);
+            l5 = (l11 | 40L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1054;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1052;
             L1054:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1052:;
-            l5 = (l9 | 48L);
+            l5 = (l11 | 48L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l3 = j1;
-            l11 = (l3 + (l7 << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
+            l9 = (l3 + (l7 << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l9, 263944UL, 8);
             if (!(l6 != j1)) goto L1057;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l3, l5, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1055;
             L1057:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l11 + 263944L), 8UL, 8);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + 263944L), 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l5), 0UL, 8) = 0L;
             L1055:;
-            l9 = (l9 | 56L);
+            l11 = (l11 | 56L);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 16L), 0UL, 8);
             l1 = j1;
             l7 = (l1 + (l7 << (int)4L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l7, 263944UL, 8);
             if (!(l6 != j1)) goto L1060;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l1, l9, 0L);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l1, l11, 0L);
             l2 = i0;
             if ((l2 & 65535) != 0) goto L1034;
             goto L1058;
             L1060:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 + 263944L), 8UL, 8);
-            *(long*)W.Ea64G(M, L, (ulong)(j0 + l9), 0UL, 8) = 0L;
+            *(long*)W.Ea64G(M, L, (ulong)(j0 + l11), 0UL, 8) = 0L;
             L1058:;
             l2 = 0;
             L1034:;
@@ -17804,35 +19706,35 @@ internal static partial class F_95
             goto L0;
             L1028:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l1, 32UL, 8);
-            if (j0 != l3) goto L1061;
+            if (j0 != l6) goto L1061;
             j0 = *(long*)(M + (ulong)l1 + 48UL);
             if (j0 == 0L) goto L1061;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 128UL, 8);
-            l3 = (j1 + 1L);
-            *(long*)(M + (ulong)l1 + 48UL) = l3;
-            *(long*)(M + (ulong)l5 + 128UL) = l3;
+            l6 = (j1 + 1L);
+            *(long*)(M + (ulong)l1 + 48UL) = l6;
+            *(long*)(M + (ulong)l5 + 128UL) = l6;
             L1061:;
             l1 = (l4 + 144L);
             j0 = m.G0;
             l11 = (j0 - 16L);
             m.G0 = l11;
-            l9 = (l6 >>> (int)12L);
-            l3 = ((l5 + ((l6 >>> (int)6L) & 16320L)) + 592144L);
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
+            l9 = (l3 >>> (int)12L);
+            l6 = ((l5 + ((l3 >>> (int)6L) & 16320L)) + 592144L);
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(l9 != j1)) goto L1065;
-            j0 = *(long*)(M + (ulong)l3 + 32UL);
+            j0 = *(long*)(M + (ulong)l6 + 32UL);
             if (j0 != l9) goto L1063;
-            l3 = (l3 + 32L);
+            l6 = (l6 + 32L);
             L1065:;
             *(byte*)W.Ea64G(M, L, (ulong)l1, 8UL, 1) = (byte)1;
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
-            *(long*)(M + (ulong)l1) = (j1 + (l6 & (-4096L)));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            *(long*)(M + (ulong)l1) = (j1 + (l3 & (-4096L)));
             goto L1062;
             L1063:;
-            l3 = (l5 + ((l9 & 16383L) << (int)4L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 1800UL, 8);
+            l6 = (l5 + ((l9 & 16383L) << (int)4L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 1800UL, 8);
             if (!(l9 != j1)) goto L1067;
-            if (!((ulong)l6 >= (ulong)281474976710656L)) goto L1069;
+            if (!((ulong)l3 >= (ulong)281474976710656L)) goto L1069;
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = 0L;
             *(long*)W.Ea64G(M, L, (ulong)(l1 + 8L), 0UL, 8) = 0L;
             goto L1062;
@@ -17842,27 +19744,27 @@ internal static partial class F_95
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             l9 = j0;
             j1 = *(long*)(M + (ulong)l5 + 8UL);
-            j0 = *(long*)W.Ea64G(M, L, (ulong)((l9 + j1) + (((l6 >>> (int)39L) << (int)3L) & 4088L)), 0UL, 8);
-            l3 = j0;
-            if (!((int)(l3 & 1L) != 0)) goto L1072;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)((l9 + j1) + (((l3 >>> (int)39L) << (int)3L) & 4088L)), 0UL, 8);
+            l6 = j0;
+            if (!((int)(l6 & 1L) != 0)) goto L1072;
             L1073:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
-            if (!((l3 & 14L) != 0L)) goto L1075;
+            if (!((l6 & 14L) != 0L)) goto L1075;
             if (!(l2 != 0)) goto L1077;
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = 0L;
             *(long*)W.Ea64G(M, L, (ulong)(l1 + 8L), 0UL, 8) = 0L;
             goto L1062;
             L1077:;
             *(byte*)W.Ea64G(M, L, (ulong)l1, 8UL, 1) = (byte)1;
-            *(long*)(M + (ulong)l1) = (((l3 << (int)2L) & 72057594037923840L) + l9);
+            *(long*)(M + (ulong)l1) = (((l6 << (int)2L) & 72057594037923840L) + l9);
             goto L1062;
             L1075:;
             if (l2 == 0) goto L1070;
             l2 = ((l2 - 1) & 63);
             *(byte*)W.Ea64G(M, L, (ulong)l11, 15UL, 1) = (byte)l2;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)((l9 + ((l3 << (int)2L) & 72057594037923840L)) + (((l6 >>> (int)(((long)(uint)l2 * 9L) + 12L)) << (int)3L) & 4088L)), 0UL, 8);
-            l3 = j0;
-            if ((int)(l3 & 1L) != 0) goto L1073;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)((l9 + ((l6 << (int)2L) & 72057594037923840L)) + (((l3 >>> (int)(((long)(uint)l2 * 9L) + 12L)) << (int)3L) & 4088L)), 0UL, 8);
+            l6 = j0;
+            if ((int)(l6 & 1L) != 0) goto L1073;
             L1072:;
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = 0L;
             *(long*)W.Ea64G(M, L, (ulong)(l1 + 8L), 0UL, 8) = 0L;
@@ -17873,8 +19775,8 @@ internal static partial class F_95
             goto L1062;
             L1067:;
             *(byte*)W.Ea64G(M, L, (ulong)l1, 8UL, 1) = (byte)1;
-            j1 = *(long*)W.Ea64G(M, L, (ulong)(l3 + 1800L), 8UL, 8);
-            *(long*)(M + (ulong)l1) = (j1 + (l6 & (-4096L)));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)(l6 + 1800L), 8UL, 8);
+            *(long*)(M + (ulong)l1) = (j1 + (l3 & (-4096L)));
             L1062:;
             m.G0 = (l11 + 16L);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 152UL, 1);
@@ -17990,7 +19892,7 @@ internal static partial class F_95
             *(long*)W.Ea64G(M, L, (ulong)(l10 + ((long)(uint)l26 << (int)3L)), 0UL, 8) = j1;
             goto L5;
             L11:;
-            F_96.F15676__La64_common_decodeBitMasks(m, (l4 + 144L), ((l25 != 0) ? 1 : 0), l23, l24, 0, l27);
+            F_96.F15681__La64_common_decodeBitMasks(m, (l4 + 144L), ((l25 != 0) ? 1 : 0), l23, l24, 0, l27);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 160UL, 1);
             if (!(i0 != 0)) goto L1103;
             l25 = (l2 & 31);
@@ -18114,7 +20016,7 @@ internal static partial class F_95
             *(byte*)W.Ea64G(M, L, (ulong)l3, 0UL, 1) = (byte)l24;
             goto L3;
             L4:;
-            F_96.F15689__La64_simd_arith_exec(m, (l4 + 84L), l1, l2);
+            F_96.F15694__La64_simd_arith_exec(m, (l4 + 84L), l1, l2);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 84UL, 2);
             l2 = i0;
             if (!(l2 != 0)) goto L1113;
@@ -18138,11 +20040,7 @@ internal static partial class F_95
         }
     }
 
-}
-
-internal static partial class F_96
-{
-    internal static void F15675__La64_dp_imm_addSub(Kernel m, long l0, int l1, long l2, long l3, int l4)
+    internal static void F15680__La64_dp_imm_addSub(Kernel m, long l0, int l1, long l2, long l3, int l4)
     {
         unchecked
         {
@@ -18228,7 +20126,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15676__La64_common_decodeBitMasks(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5)
+    internal static void F15681__La64_common_decodeBitMasks(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5)
     {
         unchecked
         {
@@ -18331,7 +20229,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15677__La64_lse_compareSwap(Kernel m, long l0, long l1, int l2)
+    internal static void F15682__La64_lse_compareSwap(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -18442,6 +20340,7 @@ internal static partial class F_96
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             l5 = j0;
             if (!(l15 == 1)) goto L23;
+            l3 = (((l3 << (int)8L) >> (int)8L) & l3);
             l11 = (l7 + ((l3 >>> (int)8L) & 262128L));
             l10 = (l11 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l11, 263944UL, 8);
@@ -18457,7 +20356,7 @@ internal static partial class F_96
             l3 = (j0 + l3);
             goto L27;
             L29:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l4, l7, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l4, l7, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
             l2 = i0;
             if (l2 != 0) goto L21;
@@ -18466,7 +20365,7 @@ internal static partial class F_96
             j0 = *(long*)(M + (ulong)l10);
             if (j0 >= 0L) goto L24;
             L27:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 16L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 16L);
             if ((i0 & 1) != 0) goto L24;
             *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8) = l11;
             L24:;
@@ -18486,7 +20385,7 @@ internal static partial class F_96
             j0 = l6;
             goto L19;
             L23:;
-            F_98.F15764__La64_lse_casMem__anon_24150(m, l4, l7, l3, ((l6 & 4294967295L) | (l8 << (int)32L)), ((l5 & 4294967295L) | (l9 << (int)32L)));
+            F_98.F15769__La64_lse_casMem__anon_24152(m, l4, l7, l3, ((l6 & 4294967295L) | (l8 << (int)32L)), ((l5 & 4294967295L) | (l9 << (int)32L)));
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
             l2 = i0;
             if (l2 == 0) goto L20;
@@ -18543,6 +20442,7 @@ internal static partial class F_96
             j0 = m.G0;
             l8 = (j0 - 16L);
             m.G0 = l8;
+            l3 = (((l3 << (int)8L) >> (int)8L) & l3);
             l5 = (l7 + ((l3 >>> (int)8L) & 262128L));
             l6 = (l5 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 263944UL, 8);
@@ -18558,7 +20458,7 @@ internal static partial class F_96
             l3 = (j0 + l3);
             goto L51;
             L53:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             l2 = i0;
             if (l2 != 0) goto L47;
@@ -18567,7 +20467,7 @@ internal static partial class F_96
             j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L48;
             L51:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 1L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 1L);
             if ((i0 & 1) != 0) goto L48;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l5;
             L48:;
@@ -18596,6 +20496,7 @@ internal static partial class F_96
             j0 = m.G0;
             l8 = (j0 - 16L);
             m.G0 = l8;
+            l3 = (((l3 << (int)8L) >> (int)8L) & l3);
             l5 = (l7 + ((l3 >>> (int)8L) & 262128L));
             l6 = (l5 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 263944UL, 8);
@@ -18611,7 +20512,7 @@ internal static partial class F_96
             l3 = (j0 + l3);
             goto L61;
             L63:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             l2 = i0;
             if (l2 != 0) goto L57;
@@ -18620,7 +20521,7 @@ internal static partial class F_96
             j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L58;
             L61:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 2L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 2L);
             if ((i0 & 1) != 0) goto L58;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l5;
             L58:;
@@ -18649,6 +20550,7 @@ internal static partial class F_96
             j0 = m.G0;
             l8 = (j0 - 16L);
             m.G0 = l8;
+            l3 = (((l3 << (int)8L) >> (int)8L) & l3);
             l5 = (l7 + ((l3 >>> (int)8L) & 262128L));
             l6 = (l5 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 263944UL, 8);
@@ -18664,7 +20566,7 @@ internal static partial class F_96
             l3 = (j0 + l3);
             goto L71;
             L73:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l7, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             l2 = i0;
             if (l2 != 0) goto L67;
@@ -18673,7 +20575,7 @@ internal static partial class F_96
             j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L68;
             L71:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 4L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l7, l3, 4L);
             if ((i0 & 1) != 0) goto L68;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l5;
             L68:;
@@ -18697,7 +20599,7 @@ internal static partial class F_96
             i0 = 0;
             goto L3;
             L40:;
-            F_98.F15764__La64_lse_casMem__anon_24150(m, l4, l7, l3, l8, l9);
+            F_98.F15769__La64_lse_casMem__anon_24152(m, l4, l7, l3, l8, l9);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
             l2 = i0;
             if (l2 == 0) goto L36;
@@ -18732,7 +20634,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15678__La64_excl_loadAtomic(Kernel m, long l0, long l1, int l2, long l3)
+    internal static void F15683__La64_excl_loadAtomic(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -18774,7 +20676,7 @@ internal static partial class F_96
             }
             L5:;
             if (!((l3 >>> (int)12L) != l1)) goto L8;
-            F_98.F15763__Lemu_kwemu_Cpu_loadSlow__anon_23777(m, (l4 + 12L), l5, l3);
+            F_98.F15768__Lemu_kwemu_Cpu_loadSlow__anon_23779(m, (l4 + 12L), l5, l3);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 12UL, 2);
             l2 = i1;
             if (!(l2 == 0)) goto L10;
@@ -18794,7 +20696,7 @@ internal static partial class F_96
             goto L1;
             L4:;
             if (!(((l3 + 1L) >>> (int)12L) != l1)) goto L13;
-            F_98.F15762__Lemu_kwemu_Cpu_loadSlow__anon_23782(m, (l4 + 36L), l5, l3);
+            F_98.F15767__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l4 + 36L), l5, l3);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 38UL, 2);
             l2 = i2;
             if (l2 == 0)
@@ -18816,7 +20718,7 @@ internal static partial class F_96
             goto L1;
             L3:;
             if (!(((l3 + 3L) >>> (int)12L) != l1)) goto L16;
-            F_98.F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l4 + 56L), l5, l3);
+            F_98.F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(m, (l4 + 56L), l5, l3);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 60UL, 2);
             l2 = i2;
             if (l2 == 0)
@@ -18838,7 +20740,7 @@ internal static partial class F_96
             goto L1;
             L2:;
             if (!(((l3 + 7L) >>> (int)12L) != l1)) goto L19;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l4 + 80L), l5, l3);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l4 + 80L), l5, l3);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 88UL, 2);
             l2 = i2;
             if (l2 == 0)
@@ -18869,7 +20771,7 @@ internal static partial class F_96
         }
     }
 
-    internal static int F15679__La64_common_store128(Kernel m, long l0, long l1, long l2, long l3)
+    internal static int F15684__La64_common_store128(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -18883,56 +20785,58 @@ internal static partial class F_96
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l4 = (j0 - 16L);
-            m.G0 = l4;
-            l7 = (l0 + 263944L);
-            l5 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
-            if (!((j0 & 9223372036854775807L) != (l1 >>> (int)12L))) goto L2;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l4, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            l6 = (l0 + 263944L);
+            l4 = (((l1 << (int)8L) >> (int)8L) & l1);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l4 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j0 & 9223372036854775807L) != (l4 >>> (int)12L))) goto L2;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             l8 = i0;
             if (l8 != 0) goto L0;
             L2:;
-            l6 = (l1 + 15L);
-            if ((ulong)(l6 ^ l1) < (ulong)4096L) goto L3;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
-            if ((j0 & 9223372036854775807L) == (l6 >>> (int)12L)) goto L3;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l4, l0, l6, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
+            l4 = (l1 + 15L);
+            if ((ulong)(l4 ^ l1) < (ulong)4096L) goto L3;
+            l7 = (((l4 << (int)8L) >> (int)8L) & l4);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l7 >>> (int)8L) & 262128L)), 0UL, 8);
+            if ((j0 & 9223372036854775807L) == (l7 >>> (int)12L)) goto L3;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l7, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             l8 = i0;
             if (l8 != 0) goto L0;
             L3:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
+            l7 = (l6 + ((l1 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
             if (!(j0 == ((l1 + 7L) >>> (int)12L))) goto L6;
-            j0 = *(long*)(M + (ulong)l5 + 8UL);
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l2;
             goto L4;
             L6:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
             l8 = i0;
             if ((l8 & 65535) != 0) goto L0;
             L4:;
             l1 = (l1 + 8L);
-            l5 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
-            if (!(j0 == (l6 >>> (int)12L))) goto L9;
-            j0 = *(long*)(M + (ulong)l5 + 8UL);
+            l6 = (l6 + ((l1 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
+            if (!(j0 == (l4 >>> (int)12L))) goto L9;
+            j0 = *(long*)(M + (ulong)l6 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l3;
             goto L7;
             L9:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l3);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l3);
             l8 = i0;
             if ((l8 & 65535) != 0) goto L0;
             L7:;
             l8 = 0;
             L0:;
-            m.G0 = (l4 + 16L);
+            m.G0 = (l5 + 16L);
             return l8;
         }
     }
 
-    internal static int F15680__La64_ldst_storeN(Kernel m, long l0, int l1, long l2, long l3)
+    internal static int F15685__La64_ldst_storeN(Kernel m, long l0, int l1, long l2, long l3)
     {
         unchecked
         {
@@ -18967,7 +20871,7 @@ internal static partial class F_96
             l3 = (l0 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 263944UL, 8);
             if (j0 == (l2 >>> (int)12L)) goto L0;
-            i0 = F_98.F15760__Lemu_kwemu_Cpu_storeSlow__anon_23755(m, l0, l2, l1);
+            i0 = F_98.F15765__Lemu_kwemu_Cpu_storeSlow__anon_23757(m, l0, l2, l1);
             l1 = i0;
             if ((l1 & 65535) != 0) goto L5;
             return 0;
@@ -18978,7 +20882,7 @@ internal static partial class F_96
             l3 = (l0 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 263944UL, 8);
             if (j0 == ((l2 + 1L) >>> (int)12L)) goto L1;
-            i0 = F_98.F15759__Lemu_kwemu_Cpu_storeSlow__anon_23759(m, l0, l2, l1);
+            i0 = F_98.F15764__Lemu_kwemu_Cpu_storeSlow__anon_23761(m, l0, l2, l1);
             l1 = i0;
             if ((l1 & 65535) != 0) goto L5;
             return 0;
@@ -18989,7 +20893,7 @@ internal static partial class F_96
             l3 = (l0 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 263944UL, 8);
             if (j0 == ((l2 + 3L) >>> (int)12L)) goto L2;
-            i0 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l0, l2, l1);
+            i0 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l0, l2, l1);
             l1 = i0;
             if ((l1 & 65535) != 0) goto L5;
             return 0;
@@ -18999,7 +20903,7 @@ internal static partial class F_96
             l0 = (l4 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 263944UL, 8);
             if (j0 == ((l2 + 7L) >>> (int)12L)) goto L4;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l4, l2, l3);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l4, l2, l3);
             l1 = i0;
             if ((l1 & 65535) == 0) goto L3;
             L5:;
@@ -19024,7 +20928,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15681__La64_common_load128(Kernel m, long l0, long l1, long l2)
+    internal static void F15686__La64_common_load128(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -19044,7 +20948,7 @@ internal static partial class F_96
             l4 = (l5 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j0 != ((l2 + 7L) >>> (int)12L))) goto L3;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, l3, l1, l2);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, l3, l1, l2);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 8UL, 2);
             l7 = i1;
             if (l7 == 0)
@@ -19064,7 +20968,7 @@ internal static partial class F_96
             l5 = (l5 + ((l4 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             if (!(j0 != ((l2 + 15L) >>> (int)12L))) goto L6;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 16L), l1, l4);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l3 + 16L), l1, l4);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 24UL, 2);
             l7 = i1;
             if (l7 == 0)
@@ -19089,7 +20993,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15682__La64_simd_move_permuteOp__anon_22940(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6)
+    internal static void F15687__La64_simd_move_permuteOp__anon_22940(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6)
     {
         unchecked
         {
@@ -19205,7 +21109,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15683__La64_simd_move_permuteOp__anon_22941(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6)
+    internal static void F15688__La64_simd_move_permuteOp__anon_22941(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6)
     {
         unchecked
         {
@@ -19347,7 +21251,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15684__La64_simd_move_expandImm(Kernel m, long l0, int l1, int l2, int l3, int l4)
+    internal static void F15689__La64_simd_move_expandImm(Kernel m, long l0, int l1, int l2, int l3, int l4)
     {
         unchecked
         {
@@ -19582,7 +21486,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15685__La64_crypto_sbox(Kernel m, long l0, long l1)
+    internal static void F15690__La64_crypto_sbox(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -19712,7 +21616,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15686__La64_crypto_fromPlanes(Kernel m, long l0, long l1)
+    internal static void F15691__La64_crypto_fromPlanes(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -19758,7 +21662,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15687__La64_fp_exec(Kernel m, long l0, long l1, int l2)
+    internal static void F15692__La64_fp_exec(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -19836,7 +21740,7 @@ internal static partial class F_96
             }
             }
             L14:;
-            F_98.F15754__La64_fp_fromInt(m, l1, l3, (l2 >>> 31), l6, l5, l4, ((l7 != 0) ? 1 : 0));
+            F_98.F15759__La64_fp_fromInt(m, l1, l3, (l2 >>> 31), l6, l5, l4, ((l7 != 0) ? 1 : 0));
             goto L4;
             L13:;
             *(int*)W.Ea64G(M, L, (ulong)l12, 44UL, 4) = 0;
@@ -19849,7 +21753,7 @@ internal static partial class F_96
             i0 = *(int*)W.Ea64G(M, L, (ulong)l10, 268UL, 4);
             l5 = i0;
             if (l3 == 0) goto L6;
-            j0 = F_97.F15719__La64_fparith_toFixed__anon_21591(m, l11, l4, ((l7 != 0) ? 1 : 0), l2, 3, l5, (l12 + 44L));
+            j0 = F_98.F15724__La64_fparith_toFixed__anon_21591(m, l11, l4, ((l7 != 0) ? 1 : 0), l2, 3, l5, (l12 + 44L));
             goto L5;
             L12:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 8L), 0UL, 8);
@@ -20017,10 +21921,10 @@ internal static partial class F_96
             i0 = *(int*)W.Ea64G(M, L, (ulong)l10, 268UL, 4);
             l7 = i0;
             if (l4 == 0) goto L24;
-            j0 = F_97.F15719__La64_fparith_toFixed__anon_21591(m, l11, 0, ((l3 == 1) ? 1 : 0), l2, l6, l7, (l12 + 44L));
+            j0 = F_98.F15724__La64_fparith_toFixed__anon_21591(m, l11, 0, ((l3 == 1) ? 1 : 0), l2, l6, l7, (l12 + 44L));
             goto L23;
             L59:;
-            F_98.F15754__La64_fp_fromInt(m, l1, l4, (l2 >>> 31), l5, l7, 0, ((l3 == 3) ? 1 : 0));
+            F_98.F15759__La64_fp_fromInt(m, l1, l4, (l2 >>> 31), l5, l7, 0, ((l3 == 3) ? 1 : 0));
             goto L22;
             L58:;
             if (!(l6 != 0)) goto L63;
@@ -20039,7 +21943,7 @@ internal static partial class F_96
             i0 = *(int*)W.Ea64G(M, L, (ulong)l10, 268UL, 4);
             l6 = i0;
             if (l4 == 0) goto L26;
-            j0 = F_97.F15719__La64_fparith_toFixed__anon_21591(m, l11, 0, ((l3 == 5) ? 1 : 0), l2, 4, l6, (l12 + 44L));
+            j0 = F_98.F15724__La64_fparith_toFixed__anon_21591(m, l11, 0, ((l3 == 5) ? 1 : 0), l2, 4, l6, (l12 + 44L));
             goto L25;
             L29:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l1 + 8L), 0UL, 8);
@@ -20086,7 +21990,7 @@ internal static partial class F_96
             i1 = (((((l2 & 32768) >>> 15) ^ ((l4 != 0) ? 1 : 0)) != 0) ? (l6 ^ int.MinValue) : l6);
             i2 = *(int*)W.Ea64G(M, L, (ulong)(l10 + ((long)(uint)((l2 >>> 16) & 31) << (int)4L)), 0UL, 4);
             i3 = *(int*)W.Ea64G(M, L, (ulong)l11, 268UL, 4);
-            i0 = F_98.F15729__La64_fparith_mulAdd__anon_21802(m, (i0 ^ (l4 << 10)), i1, i2, i3, (l12 + 44L));
+            i0 = F_98.F15734__La64_fparith_mulAdd__anon_21802(m, (i0 ^ (l4 << 10)), i1, i2, i3, (l12 + 44L));
             l4 = i0;
             l10 = (l10 + ((long)(uint)(l2 & 31) << (int)4L));
             *(long*)W.Ea64G(M, L, (ulong)l10, 8UL, 8) = 0L;
@@ -20111,7 +22015,7 @@ internal static partial class F_96
             j1 = (((((l2 & 32768) >>> 15) ^ ((l4 != 0) ? 1 : 0)) != 0) ? (l13 ^ long.MinValue) : l13);
             j2 = *(long*)W.Ea64G(M, L, (ulong)(l10 + ((long)(uint)((l2 >>> 16) & 31) << (int)4L)), 0UL, 8);
             i3 = *(int*)W.Ea64G(M, L, (ulong)l11, 268UL, 4);
-            j0 = F_98.F15742__La64_fparith_mulAdd__anon_22011(m, j0, j1, j2, i3, (l12 + 44L));
+            j0 = F_98.F15747__La64_fparith_mulAdd__anon_22011(m, j0, j1, j2, i3, (l12 + 44L));
             l11 = j0;
             l10 = (l10 + ((long)(uint)(l2 & 31) << (int)4L));
             *(long*)W.Ea64G(M, L, (ulong)l10, 8UL, 8) = 0L;
@@ -20198,16 +22102,16 @@ internal static partial class F_96
             }
             }
             L96:;
-            j0 = F_98.F15749__La64_fparith_convert__anon_22315(m, (int)l10, l4, l2, (l12 + 44L));
+            j0 = F_98.F15754__La64_fparith_convert__anon_22315(m, (int)l10, l4, l2, (l12 + 44L));
             l11 = j0;
             j0 = 0L;
             goto L73;
             L95:;
-            i0 = F_98.F15751__La64_fparith_convert__anon_22261(m, (int)l10, l4, l2, (l12 + 44L));
+            i0 = F_98.F15756__La64_fparith_convert__anon_22261(m, (int)l10, l4, l2, (l12 + 44L));
             l11 = ((long)(uint)i0 & 65535L);
             goto L74;
             L94:;
-            i0 = F_97.F15700__La64_fparith_convert__anon_22263(m, l10, l4, l2, (l12 + 44L));
+            i0 = F_97.F15705__La64_fparith_convert__anon_22263(m, l10, l4, l2, (l12 + 44L));
             l11 = (long)(uint)i0;
             goto L74;
             L93:;
@@ -20220,7 +22124,7 @@ internal static partial class F_96
             l5 = 129;
             goto L75;
             L92:;
-            i0 = F_98.F15750__La64_fparith_convert__anon_22313(m, (int)l10, l4, l2, (l12 + 44L));
+            i0 = F_98.F15755__La64_fparith_convert__anon_22313(m, (int)l10, l4, l2, (l12 + 44L));
             l11 = (long)(uint)i0;
             goto L74;
             L91:;
@@ -20258,7 +22162,7 @@ internal static partial class F_96
             l6 = i0;
             l3 = ((l3 < 0) ? 1 : 0);
             *(byte*)W.Ea64G(M, L, (ulong)l12, 40UL, 1) = (byte)l3;
-            j0 = F_97.F15720__La64_fparith_roundArm__anon_21632(m, l3, l6, l10, l4, ((l2 & 16777216) >>> 24), (l12 + 44L));
+            j0 = F_98.F15725__La64_fparith_roundArm__anon_21632(m, l3, l6, l10, l4, ((l2 & 16777216) >>> 24), (l12 + 44L));
             l11 = j0;
             goto L74;
             L90:;
@@ -20662,22 +22566,22 @@ internal static partial class F_96
             }
             }
             L172:;
-            i1 = F_98.F15725__La64_fparith_mul__anon_21772(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15730__La64_fparith_mul__anon_21772(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L171:;
-            i1 = F_98.F15726__La64_fparith_div__anon_21775(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15731__La64_fparith_div__anon_21775(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L170:;
-            i1 = F_97.F15723__La64_fparith_add__anon_21766(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15728__La64_fparith_add__anon_21766(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L169:;
-            i1 = F_97.F15724__La64_fparith_sub__anon_21769(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15729__La64_fparith_sub__anon_21769(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L168:;
-            i1 = F_98.F15727__La64_fparith_max__anon_21781(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15732__La64_fparith_max__anon_21781(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L167:;
-            i1 = F_98.F15728__La64_fparith_min__anon_21784(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15733__La64_fparith_min__anon_21784(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L166:;
             l6 = (l3 & 4194304);
@@ -20693,7 +22597,7 @@ internal static partial class F_96
             i1 = (((uint)l7 > (uint)2139095040) ? i1 : l3);
             l3 = i1;
             L173:;
-            i1 = F_98.F15727__La64_fparith_max__anon_21781(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15732__La64_fparith_max__anon_21781(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L165:;
             l6 = (l3 & 4194304);
@@ -20709,10 +22613,10 @@ internal static partial class F_96
             i1 = (((uint)l7 > (uint)2139095040) ? i1 : l3);
             l3 = i1;
             L175:;
-            i1 = F_98.F15728__La64_fparith_min__anon_21784(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15733__La64_fparith_min__anon_21784(m, l4, l3, l5, (l0 + 12L));
             goto L163;
             L164:;
-            i1 = F_98.F15725__La64_fparith_mul__anon_21772(m, l4, l3, l5, (l0 + 12L));
+            i1 = F_98.F15730__La64_fparith_mul__anon_21772(m, l4, l3, l5, (l0 + 12L));
             i1 = (i1 ^ int.MinValue);
             L163:;
             l6 = i1;
@@ -20778,22 +22682,22 @@ internal static partial class F_96
             }
             }
             L186:;
-            j1 = F_98.F15738__La64_fparith_mul__anon_22001(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15743__La64_fparith_mul__anon_22001(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L185:;
-            j1 = F_98.F15739__La64_fparith_div__anon_22002(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15744__La64_fparith_div__anon_22002(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L184:;
-            j1 = F_98.F15736__La64_fparith_add__anon_21999(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15741__La64_fparith_add__anon_21999(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L183:;
-            j1 = F_98.F15737__La64_fparith_sub__anon_22000(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15742__La64_fparith_sub__anon_22000(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L182:;
-            j1 = F_98.F15740__La64_fparith_max__anon_22004(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15745__La64_fparith_max__anon_22004(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L181:;
-            j1 = F_98.F15741__La64_fparith_min__anon_22005(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15746__La64_fparith_min__anon_22005(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L180:;
             l14 = (l10 & 2251799813685248L);
@@ -20809,7 +22713,7 @@ internal static partial class F_96
             j1 = (((ulong)l15 > (ulong)9218868437227405312L) ? j1 : l10);
             l10 = j1;
             L187:;
-            j1 = F_98.F15740__La64_fparith_max__anon_22004(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15745__La64_fparith_max__anon_22004(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L179:;
             l14 = (l10 & 2251799813685248L);
@@ -20825,10 +22729,10 @@ internal static partial class F_96
             j1 = (((ulong)l15 > (ulong)9218868437227405312L) ? j1 : l10);
             l10 = j1;
             L189:;
-            j1 = F_98.F15741__La64_fparith_min__anon_22005(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15746__La64_fparith_min__anon_22005(m, l11, l10, l3, (l0 + 12L));
             goto L177;
             L178:;
-            j1 = F_98.F15738__La64_fparith_mul__anon_22001(m, l11, l10, l3, (l0 + 12L));
+            j1 = F_98.F15743__La64_fparith_mul__anon_22001(m, l11, l10, l3, (l0 + 12L));
             j1 = (j1 ^ long.MinValue);
             L177:;
             l10 = j1;
@@ -21137,35 +23041,35 @@ internal static partial class F_96
             l10 = (l10 ^ long.MinValue);
             goto L219;
             L227:;
-            j0 = F_97.F15717__La64_fparith_sqrt__anon_21587(m, l10, l3, (l12 + 44L));
+            j0 = F_98.F15722__La64_fparith_sqrt__anon_21587(m, l10, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L226:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, 0, 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, 0, 0, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L225:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, 1, 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, 1, 0, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L224:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, 2, 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, 2, 0, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L223:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, 3, 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, 3, 0, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L222:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, 4, 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, 4, 0, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L221:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, ((l3 >>> 22) & 3), 1, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, ((l3 >>> 22) & 3), 1, l3, (l12 + 44L));
             l10 = j0;
             goto L219;
             L220:;
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l10, ((l3 >>> 22) & 3), 0, l3, (l12 + 44L));
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l10, ((l3 >>> 22) & 3), 0, l3, (l12 + 44L));
             l10 = j0;
             L219:;
             l11 = (l13 + ((long)(uint)l7 << (int)4L));
@@ -21255,35 +23159,35 @@ internal static partial class F_96
             l3 = (l3 ^ int.MinValue);
             goto L232;
             L240:;
-            i0 = F_97.F15710__La64_fparith_sqrt__anon_21186(m, l3, l5, (l12 + 44L));
+            i0 = F_98.F15715__La64_fparith_sqrt__anon_21186(m, l3, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L239:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, 0, 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, 0, 0, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L238:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, 1, 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, 1, 0, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L237:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, 2, 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, 2, 0, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L236:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, 3, 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, 3, 0, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L235:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, 4, 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, 4, 0, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L234:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, ((l5 >>> 22) & 3), 1, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, ((l5 >>> 22) & 3), 1, l5, (l12 + 44L));
             l3 = i0;
             goto L232;
             L233:;
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l3, ((l5 >>> 22) & 3), 0, l5, (l12 + 44L));
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l3, ((l5 >>> 22) & 3), 0, l5, (l12 + 44L));
             l3 = i0;
             L232:;
             l10 = (l11 + ((long)(uint)l7 << (int)4L));
@@ -21359,7 +23263,7 @@ internal static partial class F_96
             i1 = (l2 - 1023);
             L252:;
             l2 = i1;
-            i0 = F_98.F15752__La64_fparith_roundArm__anon_22291(m, i0, l2, l11, l4, ((l6 != 0) ? 1 : 0), (l12 + 44L));
+            i0 = F_98.F15757__La64_fparith_roundArm__anon_22291(m, i0, l2, l11, l4, ((l6 != 0) ? 1 : 0), (l12 + 44L));
             l3 = i0;
             L243:;
             l11 = ((long)(uint)l3 & 65535L);
@@ -21383,7 +23287,7 @@ internal static partial class F_96
             *(short*)(M + (ulong)l0) = (short)0;
             goto L0;
             L26:;
-            j0 = F_97.F15712__La64_fparith_toFixed__anon_21202(m, (int)l11, 0, ((l3 == 5) ? 1 : 0), l2, 4, l6, (l12 + 44L));
+            j0 = F_98.F15717__La64_fparith_toFixed__anon_21202(m, (int)l11, 0, ((l3 == 5) ? 1 : 0), l2, 4, l6, (l12 + 44L));
             L25:;
             l11 = j0;
             if (!(l5 != 31)) goto L256;
@@ -21396,7 +23300,7 @@ internal static partial class F_96
             *(int*)(M + (ulong)l10 + 272UL) = (i1 | i2);
             goto L22;
             L24:;
-            j0 = F_97.F15712__La64_fparith_toFixed__anon_21202(m, (int)l11, 0, ((l3 == 1) ? 1 : 0), l2, l6, l7, (l12 + 44L));
+            j0 = F_98.F15717__La64_fparith_toFixed__anon_21202(m, (int)l11, 0, ((l3 == 1) ? 1 : 0), l2, l6, l7, (l12 + 44L));
             L23:;
             l11 = j0;
             if (!(l5 != 31)) goto L258;
@@ -21448,7 +23352,7 @@ internal static partial class F_96
             *(short*)(M + (ulong)l0) = (short)0;
             goto L0;
             L6:;
-            j0 = F_97.F15712__La64_fparith_toFixed__anon_21202(m, (int)l11, l4, ((l7 != 0) ? 1 : 0), l2, 3, l5, (l12 + 44L));
+            j0 = F_98.F15717__La64_fparith_toFixed__anon_21202(m, (int)l11, l4, ((l7 != 0) ? 1 : 0), l2, 3, l5, (l12 + 44L));
             L5:;
             l11 = j0;
             if (!(l6 != 31)) goto L260;
@@ -21472,7 +23376,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15688__La64_excl_storeConditional(Kernel m, long l0, long l1, int l2, long l3, long l4)
+    internal static void F15693__La64_excl_storeConditional(Kernel m, long l0, long l1, int l2, long l3, long l4)
     {
         unchecked
         {
@@ -21511,7 +23415,7 @@ internal static partial class F_96
             l4 = (l1 + ((l3 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
             if (j0 == (l3 >>> (int)12L)) goto L2;
-            i1 = F_98.F15760__Lemu_kwemu_Cpu_storeSlow__anon_23755(m, l1, l3, l2);
+            i1 = F_98.F15765__Lemu_kwemu_Cpu_storeSlow__anon_23757(m, l1, l3, l2);
             l2 = i1;
             if ((l2 & 65535) == 0)
             {
@@ -21527,7 +23431,7 @@ internal static partial class F_96
             l4 = (l1 + ((l3 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
             if (j0 == ((l3 + 1L) >>> (int)12L)) goto L3;
-            i1 = F_98.F15759__Lemu_kwemu_Cpu_storeSlow__anon_23759(m, l1, l3, l2);
+            i1 = F_98.F15764__Lemu_kwemu_Cpu_storeSlow__anon_23761(m, l1, l3, l2);
             l2 = i1;
             if ((l2 & 65535) == 0)
             {
@@ -21543,7 +23447,7 @@ internal static partial class F_96
             l4 = (l1 + ((l3 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
             if (j0 == ((l3 + 3L) >>> (int)12L)) goto L4;
-            i1 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l1, l3, l2);
+            i1 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l1, l3, l2);
             l2 = i1;
             if ((l2 & 65535) == 0)
             {
@@ -21558,7 +23462,7 @@ internal static partial class F_96
             l1 = (l6 + ((l3 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l1, 263944UL, 8);
             if (!(j0 != ((l3 + 7L) >>> (int)12L))) goto L10;
-            i1 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l6, l3, l4);
+            i1 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l6, l3, l4);
             l2 = i1;
             if ((l2 & 65535) == 0)
             {
@@ -21598,7 +23502,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15689__La64_simd_arith_exec(Kernel m, long l0, long l1, int l2)
+    internal static void F15694__La64_simd_arith_exec(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -21652,7 +23556,7 @@ internal static partial class F_96
             m.G0 = l30;
             if (!((l2 & 268435456) != 0)) goto L9;
             if (!((l2 & (-551549952)) == 1579156480)) goto L11;
-            i0 = F_96.F15690__La64_simd_arith_threeSame(m, l1, l2, 1);
+            i0 = F_97.F15695__La64_simd_arith_threeSame(m, l1, l2, 1);
             l3 = i0;
             goto L0;
             L11:;
@@ -21840,7 +23744,7 @@ internal static partial class F_96
             l32 = (l31 + ((long)(uint)l6 << (int)4L));
             j5 = *(long*)W.Ea64G(M, L, (ulong)l32, 0UL, 8);
             j6 = *(long*)(M + (ulong)l32 + 8UL);
-            F_96.F15691__La64_simd_arith_map1s(m, (l30 + 208L), l4, l7, l28, l29, j5, j6, 1L, (l30 + 235L));
+            F_97.F15696__La64_simd_arith_map1s(m, (l30 + 208L), l4, l7, l28, l29, j5, j6, 1L, (l30 + 235L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l30, 208UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l32, 0UL, 8) = j1;
             j1 = *(long*)(M + (ulong)l30 + 216UL);
@@ -21855,17 +23759,17 @@ internal static partial class F_96
             goto L0;
             L12:;
             if (!((l2 & (-551547904)) == 1579155456)) goto L35;
-            i0 = F_96.F15692__La64_simd_long_threeDiff(m, l1, l2, 1);
+            i0 = F_97.F15697__La64_simd_long_threeDiff(m, l1, l2, 1);
             l3 = i0;
             goto L0;
             L35:;
             if (!((l2 & (-545258496)) == 1593836544)) goto L37;
-            i0 = F_96.F15693__La64_simd_shift_shiftImm(m, l1, l2, 1);
+            i0 = F_97.F15698__La64_simd_shift_shiftImm(m, l1, l2, 1);
             l3 = i0;
             goto L0;
             L37:;
             if (!((l2 & (-553647104)) == 1593835520)) goto L39;
-            i0 = F_97.F15694__La64_simd_long_indexed(m, l1, l2, 1);
+            i0 = F_97.F15699__La64_simd_long_indexed(m, l1, l2, 1);
             l3 = i0;
             goto L0;
             L39:;
@@ -21877,7 +23781,7 @@ internal static partial class F_96
             goto L0;
             L9:;
             if (!((l2 & (-1893727232)) == 236979200)) goto L41;
-            i0 = F_96.F15690__La64_simd_arith_threeSame(m, l1, l2, 0);
+            i0 = F_97.F15695__La64_simd_arith_threeSame(m, l1, l2, 0);
             l3 = i0;
             goto L0;
             L41:;
@@ -21969,9 +23873,9 @@ internal static partial class F_96
             l29 = j2;
             i5 = *(int*)W.Ea64G(M, L, (ulong)l32, 268UL, 4);
             l5 = i5;
-            i1 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l4, (int)l29, (int)(l29 >>> (int)32L), 0, l5, (l30 + 240L));
-            i2 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l4, (int)l28, (int)(l28 >>> (int)32L), 0, l5, (l30 + 240L));
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l4, i1, i2, 0, l5, (l30 + 240L));
+            i1 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l4, (int)l29, (int)(l29 >>> (int)32L), 0, l5, (l30 + 240L));
+            i2 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l4, (int)l28, (int)(l28 >>> (int)32L), 0, l5, (l30 + 240L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l4, i1, i2, 0, l5, (l30 + 240L));
             l4 = i0;
             l28 = (l31 + ((long)(uint)(l2 & 31) << (int)4L));
             *(long*)W.Ea64G(M, L, (ulong)l28, 8UL, 8) = 0L;
@@ -22651,7 +24555,7 @@ internal static partial class F_96
             j5 = *(long*)W.Ea64G(M, L, (ulong)l32, 0UL, 8);
             j6 = *(long*)(M + (ulong)l32 + 8UL);
             j7 = ((l5 != 0) ? 16L : 8L);
-            F_96.F15691__La64_simd_arith_map1s(m, (l30 + 160L), l3, l8, l28, l29, j5, j6, (j7 >>> (int)(long)(uint)(l3 & 3)), (l30 + 240L));
+            F_97.F15696__La64_simd_arith_map1s(m, (l30 + 160L), l3, l8, l28, l29, j5, j6, (j7 >>> (int)(long)(uint)(l3 & 3)), (l30 + 240L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l30, 160UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l32, 0UL, 8) = j1;
             j1 = *(long*)(M + (ulong)l30 + 168UL);
@@ -22666,17 +24570,17 @@ internal static partial class F_96
             goto L0;
             L42:;
             if (!((l2 & (-1893725184)) == 236978176)) goto L128;
-            i0 = F_96.F15692__La64_simd_long_threeDiff(m, l1, l2, 0);
+            i0 = F_97.F15697__La64_simd_long_threeDiff(m, l1, l2, 0);
             l3 = i0;
             goto L0;
             L128:;
             if (!((l2 & (-1887435776)) == 251659264)) goto L130;
-            i0 = F_96.F15693__La64_simd_shift_shiftImm(m, l1, l2, 0);
+            i0 = F_97.F15698__La64_simd_shift_shiftImm(m, l1, l2, 0);
             l3 = i0;
             goto L0;
             L130:;
             if (!((l2 & (-1895824384)) == 251658240)) goto L132;
-            i0 = F_97.F15694__La64_simd_long_indexed(m, l1, l2, 0);
+            i0 = F_97.F15699__La64_simd_long_indexed(m, l1, l2, 0);
             l3 = i0;
             goto L0;
             L132:;
@@ -22708,7 +24612,7 @@ internal static partial class F_96
             j5 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
             j6 = *(long*)(M + (ulong)l1 + 8UL);
             j8 = (((l2 & 1073741824) != 0) ? 4L : 2L);
-            F_97.F15705__La64_simd_int_dot(m, l28, j1, j2, j3, j4, j5, j6, (((l2 & 536870912) == 0) ? 1 : 0), j8);
+            F_97.F15710__La64_simd_int_dot(m, l28, j1, j2, j3, j4, j5, j6, (((l2 & 536870912) == 0) ? 1 : 0), j8);
             j1 = *(long*)W.Ea64G(M, L, (ulong)l28, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
             j1 = *(long*)(M + (ulong)l28 + 8UL);
@@ -22789,7 +24693,7 @@ internal static partial class F_96
             i1 = ((l4 != 0) ? 3 : 0);
             i2 = ((l4 != 0) ? 2 : 1);
             i1 = ((l6 == 18) ? i1 : i2);
-            j0 = F_97.F15696__La64_simd_arith_narrowS(m, l3, i1, l28, l29, (8L >>> (int)(long)(uint)l8), (l30 + 240L));
+            j0 = F_97.F15701__La64_simd_arith_narrowS(m, l3, i1, l28, l29, (8L >>> (int)(long)(uint)l8), (l30 + 240L));
             l28 = j0;
             if (!(l5 != 0)) goto L155;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l31 + (l32 << (int)4L)), 0UL, 8);
@@ -23237,7 +25141,7 @@ internal static partial class F_96
             L194:;
             i1 = ((l4 != 0) ? (-15) : (-16));
             j6 = ((l5 != 0) ? 4L : 2L);
-            F_97.F15697__La64_simd_arith_map1__anon_21966(m, (l30 + 48L), i1, l28, l29, 0L, 0L, j6, (l30 + 240L));
+            F_97.F15702__La64_simd_arith_map1__anon_21966(m, (l30 + 48L), i1, l28, l29, 0L, 0L, j6, (l30 + 240L));
             l1 = (l31 + ((long)(uint)l7 << (int)4L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l30, 48UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
@@ -23246,14 +25150,14 @@ internal static partial class F_96
             l3 = 0;
             goto L0;
             L192:;
-            i0 = F_97.F15698__La64_simd_fp_twoRegMisc(m, l1, l2);
+            i0 = F_97.F15703__La64_simd_fp_twoRegMisc(m, l1, l2);
             l3 = i0;
             goto L0;
             L144:;
             l6 = (l3 & 3);
             if (!(l6 != 3)) goto L196;
             j7 = ((l5 != 0) ? 16L : 8L);
-            F_96.F15691__La64_simd_arith_map1s(m, l30, l3, (l4 >>> 29), l28, l29, 0L, 0L, (j7 >>> (int)(long)(uint)l6), (l30 + 240L));
+            F_97.F15696__La64_simd_arith_map1s(m, l30, l3, (l4 >>> 29), l28, l29, 0L, 0L, (j7 >>> (int)(long)(uint)l6), (l30 + 240L));
             l1 = (l31 + ((long)(uint)l7 << (int)4L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l30, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
@@ -23274,7 +25178,7 @@ internal static partial class F_96
             if (l3 == 49152) goto L142;
             if (l3 != 98304) goto L141;
             L142:;
-            i0 = F_97.F15698__La64_simd_fp_twoRegMisc(m, l1, l2);
+            i0 = F_97.F15703__La64_simd_fp_twoRegMisc(m, l1, l2);
             l3 = i0;
             goto L0;
             L141:;
@@ -23358,7 +25262,7 @@ internal static partial class F_96
             l6 = 4;
             L204:;
             j6 = ((l5 != 0) ? 16L : 8L);
-            F_97.F15699__La64_simd_arith_map1__anon_21952(m, (l30 + 16L), l6, l28, l29, 0L, 0L, j6, (l30 + 240L));
+            F_97.F15704__La64_simd_arith_map1__anon_21952(m, (l30 + 16L), l6, l28, l29, 0L, 0L, j6, (l30 + 240L));
             l1 = (l31 + ((long)(uint)l7 << (int)4L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l30, 16UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = j1;
@@ -23428,7 +25332,7 @@ internal static partial class F_96
             L211:;
             i2 = ((l3 != 0) ? 2 : 1);
             i1 = ((l5 == 18) ? 3 : i2);
-            j0 = F_97.F15696__La64_simd_arith_narrowS(m, l4, i1, l28, l29, 1L, (l30 + 235L));
+            j0 = F_97.F15701__La64_simd_arith_narrowS(m, l4, i1, l28, l29, 1L, (l30 + 235L));
             l28 = j0;
             l32 = (l31 + ((long)(uint)l6 << (int)4L));
             *(long*)W.Ea64G(M, L, (ulong)l32, 8UL, 8) = 0L;
@@ -23467,7 +25371,7 @@ internal static partial class F_96
             l3 = 2;
             goto L0;
             L217:;
-            i0 = F_97.F15700__La64_fparith_convert__anon_22263(m, l28, 5, l7, (l30 + 236L));
+            i0 = F_97.F15705__La64_fparith_convert__anon_22263(m, l28, 5, l7, (l30 + 236L));
             l2 = i0;
             l28 = (l31 + ((long)(uint)l6 << (int)4L));
             *(long*)W.Ea64G(M, L, (ulong)l28, 8UL, 8) = 0L;
@@ -23480,7 +25384,7 @@ internal static partial class F_96
             l3 = 0;
             goto L0;
             L215:;
-            F_97.F15701__La64_simd_fp_miscFp(m, (l30 + 240L), ((l3 != 0) ? 1 : 0), ((l4 != 0) ? 1 : 0), l5, l7);
+            F_97.F15706__La64_simd_fp_miscFp(m, (l30 + 240L), ((l3 != 0) ? 1 : 0), ((l4 != 0) ? 1 : 0), l5, l7);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l30, 256UL, 1);
             if (!(i0 != 0)) goto L220;
             i0 = (int)*(byte*)(M + (ulong)l30 + 252UL);
@@ -23493,14 +25397,14 @@ internal static partial class F_96
             goto L0;
             L222:;
             if (!(l8 != 0)) goto L224;
-            F_97.F15702__La64_simd_fp_mapUn__anon_21120(m, (l30 + 192L), (l30 + 240L), l28, l29, 1L, l7, (l30 + 236L));
+            F_97.F15707__La64_simd_fp_mapUn__anon_21120(m, (l30 + 192L), (l30 + 240L), l28, l29, 1L, l7, (l30 + 236L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l30, 200UL, 8);
             l28 = j0;
             j0 = *(long*)(M + (ulong)l30 + 192UL);
             l32 = j0;
             goto L218;
             L224:;
-            F_97.F15703__La64_simd_fp_mapUn__anon_21121(m, (l30 + 176L), (l30 + 240L), l28, l29, 1L, l7, (l30 + 236L));
+            F_97.F15708__La64_simd_fp_mapUn__anon_21121(m, (l30 + 176L), (l30 + 240L), l28, l29, 1L, l7, (l30 + 236L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l30, 184UL, 8);
             l28 = j0;
             j0 = *(long*)(M + (ulong)l30 + 176UL);
@@ -23539,10 +25443,10 @@ internal static partial class F_96
             j0 = l28;
             if (!((l2 & 4194304) != 0)) goto L227;
             j3 = *(long*)(M + (ulong)l29 + 8UL);
-            j1 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l3, l32, j3, 0L, l4, (l30 + 240L));
+            j1 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l3, l32, j3, 0L, l4, (l30 + 240L));
             goto L225;
             L227:;
-            i1 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l3, (int)l32, (int)(l32 >>> (int)32L), 0, l4, (l30 + 240L));
+            i1 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l3, (int)l32, (int)(l32 >>> (int)32L), 0, l4, (l30 + 240L));
             j1 = (long)(uint)i1;
             L225:;
             *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = j1;
@@ -23561,7 +25465,11 @@ internal static partial class F_96
         }
     }
 
-    internal static int F15690__La64_simd_arith_threeSame(Kernel m, long l0, int l1, int l2)
+}
+
+internal static partial class F_97
+{
+    internal static int F15695__La64_simd_arith_threeSame(Kernel m, long l0, int l1, int l2)
     {
         unchecked
         {
@@ -23599,7 +25507,7 @@ internal static partial class F_96
             l12 = ((l1 >>> 11) & 31);
             if (!((uint)l12 >= (uint)24)) goto L7;
             if ((l2 & 1) == 0) goto L5;
-            i0 = F_98.F15753__La64_simd_fp_threeSameAny(m, l0, l1, 1);
+            i0 = F_98.F15758__La64_simd_fp_threeSameAny(m, l0, l1, 1);
             l1 = i0;
             goto L0;
             L7:;
@@ -24015,25 +25923,25 @@ internal static partial class F_96
             }
             }
             L37:;
-            F_97.F15708__La64_simd_int_map2__anon_21132(m, (l3 + 80L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
+            F_98.F15713__La64_simd_int_map2__anon_21132(m, (l3 + 80L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 88UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 80UL);
             goto L1;
             L36:;
-            F_97.F15709__La64_simd_int_map2__anon_21133(m, (l3 + 96L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
+            F_98.F15714__La64_simd_int_map2__anon_21133(m, (l3 + 96L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 104UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 96UL);
             goto L1;
             L35:;
-            F_97.F15714__La64_simd_int_map2__anon_21134(m, (l3 + 112L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
+            F_98.F15719__La64_simd_int_map2__anon_21134(m, (l3 + 112L), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 120UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 112UL);
             goto L1;
             L5:;
-            i0 = F_98.F15753__La64_simd_fp_threeSameAny(m, l0, l1, 0);
+            i0 = F_98.F15758__La64_simd_fp_threeSameAny(m, l0, l1, 0);
             l1 = i0;
             goto L0;
             L4:;
@@ -24216,7 +26124,7 @@ internal static partial class F_96
             l8 = j0;
             L83:;
             j5 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
-            F_97.F15714__La64_simd_int_map2__anon_21134(m, (l3 + 48L), l20, l5, l8, l7, j5, 0L, 0L, l4, (l3 + 191L));
+            F_98.F15719__La64_simd_int_map2__anon_21134(m, (l3 + 48L), l20, l5, l8, l7, j5, 0L, 0L, l4, (l3 + 191L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 56UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 48UL);
@@ -24247,7 +26155,7 @@ internal static partial class F_96
             l22 = i0;
             L54:;
             j6 = (long)*(uint*)W.Ea64G(M, L, (ulong)l5, 4UL, 4);
-            F_97.F15709__La64_simd_int_map2__anon_21133(m, (l3 + 32L), l20, ((long)(uint)l12 | ((long)(uint)l14 << (int)32L)), ((long)(uint)l15 | ((long)(uint)l22 << (int)32L)), ((long)(uint)l2 | ((long)(uint)l13 << (int)32L)), ((long)(uint)l21 | (j6 << (int)32L)), 0L, 0L, l4, (l3 + 191L));
+            F_98.F15714__La64_simd_int_map2__anon_21133(m, (l3 + 32L), l20, ((long)(uint)l12 | ((long)(uint)l14 << (int)32L)), ((long)(uint)l15 | ((long)(uint)l22 << (int)32L)), ((long)(uint)l2 | ((long)(uint)l13 << (int)32L)), ((long)(uint)l21 | (j6 << (int)32L)), 0L, 0L, l4, (l3 + 191L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 40UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 32UL);
@@ -24314,7 +26222,7 @@ internal static partial class F_96
             l23 = i0;
             L46:;
             i7 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 2UL, 2);
-            F_97.F15708__La64_simd_int_map2__anon_21132(m, (l3 + 16L), l20, ((long)(uint)((l12 & 65535) | (l14 << 16)) | ((long)(uint)((l15 & 65535) | (l16 << 16)) << (int)32L)), ((long)(uint)((l17 & 65535) | (l18 << 16)) | ((long)(uint)((l19 & 65535) | (l23 << 16)) << (int)32L)), ((long)(uint)((l2 & 65535) | (l13 << 16)) | ((long)(uint)((l21 & 65535) | (l22 << 16)) << (int)32L)), ((long)(uint)((l24 & 65535) | (l25 << 16)) | ((long)(uint)((l26 & 65535) | (i7 << 16)) << (int)32L)), 0L, 0L, l4, (l3 + 191L));
+            F_98.F15713__La64_simd_int_map2__anon_21132(m, (l3 + 16L), l20, ((long)(uint)((l12 & 65535) | (l14 << 16)) | ((long)(uint)((l15 & 65535) | (l16 << 16)) << (int)32L)), ((long)(uint)((l17 & 65535) | (l18 << 16)) | ((long)(uint)((l19 & 65535) | (l23 << 16)) << (int)32L)), ((long)(uint)((l2 & 65535) | (l13 << 16)) | ((long)(uint)((l21 & 65535) | (l22 << 16)) << (int)32L)), ((long)(uint)((l24 & 65535) | (l25 << 16)) | ((long)(uint)((l26 & 65535) | (i7 << 16)) << (int)32L)), 0L, 0L, l4, (l3 + 191L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 24UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 16UL);
@@ -24436,7 +26344,7 @@ internal static partial class F_96
             i7 = (int)*(byte*)W.Ea64G(M, L, (ulong)j7, 0UL, 1);
             j8 = ((l23 != 0) ? (l5 + 29L) : 947893L);
             i8 = (int)*(byte*)W.Ea64G(M, L, (ulong)j8, 0UL, 1);
-            F_97.F15716__La64_simd_int_map2__anon_21131(m, l3, l20, j2, j3, j4, (j5 | ((long)(uint)(i6 | ((i7 << 24) | (i8 << 16))) << (int)32L)), 0L, 0L, l4, (l3 + 191L));
+            F_98.F15721__La64_simd_int_map2__anon_21131(m, l3, l20, j2, j3, j4, (j5 | ((long)(uint)(i6 | ((i7 << 24) | (i8 << 16))) << (int)32L)), 0L, 0L, l4, (l3 + 191L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
             l4 = j0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8);
@@ -24444,7 +26352,7 @@ internal static partial class F_96
             j0 = *(long*)(M + (ulong)l3);
             goto L1;
             L2:;
-            F_97.F15716__La64_simd_int_map2__anon_21131(m, (l3 - (-64L)), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
+            F_98.F15721__La64_simd_int_map2__anon_21131(m, (l3 - (-64L)), l20, l5, l7, l8, l9, l6, l10, l4, (l3 + 141L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 72UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l3 + 64UL);
@@ -24466,7 +26374,7 @@ internal static partial class F_96
         }
     }
 
-    internal static void F15691__La64_simd_arith_map1s(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6, long l7, long l8)
+    internal static void F15696__La64_simd_arith_map1s(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6, long l7, long l8)
     {
         unchecked
         {
@@ -24508,7 +26416,7 @@ internal static partial class F_96
             }
             }
             L6:;
-            F_97.F15699__La64_simd_arith_map1__anon_21952(m, l18, l2, l3, l4, l5, l6, l7, l8);
+            F_97.F15704__La64_simd_arith_map1__anon_21952(m, l18, l2, l3, l4, l5, l6, l7, l8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l18, 8UL, 8);
             l3 = j0;
             j0 = *(long*)(M + (ulong)l18);
@@ -24678,7 +26586,7 @@ internal static partial class F_96
             l2 = 65535;
             goto L2;
             L4:;
-            F_97.F15697__La64_simd_arith_map1__anon_21966(m, (l18 + 16L), l2, l3, l4, l5, l6, l7, l8);
+            F_97.F15702__La64_simd_arith_map1__anon_21966(m, (l18 + 16L), l2, l3, l4, l5, l6, l7, l8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l18, 24UL, 8);
             l3 = j0;
             j0 = *(long*)(M + (ulong)l18 + 16UL);
@@ -26177,7 +28085,7 @@ internal static partial class F_96
         }
     }
 
-    internal static int F15692__La64_simd_long_threeDiff(Kernel m, long l0, int l1, int l2)
+    internal static int F15697__La64_simd_long_threeDiff(Kernel m, long l0, int l1, int l2)
     {
         unchecked
         {
@@ -26639,7 +28547,7 @@ internal static partial class F_96
             j7 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             j8 = *(long*)(M + (ulong)l3 + 8UL);
             j10 = (((l2 & 1) != 0) ? 1L : (8L >>> (int)(long)(uint)(l15 & 3)));
-            F_97.F15707__La64_simd_long_longOpS(m, l8, l15, l16, l4, l6, l7, l5, j7, j8, ((l2 ^ 1) & ((l22 != 0) ? 1 : 0)), j10, ((l17 == 0) ? 1 : 0), (l8 + 31L));
+            F_97.F15712__La64_simd_long_longOpS(m, l8, l15, l16, l4, l6, l7, l5, j7, j8, ((l2 ^ 1) & ((l22 != 0) ? 1 : 0)), j10, ((l17 == 0) ? 1 : 0), (l8 + 31L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = j1;
             j1 = *(long*)(M + (ulong)l8 + 8UL);
@@ -26659,7 +28567,7 @@ internal static partial class F_96
         }
     }
 
-    internal static int F15693__La64_simd_shift_shiftImm(Kernel m, long l0, int l1, int l2)
+    internal static int F15698__La64_simd_shift_shiftImm(Kernel m, long l0, int l1, int l2)
     {
         unchecked
         {
@@ -30638,7 +32546,7 @@ internal static partial class F_96
             i1 = (int)*(byte*)(M + (ulong)l22 + 92UL);
             *(byte*)(M + (ulong)l22 + 120UL) = (byte)i1;
             j4 = ((l7 != 0) ? 1L : 2L);
-            F_97.F15702__La64_simd_fp_mapUn__anon_21120(m, (l22 + 48L), (l22 + 112L), l25, l30, j4, l12, (l22 + 96L));
+            F_97.F15707__La64_simd_fp_mapUn__anon_21120(m, (l22 + 48L), (l22 + 112L), l25, l30, j4, l12, (l22 + 96L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l22, 56UL, 8);
             l21 = j0;
             j0 = *(long*)(M + (ulong)l22 + 48UL);
@@ -30653,7 +32561,7 @@ internal static partial class F_96
             *(byte*)(M + (ulong)l22 + 144UL) = (byte)i1;
             j5 = ((l5 != 0) ? 4L : 2L);
             j4 = ((l7 != 0) ? 1L : j5);
-            F_97.F15703__La64_simd_fp_mapUn__anon_21121(m, (l22 + 32L), (l22 + 136L), l25, l30, j4, l12, (l22 + 96L));
+            F_97.F15708__La64_simd_fp_mapUn__anon_21121(m, (l22 + 32L), (l22 + 136L), l25, l30, j4, l12, (l22 + 96L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l22, 40UL, 8);
             l21 = j0;
             j0 = *(long*)(M + (ulong)l22 + 32UL);
@@ -30674,11 +32582,7 @@ internal static partial class F_96
         }
     }
 
-}
-
-internal static partial class F_97
-{
-    internal static int F15694__La64_simd_long_indexed(Kernel m, long l0, int l1, int l2)
+    internal static int F15699__La64_simd_long_indexed(Kernel m, long l0, int l1, int l2)
     {
         unchecked
         {
@@ -30808,10 +32712,10 @@ internal static partial class F_97
             i0 = *(int*)W.Ea64G(M, L, (ulong)l7, 268UL, 4);
             l1 = i0;
             if (!(l15 != 0)) goto L13;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, l11, l1, (l4 + 96L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, l11, l1, (l4 + 96L));
             l5 = j0;
             if (l13 != 0) goto L1;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l10, l8, l9, l1, (l4 + 96L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l10, l8, l9, l1, (l4 + 96L));
             l6 = j0;
             goto L1;
             L13:;
@@ -30819,7 +32723,7 @@ internal static partial class F_97
             *(int*)(M + (ulong)l4 + 112UL) = (int)(l8 >>> (int)(long)(uint)(l14 >>> 16));
             j10 = ((l16 != 0) ? 4L : 2L);
             j9 = ((l13 != 0) ? 1L : j10);
-            F_97.F15706__La64_simd_fp_mapBin__anon_21716(m, (l4 - (-64L)), l12, l5, l10, 0L, 0L, l11, l9, (l4 + 112L), j9, l1, (l4 + 96L));
+            F_97.F15711__La64_simd_fp_mapBin__anon_21716(m, (l4 - (-64L)), l12, l5, l10, 0L, 0L, l11, l9, (l4 + 112L), j9, l1, (l4 + 96L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 72UL, 8);
             l6 = j0;
             j0 = *(long*)(M + (ulong)l4 + 64UL);
@@ -30869,7 +32773,7 @@ internal static partial class F_97
             j5 = *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8);
             j6 = *(long*)(M + (ulong)l0 + 8UL);
             j8 = ((l16 != 0) ? 4L : 2L);
-            F_97.F15705__La64_simd_int_dot(m, (l4 + 48L), j1, j2, l3, l3, j5, j6, ((l13 == 0) ? 1 : 0), j8);
+            F_97.F15710__La64_simd_int_dot(m, (l4 + 48L), j1, j2, l3, l3, j5, j6, ((l13 == 0) ? 1 : 0), j8);
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 48UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8) = j1;
             j1 = *(long*)(M + (ulong)l4 + 56UL);
@@ -31157,7 +33061,7 @@ internal static partial class F_97
             i1 = (int)*(byte*)(M + (ulong)l4 + 94UL);
             if (!((i1 & 1) != 0)) goto L60;
             j11 = (((l2 & 1) != 0) ? 1L : (8L >>> (int)l7));
-            F_97.F15707__La64_simd_long_longOpS(m, l4, l18, l1, l8, l6, l3, l3, l9, l10, (((l16 != 0) ? 1 : 0) & l17), j11, ((l13 == 0) ? 1 : 0), (l4 + 95L));
+            F_97.F15712__La64_simd_long_longOpS(m, l4, l18, l1, l8, l6, l3, l3, l9, l10, (((l16 != 0) ? 1 : 0) & l17), j11, ((l13 == 0) ? 1 : 0), (l4 + 95L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             l6 = j1;
             j1 = *(long*)(M + (ulong)l4 + 8UL);
@@ -31167,13 +33071,13 @@ internal static partial class F_97
             j1 = (((l2 & 1) != 0) ? 1L : (j2 >>> (int)l7));
             l7 = j1;
             if (!((l18 & 3) != 2)) goto L62;
-            F_97.F15708__La64_simd_int_map2__anon_21132(m, (l4 + 32L), l1, l8, l6, l3, l3, l9, l10, l7, (l4 + 95L));
+            F_98.F15713__La64_simd_int_map2__anon_21132(m, (l4 + 32L), l1, l8, l6, l3, l3, l9, l10, l7, (l4 + 95L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 32UL, 8);
             l6 = j1;
             j1 = *(long*)(M + (ulong)l4 + 40UL);
             goto L58;
             L62:;
-            F_97.F15709__La64_simd_int_map2__anon_21133(m, (l4 + 16L), l1, l8, l6, l3, l3, l9, l10, l7, (l4 + 95L));
+            F_98.F15714__La64_simd_int_map2__anon_21133(m, (l4 + 16L), l1, l8, l6, l3, l3, l9, l10, l7, (l4 + 95L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 16UL, 8);
             l6 = j1;
             j1 = *(long*)(M + (ulong)l4 + 24UL);
@@ -31203,7 +33107,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15695__La64_simd_fp_bin__anon_21741(Kernel m, int l0, int l1, int l2, int l3, int l4, long l5)
+    internal static int F15700__La64_simd_fp_bin__anon_21741(Kernel m, int l0, int l1, int l2, int l3, int l4, long l5)
     {
         unchecked
         {
@@ -31300,19 +33204,19 @@ internal static partial class F_97
             }
             }
             L27:;
-            i0 = F_97.F15723__La64_fparith_add__anon_21766(m, l1, l2, l4, l5);
+            i0 = F_98.F15728__La64_fparith_add__anon_21766(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L26:;
-            i0 = F_97.F15724__La64_fparith_sub__anon_21769(m, l1, l2, l4, l5);
+            i0 = F_98.F15729__La64_fparith_sub__anon_21769(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L25:;
-            i0 = F_98.F15725__La64_fparith_mul__anon_21772(m, l1, l2, l4, l5);
+            i0 = F_98.F15730__La64_fparith_mul__anon_21772(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L24:;
-            i0 = F_98.F15726__La64_fparith_div__anon_21775(m, l1, l2, l4, l5);
+            i0 = F_98.F15731__La64_fparith_div__anon_21775(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L23:;
@@ -31331,15 +33235,15 @@ internal static partial class F_97
             l2 = (l2 & int.MinValue);
             goto L1;
             L22:;
-            i0 = F_97.F15724__La64_fparith_sub__anon_21769(m, l1, l2, l4, l5);
+            i0 = F_98.F15729__La64_fparith_sub__anon_21769(m, l1, l2, l4, l5);
             l0 = (i0 & 2147483647);
             goto L0;
             L21:;
-            i0 = F_98.F15727__La64_fparith_max__anon_21781(m, l1, l2, l4, l5);
+            i0 = F_98.F15732__La64_fparith_max__anon_21781(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L20:;
-            i0 = F_98.F15728__La64_fparith_min__anon_21784(m, l1, l2, l4, l5);
+            i0 = F_98.F15733__La64_fparith_min__anon_21784(m, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L19:;
@@ -31349,13 +33253,13 @@ internal static partial class F_97
             if ((l1 & 4194304) == 0) goto L29;
             i1 = ((l0 != 0) ? l1 : (-8388608));
             i0 = (((uint)l3 < (uint)2139095041) ? (-8388608) : i1);
-            i0 = F_98.F15727__La64_fparith_max__anon_21781(m, i0, l2, l4, l5);
+            i0 = F_98.F15732__La64_fparith_max__anon_21781(m, i0, l2, l4, l5);
             l0 = i0;
             goto L0;
             L29:;
             i1 = ((l0 != 0) ? (-8388608) : l2);
             i1 = (((uint)l3 > (uint)2139095040) ? i1 : l2);
-            i0 = F_98.F15727__La64_fparith_max__anon_21781(m, l1, i1, l4, l5);
+            i0 = F_98.F15732__La64_fparith_max__anon_21781(m, l1, i1, l4, l5);
             l0 = i0;
             goto L0;
             L18:;
@@ -31365,13 +33269,13 @@ internal static partial class F_97
             if ((l1 & 4194304) == 0) goto L30;
             i1 = ((l0 != 0) ? l1 : 2139095040);
             i0 = (((uint)l3 < (uint)2139095041) ? 2139095040 : i1);
-            i0 = F_98.F15728__La64_fparith_min__anon_21784(m, i0, l2, l4, l5);
+            i0 = F_98.F15733__La64_fparith_min__anon_21784(m, i0, l2, l4, l5);
             l0 = i0;
             goto L0;
             L30:;
             i1 = ((l0 != 0) ? 2139095040 : l2);
             i1 = (((uint)l3 > (uint)2139095040) ? i1 : l2);
-            i0 = F_98.F15728__La64_fparith_min__anon_21784(m, l1, i1, l4, l5);
+            i0 = F_98.F15733__La64_fparith_min__anon_21784(m, l1, i1, l4, l5);
             l0 = i0;
             goto L0;
             L17:;
@@ -31480,11 +33384,11 @@ internal static partial class F_97
             l2 = (l2 & int.MinValue);
             goto L8;
             L10:;
-            i0 = F_98.F15729__La64_fparith_mulAdd__anon_21802(m, l3, l1, l2, l4, l5);
+            i0 = F_98.F15734__La64_fparith_mulAdd__anon_21802(m, l3, l1, l2, l4, l5);
             l0 = i0;
             goto L0;
             L9:;
-            i0 = F_98.F15729__La64_fparith_mulAdd__anon_21802(m, l3, (l1 ^ int.MinValue), l2, l4, l5);
+            i0 = F_98.F15734__La64_fparith_mulAdd__anon_21802(m, l3, (l1 ^ int.MinValue), l2, l4, l5);
             l0 = i0;
             goto L0;
             L8:;
@@ -31537,10 +33441,10 @@ internal static partial class F_97
             *(int*)W.Ea64G(M, L, (ulong)l6, 12UL, 4) = 0;
             l2 = (l2 - 8388608);
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1069547520, i3, (l6 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1069547520, i3, (l6 + 12L));
             l0 = i0;
             if ((uint)(l0 & 2147483647) >= (uint)8388609) goto L50;
-            i0 = F_98.F15731__La64_fparith_tiny__anon_21840(m, l0, (l6 + 12L), l3, l2, 1069547520, l4);
+            i0 = F_98.F15736__La64_fparith_tiny__anon_21840(m, l0, (l6 + 12L), l3, l2, 1069547520, l4);
             l0 = i0;
             goto L50;
             L52:;
@@ -31548,10 +33452,10 @@ internal static partial class F_97
             *(int*)W.Ea64G(M, L, (ulong)l6, 12UL, 4) = 0;
             l1 = (l3 - 8388608);
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, 1069547520, i3, (l6 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, 1069547520, i3, (l6 + 12L));
             l0 = i0;
             if (!((uint)(l0 & 2147483647) < (uint)8388609)) goto L56;
-            i0 = F_98.F15731__La64_fparith_tiny__anon_21840(m, l0, (l6 + 12L), l1, l2, 1069547520, l4);
+            i0 = F_98.F15736__La64_fparith_tiny__anon_21840(m, l0, (l6 + 12L), l1, l2, 1069547520, l4);
             l0 = i0;
             L56:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4);
@@ -31565,10 +33469,10 @@ internal static partial class F_97
             L54:;
             *(int*)W.Ea64G(M, L, (ulong)l6, 12UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1077936128, i3, (l6 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1077936128, i3, (l6 + 12L));
             l1 = i0;
             if (!((uint)(l1 & 2147483647) < (uint)8388609)) goto L58;
-            i0 = F_98.F15731__La64_fparith_tiny__anon_21840(m, l1, (l6 + 12L), l3, l2, 1077936128, l4);
+            i0 = F_98.F15736__La64_fparith_tiny__anon_21840(m, l1, (l6 + 12L), l3, l2, 1077936128, l4);
             l1 = i0;
             L58:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4);
@@ -31637,7 +33541,7 @@ internal static partial class F_97
             L70:;
             *(int*)W.Ea64G(M, L, (ulong)l6, 8UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1073741824, i3, (l6 + 8L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1073741824, i3, (l6 + 8L));
             l0 = i0;
             l1 = (l0 & 2147483647);
             if (!((uint)l1 >= (uint)8388609)) goto L73;
@@ -31656,7 +33560,7 @@ internal static partial class F_97
             l1 = i0;
             if ((l1 & 1) == 0) goto L71;
             *(int*)(M + (ulong)l6 + 12UL) = 0;
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1073741824, 1, (l6 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l3, l2, 1073741824, 1, (l6 + 12L));
             if ((i0 & 2139095040) != 0) goto L71;
             L74:;
             if (!(l8 != 0)) goto L78;
@@ -31806,7 +33710,7 @@ internal static partial class F_97
             L107:;
             l0 = 1;
             L106:;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, l0, (l6 + 8L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, l0, (l6 + 8L));
             l0 = i0;
             goto L104;
             L105:;
@@ -31814,7 +33718,7 @@ internal static partial class F_97
             l9 = W.Demote(l11);
             l0 = BitConverter.SingleToInt32Bits(l9);
             if (!((uint)(((l0 >>> 23) & 254) - 2) >= (uint)252)) goto L110;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, 0, (l6 + 8L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, 0, (l6 + 8L));
             l0 = i0;
             goto L104;
             L110:;
@@ -31838,7 +33742,7 @@ internal static partial class F_97
             l4 = i0;
             if ((l4 & 1) == 0) goto L111;
             *(int*)(M + (ulong)l6 + 12UL) = 0;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, 1, (l6 + 12L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l1, l2, 1, (l6 + 12L));
             if ((i0 & 2139095040) != 0) goto L111;
             L114:;
             if (!(l7 != 0)) goto L118;
@@ -31861,7 +33765,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15696__La64_simd_arith_narrowS(Kernel m, int l0, int l1, long l2, long l3, long l4, long l5)
+    internal static long F15701__La64_simd_arith_narrowS(Kernel m, int l0, int l1, long l2, long l3, long l4, long l5)
     {
         unchecked
         {
@@ -32456,7 +34360,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15697__La64_simd_arith_map1__anon_21966(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7)
+    internal static void F15702__La64_simd_arith_map1__anon_21966(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7)
     {
         unchecked
         {
@@ -32692,7 +34596,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15698__La64_simd_fp_twoRegMisc(Kernel m, long l0, int l1)
+    internal static int F15703__La64_simd_fp_twoRegMisc(Kernel m, long l0, int l1)
     {
         unchecked
         {
@@ -32754,21 +34658,21 @@ internal static partial class F_97
             l4 = j0;
             if (!(l12 != 0)) goto L9;
             l1 = ((l7 >>> 22) & 3);
-            j0 = F_98.F15749__La64_fparith_convert__anon_22315(m, (int)l4, l1, l7, (l2 + 40L));
+            j0 = F_98.F15754__La64_fparith_convert__anon_22315(m, (int)l4, l1, l7, (l2 + 40L));
             l5 = j0;
-            j0 = F_98.F15749__La64_fparith_convert__anon_22315(m, (int)(l4 >>> (int)32L), l1, l7, (l2 + 40L));
+            j0 = F_98.F15754__La64_fparith_convert__anon_22315(m, (int)(l4 >>> (int)32L), l1, l7, (l2 + 40L));
             l4 = j0;
             l3 = (long)(uint)l11;
             goto L4;
             L9:;
             l1 = ((l7 >>> 22) & 3);
-            i0 = F_98.F15750__La64_fparith_convert__anon_22313(m, (int)l4, l1, l7, (l2 + 40L));
+            i0 = F_98.F15755__La64_fparith_convert__anon_22313(m, (int)l4, l1, l7, (l2 + 40L));
             l10 = i0;
-            i0 = F_98.F15750__La64_fparith_convert__anon_22313(m, (int)(l4 >>> (int)16L), l1, l7, (l2 + 40L));
+            i0 = F_98.F15755__La64_fparith_convert__anon_22313(m, (int)(l4 >>> (int)16L), l1, l7, (l2 + 40L));
             l8 = i0;
-            i0 = F_98.F15750__La64_fparith_convert__anon_22313(m, (int)(l4 >>> (int)32L), l1, l7, (l2 + 40L));
+            i0 = F_98.F15755__La64_fparith_convert__anon_22313(m, (int)(l4 >>> (int)32L), l1, l7, (l2 + 40L));
             j1 = ((l9 != 0) ? 0L : l5);
-            i1 = F_98.F15750__La64_fparith_convert__anon_22313(m, (int)((j1 << (int)16L) | (l4 >>> (int)48L)), l1, l7, (l2 + 40L));
+            i1 = F_98.F15755__La64_fparith_convert__anon_22313(m, (int)((j1 << (int)16L) | (l4 >>> (int)48L)), l1, l7, (l2 + 40L));
             l4 = ((long)(uint)i0 | ((long)(uint)i1 << (int)32L));
             l5 = ((long)(uint)l10 | ((long)(uint)l8 << (int)32L));
             l3 = (long)(uint)l11;
@@ -32777,14 +34681,14 @@ internal static partial class F_97
             if (!(l8 == 0)) goto L14;
             l1 = ((l7 >>> 22) & 3);
             if (l12 == 0) goto L12;
-            i0 = F_97.F15700__La64_fparith_convert__anon_22263(m, l3, l1, l7, (l2 + 40L));
-            i1 = F_97.F15700__La64_fparith_convert__anon_22263(m, l5, l1, l7, (l2 + 40L));
+            i0 = F_97.F15705__La64_fparith_convert__anon_22263(m, l3, l1, l7, (l2 + 40L));
+            i1 = F_97.F15705__La64_fparith_convert__anon_22263(m, l5, l1, l7, (l2 + 40L));
             j0 = ((long)(uint)i0 | ((long)(uint)i1 << (int)32L));
             goto L11;
             L14:;
             if (l12 == 0) goto L3;
-            i0 = F_97.F15700__La64_fparith_convert__anon_22263(m, l3, 5, l7, (l2 + 40L));
-            i1 = F_97.F15700__La64_fparith_convert__anon_22263(m, l5, 5, l7, (l2 + 40L));
+            i0 = F_97.F15705__La64_fparith_convert__anon_22263(m, l3, 5, l7, (l2 + 40L));
+            i1 = F_97.F15705__La64_fparith_convert__anon_22263(m, l5, 5, l7, (l2 + 40L));
             l4 = ((long)(uint)i0 | ((long)(uint)i1 << (int)32L));
             l3 = (long)(uint)l11;
             if (l9 == 0) goto L10;
@@ -32792,13 +34696,13 @@ internal static partial class F_97
             l5 = j0;
             goto L4;
             L12:;
-            i0 = F_98.F15751__La64_fparith_convert__anon_22261(m, (int)l3, l1, l7, (l2 + 40L));
+            i0 = F_98.F15756__La64_fparith_convert__anon_22261(m, (int)l3, l1, l7, (l2 + 40L));
             l10 = i0;
-            i0 = F_98.F15751__La64_fparith_convert__anon_22261(m, (int)(l3 >>> (int)32L), l1, l7, (l2 + 40L));
+            i0 = F_98.F15756__La64_fparith_convert__anon_22261(m, (int)(l3 >>> (int)32L), l1, l7, (l2 + 40L));
             l8 = i0;
-            i0 = F_98.F15751__La64_fparith_convert__anon_22261(m, (int)l5, l1, l7, (l2 + 40L));
+            i0 = F_98.F15756__La64_fparith_convert__anon_22261(m, (int)l5, l1, l7, (l2 + 40L));
             l13 = i0;
-            i1 = F_98.F15751__La64_fparith_convert__anon_22261(m, (int)(l5 >>> (int)32L), l1, l7, (l2 + 40L));
+            i1 = F_98.F15756__La64_fparith_convert__anon_22261(m, (int)(l5 >>> (int)32L), l1, l7, (l2 + 40L));
             j0 = (((long)(uint)l10 & 65535L) | ((((long)(uint)i1 << (int)48L) | (((long)(uint)l13 & 65535L) << (int)32L)) | (((long)(uint)l8 & 65535L) << (int)16L)));
             L11:;
             l4 = j0;
@@ -32812,7 +34716,7 @@ internal static partial class F_97
             l4 = 0L;
             goto L4;
             L5:;
-            F_97.F15701__La64_simd_fp_miscFp(m, (l2 + 44L), ((l8 != 0) ? 1 : 0), ((l13 != 0) ? 1 : 0), l10, l7);
+            F_97.F15706__La64_simd_fp_miscFp(m, (l2 + 44L), ((l8 != 0) ? 1 : 0), ((l13 != 0) ? 1 : 0), l10, l7);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l2, 60UL, 1);
             if (!(i0 != 0)) goto L17;
             if (!((l1 & 1077936128) != 4194304)) goto L20;
@@ -32827,7 +34731,7 @@ internal static partial class F_97
             L18:;
             if (!(l12 != 0)) goto L22;
             j4 = ((l9 != 0) ? 2L : 1L);
-            F_97.F15702__La64_simd_fp_mapUn__anon_21120(m, (l2 + 16L), (l2 + 44L), l3, l5, j4, l7, (l2 + 40L));
+            F_97.F15707__La64_simd_fp_mapUn__anon_21120(m, (l2 + 16L), (l2 + 44L), l3, l5, j4, l7, (l2 + 40L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 24UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l2 + 16UL);
@@ -32835,7 +34739,7 @@ internal static partial class F_97
             goto L15;
             L22:;
             j4 = ((l9 != 0) ? 4L : 2L);
-            F_97.F15703__La64_simd_fp_mapUn__anon_21121(m, l2, (l2 + 44L), l3, l5, j4, l7, (l2 + 40L));
+            F_97.F15708__La64_simd_fp_mapUn__anon_21121(m, l2, (l2 + 44L), l3, l5, j4, l7, (l2 + 40L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 8UL, 8);
             l4 = j0;
             j0 = *(long*)(M + (ulong)l2);
@@ -32890,7 +34794,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15699__La64_simd_arith_map1__anon_21952(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7)
+    internal static void F15704__La64_simd_arith_map1__anon_21952(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7)
     {
         unchecked
         {
@@ -33086,7 +34990,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15700__La64_fparith_convert__anon_22263(Kernel m, long l0, int l1, int l2, long l3)
+    internal static int F15705__La64_fparith_convert__anon_22263(Kernel m, long l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -33143,7 +35047,7 @@ internal static partial class F_97
             l2 = i0;
             l6 = ((l0 < 0L) ? 1 : 0);
             *(byte*)W.Ea64G(M, L, (ulong)l5, 12UL, 1) = (byte)l6;
-            i0 = F_97.F15713__La64_fparith_roundArm__anon_21409(m, l6, l2, l4, l1, ((l7 != 0) ? 1 : 0), l3);
+            i0 = F_98.F15718__La64_fparith_roundArm__anon_21409(m, l6, l2, l4, l1, ((l7 != 0) ? 1 : 0), l3);
             goto L1;
             L2:;
             if ((l2 & 33554432) != 0)
@@ -33160,7 +35064,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15701__La64_simd_fp_miscFp(Kernel m, long l0, int l1, int l2, int l3, int l4)
+    internal static void F15706__La64_simd_fp_miscFp(Kernel m, long l0, int l1, int l2, int l3, int l4)
     {
         unchecked
         {
@@ -33425,7 +35329,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15702__La64_simd_fp_mapUn__anon_21120(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5, long l6)
+    internal static void F15707__La64_simd_fp_mapUn__anon_21120(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5, long l6)
     {
         unchecked
         {
@@ -33654,7 +35558,7 @@ internal static partial class F_97
             L11:;
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 0UL, 1);
             i2 = (int)*(byte*)(M + (ulong)l1 + 1UL);
-            j0 = F_97.F15718__La64_fparith_roundInt__anon_21589(m, l7, i1, i2, l5, l6);
+            j0 = F_98.F15723__La64_fparith_roundInt__anon_21589(m, l7, i1, i2, l5, l6);
             l3 = j0;
             goto L1;
             L10:;
@@ -33807,11 +35711,11 @@ internal static partial class F_97
             l3 = (long)BitOperations.LeadingZeroCount((ulong)l7);
             l12 = (((int)l3 ^ 63) - l12);
             if (!(l3 == 0L)) goto L78;
-            j0 = F_97.F15720__La64_fparith_roundArm__anon_21632(m, l14, l12, ((l7 & 1L) | (l7 >>> (int)1L)), l15, l16, l6);
+            j0 = F_98.F15725__La64_fparith_roundArm__anon_21632(m, l14, l12, ((l7 & 1L) | (l7 >>> (int)1L)), l15, l16, l6);
             l3 = j0;
             goto L1;
             L78:;
-            j0 = F_97.F15720__La64_fparith_roundArm__anon_21632(m, l14, l12, (l7 << (int)(l3 - 1L)), l15, l16, l6);
+            j0 = F_98.F15725__La64_fparith_roundArm__anon_21632(m, l14, l12, (l7 << (int)(l3 - 1L)), l15, l16, l6);
             l3 = j0;
             goto L1;
             L8:;
@@ -34137,7 +36041,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15703__La64_simd_fp_mapUn__anon_21121(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5, long l6)
+    internal static void F15708__La64_simd_fp_mapUn__anon_21121(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5, long l6)
     {
         unchecked
         {
@@ -34366,7 +36270,7 @@ internal static partial class F_97
             L11:;
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 0UL, 1);
             i2 = (int)*(byte*)(M + (ulong)l1 + 1UL);
-            i0 = F_97.F15711__La64_fparith_roundInt__anon_21195(m, l7, i1, i2, l5, l6);
+            i0 = F_98.F15716__La64_fparith_roundInt__anon_21195(m, l7, i1, i2, l5, l6);
             l8 = i0;
             goto L1;
             L10:;
@@ -34992,7 +36896,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15704__La64_simd_fp_bin__anon_21929(Kernel m, int l0, long l1, long l2, long l3, int l4, long l5)
+    internal static long F15709__La64_simd_fp_bin__anon_21929(Kernel m, int l0, long l1, long l2, long l3, int l4, long l5)
     {
         unchecked
         {
@@ -35090,19 +36994,19 @@ internal static partial class F_97
             }
             }
             L27:;
-            j0 = F_98.F15736__La64_fparith_add__anon_21999(m, l1, l2, l4, l5);
+            j0 = F_98.F15741__La64_fparith_add__anon_21999(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L26:;
-            j0 = F_98.F15737__La64_fparith_sub__anon_22000(m, l1, l2, l4, l5);
+            j0 = F_98.F15742__La64_fparith_sub__anon_22000(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L25:;
-            j0 = F_98.F15738__La64_fparith_mul__anon_22001(m, l1, l2, l4, l5);
+            j0 = F_98.F15743__La64_fparith_mul__anon_22001(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L24:;
-            j0 = F_98.F15739__La64_fparith_div__anon_22002(m, l1, l2, l4, l5);
+            j0 = F_98.F15744__La64_fparith_div__anon_22002(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L23:;
@@ -35121,15 +37025,15 @@ internal static partial class F_97
             l2 = (l2 & long.MinValue);
             goto L1;
             L22:;
-            j0 = F_98.F15737__La64_fparith_sub__anon_22000(m, l1, l2, l4, l5);
+            j0 = F_98.F15742__La64_fparith_sub__anon_22000(m, l1, l2, l4, l5);
             l3 = (j0 & 9223372036854775807L);
             goto L0;
             L21:;
-            j0 = F_98.F15740__La64_fparith_max__anon_22004(m, l1, l2, l4, l5);
+            j0 = F_98.F15745__La64_fparith_max__anon_22004(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L20:;
-            j0 = F_98.F15741__La64_fparith_min__anon_22005(m, l1, l2, l4, l5);
+            j0 = F_98.F15746__La64_fparith_min__anon_22005(m, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L19:;
@@ -35139,13 +37043,13 @@ internal static partial class F_97
             if ((l1 & 2251799813685248L) == 0L) goto L29;
             j1 = ((l3 == 0L) ? (-4503599627370496L) : l1);
             j0 = (((ulong)l6 < (ulong)9218868437227405313L) ? (-4503599627370496L) : j1);
-            j0 = F_98.F15740__La64_fparith_max__anon_22004(m, j0, l2, l4, l5);
+            j0 = F_98.F15745__La64_fparith_max__anon_22004(m, j0, l2, l4, l5);
             l3 = j0;
             goto L0;
             L29:;
             j1 = ((l3 != 0L) ? (-4503599627370496L) : l2);
             j1 = (((ulong)l6 > (ulong)9218868437227405312L) ? j1 : l2);
-            j0 = F_98.F15740__La64_fparith_max__anon_22004(m, l1, j1, l4, l5);
+            j0 = F_98.F15745__La64_fparith_max__anon_22004(m, l1, j1, l4, l5);
             l3 = j0;
             goto L0;
             L18:;
@@ -35155,13 +37059,13 @@ internal static partial class F_97
             if ((l1 & 2251799813685248L) == 0L) goto L30;
             j1 = ((l3 == 0L) ? 9218868437227405312L : l1);
             j0 = (((ulong)l6 < (ulong)9218868437227405313L) ? 9218868437227405312L : j1);
-            j0 = F_98.F15741__La64_fparith_min__anon_22005(m, j0, l2, l4, l5);
+            j0 = F_98.F15746__La64_fparith_min__anon_22005(m, j0, l2, l4, l5);
             l3 = j0;
             goto L0;
             L30:;
             j1 = ((l3 != 0L) ? 9218868437227405312L : l2);
             j1 = (((ulong)l6 > (ulong)9218868437227405312L) ? j1 : l2);
-            j0 = F_98.F15741__La64_fparith_min__anon_22005(m, l1, j1, l4, l5);
+            j0 = F_98.F15746__La64_fparith_min__anon_22005(m, l1, j1, l4, l5);
             l3 = j0;
             goto L0;
             L17:;
@@ -35270,11 +37174,11 @@ internal static partial class F_97
             l2 = (l2 & long.MinValue);
             goto L8;
             L10:;
-            j0 = F_98.F15742__La64_fparith_mulAdd__anon_22011(m, l3, l1, l2, l4, l5);
+            j0 = F_98.F15747__La64_fparith_mulAdd__anon_22011(m, l3, l1, l2, l4, l5);
             l3 = j0;
             goto L0;
             L9:;
-            j0 = F_98.F15742__La64_fparith_mulAdd__anon_22011(m, l3, (l1 ^ long.MinValue), l2, l4, l5);
+            j0 = F_98.F15747__La64_fparith_mulAdd__anon_22011(m, l3, (l1 ^ long.MinValue), l2, l4, l5);
             l3 = j0;
             goto L0;
             L8:;
@@ -35327,10 +37231,10 @@ internal static partial class F_97
             *(int*)W.Ea64G(M, L, (ulong)l7, 12UL, 4) = 0;
             l2 = (l2 - 4503599627370496L);
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4609434218613702656L, i3, (l7 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4609434218613702656L, i3, (l7 + 12L));
             l3 = j0;
             if ((ulong)(l3 & 9223372036854775807L) >= (ulong)4503599627370497L) goto L50;
-            j0 = F_98.F15744__La64_fparith_tiny__anon_22026(m, l3, (l7 + 12L), l6, l2, 4609434218613702656L, l4);
+            j0 = F_98.F15749__La64_fparith_tiny__anon_22026(m, l3, (l7 + 12L), l6, l2, 4609434218613702656L, l4);
             l3 = j0;
             goto L50;
             L52:;
@@ -35338,10 +37242,10 @@ internal static partial class F_97
             *(int*)W.Ea64G(M, L, (ulong)l7, 12UL, 4) = 0;
             l1 = (l6 - 4503599627370496L);
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, 4609434218613702656L, i3, (l7 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, 4609434218613702656L, i3, (l7 + 12L));
             l3 = j0;
             if (!((ulong)(l3 & 9223372036854775807L) < (ulong)4503599627370497L)) goto L56;
-            j0 = F_98.F15744__La64_fparith_tiny__anon_22026(m, l3, (l7 + 12L), l1, l2, 4609434218613702656L, l4);
+            j0 = F_98.F15749__La64_fparith_tiny__anon_22026(m, l3, (l7 + 12L), l1, l2, 4609434218613702656L, l4);
             l3 = j0;
             L56:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4);
@@ -35355,10 +37259,10 @@ internal static partial class F_97
             L54:;
             *(int*)W.Ea64G(M, L, (ulong)l7, 12UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4613937818241073152L, i3, (l7 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4613937818241073152L, i3, (l7 + 12L));
             l1 = j0;
             if (!((ulong)(l1 & 9223372036854775807L) < (ulong)4503599627370497L)) goto L58;
-            j0 = F_98.F15744__La64_fparith_tiny__anon_22026(m, l1, (l7 + 12L), l6, l2, 4613937818241073152L, l4);
+            j0 = F_98.F15749__La64_fparith_tiny__anon_22026(m, l1, (l7 + 12L), l6, l2, 4613937818241073152L, l4);
             l1 = j0;
             L58:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4);
@@ -35427,7 +37331,7 @@ internal static partial class F_97
             L70:;
             *(int*)W.Ea64G(M, L, (ulong)l7, 8UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l4 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4611686018427387904L, i3, (l7 + 8L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4611686018427387904L, i3, (l7 + 8L));
             l3 = j0;
             l1 = (l3 & 9223372036854775807L);
             if (!((ulong)l1 >= (ulong)4503599627370497L)) goto L73;
@@ -35446,7 +37350,7 @@ internal static partial class F_97
             l4 = i0;
             if ((l4 & 1) == 0) goto L71;
             *(int*)(M + (ulong)l7 + 12UL) = 0;
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4611686018427387904L, 1, (l7 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l6, l2, 4611686018427387904L, 1, (l7 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L71;
             L74:;
             if (!(l0 != 0)) goto L78;
@@ -35596,13 +37500,13 @@ internal static partial class F_97
             L107:;
             l10 = 1;
             L106:;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, l10, (l7 + 8L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, l10, (l7 + 8L));
             l3 = j0;
             goto L104;
             L105:;
             l3 = BitConverter.DoubleToInt64Bits((BitConverter.Int64BitsToDouble(l1) * BitConverter.Int64BitsToDouble(l2)));
             if (!((ulong)(((l3 >>> (int)52L) & 2046L) - 2L) >= (ulong)2044L)) goto L110;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, 0, (l7 + 8L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, 0, (l7 + 8L));
             l3 = j0;
             goto L104;
             L110:;
@@ -35636,7 +37540,7 @@ internal static partial class F_97
             l4 = i0;
             if ((l4 & 1) == 0) goto L111;
             *(int*)(M + (ulong)l7 + 12UL) = 0;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, 1, (l7 + 12L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l1, l2, 1, (l7 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L111;
             L114:;
             if (!(l0 != 0)) goto L118;
@@ -35659,7 +37563,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15705__La64_simd_int_dot(Kernel m, long l0, long l1, long l2, long l3, long l4, long l5, long l6, int l7, long l8)
+    internal static void F15710__La64_simd_int_dot(Kernel m, long l0, long l1, long l2, long l3, long l4, long l5, long l6, int l7, long l8)
     {
         unchecked
         {
@@ -35713,7 +37617,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15706__La64_simd_fp_mapBin__anon_21716(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9, int l10, long l11)
+    internal static void F15711__La64_simd_fp_mapBin__anon_21716(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9, int l10, long l11)
     {
         unchecked
         {
@@ -35734,7 +37638,7 @@ internal static partial class F_97
             L1:;
             i2 = (int)l4;
             L0:;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l14, l10, l11);
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l14, l10, l11);
             l14 = i0;
             if ((ulong)l9 < (ulong)2L) goto L2;
             l12 = (int)(l6 >>> (int)32L);
@@ -35747,7 +37651,7 @@ internal static partial class F_97
             L4:;
             i2 = (int)(l4 >>> (int)32L);
             L3:;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l12, l10, l11);
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l12, l10, l11);
             l15 = i0;
             if (!(l9 == 2L)) goto L6;
             l12 = 0;
@@ -35763,7 +37667,7 @@ internal static partial class F_97
             L8:;
             i2 = (int)l5;
             L7:;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l12, l10, l11);
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l12, l10, l11);
             l12 = i0;
             if ((ulong)l9 < (ulong)4L) goto L2;
             l13 = (int)(l7 >>> (int)32L);
@@ -35776,7 +37680,7 @@ internal static partial class F_97
             L10:;
             i2 = (int)(l5 >>> (int)32L);
             L9:;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l13, l10, l11);
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, i0, i1, i2, l13, l10, l11);
             l13 = i0;
             L2:;
             *(int*)W.Ea64G(M, L, (ulong)l0, 12UL, 4) = l13;
@@ -35787,7 +37691,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15707__La64_simd_long_longOpS(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6, long l7, long l8, int l9, long l10, int l11, long l12)
+    internal static void F15712__La64_simd_long_longOpS(Kernel m, long l0, int l1, int l2, long l3, long l4, long l5, long l6, long l7, long l8, int l9, long l10, int l11, long l12)
     {
         unchecked
         {
@@ -37774,7 +39678,11 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15708__La64_simd_int_map2__anon_21132(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
+}
+
+internal static partial class F_98
+{
+    internal static void F15713__La64_simd_int_map2__anon_21132(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
     {
         unchecked
         {
@@ -38328,7 +40236,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15709__La64_simd_int_map2__anon_21133(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
+    internal static void F15714__La64_simd_int_map2__anon_21133(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
     {
         unchecked
         {
@@ -38866,7 +40774,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15710__La64_fparith_sqrt__anon_21186(Kernel m, int l0, int l1, long l2)
+    internal static int F15715__La64_fparith_sqrt__anon_21186(Kernel m, int l0, int l1, long l2)
     {
         unchecked
         {
@@ -39002,7 +40910,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15711__La64_fparith_roundInt__anon_21195(Kernel m, int l0, int l1, int l2, int l3, long l4)
+    internal static int F15716__La64_fparith_roundInt__anon_21195(Kernel m, int l0, int l1, int l2, int l3, long l4)
     {
         unchecked
         {
@@ -39116,7 +41024,7 @@ internal static partial class F_97
             l3 = 0;
             *(int*)W.Ea64G(M, L, (ulong)l8, 12UL, 4) = 0;
             l6 = (long)BitOperations.LeadingZeroCount((ulong)l5);
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, (l0 >>> 31), ((int)l6 ^ 63), (l5 << (int)(l6 - 1L)), 0, (l8 + 12L));
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, (l0 >>> 31), ((int)l6 ^ 63), (l5 << (int)(l6 - 1L)), 0, (l8 + 12L));
             l0 = i0;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4);
             l9 = i0;
@@ -39131,7 +41039,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15712__La64_fparith_toFixed__anon_21202(Kernel m, int l0, int l1, int l2, int l3, int l4, int l5, long l6)
+    internal static long F15717__La64_fparith_toFixed__anon_21202(Kernel m, int l0, int l1, int l2, int l3, int l4, int l5, long l6)
     {
         unchecked
         {
@@ -39268,7 +41176,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15713__La64_fparith_roundArm__anon_21409(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
+    internal static int F15718__La64_fparith_roundArm__anon_21409(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
     {
         unchecked
         {
@@ -39433,7 +41341,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15714__La64_simd_int_map2__anon_21134(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
+    internal static void F15719__La64_simd_int_map2__anon_21134(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
     {
         unchecked
         {
@@ -40410,7 +42318,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15715__Lcpu_fpu_Fmt_u32__roundPack(Kernel m, int l0, int l1, long l2, int l3, long l4)
+    internal static int F15720__Lcpu_fpu_Fmt_u32__roundPack(Kernel m, int l0, int l1, long l2, int l3, long l4)
     {
         unchecked
         {
@@ -40626,7 +42534,7 @@ internal static partial class F_97
         }
     }
 
-    internal static void F15716__La64_simd_int_map2__anon_21131(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
+    internal static void F15721__La64_simd_int_map2__anon_21131(Kernel m, long l0, int l1, long l2, long l3, long l4, long l5, long l6, long l7, long l8, long l9)
     {
         unchecked
         {
@@ -41137,7 +43045,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15717__La64_fparith_sqrt__anon_21587(Kernel m, long l0, int l1, long l2)
+    internal static long F15722__La64_fparith_sqrt__anon_21587(Kernel m, long l0, int l1, long l2)
     {
         unchecked
         {
@@ -41273,7 +43181,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15718__La64_fparith_roundInt__anon_21589(Kernel m, long l0, int l1, int l2, int l3, long l4)
+    internal static long F15723__La64_fparith_roundInt__anon_21589(Kernel m, long l0, int l1, int l2, int l3, long l4)
     {
         unchecked
         {
@@ -41387,7 +43295,7 @@ internal static partial class F_97
             *(int*)W.Ea64G(M, L, (ulong)l8, 12UL, 4) = 0;
             i0 = (int)(l0 >>> (int)63L);
             l0 = (long)BitOperations.LeadingZeroCount((ulong)l5);
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, i0, ((int)l0 ^ 63), (l5 << (int)(l0 - 1L)), 0, (l8 + 12L));
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, i0, ((int)l0 ^ 63), (l5 << (int)(l0 - 1L)), 0, (l8 + 12L));
             l0 = j0;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4);
             l2 = i0;
@@ -41402,7 +43310,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15719__La64_fparith_toFixed__anon_21591(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, long l6)
+    internal static long F15724__La64_fparith_toFixed__anon_21591(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, long l6)
     {
         unchecked
         {
@@ -41540,7 +43448,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15720__La64_fparith_roundArm__anon_21632(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
+    internal static long F15725__La64_fparith_roundArm__anon_21632(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
     {
         unchecked
         {
@@ -41690,7 +43598,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15721__Lcpu_fpu_Fmt_u64__roundPack(Kernel m, int l0, int l1, long l2, int l3, long l4)
+    internal static long F15726__Lcpu_fpu_Fmt_u64__roundPack(Kernel m, int l0, int l1, long l2, int l3, long l4)
     {
         unchecked
         {
@@ -41907,7 +43815,7 @@ internal static partial class F_97
         }
     }
 
-    internal static long F15722__La64_common_replicate(Kernel m, long l0, int l1)
+    internal static long F15727__La64_common_replicate(Kernel m, long l0, int l1)
     {
         unchecked
         {
@@ -41941,7 +43849,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15723__La64_fparith_add__anon_21766(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15728__La64_fparith_add__anon_21766(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42041,7 +43949,7 @@ internal static partial class F_97
             L16:;
             l4 = 1;
             L15:;
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, l4, (l8 + 8L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, l4, (l8 + 8L));
             l2 = i0;
             goto L13;
             L14:;
@@ -42051,7 +43959,7 @@ internal static partial class F_97
             l12 = W.Demote(l10);
             l2 = BitConverter.SingleToInt32Bits(l12);
             if (!((uint)(((l2 >>> 23) & 254) - 2) >= (uint)252)) goto L19;
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, 0, (l8 + 8L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, 0, (l8 + 8L));
             l2 = i0;
             goto L13;
             L19:;
@@ -42080,7 +43988,7 @@ internal static partial class F_97
             l4 = i0;
             if ((l4 & 1) == 0) goto L22;
             *(int*)(M + (ulong)l8 + 12UL) = 0;
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, 1, (l8 + 12L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l1, 1, (l8 + 12L));
             if ((i0 & 2139095040) != 0) goto L22;
             L25:;
             if (!(l5 != 0)) goto L29;
@@ -42103,7 +44011,7 @@ internal static partial class F_97
         }
     }
 
-    internal static int F15724__La64_fparith_sub__anon_21769(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15729__La64_fparith_sub__anon_21769(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42204,7 +44112,7 @@ internal static partial class F_97
             l6 = 1;
             L15:;
             l5 = (l1 ^ int.MinValue);
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, l6, (l4 + 8L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, l6, (l4 + 8L));
             l1 = i0;
             goto L13;
             L14:;
@@ -42215,7 +44123,7 @@ internal static partial class F_97
             l12 = W.Demote(l10);
             l1 = BitConverter.SingleToInt32Bits(l12);
             if (!((uint)(((l1 >>> 23) & 254) - 2) >= (uint)252)) goto L19;
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, 0, (l4 + 8L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, 0, (l4 + 8L));
             l1 = i0;
             goto L13;
             L19:;
@@ -42244,7 +44152,7 @@ internal static partial class F_97
             l2 = i0;
             if ((l2 & 1) == 0) goto L22;
             *(int*)(M + (ulong)l4 + 12UL) = 0;
-            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, 1, (l4 + 12L));
+            i0 = F_98.F15740__Lcpu_fpu_Fmt_u32__addSlow(m, l0, l5, 1, (l4 + 12L));
             if ((i0 & 2139095040) != 0) goto L22;
             L25:;
             if (!(l7 != 0)) goto L29;
@@ -42267,11 +44175,7 @@ internal static partial class F_97
         }
     }
 
-}
-
-internal static partial class F_98
-{
-    internal static int F15725__La64_fparith_mul__anon_21772(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15730__La64_fparith_mul__anon_21772(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42368,7 +44272,7 @@ internal static partial class F_98
             L16:;
             l4 = 1;
             L15:;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, l4, (l8 + 8L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, l4, (l8 + 8L));
             l2 = i0;
             goto L13;
             L14:;
@@ -42376,7 +44280,7 @@ internal static partial class F_98
             l10 = W.Demote(l9);
             l2 = BitConverter.SingleToInt32Bits(l10);
             if (!((uint)(((l2 >>> 23) & 254) - 2) >= (uint)252)) goto L19;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, 0, (l8 + 8L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, 0, (l8 + 8L));
             l2 = i0;
             goto L13;
             L19:;
@@ -42400,7 +44304,7 @@ internal static partial class F_98
             l4 = i0;
             if ((l4 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l8 + 12UL) = 0;
-            i0 = F_98.F15732__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, 1, (l8 + 12L));
+            i0 = F_98.F15737__Lcpu_fpu_Fmt_u32__mulSlow(m, l0, l1, 1, (l8 + 12L));
             if ((i0 & 2139095040) != 0) goto L20;
             L23:;
             if (!(l5 != 0)) goto L27;
@@ -42423,7 +44327,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15726__La64_fparith_div__anon_21775(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15731__La64_fparith_div__anon_21775(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42521,7 +44425,7 @@ internal static partial class F_98
             L16:;
             l4 = 1;
             L15:;
-            i0 = F_98.F15734__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, l4, (l8 + 8L));
+            i0 = F_98.F15739__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, l4, (l8 + 8L));
             l2 = i0;
             goto L13;
             L14:;
@@ -42530,7 +44434,7 @@ internal static partial class F_98
             l11 = (l9 / l10);
             l2 = BitConverter.SingleToInt32Bits(l11);
             if (!((uint)(((l2 >>> 23) & 254) - 2) >= (uint)252)) goto L19;
-            i0 = F_98.F15734__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, 0, (l8 + 8L));
+            i0 = F_98.F15739__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, 0, (l8 + 8L));
             l2 = i0;
             goto L13;
             L19:;
@@ -42554,7 +44458,7 @@ internal static partial class F_98
             l4 = i0;
             if ((l4 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l8 + 12UL) = 0;
-            i0 = F_98.F15734__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, 1, (l8 + 12L));
+            i0 = F_98.F15739__Lcpu_fpu_Fmt_u32__divSlow(m, l0, l1, 1, (l8 + 12L));
             if ((i0 & 2139095040) != 0) goto L20;
             L23:;
             if (!(l5 != 0)) goto L27;
@@ -42577,7 +44481,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15727__La64_fparith_max__anon_21781(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15732__La64_fparith_max__anon_21781(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42652,7 +44556,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15728__La64_fparith_min__anon_21784(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15733__La64_fparith_min__anon_21784(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -42727,7 +44631,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15729__La64_fparith_mulAdd__anon_21802(Kernel m, int l0, int l1, int l2, int l3, long l4)
+    internal static int F15734__La64_fparith_mulAdd__anon_21802(Kernel m, int l0, int l1, int l2, int l3, long l4)
     {
         unchecked
         {
@@ -42778,7 +44682,7 @@ internal static partial class F_98
             L8:;
             *(int*)W.Ea64G(M, L, (ulong)l11, 8UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l3 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, l0, i3, (l11 + 8L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, l0, i3, (l11 + 8L));
             l3 = i0;
             l5 = (l3 & 2147483647);
             if ((uint)l5 < (uint)8388609) goto L6;
@@ -42800,7 +44704,7 @@ internal static partial class F_98
             l5 = i0;
             if ((l5 & 1) == 0) goto L5;
             *(int*)(M + (ulong)l11 + 12UL) = 0;
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, l0, 1, (l11 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l1, l2, l0, 1, (l11 + 12L));
             if ((i0 & 2139095040) != 0) goto L5;
             L10:;
             if (!(l6 != 0)) goto L14;
@@ -42868,7 +44772,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15730__Lcpu_fpu_Fmt_u32__fma(Kernel m, int l0, int l1, int l2, int l3, long l4)
+    internal static int F15735__Lcpu_fpu_Fmt_u32__fma(Kernel m, int l0, int l1, int l2, int l3, long l4)
     {
         unchecked
         {
@@ -42930,7 +44834,7 @@ internal static partial class F_98
             goto L0;
             L11:;
             if (!(l3 != 0)) goto L13;
-            i0 = F_98.F15733__Lcpu_fpu_Fmt_u32__fmaSlow(m, l0, l1, l2, l3, l4);
+            i0 = F_98.F15738__Lcpu_fpu_Fmt_u32__fmaSlow(m, l0, l1, l2, l3, l4);
             l2 = i0;
             goto L0;
             L13:;
@@ -42965,7 +44869,7 @@ internal static partial class F_98
             L15:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l12, 12UL, 1);
             if (!(i0 == 0)) goto L21;
-            i0 = F_98.F15733__Lcpu_fpu_Fmt_u32__fmaSlow(m, l0, l1, l2, 0, l4);
+            i0 = F_98.F15738__Lcpu_fpu_Fmt_u32__fmaSlow(m, l0, l1, l2, 0, l4);
             l2 = i0;
             goto L0;
             L21:;
@@ -42990,7 +44894,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15731__La64_fparith_tiny__anon_21840(Kernel m, int l0, long l1, int l2, int l3, int l4, int l5)
+    internal static int F15736__La64_fparith_tiny__anon_21840(Kernel m, int l0, long l1, int l2, int l3, int l4, int l5)
     {
         unchecked
         {
@@ -43013,7 +44917,7 @@ internal static partial class F_98
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 0UL, 1);
             if ((i0 & 1) == 0) goto L0;
             *(int*)W.Ea64G(M, L, (ulong)l6, 12UL, 4) = 0;
-            i0 = F_98.F15730__Lcpu_fpu_Fmt_u32__fma(m, l2, l3, l4, 1, (l6 + 12L));
+            i0 = F_98.F15735__Lcpu_fpu_Fmt_u32__fma(m, l2, l3, l4, 1, (l6 + 12L));
             if ((i0 & 2139095040) != 0) goto L0;
             L1:;
             if (!((l5 & 16777216) != 0)) goto L5;
@@ -43031,7 +44935,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15732__Lcpu_fpu_Fmt_u32__mulSlow(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15737__Lcpu_fpu_Fmt_u32__mulSlow(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -43122,12 +45026,12 @@ internal static partial class F_98
             j0 = ((long)(uint)(((l6 & 4611686018427387903L) != 0L) ? 1 : 0) | ((l4 << (int)2L) | (l9 >>> (int)62L)));
             L15:;
             l4 = j0;
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, (l15 >>> 31), l0, l4, l2, l3);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, (l15 >>> 31), l0, l4, l2, l3);
             return i0;
         }
     }
 
-    internal static int F15733__Lcpu_fpu_Fmt_u32__fmaSlow(Kernel m, int l0, int l1, int l2, int l3, long l4)
+    internal static int F15738__Lcpu_fpu_Fmt_u32__fmaSlow(Kernel m, int l0, int l1, int l2, int l3, long l4)
     {
         unchecked
         {
@@ -43195,7 +45099,7 @@ internal static partial class F_98
             j0 = ((long)(uint)(((l9 & 4611686018427387903L) != 0L) ? 1 : 0) | ((l5 << (int)2L) | (l12 >>> (int)62L)));
             L9:;
             l5 = j0;
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, (l0 >>> 31), l1, l5, l3, l4);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, (l0 >>> 31), l1, l5, l3, l4);
             goto L6;
             L8:;
             l8 = (long)(uint)(l2 & 8388607);
@@ -43326,7 +45230,7 @@ internal static partial class F_98
             L38:;
             l5 = (l6 | ((long)(uint)(((l5 != 0L) ? 1 : 0) | l14) & 1L));
             L37:;
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, l1, ((l0 + l2) - 124), l5, l3, l4);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, l1, ((l0 + l2) - 124), l5, l3, l4);
             L6:;
             l0 = i0;
             m.G0 = (l11 + 16L);
@@ -43334,7 +45238,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15734__Lcpu_fpu_Fmt_u32__divSlow(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15739__Lcpu_fpu_Fmt_u32__divSlow(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -43420,7 +45324,7 @@ internal static partial class F_98
             l6 = ((long)(uint)l9 | ((l6 << (int)2L) | j2));
             l0 = (l0 - 2);
             if (l0 != 0) goto L15;
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, (l10 >>> 31), ((l7 + l8) - l11), (l6 | (long)(uint)((l5 != 0L) ? 1 : 0)), l2, l3);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, (l10 >>> 31), ((l7 + l8) - l11), (l6 | (long)(uint)((l5 != 0L) ? 1 : 0)), l2, l3);
             return i0;
             L1:;
             *(int*)W.Ea64G(M, L, (ulong)l3, 0UL, 4) = (l0 | 16);
@@ -43432,7 +45336,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15735__Lcpu_fpu_Fmt_u32__addSlow(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15740__Lcpu_fpu_Fmt_u32__addSlow(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -43624,7 +45528,7 @@ internal static partial class F_98
             if (!(l1 == l34)) goto L25;
             l4 = (l4 + l5);
             j2 = ((l4 < 0L) ? ((l4 & 1L) | (l4 >>> (int)1L)) : l4);
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, l31, (l0 + (int)(l4 >>> (int)63L)), j2, l2, l3);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, l31, (l0 + (int)(l4 >>> (int)63L)), j2, l2, l3);
             l0 = i0;
             goto L0;
             L25:;
@@ -43635,7 +45539,7 @@ internal static partial class F_98
             L27:;
             l4 = (l4 - l5);
             l1 = ((int)(long)BitOperations.LeadingZeroCount((ulong)l4) + 63);
-            i0 = F_97.F15715__Lcpu_fpu_Fmt_u32__roundPack(m, l31, (l0 - (l1 & 63)), (l4 << (int)(long)(uint)l1), l2, l3);
+            i0 = F_98.F15720__Lcpu_fpu_Fmt_u32__roundPack(m, l31, (l0 - (l1 & 63)), (l4 << (int)(long)(uint)l1), l2, l3);
             l0 = i0;
             goto L0;
             L6:;
@@ -43650,7 +45554,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15736__La64_fparith_add__anon_21999(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15741__La64_fparith_add__anon_21999(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -43751,7 +45655,7 @@ internal static partial class F_98
             L16:;
             l9 = 1;
             L15:;
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, l9, (l5 + 8L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, l9, (l5 + 8L));
             l4 = j0;
             goto L13;
             L14:;
@@ -43760,7 +45664,7 @@ internal static partial class F_98
             l13 = (l12 + l11);
             l4 = BitConverter.DoubleToInt64Bits(l13);
             if (!((ulong)(((l4 >>> (int)52L) & 2046L) - 2L) >= (ulong)2044L)) goto L19;
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, 0, (l5 + 8L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, 0, (l5 + 8L));
             l4 = j0;
             goto L13;
             L19:;
@@ -43787,7 +45691,7 @@ internal static partial class F_98
             l2 = i0;
             if ((l2 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l5 + 12UL) = 0;
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, 1, (l5 + 12L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l1, 1, (l5 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L20;
             L23:;
             if (!(l10 != 0)) goto L27;
@@ -43810,7 +45714,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15737__La64_fparith_sub__anon_22000(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15742__La64_fparith_sub__anon_22000(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -43912,7 +45816,7 @@ internal static partial class F_98
             l9 = 1;
             L15:;
             l5 = (l1 ^ long.MinValue);
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, l9, (l4 + 8L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, l9, (l4 + 8L));
             l1 = j0;
             goto L13;
             L14:;
@@ -43922,7 +45826,7 @@ internal static partial class F_98
             l13 = (l12 + l11);
             l1 = BitConverter.DoubleToInt64Bits(l13);
             if (!((ulong)(((l1 >>> (int)52L) & 2046L) - 2L) >= (ulong)2044L)) goto L19;
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, 0, (l4 + 8L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, 0, (l4 + 8L));
             l1 = j0;
             goto L13;
             L19:;
@@ -43949,7 +45853,7 @@ internal static partial class F_98
             l2 = i0;
             if ((l2 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l4 + 12UL) = 0;
-            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, 1, (l4 + 12L));
+            j0 = F_98.F15753__Lcpu_fpu_Fmt_u64__addSlow(m, l0, l5, 1, (l4 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L20;
             L23:;
             if (!(l10 != 0)) goto L27;
@@ -43972,7 +45876,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15738__La64_fparith_mul__anon_22001(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15743__La64_fparith_mul__anon_22001(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -44069,13 +45973,13 @@ internal static partial class F_98
             L16:;
             l9 = 1;
             L15:;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, l9, (l6 + 8L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, l9, (l6 + 8L));
             l5 = j0;
             goto L13;
             L14:;
             l5 = BitConverter.DoubleToInt64Bits((BitConverter.Int64BitsToDouble(l0) * BitConverter.Int64BitsToDouble(l1)));
             if (!((ulong)(((l5 >>> (int)52L) & 2046L) - 2L) >= (ulong)2044L)) goto L19;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, 0, (l6 + 8L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, 0, (l6 + 8L));
             l5 = j0;
             goto L13;
             L19:;
@@ -44109,7 +46013,7 @@ internal static partial class F_98
             l2 = i0;
             if ((l2 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l6 + 12UL) = 0;
-            j0 = F_98.F15745__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, 1, (l6 + 12L));
+            j0 = F_98.F15750__Lcpu_fpu_Fmt_u64__mulSlow(m, l0, l1, 1, (l6 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L20;
             L23:;
             if (!(l10 != 0)) goto L27;
@@ -44132,7 +46036,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15739__La64_fparith_div__anon_22002(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15744__La64_fparith_div__anon_22002(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -44229,13 +46133,13 @@ internal static partial class F_98
             L16:;
             l9 = 1;
             L15:;
-            j0 = F_98.F15747__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, l9, (l6 + 8L));
+            j0 = F_98.F15752__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, l9, (l6 + 8L));
             l5 = j0;
             goto L13;
             L14:;
             l5 = BitConverter.DoubleToInt64Bits((BitConverter.Int64BitsToDouble(l0) / BitConverter.Int64BitsToDouble(l1)));
             if (!((ulong)(((l5 >>> (int)52L) & 2046L) - 2L) >= (ulong)2044L)) goto L19;
-            j0 = F_98.F15747__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, 0, (l6 + 8L));
+            j0 = F_98.F15752__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, 0, (l6 + 8L));
             l5 = j0;
             goto L13;
             L19:;
@@ -44267,7 +46171,7 @@ internal static partial class F_98
             l2 = i0;
             if ((l2 & 1) == 0) goto L20;
             *(int*)(M + (ulong)l6 + 12UL) = 0;
-            j0 = F_98.F15747__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, 1, (l6 + 12L));
+            j0 = F_98.F15752__Lcpu_fpu_Fmt_u64__divSlow(m, l0, l1, 1, (l6 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L20;
             L23:;
             if (!(l10 != 0)) goto L27;
@@ -44290,7 +46194,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15740__La64_fparith_max__anon_22004(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15745__La64_fparith_max__anon_22004(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -44366,7 +46270,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15741__La64_fparith_min__anon_22005(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15746__La64_fparith_min__anon_22005(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -44442,7 +46346,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15742__La64_fparith_mulAdd__anon_22011(Kernel m, long l0, long l1, long l2, int l3, long l4)
+    internal static long F15747__La64_fparith_mulAdd__anon_22011(Kernel m, long l0, long l1, long l2, int l3, long l4)
     {
         unchecked
         {
@@ -44496,7 +46400,7 @@ internal static partial class F_98
             L8:;
             *(int*)W.Ea64G(M, L, (ulong)l6, 8UL, 4) = 0;
             i3 = *(int*)W.Ea64G(M, L, (ulong)((long)(uint)(((l3 >>> 22) & 3) ^ 2) << (int)2L), 949352UL, 4);
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, l0, i3, (l6 + 8L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, l0, i3, (l6 + 8L));
             l5 = j0;
             l7 = (l5 & 9223372036854775807L);
             if ((ulong)l7 < (ulong)4503599627370497L) goto L6;
@@ -44518,7 +46422,7 @@ internal static partial class F_98
             l3 = i0;
             if ((l3 & 1) == 0) goto L5;
             *(int*)(M + (ulong)l6 + 12UL) = 0;
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, l0, 1, (l6 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l1, l2, l0, 1, (l6 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L5;
             L10:;
             if (!(l12 != 0)) goto L14;
@@ -44586,7 +46490,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15743__Lcpu_fpu_Fmt_u64__fma(Kernel m, long l0, long l1, long l2, int l3, long l4)
+    internal static long F15748__Lcpu_fpu_Fmt_u64__fma(Kernel m, long l0, long l1, long l2, int l3, long l4)
     {
         unchecked
         {
@@ -44648,7 +46552,7 @@ internal static partial class F_98
             goto L0;
             L11:;
             if (!(l3 != 0)) goto L13;
-            j0 = F_98.F15746__Lcpu_fpu_Fmt_u64__fmaSlow(m, l0, l1, l2, l3, l4);
+            j0 = F_98.F15751__Lcpu_fpu_Fmt_u64__fmaSlow(m, l0, l1, l2, l3, l4);
             l2 = j0;
             goto L0;
             L13:;
@@ -44737,7 +46641,7 @@ internal static partial class F_98
             L14:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 8UL, 1);
             if (!(i0 == 0)) goto L32;
-            j0 = F_98.F15746__Lcpu_fpu_Fmt_u64__fmaSlow(m, l0, l1, l2, 0, l4);
+            j0 = F_98.F15751__Lcpu_fpu_Fmt_u64__fmaSlow(m, l0, l1, l2, 0, l4);
             l2 = j0;
             goto L0;
             L32:;
@@ -44762,7 +46666,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15744__La64_fparith_tiny__anon_22026(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5)
+    internal static long F15749__La64_fparith_tiny__anon_22026(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5)
     {
         unchecked
         {
@@ -44785,7 +46689,7 @@ internal static partial class F_98
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 0UL, 1);
             if ((i0 & 1) == 0) goto L0;
             *(int*)W.Ea64G(M, L, (ulong)l6, 12UL, 4) = 0;
-            j0 = F_98.F15743__Lcpu_fpu_Fmt_u64__fma(m, l2, l3, l4, 1, (l6 + 12L));
+            j0 = F_98.F15748__Lcpu_fpu_Fmt_u64__fma(m, l2, l3, l4, 1, (l6 + 12L));
             if ((j0 & 9218868437227405312L) != 0L) goto L0;
             L1:;
             if (!((l5 & 16777216) != 0)) goto L5;
@@ -44803,7 +46707,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15745__Lcpu_fpu_Fmt_u64__mulSlow(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15750__Lcpu_fpu_Fmt_u64__mulSlow(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -44890,12 +46794,12 @@ internal static partial class F_98
             j0 = ((long)(uint)(((l6 & 4611686018427387903L) != 0L) ? 1 : 0) | ((l0 << (int)2L) | (l7 >>> (int)62L)));
             L15:;
             l0 = j0;
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l8 >>> (int)63L), l10, l0, l2, l3);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l8 >>> (int)63L), l10, l0, l2, l3);
             return j0;
         }
     }
 
-    internal static long F15746__Lcpu_fpu_Fmt_u64__fmaSlow(Kernel m, long l0, long l1, long l2, int l3, long l4)
+    internal static long F15751__Lcpu_fpu_Fmt_u64__fmaSlow(Kernel m, long l0, long l1, long l2, int l3, long l4)
     {
         unchecked
         {
@@ -44963,7 +46867,7 @@ internal static partial class F_98
             j0 = ((long)(uint)(((l7 & 4611686018427387903L) != 0L) ? 1 : 0) | ((l1 << (int)2L) | (l8 >>> (int)62L)));
             L9:;
             l1 = j0;
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l0 >>> (int)63L), l11, l1, l3, l4);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l0 >>> (int)63L), l11, l1, l3, l4);
             goto L6;
             L8:;
             l1 = (l2 & 4503599627370495L);
@@ -45094,7 +46998,7 @@ internal static partial class F_98
             L38:;
             l0 = (l2 | (long)(uint)(((l0 != 0L) ? 1 : 0) | l15));
             L37:;
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, l13, ((l11 + l12) - 124), l0, l3, l4);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, l13, ((l11 + l12) - 124), l0, l3, l4);
             L6:;
             l0 = j0;
             m.G0 = (l10 + 16L);
@@ -45102,7 +47006,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15747__Lcpu_fpu_Fmt_u64__divSlow(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15752__Lcpu_fpu_Fmt_u64__divSlow(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -45190,7 +47094,7 @@ internal static partial class F_98
             l4 = ((long)(uint)l13 | ((l4 << (int)2L) | j2));
             l8 = (l8 - 2);
             if (l8 != 0) goto L15;
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l7 >>> (int)63L), ((l9 + l10) - l11), (l4 | (long)(uint)((l1 != 0L) ? 1 : 0)), l2, l3);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, (int)(l7 >>> (int)63L), ((l9 + l10) - l11), (l4 | (long)(uint)((l1 != 0L) ? 1 : 0)), l2, l3);
             return j0;
             L1:;
             *(int*)W.Ea64G(M, L, (ulong)l3, 0UL, 4) = (l8 | 16);
@@ -45202,7 +47106,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15748__Lcpu_fpu_Fmt_u64__addSlow(Kernel m, long l0, long l1, int l2, long l3)
+    internal static long F15753__Lcpu_fpu_Fmt_u64__addSlow(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -45394,7 +47298,7 @@ internal static partial class F_98
             if (!(l33 == l36)) goto L25;
             l0 = (l0 + l1);
             j2 = ((l0 < 0L) ? ((l0 & 1L) | (l0 >>> (int)1L)) : l0);
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, l29, (l27 + (int)(l0 >>> (int)63L)), j2, l2, l3);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, l29, (l27 + (int)(l0 >>> (int)63L)), j2, l2, l3);
             l0 = j0;
             goto L0;
             L25:;
@@ -45405,7 +47309,7 @@ internal static partial class F_98
             L27:;
             l0 = (l0 - l1);
             l28 = ((int)(long)BitOperations.LeadingZeroCount((ulong)l0) + 63);
-            j0 = F_97.F15721__Lcpu_fpu_Fmt_u64__roundPack(m, l29, (l27 - (l28 & 63)), (l0 << (int)(long)(uint)l28), l2, l3);
+            j0 = F_98.F15726__Lcpu_fpu_Fmt_u64__roundPack(m, l29, (l27 - (l28 & 63)), (l0 << (int)(long)(uint)l28), l2, l3);
             l0 = j0;
             goto L0;
             L6:;
@@ -45420,7 +47324,7 @@ internal static partial class F_98
         }
     }
 
-    internal static long F15749__La64_fparith_convert__anon_22315(Kernel m, int l0, int l1, int l2, long l3)
+    internal static long F15754__La64_fparith_convert__anon_22315(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -45477,7 +47381,7 @@ internal static partial class F_98
             l2 = i0;
             l0 = ((l0 < 0) ? 1 : 0);
             *(byte*)W.Ea64G(M, L, (ulong)l5, 12UL, 1) = (byte)l0;
-            j0 = F_97.F15720__La64_fparith_roundArm__anon_21632(m, l0, l2, l4, l1, ((l7 != 0) ? 1 : 0), l3);
+            j0 = F_98.F15725__La64_fparith_roundArm__anon_21632(m, l0, l2, l4, l1, ((l7 != 0) ? 1 : 0), l3);
             goto L1;
             L2:;
             if ((l2 & 33554432) != 0)
@@ -45494,7 +47398,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15750__La64_fparith_convert__anon_22313(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15755__La64_fparith_convert__anon_22313(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -45545,7 +47449,7 @@ internal static partial class F_98
             l8 = ((l8 << (int)52L) | 4611686018427387904L);
             i1 = (l0 - 15);
             L5:;
-            i0 = F_97.F15713__La64_fparith_roundArm__anon_21409(m, i0, i1, l8, l1, ((l2 & 16777216) >>> 24), l3);
+            i0 = F_98.F15718__La64_fparith_roundArm__anon_21409(m, i0, i1, l8, l1, ((l2 & 16777216) >>> 24), l3);
             l4 = i0;
             goto L0;
             L1:;
@@ -45559,7 +47463,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15751__La64_fparith_convert__anon_22261(Kernel m, int l0, int l1, int l2, long l3)
+    internal static int F15756__La64_fparith_convert__anon_22261(Kernel m, int l0, int l1, int l2, long l3)
     {
         unchecked
         {
@@ -45624,7 +47528,7 @@ internal static partial class F_98
             l2 = i0;
             l0 = ((l0 < 0) ? 1 : 0);
             *(byte*)W.Ea64G(M, L, (ulong)l8, 12UL, 1) = (byte)l0;
-            i0 = F_98.F15752__La64_fparith_roundArm__anon_22291(m, l0, l2, l7, l1, ((l5 != 0) ? 1 : 0), l3);
+            i0 = F_98.F15757__La64_fparith_roundArm__anon_22291(m, l0, l2, l7, l1, ((l5 != 0) ? 1 : 0), l3);
             l4 = i0;
             L1:;
             m.G0 = (l8 + 16L);
@@ -45632,7 +47536,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15752__La64_fparith_roundArm__anon_22291(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
+    internal static int F15757__La64_fparith_roundArm__anon_22291(Kernel m, int l0, int l1, long l2, int l3, int l4, long l5)
     {
         unchecked
         {
@@ -45784,7 +47688,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15753__La64_simd_fp_threeSameAny(Kernel m, long l0, int l1, int l2)
+    internal static int F15758__La64_simd_fp_threeSameAny(Kernel m, long l0, int l1, int l2)
     {
         unchecked
         {
@@ -46028,13 +47932,13 @@ internal static partial class F_98
             if (!(l15 != 0)) goto L35;
             if (!((l1 & 1) != 0)) goto L37;
             l6 = 0L;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, 0L, l13, (l4 + 28L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, 0L, l13, (l4 + 28L));
             l7 = j0;
             goto L27;
             L37:;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l7, l9, 0L, l13, (l4 + 28L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l7, l9, 0L, l13, (l4 + 28L));
             l7 = j0;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, 0L, l13, (l4 + 28L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l5, l8, 0L, l13, (l4 + 28L));
             l6 = j0;
             goto L27;
             L35:;
@@ -46043,10 +47947,10 @@ internal static partial class F_98
             l11 = j0;
             l6 = 0L;
             j3 = *(long*)(M + (ulong)l10);
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l7, l5, j3, l13, (l4 + 28L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l7, l5, j3, l13, (l4 + 28L));
             l7 = j0;
             if ((l1 & 1) != 0) goto L27;
-            j0 = F_97.F15704__La64_simd_fp_bin__anon_21929(m, l12, l9, l8, l11, l13, (l4 + 28L));
+            j0 = F_97.F15709__La64_simd_fp_bin__anon_21929(m, l12, l9, l8, l11, l13, (l4 + 28L));
             l6 = j0;
             goto L27;
             L33:;
@@ -46059,7 +47963,7 @@ internal static partial class F_98
             *(long*)(M + (ulong)l4 + 40UL) = l8;
             if (!(l1 != 0)) goto L42;
             l2 = 0;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, (int)l5, (int)(l5 >>> (int)32L), 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, (int)l5, (int)(l5 >>> (int)32L), 0, l13, (l4 + 28L));
             l15 = i0;
             l14 = 0;
             l1 = 0;
@@ -46067,28 +47971,28 @@ internal static partial class F_98
             L42:;
             l5 = (l6 >>> (int)1L);
             l1 = 0;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, (int)l7, (int)(l7 >>> (int)32L), 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, (int)l7, (int)(l7 >>> (int)32L), 0, l13, (l4 + 28L));
             l15 = i0;
             if (!(l14 != 0)) goto L44;
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, (int)l9, (int)(l9 >>> (int)32L), 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, (int)l9, (int)(l9 >>> (int)32L), 0, l13, (l4 + 28L));
             l14 = i0;
             l5 = (l5 << (int)3L);
             l6 = ((l4 + 32L) - l5);
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l6 + 16L), 0UL, 4);
             i2 = *(int*)W.Ea64G(M, L, (ulong)(l6 + 20L), 0UL, 4);
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
             l2 = i0;
             l5 = ((l4 + 32L) + (l5 ^ 24L));
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4);
             i2 = *(int*)(M + (ulong)l5 + 4UL);
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
             l1 = i0;
             goto L40;
             L44:;
             l5 = ((l4 + 32L) - (l5 << (int)3L));
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l5 + 8L), 0UL, 4);
             i2 = *(int*)W.Ea64G(M, L, (ulong)(l5 + 12L), 0UL, 4);
-            i0 = F_97.F15695__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
+            i0 = F_97.F15700__La64_simd_fp_bin__anon_21741(m, l12, i1, i2, 0, l13, (l4 + 28L));
             l14 = i0;
             l2 = 0;
             L40:;
@@ -46099,7 +48003,7 @@ internal static partial class F_98
             l10 = (l3 + ((long)(uint)l16 << (int)4L));
             j6 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             j7 = *(long*)(M + (ulong)l10 + 8UL);
-            F_97.F15706__La64_simd_fp_mapBin__anon_21716(m, l4, l12, l7, l9, l5, l8, j6, j7, 947212L, l6, l13, (l4 + 28L));
+            F_97.F15711__La64_simd_fp_mapBin__anon_21716(m, l4, l12, l7, l9, l5, l8, j6, j7, 947212L, l6, l13, (l4 + 28L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
             l6 = j0;
             j0 = *(long*)(M + (ulong)l4);
@@ -46131,7 +48035,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15754__La64_fp_fromInt(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, int l6)
+    internal static void F15759__La64_fp_fromInt(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, int l6)
     {
         unchecked
         {
@@ -46190,7 +48094,7 @@ internal static partial class F_98
             L12:;
             j2 = (l7 << (int)(l8 - 1L));
             L11:;
-            i0 = F_97.F15713__La64_fparith_roundArm__anon_21409(m, i0, i1, j2, l4, ((l2 & 16777216) >>> 24), (l9 + 12L));
+            i0 = F_98.F15718__La64_fparith_roundArm__anon_21409(m, i0, i1, j2, l4, ((l2 & 16777216) >>> 24), (l9 + 12L));
             goto L9;
             L10:;
             i0 = 0;
@@ -46219,7 +48123,7 @@ internal static partial class F_98
             L15:;
             j2 = (l7 << (int)(l8 - 1L));
             L14:;
-            j0 = F_97.F15720__La64_fparith_roundArm__anon_21632(m, i0, i1, j2, l4, ((l2 & 16777216) >>> 24), (l9 + 12L));
+            j0 = F_98.F15725__La64_fparith_roundArm__anon_21632(m, i0, i1, j2, l4, ((l2 & 16777216) >>> 24), (l9 + 12L));
             L2:;
             l8 = j0;
             l7 = (l11 + ((long)(uint)l3 << (int)4L));
@@ -46235,7 +48139,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(Kernel m, long l0, long l1, long l2)
+    internal static void F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -46254,23 +48158,23 @@ internal static partial class F_98
             l5 = (j0 - 48L);
             m.G0 = l5;
             l8 = (l1 + 1800L);
-            l6 = (l8 + ((l2 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
+            l3 = (((l2 << (int)8L) >> (int)8L) & l2);
+            l7 = (l8 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
             l4 = j0;
-            l3 = (l2 >>> (int)12L);
-            l7 = (l2 & 4095L);
-            if (!((ulong)l7 <= (ulong)4088L)) goto L4;
-            if (!(l3 == l4)) goto L7;
-            j0 = *(long*)(M + (ulong)l6 + 8UL);
-            j0 = (j0 + l2);
+            l6 = (l3 >>> (int)12L);
+            if (!((ulong)(l2 & 4095L) <= (ulong)4088L)) goto L4;
+            if (!(l4 == l6)) goto L7;
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = (j0 + l3);
             goto L5;
             L7:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l5, l1, l2, 0);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l1, l3, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             l9 = i0;
             if (l9 != 0) goto L2;
             j0 = *(long*)(M + (ulong)l5);
-            j0 = (j0 + l7);
+            j0 = (j0 + (l3 & 4095L));
             L5:;
             l2 = j0;
             *(short*)W.Ea64G(M, L, (ulong)l0, 8UL, 2) = (short)0;
@@ -46278,61 +48182,62 @@ internal static partial class F_98
             *(long*)(M + (ulong)l0) = j1;
             goto L0;
             L4:;
-            if (!(l3 != l4)) goto L10;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l5 + 16L), l1, l2, 0);
+            if (!(l4 != l6)) goto L10;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 16L), l1, l3, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 24UL, 2);
             l9 = i0;
             if (!(l9 == 0)) goto L12;
             j0 = *(long*)(M + (ulong)l5 + 16UL);
-            j0 = (j0 + l7);
+            j0 = (j0 + (l3 & 4095L));
             goto L8;
             L12:;
             *(short*)W.Ea64G(M, L, (ulong)l0, 8UL, 2) = (short)l9;
             goto L0;
             L10:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
-            j0 = (j0 + l2);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 8UL, 8);
+            j0 = (j0 + l3);
             L8:;
-            l4 = j0;
+            l3 = j0;
             l6 = ((l2 | 4095L) + 1L);
-            l3 = (l8 + ((l6 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
-            if (!(j0 == (l6 >>> (int)12L))) goto L15;
-            j0 = *(long*)(M + (ulong)l3 + 8UL);
-            j0 = (j0 + l6);
+            l4 = (((l6 << (int)8L) >> (int)8L) & l6);
+            l7 = (l8 + ((l4 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            if (!(j0 == (l4 >>> (int)12L))) goto L15;
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = (j0 + l4);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l5 + 32L), l1, l6, 0);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 32L), l1, l4, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 40UL, 2);
             l9 = i0;
             if (l9 != 0) goto L1;
             j0 = *(long*)(M + (ulong)l5 + 32UL);
             L13:;
-            l3 = j0;
+            l4 = j0;
             *(short*)W.Ea64G(M, L, (ulong)l0, 8UL, 2) = (short)0;
             l1 = (l6 - l2);
-            l3 = (l3 - l1);
-            j1 = (((ulong)l1 > (ulong)7L) ? l4 : l3);
+            l4 = (l4 - l1);
+            j1 = (((ulong)l1 > (ulong)7L) ? l3 : l4);
             j1 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j1 + 7L), 0UL, 1);
-            j2 = (((ulong)l1 > (ulong)6L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)6L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 6L), 0UL, 1);
             j1 = ((j1 << (int)56L) | (j2 << (int)48L));
-            j2 = (((ulong)l1 > (ulong)5L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)5L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 5L), 0UL, 1);
             j1 = (j1 | (j2 << (int)40L));
-            j2 = (((ulong)l1 > (ulong)4L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)4L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 4L), 0UL, 1);
             j1 = (j1 | (j2 << (int)32L));
-            j2 = (((ulong)l1 > (ulong)3L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)3L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 3L), 0UL, 1);
             j1 = (j1 | (j2 << (int)24L));
-            j2 = (((ulong)l1 > (ulong)2L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)2L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 2L), 0UL, 1);
             j1 = (j1 | (j2 << (int)16L));
-            j2 = (((ulong)l1 > (ulong)1L) ? l4 : l3);
+            j2 = (((ulong)l1 > (ulong)1L) ? l3 : l4);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 1L), 0UL, 1);
             j1 = (j1 | (j2 << (int)8L));
-            j2 = ((l2 == l6) ? l3 : l4);
+            j2 = ((l2 == l6) ? l4 : l3);
             j2 = (long)*(byte*)W.Ea64G(M, L, (ulong)j2, 0UL, 1);
             *(long*)(M + (ulong)l0) = (j1 | j2);
             goto L0;
@@ -46347,7 +48252,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(Kernel m, long l0, long l1, long l2)
+    internal static int F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -46358,7 +48263,8 @@ internal static partial class F_98
             long l7 = 0L;
             long l8 = 0L;
             long l9 = 0L;
-            int l10 = 0;
+            long l10 = 0L;
+            int l11 = 0;
             int i0 = 0;
             long j0 = 0L;
             byte* M = m.Mem0.Base;
@@ -46367,112 +48273,115 @@ internal static partial class F_98
             l8 = (j0 - 16L);
             m.G0 = l8;
             if (!((ulong)(l1 & 4095L) <= (ulong)4088L)) goto L3;
-            l3 = (l0 + ((l1 >>> (int)8L) & 262128L));
-            l4 = (l3 + 263944L);
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 263944UL, 8);
-            l5 = j0;
-            l3 = (l1 >>> (int)12L);
-            if (!(l5 == l3)) goto L5;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
+            l1 = (((l1 << (int)8L) >> (int)8L) & l1);
+            l4 = (l0 + ((l1 >>> (int)8L) & 262128L));
+            l7 = (l4 + 263944L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
+            l3 = j0;
+            l4 = (l1 >>> (int)12L);
+            if (!(l3 == l4)) goto L5;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 8UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l2;
             goto L1;
             L5:;
-            if (!((l3 | long.MinValue) == l5)) goto L9;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
+            if (!((l4 | long.MinValue) == l3)) goto L9;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 8UL, 8);
             l1 = (j0 + l1);
             goto L7;
             L9:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 8UL, 8);
             l1 = (j0 + l1);
-            j0 = *(long*)(M + (ulong)l4);
+            j0 = *(long*)(M + (ulong)l7);
             if (j0 >= 0L) goto L6;
             L7:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 8L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 8L);
             if ((i0 & 1) != 0) goto L6;
-            *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = l3;
+            *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8) = l4;
             L6:;
             *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8) = l2;
             goto L1;
             L3:;
-            l4 = ((l1 | 4095L) + 1L);
-            l3 = (l4 - l1);
-            l7 = (l0 + 263944L);
-            l5 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
-            l6 = j0;
-            l9 = (l1 >>> (int)12L);
-            if (!(l6 == l9)) goto L12;
-            j0 = *(long*)(M + (ulong)l5 + 8UL);
-            l6 = (j0 + l1);
+            l7 = ((l1 | 4095L) + 1L);
+            l4 = (l7 - l1);
+            l9 = (l0 + 263944L);
+            l3 = (((l1 << (int)8L) >> (int)8L) & l1);
+            l6 = (l9 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
+            l5 = j0;
+            l10 = (l3 >>> (int)12L);
+            if (!(l5 == l10)) goto L12;
+            j0 = *(long*)(M + (ulong)l6 + 8UL);
+            l5 = (j0 + l3);
             goto L10;
             L12:;
-            if (!((l9 | long.MinValue) == l6)) goto L15;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
-            l6 = (j0 + l1);
+            if (!((l10 | long.MinValue) == l5)) goto L15;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            l5 = (j0 + l3);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
-            l6 = (j0 + l1);
-            j0 = *(long*)(M + (ulong)l5);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            l5 = (j0 + l3);
+            j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L10;
             L13:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l6, l3);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l5, l4);
             if ((i0 & 1) != 0) goto L10;
-            *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = l9;
+            *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l10;
             L10:;
-            l5 = (l7 + ((l4 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
-            l7 = j0;
-            l9 = (l4 >>> (int)12L);
-            if (!(l7 == l9)) goto L18;
-            j0 = *(long*)(M + (ulong)l5 + 8UL);
-            l7 = (j0 + l4);
+            l3 = (((l7 << (int)8L) >> (int)8L) & l7);
+            l6 = (l9 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
+            l10 = j0;
+            l9 = (l3 >>> (int)12L);
+            if (!(l10 == l9)) goto L18;
+            j0 = *(long*)(M + (ulong)l6 + 8UL);
+            l3 = (j0 + l3);
             goto L16;
             L18:;
-            if (!((l9 | long.MinValue) == l7)) goto L21;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
-            l7 = (j0 + l4);
+            if (!((l9 | long.MinValue) == l10)) goto L21;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            l3 = (j0 + l3);
             goto L19;
             L21:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l4, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
-            l7 = (j0 + l4);
-            j0 = *(long*)(M + (ulong)l5);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            l3 = (j0 + l3);
+            j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L16;
             L19:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l7, (8L - l3));
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l3, (8L - l4));
             if ((i0 & 1) != 0) goto L16;
-            *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = l9;
+            *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l9;
             L16:;
-            l0 = (l7 - l3);
-            l10 = (int)(l2 >>> (int)56L);
-            if (!(l1 != l4)) goto L30;
-            *(byte*)W.Ea64G(M, L, (ulong)l6, 0UL, 1) = (byte)(int)l2;
-            if ((ulong)l3 <= (ulong)1L) goto L28;
-            *(byte*)(M + (ulong)l6 + 1UL) = (byte)(int)(l2 >>> (int)8L);
-            if (l3 == 2L) goto L27;
-            *(byte*)(M + (ulong)l6 + 2UL) = (byte)(int)(l2 >>> (int)16L);
-            if ((ulong)l3 <= (ulong)3L) goto L26;
-            *(byte*)(M + (ulong)l6 + 3UL) = (byte)(int)(l2 >>> (int)24L);
-            if (l3 == 4L) goto L25;
-            *(byte*)(M + (ulong)l6 + 4UL) = (byte)(int)(l2 >>> (int)32L);
-            if ((ulong)l3 <= (ulong)5L) goto L24;
-            *(byte*)(M + (ulong)l6 + 5UL) = (byte)(int)(l2 >>> (int)40L);
-            if (l3 == 6L) goto L23;
-            *(byte*)(M + (ulong)l6 + 6UL) = (byte)(int)(l2 >>> (int)48L);
-            if ((ulong)l3 <= (ulong)7L) goto L22;
-            *(byte*)(M + (ulong)l6 + 7UL) = (byte)l10;
+            l0 = (l3 - l4);
+            l11 = (int)(l2 >>> (int)56L);
+            if (!(l1 != l7)) goto L30;
+            *(byte*)W.Ea64G(M, L, (ulong)l5, 0UL, 1) = (byte)(int)l2;
+            if ((ulong)l4 <= (ulong)1L) goto L28;
+            *(byte*)(M + (ulong)l5 + 1UL) = (byte)(int)(l2 >>> (int)8L);
+            if (l4 == 2L) goto L27;
+            *(byte*)(M + (ulong)l5 + 2UL) = (byte)(int)(l2 >>> (int)16L);
+            if ((ulong)l4 <= (ulong)3L) goto L26;
+            *(byte*)(M + (ulong)l5 + 3UL) = (byte)(int)(l2 >>> (int)24L);
+            if (l4 == 4L) goto L25;
+            *(byte*)(M + (ulong)l5 + 4UL) = (byte)(int)(l2 >>> (int)32L);
+            if ((ulong)l4 <= (ulong)5L) goto L24;
+            *(byte*)(M + (ulong)l5 + 5UL) = (byte)(int)(l2 >>> (int)40L);
+            if (l4 == 6L) goto L23;
+            *(byte*)(M + (ulong)l5 + 6UL) = (byte)(int)(l2 >>> (int)48L);
+            if ((ulong)l4 <= (ulong)7L) goto L22;
+            *(byte*)(M + (ulong)l5 + 7UL) = (byte)l11;
             goto L1;
             L30:;
             *(byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1) = (byte)(int)l2;
@@ -46489,16 +48398,16 @@ internal static partial class F_98
             L23:;
             *(byte*)W.Ea64G(M, L, (ulong)(l0 + 6L), 0UL, 1) = (byte)(int)(l2 >>> (int)48L);
             L22:;
-            *(byte*)W.Ea64G(M, L, (ulong)(l0 + 7L), 0UL, 1) = (byte)l10;
+            *(byte*)W.Ea64G(M, L, (ulong)(l0 + 7L), 0UL, 1) = (byte)l11;
             L1:;
-            l10 = 0;
+            l11 = 0;
             L0:;
             m.G0 = (l8 + 16L);
-            return l10;
+            return l11;
         }
     }
 
-    internal static int F15757__Lemu_kwemu_Cpu_codeStore(Kernel m, long l0, long l1, long l2)
+    internal static int F15762__Lemu_kwemu_Cpu_codeStore(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -46633,7 +48542,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(Kernel m, long l0, long l1, int l2)
+    internal static int F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -46644,7 +48553,8 @@ internal static partial class F_98
             long l7 = 0L;
             long l8 = 0L;
             long l9 = 0L;
-            int l10 = 0;
+            long l10 = 0L;
+            int l11 = 0;
             int i0 = 0;
             long j0 = 0L;
             byte* M = m.Mem0.Base;
@@ -46653,104 +48563,107 @@ internal static partial class F_98
             l8 = (j0 - 16L);
             m.G0 = l8;
             if (!((ulong)(l1 & 4095L) <= (ulong)4092L)) goto L3;
-            l5 = (l0 + ((l1 >>> (int)8L) & 262128L));
-            l3 = (l5 + 263944L);
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 263944UL, 8);
-            l4 = j0;
-            l5 = (l1 >>> (int)12L);
-            if (!(l4 == l5)) goto L5;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
+            l1 = (((l1 << (int)8L) >> (int)8L) & l1);
+            l4 = (l0 + ((l1 >>> (int)8L) & 262128L));
+            l6 = (l4 + 263944L);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
+            l3 = j0;
+            l4 = (l1 >>> (int)12L);
+            if (!(l3 == l4)) goto L5;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
             *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l2;
             goto L1;
             L5:;
-            if (!((l5 | long.MinValue) == l4)) goto L9;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
+            if (!((l4 | long.MinValue) == l3)) goto L9;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
             l1 = (j0 + l1);
             goto L7;
             L9:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
             l1 = (j0 + l1);
-            j0 = *(long*)(M + (ulong)l3);
+            j0 = *(long*)(M + (ulong)l6);
             if (j0 >= 0L) goto L6;
             L7:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 4L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 4L);
             if ((i0 & 1) != 0) goto L6;
-            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l5;
+            *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = l4;
             L6:;
             *(int*)W.Ea64G(M, L, (ulong)l1, 0UL, 4) = l2;
             goto L1;
             L3:;
-            l3 = ((l1 | 4095L) + 1L);
-            l5 = (l3 - l1);
-            l7 = (l0 + 263944L);
-            l4 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
-            l6 = j0;
-            l9 = (l1 >>> (int)12L);
-            if (!(l6 == l9)) goto L12;
-            j0 = *(long*)(M + (ulong)l4 + 8UL);
-            l6 = (j0 + l1);
+            l6 = ((l1 | 4095L) + 1L);
+            l4 = (l6 - l1);
+            l9 = (l0 + 263944L);
+            l3 = (((l1 << (int)8L) >> (int)8L) & l1);
+            l5 = (l9 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
+            l7 = j0;
+            l10 = (l3 >>> (int)12L);
+            if (!(l7 == l10)) goto L12;
+            j0 = *(long*)(M + (ulong)l5 + 8UL);
+            l7 = (j0 + l3);
             goto L10;
             L12:;
-            if (!((l9 | long.MinValue) == l6)) goto L15;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
-            l6 = (j0 + l1);
+            if (!((l10 | long.MinValue) == l7)) goto L15;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
+            l7 = (j0 + l3);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l1, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
-            l6 = (j0 + l1);
-            j0 = *(long*)(M + (ulong)l4);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
+            l7 = (j0 + l3);
+            j0 = *(long*)(M + (ulong)l5);
             if (j0 >= 0L) goto L10;
             L13:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l6, l5);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l7, l4);
             if ((i0 & 1) != 0) goto L10;
-            *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = l9;
+            *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = l10;
             L10:;
-            l4 = (l7 + ((l3 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
-            l7 = j0;
+            l3 = (((l6 << (int)8L) >> (int)8L) & l6);
+            l5 = (l9 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
+            l10 = j0;
             l9 = (l3 >>> (int)12L);
-            if (!(l7 == l9)) goto L18;
-            j0 = *(long*)(M + (ulong)l4 + 8UL);
-            l7 = (j0 + l3);
+            if (!(l10 == l9)) goto L18;
+            j0 = *(long*)(M + (ulong)l5 + 8UL);
+            l3 = (j0 + l3);
             goto L16;
             L18:;
-            if (!((l9 | long.MinValue) == l7)) goto L21;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
-            l7 = (j0 + l3);
+            if (!((l9 | long.MinValue) == l10)) goto L21;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
+            l3 = (j0 + l3);
             goto L19;
             L21:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l8, l0, l3, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l3, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
-            l10 = i0;
-            if (l10 != 0) goto L0;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
-            l7 = (j0 + l3);
-            j0 = *(long*)(M + (ulong)l4);
+            l11 = i0;
+            if (l11 != 0) goto L0;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8);
+            l3 = (j0 + l3);
+            j0 = *(long*)(M + (ulong)l5);
             if (j0 >= 0L) goto L16;
             L19:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l7, (4L - l5));
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l3, (4L - l4));
             if ((i0 & 1) != 0) goto L16;
-            *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = l9;
+            *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = l9;
             L16:;
-            l0 = (l7 - l5);
-            l10 = (l2 >>> 24);
-            if (!(l1 != l3)) goto L26;
-            *(byte*)W.Ea64G(M, L, (ulong)l6, 0UL, 1) = (byte)l2;
-            if ((ulong)l5 <= (ulong)1L) goto L24;
-            *(byte*)(M + (ulong)l6 + 1UL) = (byte)(l2 >>> 8);
-            if (l5 == 2L) goto L23;
-            *(byte*)(M + (ulong)l6 + 2UL) = (byte)(l2 >>> 16);
-            if ((ulong)l5 <= (ulong)3L) goto L22;
-            *(byte*)(M + (ulong)l6 + 3UL) = (byte)l10;
+            l0 = (l3 - l4);
+            l11 = (l2 >>> 24);
+            if (!(l1 != l6)) goto L26;
+            *(byte*)W.Ea64G(M, L, (ulong)l7, 0UL, 1) = (byte)l2;
+            if ((ulong)l4 <= (ulong)1L) goto L24;
+            *(byte*)(M + (ulong)l7 + 1UL) = (byte)(l2 >>> 8);
+            if (l4 == 2L) goto L23;
+            *(byte*)(M + (ulong)l7 + 2UL) = (byte)(l2 >>> 16);
+            if ((ulong)l4 <= (ulong)3L) goto L22;
+            *(byte*)(M + (ulong)l7 + 3UL) = (byte)l11;
             goto L1;
             L26:;
             *(byte*)W.Ea64G(M, L, (ulong)l0, 0UL, 1) = (byte)l2;
@@ -46759,16 +48672,16 @@ internal static partial class F_98
             L23:;
             *(byte*)W.Ea64G(M, L, (ulong)(l0 + 2L), 0UL, 1) = (byte)(l2 >>> 16);
             L22:;
-            *(byte*)W.Ea64G(M, L, (ulong)(l0 + 3L), 0UL, 1) = (byte)l10;
+            *(byte*)W.Ea64G(M, L, (ulong)(l0 + 3L), 0UL, 1) = (byte)l11;
             L1:;
-            l10 = 0;
+            l11 = 0;
             L0:;
             m.G0 = (l8 + 16L);
-            return l10;
+            return l11;
         }
     }
 
-    internal static int F15759__Lemu_kwemu_Cpu_storeSlow__anon_23759(Kernel m, long l0, long l1, int l2)
+    internal static int F15764__Lemu_kwemu_Cpu_storeSlow__anon_23761(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -46777,110 +48690,113 @@ internal static partial class F_98
             long l5 = 0L;
             long l6 = 0L;
             long l7 = 0L;
-            int l8 = 0;
+            long l8 = 0L;
+            int l9 = 0;
             int i0 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l5 = (j0 - 16L);
-            m.G0 = l5;
+            l6 = (j0 - 16L);
+            m.G0 = l6;
             l7 = (l0 + 263944L);
-            l3 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            l4 = (l1 >>> (int)12L);
+            l4 = (((l1 << (int)8L) >> (int)8L) & l1);
+            l3 = (l7 + ((l4 >>> (int)8L) & 262128L));
+            l5 = (l4 >>> (int)12L);
             if (!((l1 & 4095L) != 4095L)) goto L3;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
-            l7 = j1;
-            if (!(l4 == l7)) goto L6;
+            l1 = j1;
+            if (!(l5 == l1)) goto L6;
             j0 = *(long*)(M + (ulong)l3 + 8UL);
-            l1 = (j0 + l1);
+            l1 = (j0 + l4);
             goto L4;
             L6:;
-            if (!((l4 | long.MinValue) == l7)) goto L9;
+            if (!((l5 | long.MinValue) == l1)) goto L9;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
-            l1 = (j0 + l1);
+            l1 = (j0 + l4);
             goto L7;
             L9:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l5, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
-            l8 = i0;
-            if (l8 != 0) goto L0;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l6, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 8UL, 2);
+            l9 = i0;
+            if (l9 != 0) goto L0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
-            l1 = (j0 + l1);
+            l1 = (j0 + l4);
             j0 = *(long*)(M + (ulong)l3);
             if (j0 >= 0L) goto L4;
             L7:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 2L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 2L);
             if ((i0 & 1) != 0) goto L4;
-            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l4;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l5;
             L4:;
             *(short*)W.Ea64G(M, L, (ulong)l1, 0UL, 2) = (short)l2;
             goto L1;
             L3:;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
-            l6 = j1;
-            if (!(l4 == l6)) goto L12;
+            l8 = j1;
+            if (!(l5 == l8)) goto L12;
             j0 = *(long*)(M + (ulong)l3 + 8UL);
-            l6 = (j0 + l1);
+            l4 = (j0 + l4);
             goto L10;
             L12:;
-            if (!((l4 | long.MinValue) == l6)) goto L15;
+            if (!((l5 | long.MinValue) == l8)) goto L15;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
-            l6 = (j0 + l1);
+            l4 = (j0 + l4);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l5, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
-            l8 = i0;
-            if (l8 != 0) goto L0;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l6, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 8UL, 2);
+            l9 = i0;
+            if (l9 != 0) goto L0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
-            l6 = (j0 + l1);
+            l4 = (j0 + l4);
             j0 = *(long*)(M + (ulong)l3);
             if (j0 >= 0L) goto L10;
             L13:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l6, 1L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l4, 1L);
             if ((i0 & 1) != 0) goto L10;
-            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l4;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l5;
             L10:;
             l1 = (l1 + 1L);
+            l1 = (((l1 << (int)8L) >> (int)8L) & l1);
             l3 = (l7 + ((l1 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             l7 = j0;
-            l4 = (l1 >>> (int)12L);
-            if (!(l7 == l4)) goto L18;
+            l5 = (l1 >>> (int)12L);
+            if (!(l7 == l5)) goto L18;
             j0 = *(long*)(M + (ulong)l3 + 8UL);
             l1 = (j0 + l1);
             goto L16;
             L18:;
-            if (!((l4 | long.MinValue) == l7)) goto L21;
+            if (!((l5 | long.MinValue) == l7)) goto L21;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
             l1 = (j0 + l1);
             goto L19;
             L21:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l5, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
-            l8 = i0;
-            if (l8 != 0) goto L0;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l6, l0, l1, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 8UL, 2);
+            l9 = i0;
+            if (l9 != 0) goto L0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 8UL, 8);
             l1 = (j0 + l1);
             j0 = *(long*)(M + (ulong)l3);
             if (j0 >= 0L) goto L16;
             L19:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 1L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 1L);
             if ((i0 & 1) != 0) goto L16;
-            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l4;
+            *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l5;
             L16:;
-            *(byte*)W.Ea64G(M, L, (ulong)l6, 0UL, 1) = (byte)l2;
+            *(byte*)W.Ea64G(M, L, (ulong)l4, 0UL, 1) = (byte)l2;
             *(byte*)W.Ea64G(M, L, (ulong)l1, 0UL, 1) = (byte)(l2 >>> 8);
             L1:;
-            l8 = 0;
+            l9 = 0;
             L0:;
-            m.G0 = (l5 + 16L);
-            return l8;
+            m.G0 = (l6 + 16L);
+            return l9;
         }
     }
 
-    internal static int F15760__Lemu_kwemu_Cpu_storeSlow__anon_23755(Kernel m, long l0, long l1, int l2)
+    internal static int F15765__Lemu_kwemu_Cpu_storeSlow__anon_23757(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -46896,6 +48812,7 @@ internal static partial class F_98
             j0 = m.G0;
             l5 = (j0 - 16L);
             m.G0 = l5;
+            l1 = (((l1 << (int)8L) >> (int)8L) & l1);
             l4 = (l0 + ((l1 >>> (int)8L) & 262128L));
             l3 = (l4 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 263944UL, 8);
@@ -46911,7 +48828,7 @@ internal static partial class F_98
             l1 = (j0 + l1);
             goto L4;
             L6:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l5, l0, l1, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l1, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             l7 = i0;
             if (l7 != 0) goto L0;
@@ -46920,7 +48837,7 @@ internal static partial class F_98
             j0 = *(long*)(M + (ulong)l3);
             if (j0 >= 0L) goto L1;
             L4:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 1L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l0, l1, 1L);
             if ((i0 & 1) != 0) goto L1;
             *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = l4;
             L1:;
@@ -46932,7 +48849,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(Kernel m, long l0, long l1, long l2)
+    internal static void F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -46948,26 +48865,26 @@ internal static partial class F_98
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l3 = (j0 - 48L);
-            m.G0 = l3;
+            l5 = (j0 - 48L);
+            m.G0 = l5;
             l8 = (l1 + 1800L);
-            l4 = (l8 + ((l2 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
-            l5 = j0;
-            l6 = (l2 >>> (int)12L);
-            l7 = (l2 & 4095L);
-            if (!((ulong)l7 <= (ulong)4092L)) goto L4;
-            if (!(l5 == l6)) goto L7;
-            j0 = *(long*)(M + (ulong)l4 + 8UL);
-            j0 = (j0 + l2);
+            l3 = (((l2 << (int)8L) >> (int)8L) & l2);
+            l7 = (l8 + ((l3 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            l6 = j0;
+            l4 = (l3 >>> (int)12L);
+            if (!((ulong)(l2 & 4095L) <= (ulong)4092L)) goto L4;
+            if (!(l4 == l6)) goto L7;
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = (j0 + l3);
             goto L5;
             L7:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l3, l1, l2, 0);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 8UL, 2);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l1, l3, 0);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             l9 = i0;
             if (l9 != 0) goto L2;
-            j0 = *(long*)(M + (ulong)l3);
-            j0 = (j0 + l7);
+            j0 = *(long*)(M + (ulong)l5);
+            j0 = (j0 + (l3 & 4095L));
             L5:;
             l2 = j0;
             *(short*)W.Ea64G(M, L, (ulong)l0, 4UL, 2) = (short)0;
@@ -46975,48 +48892,49 @@ internal static partial class F_98
             *(int*)(M + (ulong)l0) = i1;
             goto L0;
             L4:;
-            if (!(l5 != l6)) goto L10;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l3 + 16L), l1, l2, 0);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 24UL, 2);
+            if (!(l4 != l6)) goto L10;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 16L), l1, l3, 0);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 24UL, 2);
             l9 = i0;
             if (!(l9 == 0)) goto L12;
-            j0 = *(long*)(M + (ulong)l3 + 16UL);
-            j0 = (j0 + l7);
+            j0 = *(long*)(M + (ulong)l5 + 16UL);
+            j0 = (j0 + (l3 & 4095L));
             goto L8;
             L12:;
             *(short*)W.Ea64G(M, L, (ulong)l0, 4UL, 2) = (short)l9;
             goto L0;
             L10:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 8UL, 8);
-            j0 = (j0 + l2);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 8UL, 8);
+            j0 = (j0 + l3);
             L8:;
-            l6 = j0;
-            l5 = ((l2 | 4095L) + 1L);
-            l4 = (l8 + ((l5 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
-            if (!(j0 == (l5 >>> (int)12L))) goto L15;
-            j0 = *(long*)(M + (ulong)l4 + 8UL);
-            j0 = (j0 + l5);
+            l3 = j0;
+            l6 = ((l2 | 4095L) + 1L);
+            l4 = (((l6 << (int)8L) >> (int)8L) & l6);
+            l7 = (l8 + ((l4 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            if (!(j0 == (l4 >>> (int)12L))) goto L15;
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = (j0 + l4);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l3 + 32L), l1, l5, 0);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 40UL, 2);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l5 + 32L), l1, l4, 0);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 40UL, 2);
             l9 = i0;
             if (l9 != 0) goto L1;
-            j0 = *(long*)(M + (ulong)l3 + 32UL);
+            j0 = *(long*)(M + (ulong)l5 + 32UL);
             L13:;
             l4 = j0;
             *(short*)W.Ea64G(M, L, (ulong)l0, 4UL, 2) = (short)0;
-            l1 = (l5 - l2);
+            l1 = (l6 - l2);
             l4 = (l4 - l1);
-            j1 = (((ulong)l1 > (ulong)3L) ? l6 : l4);
+            j1 = (((ulong)l1 > (ulong)3L) ? l3 : l4);
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)(j1 + 3L), 0UL, 1);
-            j2 = (((ulong)l1 > (ulong)2L) ? l6 : l4);
+            j2 = (((ulong)l1 > (ulong)2L) ? l3 : l4);
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 2L), 0UL, 1);
-            j2 = (((ulong)l1 > (ulong)1L) ? l6 : l4);
+            j2 = (((ulong)l1 > (ulong)1L) ? l3 : l4);
             i1 = ((i1 << 24) | (i2 << 16));
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)(j2 + 1L), 0UL, 1);
-            j2 = ((l2 == l5) ? l4 : l6);
+            j2 = ((l2 == l6) ? l4 : l3);
             i1 = (i1 | (i2 << 8));
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)j2, 0UL, 1);
             *(int*)(M + (ulong)l0) = (i1 | i2);
@@ -47027,12 +48945,12 @@ internal static partial class F_98
             L1:;
             *(short*)W.Ea64G(M, L, (ulong)l0, 4UL, 2) = (short)l9;
             L0:;
-            m.G0 = (l3 + 48L);
+            m.G0 = (l5 + 48L);
             return;
         }
     }
 
-    internal static void F15762__Lemu_kwemu_Cpu_loadSlow__anon_23782(Kernel m, long l0, long l1, long l2)
+    internal static void F15767__Lemu_kwemu_Cpu_loadSlow__anon_23784(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -47050,24 +48968,24 @@ internal static partial class F_98
             j0 = m.G0;
             l3 = (j0 - 48L);
             m.G0 = l3;
-            l7 = (l1 + 1800L);
-            l6 = (l7 + ((l2 >>> (int)8L) & 262128L));
+            l8 = (l1 + 1800L);
+            l4 = (((l2 << (int)8L) >> (int)8L) & l2);
+            l6 = (l8 + ((l4 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
-            l4 = j0;
-            l5 = (l2 >>> (int)12L);
-            l8 = (l2 & 4095L);
-            if (!(l8 != 4095L)) goto L2;
-            if (!(l4 == l5)) goto L6;
+            l5 = j0;
+            l7 = (l4 >>> (int)12L);
+            if (!((l2 & 4095L) != 4095L)) goto L2;
+            if (!(l5 == l7)) goto L6;
             j0 = *(long*)(M + (ulong)l6 + 8UL);
-            j0 = (j0 + l2);
+            j0 = (j0 + l4);
             goto L4;
             L6:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l3, l1, l2, 0);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l3, l1, l4, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 8UL, 2);
             l9 = i0;
             if (l9 != 0) goto L3;
             j0 = *(long*)(M + (ulong)l3);
-            j0 = (j0 + l8);
+            j0 = (j0 + (l4 & 4095L));
             L4:;
             l2 = j0;
             *(short*)W.Ea64G(M, L, (ulong)l0, 2UL, 2) = (short)0;
@@ -47078,8 +48996,8 @@ internal static partial class F_98
             *(short*)W.Ea64G(M, L, (ulong)l0, 2UL, 2) = (short)l9;
             goto L0;
             L2:;
-            if (!(l4 != l5)) goto L9;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l3 + 16L), l1, l2, 0);
+            if (!(l5 != l7)) goto L9;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l3 + 16L), l1, l4, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 24UL, 2);
             l9 = i0;
             if (!(l9 == 0)) goto L11;
@@ -47091,18 +49009,19 @@ internal static partial class F_98
             goto L0;
             L9:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
-            j0 = (j0 + l2);
+            j0 = (j0 + l4);
             L7:;
             l4 = j0;
             l2 = (l2 + 1L);
-            l5 = (l7 + ((l2 >>> (int)8L) & 262128L));
+            l2 = (((l2 << (int)8L) >> (int)8L) & l2);
+            l5 = (l8 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             if (!(j0 == (l2 >>> (int)12L))) goto L15;
             j0 = *(long*)(M + (ulong)l5 + 8UL);
             j0 = (j0 + l2);
             goto L13;
             L15:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, (l3 + 32L), l1, l2, 0);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, (l3 + 32L), l1, l2, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 40UL, 2);
             l9 = i0;
             if (l9 != 0) goto L12;
@@ -47122,7 +49041,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15763__Lemu_kwemu_Cpu_loadSlow__anon_23777(Kernel m, long l0, long l1, long l2)
+    internal static void F15768__Lemu_kwemu_Cpu_loadSlow__anon_23779(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -47136,6 +49055,7 @@ internal static partial class F_98
             j0 = m.G0;
             l3 = (j0 - 16L);
             m.G0 = l3;
+            l2 = (((l2 << (int)8L) >> (int)8L) & l2);
             l4 = (l1 + ((l2 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 1800UL, 8);
             if (!(j0 == (l2 >>> (int)12L))) goto L4;
@@ -47143,7 +49063,7 @@ internal static partial class F_98
             j0 = (j0 + l2);
             goto L2;
             L4:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l3, l1, l2, 0);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l3, l1, l2, 0);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l3, 8UL, 2);
             l5 = i0;
             if (l5 != 0) goto L1;
@@ -47163,7 +49083,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15764__La64_lse_casMem__anon_24150(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    internal static void F15769__La64_lse_casMem__anon_24152(Kernel m, long l0, long l1, long l2, long l3, long l4)
     {
         unchecked
         {
@@ -47179,6 +49099,7 @@ internal static partial class F_98
             j0 = m.G0;
             l7 = (j0 - 16L);
             m.G0 = l7;
+            l2 = (((l2 << (int)8L) >> (int)8L) & l2);
             l6 = (l1 + ((l2 >>> (int)8L) & 262128L));
             l5 = (l6 + 263944L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 263944UL, 8);
@@ -47194,7 +49115,7 @@ internal static partial class F_98
             l2 = (j0 + l2);
             goto L7;
             L9:;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l7, l1, l2, 1);
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l7, l1, l2, 1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l7, 8UL, 2);
             l9 = i0;
             if (l9 != 0) goto L3;
@@ -47203,7 +49124,7 @@ internal static partial class F_98
             j0 = *(long*)(M + (ulong)l5);
             if (j0 >= 0L) goto L4;
             L7:;
-            i0 = F_98.F15757__Lemu_kwemu_Cpu_codeStore(m, l1, l2, 8L);
+            i0 = F_98.F15762__Lemu_kwemu_Cpu_codeStore(m, l1, l2, 8L);
             if ((i0 & 1) != 0) goto L4;
             *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8) = l6;
             L4:;
@@ -47225,7 +49146,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15765_kw_abi_version(Kernel m)
+    internal static int F15770_kw_abi_version(Kernel m)
     {
         unchecked
         {
@@ -47233,7 +49154,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15766_kw_flush_tlb_range(Kernel m, long l0, long l1, long l2)
+    internal static void F15771_kw_flush_tlb_range(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -47401,7 +49322,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15767_kw_flush_tlb_all(Kernel m)
+    internal static void F15772_kw_flush_tlb_all(Kernel m)
     {
         unchecked
         {
@@ -47505,7 +49426,7 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15768_kw_set_pgd(Kernel m, long l0)
+    internal static void F15773_kw_set_pgd(Kernel m, long l0)
     {
         unchecked
         {
@@ -47610,7 +49531,7 @@ internal static partial class F_98
         }
     }
 
-    internal static int F15769_kw_run(Kernel m, long l0, long l1)
+    internal static int F15774_kw_run(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -48298,7 +50219,7 @@ internal static partial class F_98
             l38 = i0;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 48UL, 4);
             if (!(i0 < 0)) goto L126;
-            F_98.F15772__Lemu_jitcore_dropMember(m, l0, l5);
+            F_99.F15777__Lemu_jitcore_dropMember(m, l0, l5);
             L126:;
             l2 = 0L;
             l20 = 0L;
@@ -50533,7 +52454,7 @@ internal static partial class F_98
             *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l20, 160UL, 8) = j1;
-            i0 = F_99.F15787__La64_jit_emit_supported(m, (l20 + 160L));
+            i0 = F_99.F15792__La64_jit_emit_supported(m, (l20 + 160L));
             if ((i0 & 1) == 0) goto L483;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 48UL, 4);
             if (i0 < 0) goto L486;
@@ -50600,7 +52521,7 @@ internal static partial class F_98
             L494:;
             *(int*)W.Ea64G(M, L, (ulong)l0, 64UL, 4) = 1;
             j2 = *(long*)W.Ea64G(M, L, (ulong)l22, 0UL, 8);
-            F_99.F15789__Lemu_jitcore_Jit_a64_jit_emit__install(m, l0, l20, j2, l44, 1);
+            F_99.F15794__Lemu_jitcore_Jit_a64_jit_emit__install(m, l0, l20, j2, l44, 1);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 68UL, 4);
             l34 = i0;
             *(long*)(M + (ulong)l0 + 64UL) = 0L;
@@ -50844,7 +52765,7 @@ internal static partial class F_98
             j2 = (j2 + (l13 & 4095L));
             L528:;
             i2 = *(int*)W.Ea64G(M, L, (ulong)j2, 0UL, 4);
-            F_95.F15674__La64_decode_exec(m, j0, j1, i2);
+            F_96.F15679__La64_decode_exec(m, j0, j1, i2);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l8, 28UL, 4);
             *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4) = i1;
             goto L526;
@@ -51024,7 +52945,7 @@ internal static partial class F_98
             *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = j1;
-            i0 = F_99.F15787__La64_jit_emit_supported(m, l4);
+            i0 = F_99.F15792__La64_jit_emit_supported(m, l4);
             if (!((i0 & 1) == 0)) goto L564;
             *(int*)W.Ea64G(M, L, (ulong)l12, 48UL, 4) = 0;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l0, 9294288UL, 8);
@@ -51334,7 +53255,7 @@ internal static partial class F_98
             *(long*)W.Ea64G(M, L, (ulong)j0, 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l13, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l4, 176UL, 8) = j1;
-            i0 = F_99.F15787__La64_jit_emit_supported(m, (l4 + 176L));
+            i0 = F_99.F15792__La64_jit_emit_supported(m, (l4 + 176L));
             if ((i0 & 1) == 0) goto L601;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 48UL, 4);
             if (i0 < 0) goto L604;
@@ -51413,7 +53334,7 @@ internal static partial class F_98
             l19 = (l13 + 4096L);
             L612:;
             if (!((ulong)l11 < (ulong)l21)) goto L614;
-            F_99.F15788__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l13);
+            F_99.F15793__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l13);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 180UL, 1);
             if (i0 == 0) goto L615;
             l38 = 0;
@@ -51516,7 +53437,7 @@ internal static partial class F_98
             l38 = 0;
             L629:;
             if (l11 == l21) goto L588;
-            F_99.F15788__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l5);
+            F_99.F15793__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l5);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 180UL, 1);
             if (i0 == 0) goto L626;
             i0 = *(int*)(M + (ulong)l4 + 176UL);
@@ -51541,7 +53462,7 @@ internal static partial class F_98
             L626:;
             if (l11 == l21) goto L588;
             if (l38 != 0) goto L625;
-            F_99.F15788__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l15);
+            F_99.F15793__Lemu_jitcore_Jit_a64_jit_emit__candidat(m, (l4 + 176L), l0, l12, l15);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 180UL, 1);
             if (i0 == 0) goto L625;
             i0 = *(int*)(M + (ulong)l4 + 176UL);
@@ -51567,7 +53488,7 @@ internal static partial class F_98
             if ((ulong)l11 < (ulong)l21) goto L619;
             L588:;
             j2 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
-            F_99.F15789__Lemu_jitcore_Jit_a64_jit_emit__install(m, l0, (l4 + 16L), (j2 >>> (int)12L), l37, 0);
+            F_99.F15794__Lemu_jitcore_Jit_a64_jit_emit__install(m, l0, (l4 + 16L), (j2 >>> (int)12L), l37, 0);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 68UL, 4);
             l37 = i0;
             *(long*)(M + (ulong)l0 + 64UL) = 0L;
@@ -52199,7 +54120,7 @@ internal static partial class F_98
             }
             L831:;
             if (!((l9 >>> (int)12L) != l4)) goto L834;
-            F_98.F15763__Lemu_kwemu_Cpu_loadSlow__anon_23777(m, l6, l0, l9);
+            F_98.F15768__Lemu_kwemu_Cpu_loadSlow__anon_23779(m, l6, l0, l9);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 0UL, 2);
             if (i2 != 0)
             {
@@ -52216,7 +54137,7 @@ internal static partial class F_98
             goto L827;
             L830:;
             if (!(((l9 + 1L) >>> (int)12L) != l4)) goto L836;
-            F_98.F15762__Lemu_kwemu_Cpu_loadSlow__anon_23782(m, (l6 + 4L), l0, l9);
+            F_98.F15767__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l6 + 4L), l0, l9);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 6UL, 2);
             if (i2 != 0)
             {
@@ -52231,7 +54152,7 @@ internal static partial class F_98
             goto L827;
             L829:;
             if (!(((l9 + 3L) >>> (int)12L) != l4)) goto L839;
-            F_98.F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l6 + 8L), l0, l9);
+            F_98.F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(m, (l6 + 8L), l0, l9);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 12UL, 2);
             if (i2 != 0)
             {
@@ -52248,7 +54169,7 @@ internal static partial class F_98
             goto L827;
             L828:;
             if (!(((l9 + 7L) >>> (int)12L) != l4)) goto L841;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l6 + 16L), l0, l9);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, (l6 + 16L), l0, l9);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 24UL, 2);
             if (i2 != 0)
             {
@@ -52667,7 +54588,7 @@ internal static partial class F_98
             goto L733;
             L784:;
             j4 = *(long*)W.Ea64G(M, L, (ulong)(l8 + 8L), 0UL, 8);
-            i1 = F_99.F15775__La64_opexec_execGeneric(m, l0, l1, (int)(l2 >>> (int)32L), j4);
+            i1 = F_99.F15780__La64_opexec_execGeneric(m, l0, l1, (int)(l2 >>> (int)32L), j4);
             l30 = (i1 & 255);
             goto L664;
             L783:;
@@ -52710,7 +54631,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == (l3 >>> (int)12L)) goto L670;
-            i1 = F_99.F15776__La64_opexec_ldSlow__anon_25402(m, l0, l3);
+            i1 = F_99.F15781__La64_opexec_ldSlow__anon_25404(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L668;
@@ -52722,7 +54643,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 1L) >>> (int)12L)) goto L673;
-            i1 = F_99.F15777__La64_opexec_ldSlow__anon_25410(m, l0, l3);
+            i1 = F_99.F15782__La64_opexec_ldSlow__anon_25412(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L671;
@@ -52734,7 +54655,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 3L) >>> (int)12L)) goto L676;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L674;
@@ -52746,7 +54667,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 7L) >>> (int)12L)) goto L679;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L677;
@@ -52761,7 +54682,7 @@ internal static partial class F_98
             l10 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (j1 == (l3 >>> (int)12L)) goto L682;
-            i1 = F_99.F15776__La64_opexec_ldSlow__anon_25402(m, l0, l3);
+            i1 = F_99.F15781__La64_opexec_ldSlow__anon_25404(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L680;
@@ -52776,7 +54697,7 @@ internal static partial class F_98
             l10 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (j1 == ((l3 + 1L) >>> (int)12L)) goto L685;
-            i1 = F_99.F15777__La64_opexec_ldSlow__anon_25410(m, l0, l3);
+            i1 = F_99.F15782__La64_opexec_ldSlow__anon_25412(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L683;
@@ -52791,7 +54712,7 @@ internal static partial class F_98
             l10 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (j1 == ((l3 + 3L) >>> (int)12L)) goto L688;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L686;
@@ -52806,7 +54727,7 @@ internal static partial class F_98
             l10 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (j1 == ((l3 + 7L) >>> (int)12L)) goto L691;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L689;
@@ -52819,7 +54740,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == (l3 >>> (int)12L)) goto L694;
-            i1 = F_99.F15776__La64_opexec_ldSlow__anon_25402(m, l0, l3);
+            i1 = F_99.F15781__La64_opexec_ldSlow__anon_25404(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L692;
@@ -52832,7 +54753,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 1L) >>> (int)12L)) goto L697;
-            i1 = F_99.F15777__La64_opexec_ldSlow__anon_25410(m, l0, l3);
+            i1 = F_99.F15782__La64_opexec_ldSlow__anon_25412(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L695;
@@ -52845,7 +54766,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 3L) >>> (int)12L)) goto L700;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L698;
@@ -52858,7 +54779,7 @@ internal static partial class F_98
             l6 = (l18 + ((l3 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (j1 == ((l3 + 7L) >>> (int)12L)) goto L703;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L701;
@@ -52872,7 +54793,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != (l2 >>> (int)12L))) goto L862;
-            i1 = F_99.F15780__La64_opexec_stSlow__anon_25447(m, l0, l2, l30);
+            i1 = F_99.F15785__La64_opexec_stSlow__anon_25449(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -52891,7 +54812,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != ((l2 + 1L) >>> (int)12L))) goto L864;
-            i1 = F_99.F15781__La64_opexec_stSlow__anon_25451(m, l0, l2, l30);
+            i1 = F_99.F15786__La64_opexec_stSlow__anon_25453(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -52910,7 +54831,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != ((l2 + 3L) >>> (int)12L))) goto L866;
-            i1 = F_99.F15782__La64_opexec_stSlow__anon_25454(m, l0, l2, l30);
+            i1 = F_99.F15787__La64_opexec_stSlow__anon_25456(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -52929,7 +54850,7 @@ internal static partial class F_98
             l6 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(j1 != ((l2 + 7L) >>> (int)12L))) goto L868;
-            i1 = F_99.F15783__La64_opexec_stSlow__anon_25457(m, l0, l2, l3);
+            i1 = F_99.F15788__La64_opexec_stSlow__anon_25459(m, l0, l2, l3);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -52952,7 +54873,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l15, 0UL, 8);
             if (j1 == (l2 >>> (int)12L)) goto L732;
             l30 = 2;
-            i1 = F_99.F15780__La64_opexec_stSlow__anon_25447(m, l0, l2, l32);
+            i1 = F_99.F15785__La64_opexec_stSlow__anon_25449(m, l0, l2, l32);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = (l4 + l6);
@@ -52973,7 +54894,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l15, 0UL, 8);
             if (j1 == ((l2 + 1L) >>> (int)12L)) goto L731;
             l30 = 2;
-            i1 = F_99.F15781__La64_opexec_stSlow__anon_25451(m, l0, l2, l32);
+            i1 = F_99.F15786__La64_opexec_stSlow__anon_25453(m, l0, l2, l32);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = (l4 + l6);
@@ -52994,7 +54915,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l15, 0UL, 8);
             if (j1 == ((l2 + 3L) >>> (int)12L)) goto L730;
             l30 = 2;
-            i1 = F_99.F15782__La64_opexec_stSlow__anon_25454(m, l0, l2, l32);
+            i1 = F_99.F15787__La64_opexec_stSlow__anon_25456(m, l0, l2, l32);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8) = (l4 + l6);
@@ -53015,7 +54936,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (j1 == ((l2 + 7L) >>> (int)12L)) goto L729;
             l30 = 2;
-            i1 = F_99.F15783__La64_opexec_stSlow__anon_25457(m, l0, l2, l3);
+            i1 = F_99.F15788__La64_opexec_stSlow__anon_25459(m, l0, l2, l3);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8) = (l4 + l15);
@@ -53033,7 +54954,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != (l2 >>> (int)12L))) goto L870;
-            i1 = F_99.F15780__La64_opexec_stSlow__anon_25447(m, l0, l2, l30);
+            i1 = F_99.F15785__La64_opexec_stSlow__anon_25449(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -53053,7 +54974,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != ((l2 + 1L) >>> (int)12L))) goto L872;
-            i1 = F_99.F15781__La64_opexec_stSlow__anon_25451(m, l0, l2, l30);
+            i1 = F_99.F15786__La64_opexec_stSlow__anon_25453(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -53073,7 +54994,7 @@ internal static partial class F_98
             l3 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             if (!(j1 != ((l2 + 3L) >>> (int)12L))) goto L874;
-            i1 = F_99.F15782__La64_opexec_stSlow__anon_25454(m, l0, l2, l30);
+            i1 = F_99.F15787__La64_opexec_stSlow__anon_25456(m, l0, l2, l30);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -53093,7 +55014,7 @@ internal static partial class F_98
             l6 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(j1 != ((l2 + 7L) >>> (int)12L))) goto L876;
-            i1 = F_99.F15783__La64_opexec_stSlow__anon_25457(m, l0, l2, l3);
+            i1 = F_99.F15788__La64_opexec_stSlow__anon_25459(m, l0, l2, l3);
             l30 = i1;
             if (l30 == 0) goto L663;
             i1 = (2 ^ ((4 ^ 2) & -(((l30 == 1)) ? 1 : 0)));
@@ -53118,7 +55039,7 @@ internal static partial class F_98
             l30 = i1;
             goto L881;
             L883:;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L728;
@@ -53131,7 +55052,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L878;
             L885:;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l32 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L877;
@@ -53167,7 +55088,7 @@ internal static partial class F_98
             l6 = j1;
             goto L890;
             L892:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l6 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L727;
@@ -53180,7 +55101,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L887;
             L894:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L886;
@@ -53218,7 +55139,7 @@ internal static partial class F_98
             l30 = i1;
             goto L899;
             L901:;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l30 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L726;
@@ -53231,7 +55152,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L896;
             L903:;
-            i1 = F_99.F15778__La64_opexec_ldSlow__anon_25414(m, l0, l3);
+            i1 = F_99.F15783__La64_opexec_ldSlow__anon_25416(m, l0, l3);
             l32 = i1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L895;
@@ -53271,7 +55192,7 @@ internal static partial class F_98
             l10 = j1;
             goto L908;
             L910:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l10 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L725;
@@ -53284,7 +55205,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L905;
             L912:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L904;
@@ -53316,7 +55237,7 @@ internal static partial class F_98
             l4 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j1 != ((l2 + 7L) >>> (int)12L))) goto L914;
-            i1 = F_99.F15784__La64_opexec_stNSlow__anon_25492(m, l0, l2, l6, l3);
+            i1 = F_99.F15789__La64_opexec_stNSlow__anon_25494(m, l0, l2, l6, l3);
             l30 = i1;
             if (!(l30 != 1)) goto L916;
             i1 = (0 ^ ((2 ^ 0) & -(((l30 != 0)) ? 1 : 0)));
@@ -53342,7 +55263,7 @@ internal static partial class F_98
             l4 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j1 != ((l2 + 15L) >>> (int)12L))) goto L918;
-            i1 = F_99.F15785__La64_opexec_stNSlow__anon_25493(m, l0, l2, l6, l3);
+            i1 = F_99.F15790__La64_opexec_stNSlow__anon_25495(m, l0, l2, l6, l3);
             l30 = i1;
             if (!(l30 != 1)) goto L920;
             i1 = (0 ^ ((2 ^ 0) & -(((l30 != 0)) ? 1 : 0)));
@@ -53372,7 +55293,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l17, 0UL, 8);
             if (j1 == ((l2 + 7L) >>> (int)12L)) goto L724;
             l30 = 2;
-            i1 = F_99.F15784__La64_opexec_stNSlow__anon_25492(m, l0, l2, l6, l3);
+            i1 = F_99.F15789__La64_opexec_stNSlow__anon_25494(m, l0, l2, l6, l3);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = (l10 + l15);
@@ -53395,7 +55316,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l17, 0UL, 8);
             if (j1 == ((l2 + 15L) >>> (int)12L)) goto L723;
             l30 = 2;
-            i1 = F_99.F15785__La64_opexec_stNSlow__anon_25493(m, l0, l2, l6, l3);
+            i1 = F_99.F15790__La64_opexec_stNSlow__anon_25495(m, l0, l2, l6, l3);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = (l10 + l15);
@@ -53418,7 +55339,7 @@ internal static partial class F_98
             l6 = j1;
             goto L925;
             L927:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l6 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L722;
@@ -53431,7 +55352,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L922;
             L929:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L921;
@@ -53470,7 +55391,7 @@ internal static partial class F_98
             l10 = j1;
             goto L934;
             L936:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l10 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L721;
@@ -53483,7 +55404,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L931;
             L938:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L930;
@@ -53521,7 +55442,7 @@ internal static partial class F_98
             l6 = j1;
             goto L943;
             L945:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l6 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L720;
@@ -53534,7 +55455,7 @@ internal static partial class F_98
             l3 = (j1 + l3);
             goto L940;
             L947:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L939;
@@ -53567,7 +55488,7 @@ internal static partial class F_98
             l4 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j1 != ((l2 + 15L) >>> (int)12L))) goto L949;
-            i1 = F_99.F15785__La64_opexec_stNSlow__anon_25493(m, l0, l2, l3, l6);
+            i1 = F_99.F15790__La64_opexec_stNSlow__anon_25495(m, l0, l2, l3, l6);
             l30 = i1;
             if (!(l30 != 1)) goto L951;
             i1 = (0 ^ ((2 ^ 0) & -(((l30 != 0)) ? 1 : 0)));
@@ -53598,7 +55519,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l17, 0UL, 8);
             if (j1 == ((l2 + 15L) >>> (int)12L)) goto L719;
             l30 = 2;
-            i1 = F_99.F15785__La64_opexec_stNSlow__anon_25493(m, l0, l2, l3, l6);
+            i1 = F_99.F15790__La64_opexec_stNSlow__anon_25495(m, l0, l2, l3, l6);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8) = (l10 + l15);
@@ -53619,7 +55540,7 @@ internal static partial class F_98
             l4 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j1 != ((l2 + 15L) >>> (int)12L))) goto L953;
-            i1 = F_99.F15785__La64_opexec_stNSlow__anon_25493(m, l0, l2, l3, l6);
+            i1 = F_99.F15790__La64_opexec_stNSlow__anon_25495(m, l0, l2, l3, l6);
             l30 = i1;
             if (!(l30 != 1)) goto L955;
             i1 = (0 ^ ((2 ^ 0) & -(((l30 != 0)) ? 1 : 0)));
@@ -53649,7 +55570,7 @@ internal static partial class F_98
             l6 = j1;
             goto L960;
             L962:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l6 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L718;
@@ -53662,7 +55583,7 @@ internal static partial class F_98
             l4 = (j1 + l4);
             goto L957;
             L964:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l4);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l4);
             l15 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L956;
@@ -53693,7 +55614,7 @@ internal static partial class F_98
             goto L707;
             L966:;
             if (l17 == ((l3 + 23L) >>> (int)12L)) goto L709;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l4);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l4);
             l4 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L704;
@@ -53716,7 +55637,7 @@ internal static partial class F_98
             l10 = j1;
             goto L971;
             L973:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l10 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L717;
@@ -53729,7 +55650,7 @@ internal static partial class F_98
             l17 = (j1 + l17);
             goto L968;
             L975:;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l17);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l17);
             l21 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 == 0) goto L967;
@@ -53760,7 +55681,7 @@ internal static partial class F_98
             goto L713;
             L977:;
             if (l25 == ((l3 + 23L) >>> (int)12L)) goto L715;
-            j1 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l17);
+            j1 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l17);
             l17 = j1;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i1 != 0) goto L710;
@@ -53782,7 +55703,7 @@ internal static partial class F_98
             l10 = (l19 + ((l2 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             if (!(j1 != ((l2 + 31L) >>> (int)12L))) goto L979;
-            i1 = F_99.F15786__La64_opexec_stNSlow__anon_25502(m, l0, l2, l4, l15, l3, l6);
+            i1 = F_99.F15791__La64_opexec_stNSlow__anon_25504(m, l0, l2, l4, l15, l3, l6);
             l30 = i1;
             if (!(l30 != 1)) goto L981;
             i1 = (0 ^ ((2 ^ 0) & -(((l30 != 0)) ? 1 : 0)));
@@ -53820,7 +55741,7 @@ internal static partial class F_98
             j1 = *(long*)W.Ea64G(M, L, (ulong)l23, 0UL, 8);
             if (j1 == ((l2 + 31L) >>> (int)12L)) goto L716;
             l30 = 2;
-            i1 = F_99.F15786__La64_opexec_stNSlow__anon_25502(m, l0, l2, l4, l15, l3, l6);
+            i1 = F_99.F15791__La64_opexec_stNSlow__anon_25504(m, l0, l2, l4, l15, l3, l6);
             l32 = i1;
             if (l32 == 2) goto L660;
             *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8) = (l17 + l21);
@@ -53963,7 +55884,7 @@ internal static partial class F_98
             l3 = j0;
             goto L711;
             L712:;
-            j0 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j0 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j0;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i0 == 0) goto L711;
@@ -53999,7 +55920,7 @@ internal static partial class F_98
             l3 = j0;
             goto L705;
             L706:;
-            j0 = F_99.F15779__La64_opexec_ldSlow__anon_25417(m, l0, l3);
+            j0 = F_99.F15784__La64_opexec_ldSlow__anon_25419(m, l0, l3);
             l3 = j0;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 9427948UL, 4);
             if (i0 == 0) goto L705;
@@ -54558,7 +56479,11 @@ internal static partial class F_98
         }
     }
 
-    internal static void F15772__Lemu_jitcore_dropMember(Kernel m, long l0, long l1)
+}
+
+internal static partial class F_99
+{
+    internal static void F15777__Lemu_jitcore_dropMember(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -54779,11 +56704,7 @@ internal static partial class F_98
         }
     }
 
-}
-
-internal static partial class F_99
-{
-    internal static void F15774__La64_ops_mk(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, int l6, int l7, int l8, long l9)
+    internal static void F15779__La64_ops_mk(Kernel m, long l0, int l1, int l2, int l3, int l4, int l5, int l6, int l7, int l8, long l9)
     {
         unchecked
         {
@@ -54796,7 +56717,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15775__La64_opexec_execGeneric(Kernel m, long l0, long l1, int l2, long l3)
+    internal static int F15780__La64_opexec_execGeneric(Kernel m, long l0, long l1, int l2, long l3)
     {
         unchecked
         {
@@ -54812,7 +56733,7 @@ internal static partial class F_99
             *(long*)W.Ea64G(M, L, (ulong)l4, 16UL, 8) = l0;
             *(long*)(M + (ulong)l4) = l1;
             *(long*)(M + (ulong)l4 + 8UL) = (l0 + 72L);
-            F_95.F15674__La64_decode_exec(m, (l4 + 28L), l4, l2);
+            F_96.F15679__La64_decode_exec(m, (l4 + 28L), l4, l2);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 28UL, 2);
             if (i1 != 0)
             {
@@ -54840,7 +56761,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15776__La64_opexec_ldSlow__anon_25402(Kernel m, long l0, long l1)
+    internal static int F15781__La64_opexec_ldSlow__anon_25404(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -54857,7 +56778,7 @@ internal static partial class F_99
             l3 = (l0 + ((l1 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 1800UL, 8);
             if (!(j0 != (l1 >>> (int)12L))) goto L3;
-            F_98.F15763__Lemu_kwemu_Cpu_loadSlow__anon_23777(m, (l2 + 12L), l0, l1);
+            F_98.F15768__Lemu_kwemu_Cpu_loadSlow__anon_23779(m, (l2 + 12L), l0, l1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 12UL, 2);
             if (i0 != 0) goto L1;
             i0 = (int)*(byte*)(M + (ulong)l2 + 14UL);
@@ -54876,7 +56797,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15777__La64_opexec_ldSlow__anon_25410(Kernel m, long l0, long l1)
+    internal static int F15782__La64_opexec_ldSlow__anon_25412(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -54893,7 +56814,7 @@ internal static partial class F_99
             l3 = (l0 + ((l1 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 1800UL, 8);
             if (!(j0 != ((l1 + 1L) >>> (int)12L))) goto L3;
-            F_98.F15762__Lemu_kwemu_Cpu_loadSlow__anon_23782(m, (l2 + 12L), l0, l1);
+            F_98.F15767__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l2 + 12L), l0, l1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 14UL, 2);
             if (i0 != 0) goto L1;
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l2 + 12L), 0UL, 2);
@@ -54912,7 +56833,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15778__La64_opexec_ldSlow__anon_25414(Kernel m, long l0, long l1)
+    internal static int F15783__La64_opexec_ldSlow__anon_25416(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -54929,7 +56850,7 @@ internal static partial class F_99
             l3 = (l0 + ((l1 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 1800UL, 8);
             if (!(j0 != ((l1 + 3L) >>> (int)12L))) goto L3;
-            F_98.F15761__Lemu_kwemu_Cpu_loadSlow__anon_23784(m, (l2 + 8L), l0, l1);
+            F_98.F15766__Lemu_kwemu_Cpu_loadSlow__anon_23786(m, (l2 + 8L), l0, l1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 12UL, 2);
             if (i0 != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)(l2 + 8L), 0UL, 4);
@@ -54948,7 +56869,7 @@ internal static partial class F_99
         }
     }
 
-    internal static long F15779__La64_opexec_ldSlow__anon_25417(Kernel m, long l0, long l1)
+    internal static long F15784__La64_opexec_ldSlow__anon_25419(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -54964,7 +56885,7 @@ internal static partial class F_99
             l3 = (l0 + ((l1 >>> (int)8L) & 262128L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l3, 1800UL, 8);
             if (!(j0 != ((l1 + 7L) >>> (int)12L))) goto L3;
-            F_98.F15755__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, l2, l0, l1);
+            F_98.F15760__Lemu_kwemu_Cpu_loadSlow__anon_23047(m, l2, l0, l1);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 8UL, 2);
             if (i0 != 0) goto L1;
             j0 = *(long*)(M + (ulong)l2);
@@ -54983,7 +56904,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15780__La64_opexec_stSlow__anon_25447(Kernel m, long l0, long l1, int l2)
+    internal static int F15785__La64_opexec_stSlow__anon_25449(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -54999,7 +56920,7 @@ internal static partial class F_99
             *(byte*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 1) = (byte)l2;
             return 0;
             L1:;
-            i0 = F_98.F15760__Lemu_kwemu_Cpu_storeSlow__anon_23755(m, l0, l1, l2);
+            i0 = F_98.F15765__Lemu_kwemu_Cpu_storeSlow__anon_23757(m, l0, l1, l2);
             if (!((i0 & 65535) != 0)) goto L3;
             return 2;
             L3:;
@@ -55008,7 +56929,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15781__La64_opexec_stSlow__anon_25451(Kernel m, long l0, long l1, int l2)
+    internal static int F15786__La64_opexec_stSlow__anon_25453(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -55024,7 +56945,7 @@ internal static partial class F_99
             *(short*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 2) = (short)l2;
             return 0;
             L1:;
-            i0 = F_98.F15759__Lemu_kwemu_Cpu_storeSlow__anon_23759(m, l0, l1, l2);
+            i0 = F_98.F15764__Lemu_kwemu_Cpu_storeSlow__anon_23761(m, l0, l1, l2);
             if (!((i0 & 65535) != 0)) goto L3;
             return 2;
             L3:;
@@ -55033,7 +56954,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15782__La64_opexec_stSlow__anon_25454(Kernel m, long l0, long l1, int l2)
+    internal static int F15787__La64_opexec_stSlow__anon_25456(Kernel m, long l0, long l1, int l2)
     {
         unchecked
         {
@@ -55049,7 +56970,7 @@ internal static partial class F_99
             *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l2;
             return 0;
             L1:;
-            i0 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l0, l1, l2);
+            i0 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l0, l1, l2);
             if (!((i0 & 65535) != 0)) goto L3;
             return 2;
             L3:;
@@ -55058,7 +56979,7 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15783__La64_opexec_stSlow__anon_25457(Kernel m, long l0, long l1, long l2)
+    internal static int F15788__La64_opexec_stSlow__anon_25459(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -55074,7 +56995,7 @@ internal static partial class F_99
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l2;
             return 0;
             L1:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
             if (!((i0 & 65535) != 0)) goto L3;
             return 2;
             L3:;
@@ -55083,75 +57004,76 @@ internal static partial class F_99
         }
     }
 
-    internal static int F15784__La64_opexec_stNSlow__anon_25492(Kernel m, long l0, long l1, long l2, long l3)
+    internal static int F15789__La64_opexec_stNSlow__anon_25494(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
-            int l4 = 0;
-            int l5 = 0;
+            long l4 = 0L;
+            long l5 = 0L;
             long l6 = 0L;
             long l7 = 0L;
             long l8 = 0L;
-            long l9 = 0L;
-            long l10 = 0L;
+            int l9 = 0;
+            int l10 = 0;
             int i0 = 0, i2 = 0;
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l6 = (j0 - 16L);
-            m.G0 = l6;
-            l7 = (l1 >>> (int)12L);
-            l9 = (l0 + 263944L);
-            l8 = (l9 + ((l1 >>> (int)8L) & 262128L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
-            if (!(l7 != (j1 & 9223372036854775807L))) goto L3;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l6, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 8UL, 2);
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            l6 = (l0 + 263944L);
+            l4 = (((l1 << (int)8L) >> (int)8L) & l1);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l4 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j0 & 9223372036854775807L) != (l4 >>> (int)12L))) goto L3;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             if (i0 != 0) goto L1;
             L3:;
-            l10 = (l1 + 7L);
-            j0 = l7;
-            l7 = (l10 >>> (int)12L);
-            if (j0 == l7) goto L4;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l9 + ((l7 & 16383L) << (int)4L)), 0UL, 8);
-            if ((j0 & 9223372036854775807L) == l7) goto L4;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l6, l0, l10, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l6, 8UL, 2);
+            l4 = (l1 + 7L);
+            l7 = (l4 >>> (int)12L);
+            l8 = (l1 >>> (int)12L);
+            if (l7 == l8) goto L4;
+            l4 = (((l4 << (int)8L) >> (int)8L) & l4);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l4 >>> (int)8L) & 262128L)), 0UL, 8);
+            if ((j0 & 9223372036854775807L) == (l4 >>> (int)12L)) goto L4;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             if (i0 != 0) goto L1;
             L4:;
-            l4 = (int)l2;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
+            l9 = (int)l2;
+            l4 = (l6 + ((l8 & 16383L) << (int)4L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j0 == ((l1 + 3L) >>> (int)12L))) goto L7;
-            j0 = *(long*)(M + (ulong)l8 + 8UL);
-            *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l4;
+            j0 = *(long*)(M + (ulong)l4 + 8UL);
+            *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l9;
             i0 = 0;
             goto L5;
             L7:;
-            i0 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l0, l1, l4);
+            i0 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l0, l1, l9);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             i0 = ((i0 != 0) ? 1 : 0);
             L5:;
-            l5 = i0;
-            l4 = (int)l3;
+            l10 = i0;
+            l9 = (int)l3;
             l1 = (l1 + 4L);
-            l8 = (l9 + ((l1 >>> (int)8L) & 262128L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
+            l6 = (l6 + ((l1 >>> (int)8L) & 262128L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(l7 != j1)) goto L10;
-            i0 = F_98.F15758__Lemu_kwemu_Cpu_storeSlow__anon_23763(m, l0, l1, l4);
+            i0 = F_98.F15763__Lemu_kwemu_Cpu_storeSlow__anon_23765(m, l0, l1, l9);
             if ((i0 & 65535) != 0) goto L1;
             i2 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
-            if ((l5 | i2) != 0)
+            if ((l10 | i2) != 0)
             {
                 i0 = 1;
                 goto L0;
             }
             goto L8;
             L10:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l8, 8UL, 8);
-            *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l4;
-            if (l5 == 0) goto L8;
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 8UL, 8);
+            *(int*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 4) = l9;
+            if (l10 == 0) goto L8;
             i0 = 1;
             goto L0;
             L8:;
@@ -55161,13 +57083,13 @@ internal static partial class F_99
             L1:;
             i0 = 2;
             L0:;
-            l4 = i0;
-            m.G0 = (l6 + 16L);
-            return l4;
+            l9 = i0;
+            m.G0 = (l5 + 16L);
+            return l9;
         }
     }
 
-    internal static int F15785__La64_opexec_stNSlow__anon_25493(Kernel m, long l0, long l1, long l2, long l3)
+    internal static int F15790__La64_opexec_stNSlow__anon_25495(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -55182,45 +57104,46 @@ internal static partial class F_99
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l4 = (j0 - 16L);
-            m.G0 = l4;
-            l5 = (l1 >>> (int)12L);
-            l7 = (l0 + 263944L);
-            l6 = (l7 + ((l1 >>> (int)8L) & 262128L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
-            if (!(l5 != (j1 & 9223372036854775807L))) goto L3;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l4, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
+            l5 = (j0 - 16L);
+            m.G0 = l5;
+            l6 = (l0 + 263944L);
+            l4 = (((l1 << (int)8L) >> (int)8L) & l1);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l4 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j0 & 9223372036854775807L) != (l4 >>> (int)12L))) goto L3;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             if (i0 != 0) goto L1;
             L3:;
-            l8 = (l1 + 15L);
-            j0 = l5;
-            l5 = (l8 >>> (int)12L);
-            if (j0 == l5) goto L4;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 + ((l5 & 16383L) << (int)4L)), 0UL, 8);
-            if ((j0 & 9223372036854775807L) == l5) goto L4;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l4, l0, l8, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 8UL, 2);
+            l4 = (l1 + 15L);
+            l7 = (l4 >>> (int)12L);
+            l8 = (l1 >>> (int)12L);
+            if (l7 == l8) goto L4;
+            l4 = (((l4 << (int)8L) >> (int)8L) & l4);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l6 + ((l4 >>> (int)8L) & 262128L)), 0UL, 8);
+            if ((j0 & 9223372036854775807L) == (l4 >>> (int)12L)) goto L4;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l5, l0, l4, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l5, 8UL, 2);
             if (i0 != 0) goto L1;
             L4:;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
+            l4 = (l6 + ((l8 & 16383L) << (int)4L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l4, 0UL, 8);
             if (!(j0 == ((l1 + 7L) >>> (int)12L))) goto L7;
-            j0 = *(long*)(M + (ulong)l6 + 8UL);
+            j0 = *(long*)(M + (ulong)l4 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l2;
             i0 = 0;
             goto L5;
             L7:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             i0 = ((i0 != 0) ? 1 : 0);
             L5:;
             l9 = i0;
             l1 = (l1 + 8L);
-            l6 = (l7 + ((l1 >>> (int)8L) & 262128L));
+            l6 = (l6 + ((l1 >>> (int)8L) & 262128L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
-            if (!(l5 != j1)) goto L10;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l3);
+            if (!(l7 != j1)) goto L10;
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l3);
             if ((i0 & 65535) != 0) goto L1;
             i2 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             if ((l9 | i2) != 0)
@@ -55243,12 +57166,12 @@ internal static partial class F_99
             i0 = 2;
             L0:;
             l9 = i0;
-            m.G0 = (l4 + 16L);
+            m.G0 = (l5 + 16L);
             return l9;
         }
     }
 
-    internal static int F15786__La64_opexec_stNSlow__anon_25502(Kernel m, long l0, long l1, long l2, long l3, long l4, long l5)
+    internal static int F15791__La64_opexec_stNSlow__anon_25504(Kernel m, long l0, long l1, long l2, long l3, long l4, long l5)
     {
         unchecked
         {
@@ -55265,27 +57188,28 @@ internal static partial class F_99
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
             j0 = m.G0;
-            l9 = (j0 - 16L);
-            m.G0 = l9;
-            l7 = (l1 >>> (int)12L);
-            l8 = (l0 + 263944L);
-            l6 = (l8 + ((l1 >>> (int)8L) & 262128L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
-            if (!(l7 != (j1 & 9223372036854775807L))) goto L3;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l9, l0, l1, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l9, 8UL, 2);
+            l8 = (j0 - 16L);
+            m.G0 = l8;
+            l7 = (l0 + 263944L);
+            l6 = (((l1 << (int)8L) >> (int)8L) & l1);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
+            if (!((j0 & 9223372036854775807L) != (l6 >>> (int)12L))) goto L3;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l6, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             if (i0 != 0) goto L1;
             L3:;
-            j0 = l7;
-            l7 = (l1 + 31L);
-            l10 = (l7 >>> (int)12L);
-            if (j0 == l10) goto L4;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)(l8 + ((l10 & 16383L) << (int)4L)), 0UL, 8);
-            if ((j0 & 9223372036854775807L) == l10) goto L4;
-            F_95.F15673__Lemu_kwemu_Cpu_translate(m, l9, l0, l7, 1);
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l9, 8UL, 2);
+            l6 = (l1 + 31L);
+            l9 = (l6 >>> (int)12L);
+            l10 = (l1 >>> (int)12L);
+            if (l9 == l10) goto L4;
+            l6 = (((l6 << (int)8L) >> (int)8L) & l6);
+            j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 + ((l6 >>> (int)8L) & 262128L)), 0UL, 8);
+            if ((j0 & 9223372036854775807L) == (l6 >>> (int)12L)) goto L4;
+            F_96.F15678__Lemu_kwemu_Cpu_translate(m, l8, l0, l6, 1);
+            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l8, 8UL, 2);
             if (i0 != 0) goto L1;
             L4:;
+            l6 = (l7 + ((l10 & 16383L) << (int)4L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             if (!(j0 == ((l1 + 7L) >>> (int)12L))) goto L7;
             j0 = *(long*)(M + (ulong)l6 + 8UL);
@@ -55293,51 +57217,51 @@ internal static partial class F_99
             i0 = 0;
             goto L5;
             L7:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l2);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             i0 = ((i0 != 0) ? 1 : 0);
             L5:;
             l12 = i0;
             l6 = (l1 + 8L);
-            l7 = (l8 + ((l6 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            l2 = (l7 + ((l6 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8);
             if (!(j0 == ((l1 + 15L) >>> (int)12L))) goto L10;
-            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = *(long*)(M + (ulong)l2 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l6), 0UL, 8) = l3;
             i0 = 0;
             goto L8;
             L10:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l6, l3);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l6, l3);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             i0 = ((i0 != 0) ? 1 : 0);
             L8:;
             l13 = i0;
             l6 = (l1 + 16L);
-            l7 = (l8 + ((l6 >>> (int)8L) & 262128L));
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            l2 = (l7 + ((l6 >>> (int)8L) & 262128L));
+            j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8);
             if (!(j0 == ((l1 + 23L) >>> (int)12L))) goto L13;
-            j0 = *(long*)(M + (ulong)l7 + 8UL);
+            j0 = *(long*)(M + (ulong)l2 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l6), 0UL, 8) = l4;
             i0 = 0;
             goto L11;
             L13:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l6, l4);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l6, l4);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             i0 = ((i0 != 0) ? 1 : 0);
             L11:;
             l11 = i0;
             l1 = (l1 + 24L);
-            l8 = (l8 + ((l1 >>> (int)8L) & 262128L));
-            j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
-            if (!(l10 == j1)) goto L16;
-            j0 = *(long*)(M + (ulong)l8 + 8UL);
+            l7 = (l7 + ((l1 >>> (int)8L) & 262128L));
+            j1 = *(long*)W.Ea64G(M, L, (ulong)l7, 0UL, 8);
+            if (!(l9 == j1)) goto L16;
+            j0 = *(long*)(M + (ulong)l7 + 8UL);
             *(long*)W.Ea64G(M, L, (ulong)(j0 + l1), 0UL, 8) = l5;
             goto L14;
             L16:;
-            i0 = F_98.F15756__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l5);
+            i0 = F_98.F15761__Lemu_kwemu_Cpu_storeSlow__anon_23095(m, l0, l1, l5);
             if ((i0 & 65535) != 0) goto L1;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 124UL, 4);
             l11 = (((i0 != 0) ? 1 : 0) | l11);
@@ -55354,12 +57278,12 @@ internal static partial class F_99
             i0 = 2;
             L0:;
             l11 = i0;
-            m.G0 = (l9 + 16L);
+            m.G0 = (l8 + 16L);
             return l11;
         }
     }
 
-    internal static int F15787__La64_jit_emit_supported(Kernel m, long l0)
+    internal static int F15792__La64_jit_emit_supported(Kernel m, long l0)
     {
         unchecked
         {
@@ -55449,19 +57373,19 @@ internal static partial class F_99
             if (i0 != 0) goto L0;
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)l0, 6UL, 1);
             l3 = ((((l6 << 8) | l4) | (i2 << 16)) | (l5 << 24));
-            F_99.F15791__La64_jit_generic_decode(m, (l1 + 8L), l3);
+            F_99.F15796__La64_jit_generic_decode(m, (l1 + 8L), l3);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 48UL, 1);
             if (i0 != 0) goto L0;
-            F_99.F15792__La64_jit_atomic_decode(m, (l1 + 57L), l3);
+            F_99.F15797__La64_jit_atomic_decode(m, (l1 + 57L), l3);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 63UL, 1);
             if (i0 != 0) goto L0;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l1 - (-64L)), l0);
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l1 - (-64L)), l0);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 80UL, 1);
             if (i0 != 0) goto L0;
-            F_99.F15794__La64_jit_vec_decode(m, (l1 + 88L), l3);
+            F_99.F15799__La64_jit_vec_decode(m, (l1 + 88L), l3);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 144UL, 1);
             if (i0 != 0) goto L0;
-            F_104.F15819__La64_jit_crc_decode(m, (l1 + 154L), l3);
+            F_104.F15824__La64_jit_crc_decode(m, (l1 + 154L), l3);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l1, 159UL, 1);
             l2 = ((i0 != 0) ? 1 : 0);
             L0:;
@@ -55470,7 +57394,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15788__Lemu_jitcore_Jit_a64_jit_emit__candidat(Kernel m, long l0, long l1, long l2, long l3)
+    internal static void F15793__Lemu_jitcore_Jit_a64_jit_emit__candidat(Kernel m, long l0, long l1, long l2, long l3)
     {
         unchecked
         {
@@ -55576,7 +57500,7 @@ internal static partial class F_99
             *(long*)W.Ea64G(M, L, (ulong)(l8 + 8L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l3, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8) = j1;
-            i0 = F_99.F15787__La64_jit_emit_supported(m, l8);
+            i0 = F_99.F15792__La64_jit_emit_supported(m, l8);
             if ((i0 & 1) == 0) goto L15;
             j1 = (long)*(uint*)W.Ea64G(M, L, (ulong)l5, 32UL, 4);
             l3 = j1;
@@ -55613,7 +57537,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15789__Lemu_jitcore_Jit_a64_jit_emit__install(Kernel m, long l0, long l1, long l2, int l3, int l4)
+    internal static void F15794__Lemu_jitcore_Jit_a64_jit_emit__install(Kernel m, long l0, long l1, long l2, int l3, int l4)
     {
         unchecked
         {
@@ -55695,7 +57619,7 @@ internal static partial class F_99
             if (j0 != (l5 + 1L)) goto L10;
             i0 = *(int*)(M + (ulong)l8 + 48UL);
             if (!(i0 < 0)) goto L12;
-            F_98.F15772__Lemu_jitcore_dropMember(m, l0, l8);
+            F_99.F15777__Lemu_jitcore_dropMember(m, l0, l8);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9292116UL, 4);
             *(int*)W.Ea64G(M, L, (ulong)l8, 48UL, 4) = i1;
             j0 = *(long*)(M + (ulong)l0 + 152UL);
@@ -55745,7 +57669,7 @@ internal static partial class F_99
             if (j0 != (l5 + 1L)) goto L16;
             i0 = *(int*)(M + (ulong)l8 + 48UL);
             if (!(i0 < 0)) goto L18;
-            F_98.F15772__Lemu_jitcore_dropMember(m, l0, l8);
+            F_99.F15777__Lemu_jitcore_dropMember(m, l0, l8);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 9292116UL, 4);
             *(int*)W.Ea64G(M, L, (ulong)l8, 48UL, 4) = i1;
             j0 = *(long*)(M + (ulong)l0 + 152UL);
@@ -55883,7 +57807,7 @@ internal static partial class F_99
             j1 = (long)*(ushort*)W.Ea64G(M, L, (ulong)l14, 36UL, 2);
             *(long*)W.Ea64G(M, L, (ulong)l10, 8UL, 8) = j1;
             j3 = (((ulong)l5 > (ulong)1L) ? l1 : 0L);
-            F_99.F15790__Lemu_jitcore_Jit_a64_jit_emit__emitModu(m, (l10 + 16L), l0, l14, j3, (l10 + 8L));
+            F_99.F15795__Lemu_jitcore_Jit_a64_jit_emit__emitModu(m, (l10 + 16L), l0, l14, j3, (l10 + 8L));
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l10, 24UL, 2);
             l25 = i0;
             if (!((l4 & 255) == 0)) goto L46;
@@ -55907,7 +57831,7 @@ internal static partial class F_99
             *(long*)(M + (ulong)l0 + 9294280UL) = (j1 + 1L);
             j5 = *(long*)W.Ea64G(M, L, (ulong)l1, 8UL, 8);
             j3 = (0L ^ ((l1 ^ 0L) & -(long)((((ulong)j5 > (ulong)1L)) ? 1 : 0)));
-            F_99.F15790__Lemu_jitcore_Jit_a64_jit_emit__emitModu(m, (l10 + 16L), l0, l14, j3, (l10 + 8L));
+            F_99.F15795__Lemu_jitcore_Jit_a64_jit_emit__emitModu(m, (l10 + 16L), l0, l14, j3, (l10 + 8L));
             j0 = (long)*(ushort*)W.Ea64G(M, L, (ulong)l10, 24UL, 2);
             switch (((int)j0 - 1))
             {
@@ -56241,7 +58165,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15790__Lemu_jitcore_Jit_a64_jit_emit__emitModu(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    internal static void F15795__Lemu_jitcore_Jit_a64_jit_emit__emitModu(Kernel m, long l0, long l1, long l2, long l3, long l4)
     {
         unchecked
         {
@@ -56314,7 +58238,7 @@ internal static partial class F_99
             *(long*)W.Ea64G(M, L, (ulong)(l5 + 16L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l6, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l5, 8UL, 8) = j1;
-            i0 = F_99.F15787__La64_jit_emit_supported(m, (l5 + 8L));
+            i0 = F_99.F15792__La64_jit_emit_supported(m, (l5 + 8L));
             if ((i0 & 1) == 0) goto L5;
             l6 = (l6 + 16L);
             l14 = (l14 + 1L);
@@ -56434,7 +58358,7 @@ internal static partial class F_99
             l26 = (l27 << 24);
             i3 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 390UL, 1);
             l25 = (l26 | (((l28 << 8) | l25) | (i3 << 16)));
-            F_99.F15791__La64_jit_generic_decode(m, (l5 + 728L), l25);
+            F_99.F15796__La64_jit_generic_decode(m, (l5 + 728L), l25);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 768UL, 1);
             if (i0 != 0) goto L25;
             l32 = (l5 + 721L);
@@ -56566,10 +58490,10 @@ internal static partial class F_99
             L32:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 727UL, 1);
             if (i0 != 0) goto L25;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l5 + 776L), (l5 + 384L));
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l5 + 776L), (l5 + 384L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 792UL, 1);
             if (i0 != 0) goto L25;
-            F_99.F15794__La64_jit_vec_decode(m, (l5 + 800L), l25);
+            F_99.F15799__La64_jit_vec_decode(m, (l5 + 800L), l25);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 856UL, 1);
             if (i0 != 0) goto L25;
             if ((l25 & 2145443840) != 448806912) goto L19;
@@ -58136,7 +60060,7 @@ internal static partial class F_99
             i2 = ((l27 << 8) | l24);
             l24 = i3;
             l23 = (l28 | (i2 | (l24 << 16)));
-            F_99.F15791__La64_jit_generic_decode(m, (l5 + 728L), l23);
+            F_99.F15796__La64_jit_generic_decode(m, (l5 + 728L), l23);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 768UL, 1);
             if (i0 != 0) goto L283;
             if (!((l25 & 63) == 8)) goto L294;
@@ -58166,10 +60090,10 @@ internal static partial class F_99
             if (l26 >= 0) goto L290;
             if (l30 == 31) goto L283;
             L290:;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l5 + 776L), (l5 + 632L));
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l5 + 776L), (l5 + 632L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 792UL, 1);
             if (i0 != 0) goto L283;
-            F_99.F15794__La64_jit_vec_decode(m, (l5 + 800L), l23);
+            F_99.F15799__La64_jit_vec_decode(m, (l5 + 800L), l23);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 856UL, 1);
             if (i0 != 0) goto L283;
             if ((l23 & 2145443840) != 448806912) goto L281;
@@ -58194,7 +60118,7 @@ internal static partial class F_99
             if (l7 != l8) goto L282;
             l8 = l7;
             L281:;
-            F_100.F15795__La64_jit_emit_blockUse(m, (l5 + 652L), l11, l8);
+            F_100.F15800__La64_jit_emit_blockUse(m, (l5 + 652L), l11, l8);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 608UL, 4);
             i2 = *(int*)(M + (ulong)l5 + 652UL);
             *(int*)(M + (ulong)l5 + 608UL) = (i1 | i2);
@@ -59163,7 +61087,7 @@ internal static partial class F_99
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 608UL, 8);
             *(long*)(M + (ulong)l5 + 672UL) = j1;
             *(long*)(M + (ulong)l5 + 440UL) = (l5 + 608L);
-            F_100.F15797__La64_jit_emit_prologue(m, (l5 + 424L), (l5 + 672L));
+            F_100.F15802__La64_jit_emit_prologue(m, (l5 + 424L), (l5 + 672L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 432UL, 8);
             l6 = j0;
             if ((ulong)l6 > (ulong)32767L) goto L425;
@@ -59184,7 +61108,7 @@ internal static partial class F_99
             L424:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 552UL, 4);
             *(int*)(M + (ulong)l5 + 552UL) = (i1 + 1);
-            F_100.F15798__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(m, (l5 + 424L), l1, l3, (l5 + 592L), l4);
+            F_100.F15803__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(m, (l5 + 424L), l1, l3, (l5 + 592L), l4);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 432UL, 8);
             l6 = j0;
             if (!((ulong)l6 <= (ulong)32767L)) goto L428;
@@ -59204,7 +61128,7 @@ internal static partial class F_99
             *(long*)(M + (ulong)l5 + 696UL) = j1;
             i1 = *(int*)(M + (ulong)l5 + 552UL);
             *(int*)(M + (ulong)l5 + 552UL) = (i1 - 1);
-            F_100.F15799__La64_jit_emit_epilogue(m, (l5 + 424L), (l5 + 696L));
+            F_100.F15804__La64_jit_emit_epilogue(m, (l5 + 424L), (l5 + 696L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 432UL, 8);
             l6 = j0;
             if ((ulong)l6 > (ulong)32767L) goto L430;
@@ -59400,7 +61324,7 @@ internal static partial class F_99
             L450:;
             *(byte*)W.Ea64G(M, L, (ulong)l40, 0UL, 1) = (byte)0;
             L440:;
-            F_100.F15801__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(m, (l5 + 424L), 947224L);
+            F_100.F15806__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(m, (l5 + 424L), 947224L);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 556UL, 4);
             if (!((uint)i0 < (uint)3)) goto L459;
             *(int*)(M + (ulong)l5 + 556UL) = 3;
@@ -59620,8 +61544,8 @@ internal static partial class F_99
             *(byte*)(M + (ulong)l5 + 168UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l5 + 183UL);
             *(byte*)(M + (ulong)l5 + 169UL) = (byte)i1;
-            F_100.F15802__La64_jit_emit_beginMember(m, (l5 + 24L), l15, l14);
-            F_100.F15795__La64_jit_emit_blockUse(m, (l5 + 220L), l15, l14);
+            F_101.F15807__La64_jit_emit_beginMember(m, (l5 + 24L), l15, l14);
+            F_100.F15800__La64_jit_emit_blockUse(m, (l5 + 220L), l15, l14);
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l5 + 236L), 0UL, 4);
             *(int*)W.Ea64G(M, L, (ulong)(l5 + 216L), 0UL, 4) = i1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l5 + 228L), 0UL, 8);
@@ -59732,7 +61656,7 @@ internal static partial class F_99
             i1 = (((l26 << 8) | l24) | (i2 << 16));
             l24 = (l25 << 24);
             l23 = (i1 | l24);
-            F_99.F15791__La64_jit_generic_decode(m, (l5 + 800L), l23);
+            F_99.F15796__La64_jit_generic_decode(m, (l5 + 800L), l23);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 840UL, 1);
             if (i0 != 0) goto L481;
             l32 = (l5 + 696L);
@@ -59864,10 +61788,10 @@ internal static partial class F_99
             L488:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 702UL, 1);
             if (i0 != 0) goto L481;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l5 + 320L), (l5 + 776L));
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l5 + 320L), (l5 + 776L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 336UL, 1);
             if (i0 != 0) goto L481;
-            F_99.F15794__La64_jit_vec_decode(m, (l5 + 424L), l23);
+            F_99.F15799__La64_jit_vec_decode(m, (l5 + 424L), l23);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 480UL, 1);
             if (i0 != 0) goto L481;
             if ((l23 & 2145443840) != 448806912) goto L479;
@@ -59892,7 +61816,7 @@ internal static partial class F_99
             if (l7 != l8) goto L480;
             l8 = l7;
             L479:;
-            F_100.F15795__La64_jit_emit_blockUse(m, (l5 + 728L), l10, l8);
+            F_100.F15800__La64_jit_emit_blockUse(m, (l5 + 728L), l10, l8);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l5, 200UL, 4);
             i2 = *(int*)(M + (ulong)l5 + 728UL);
             *(int*)(M + (ulong)l5 + 200UL) = (i1 | i2);
@@ -60733,7 +62657,7 @@ internal static partial class F_99
             j1 = *(long*)(M + (ulong)l5 + 32UL);
             *(long*)(M + (ulong)l5 + 32UL) = (j1 + 1L);
             L623:;
-            F_100.F15796__La64_jit_emit_locals(m, (l5 + 24L));
+            F_100.F15801__La64_jit_emit_locals(m, (l5 + 24L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 156UL, 4);
             if (!(i0 == 0)) goto L632;
             *(int*)(M + (ulong)l5 + 156UL) = 1;
@@ -60833,7 +62757,7 @@ internal static partial class F_99
             i1 = *(int*)(M + (ulong)l5 + 152UL);
             *(int*)(M + (ulong)l5 + 152UL) = (i1 - 1);
             *(long*)(M + (ulong)l5 + 40UL) = (l5 + 200L);
-            F_100.F15797__La64_jit_emit_prologue(m, (l5 + 24L), (l5 + 240L));
+            F_100.F15802__La64_jit_emit_prologue(m, (l5 + 24L), (l5 + 240L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
             l6 = j0;
             if ((ulong)l6 > (ulong)32767L) goto L644;
@@ -60891,7 +62815,7 @@ internal static partial class F_99
             *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l15, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l5, 264UL, 8) = j1;
-            F_100.F15803__La64_jit_emit_emitOp(m, (l5 + 24L), (l5 + 264L), l4, l6, l2, l28);
+            F_101.F15808__La64_jit_emit_emitOp(m, (l5 + 24L), (l5 + 264L), l4, l6, l2, l28);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 264UL, 1);
             j0 = (((uint)((i2 - 79) & 255) < (uint)2) ? j0 : (l6 + 4L));
@@ -60905,7 +62829,7 @@ internal static partial class F_99
             if (l28 == 0) goto L645;
             goto L654;
             L656:;
-            F_103.F15804__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, (l5 + 24L), l6, l14);
+            F_104.F15809__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, (l5 + 24L), l6, l14);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
             l6 = j0;
             if (!((ulong)l6 <= (ulong)32767L)) goto L659;
@@ -61442,7 +63366,7 @@ internal static partial class F_99
             l8 = (l8 - 1L);
             if (l8 != 0L) goto L730;
             L726:;
-            F_100.F15798__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(m, (l5 + 24L), l1, l3, (l5 + 424L), l11);
+            F_100.F15803__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(m, (l5 + 24L), l1, l3, (l5 + 424L), l11);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
             l6 = j0;
             L645:;
@@ -61463,7 +63387,7 @@ internal static partial class F_99
             *(long*)(M + (ulong)l5 + 280UL) = j1;
             i1 = *(int*)(M + (ulong)l5 + 152UL);
             *(int*)(M + (ulong)l5 + 152UL) = (i1 - 1);
-            F_100.F15799__La64_jit_emit_epilogue(m, (l5 + 24L), (l5 + 280L));
+            F_100.F15804__La64_jit_emit_epilogue(m, (l5 + 24L), (l5 + 280L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 32UL, 8);
             l6 = j0;
             if ((ulong)l6 > (ulong)32767L) goto L735;
@@ -61553,7 +63477,7 @@ internal static partial class F_99
             l44 = (l5 + 24L);
             j0 = l44;
             if (!(l29 == 0)) goto L749;
-            F_100.F15800__Lemu_jitcore_Jit_a64_jit_emit__regionEx(m, (l5 + 24L));
+            F_100.F15805__Lemu_jitcore_Jit_a64_jit_emit__regionEx(m, (l5 + 24L));
             j1 = 947224L;
             goto L747;
             L749:;
@@ -61562,7 +63486,7 @@ internal static partial class F_99
             *(long*)(M + (ulong)l5 + 304UL) = j2;
             j1 = (l5 + 304L);
             L747:;
-            F_100.F15801__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(m, j0, j1);
+            F_100.F15806__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(m, j0, j1);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l5, 156UL, 4);
             if (!((uint)i0 < (uint)3)) goto L751;
             *(int*)(M + (ulong)l5 + 156UL) = 3;
@@ -61751,7 +63675,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15791__La64_jit_generic_decode(Kernel m, long l0, int l1)
+    internal static void F15796__La64_jit_generic_decode(Kernel m, long l0, int l1)
     {
         unchecked
         {
@@ -61935,7 +63859,7 @@ internal static partial class F_99
             L20:;
             l10 = (((l1 & 536870912) != 0) ? 1 : 0);
             l1 = (((uint)l1 > (uint)1073741823) ? 1 : 0);
-            F_96.F15684__La64_simd_move_expandImm(m, l3, l10, l6, ((l9 & 31) | (l7 << 5)), l1);
+            F_96.F15689__La64_simd_move_expandImm(m, l3, l10, l6, ((l9 & 31) | (l7 << 5)), l1);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 8UL, 1);
             if (!(i0 != 0)) goto L22;
             *(byte*)W.Ea64G(M, L, (ulong)l0, 40UL, 1) = (byte)1;
@@ -62637,7 +64561,7 @@ internal static partial class F_99
             *(int*)(M + (ulong)l0 + 28UL) = 0;
             *(int*)(M + (ulong)l0 + 23UL) = 0;
             *(int*)(M + (ulong)l0 + 16UL) = 0;
-            j1 = F_97.F15722__La64_common_replicate(m, 1L, l9);
+            j1 = F_98.F15727__La64_common_replicate(m, 1L, l9);
             *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8) = j1;
             *(short*)W.Ea64G(M, L, (ulong)(l0 + 32L), 0UL, 2) = (short)0;
             goto L0;
@@ -62689,7 +64613,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15792__La64_jit_atomic_decode(Kernel m, long l0, int l1)
+    internal static void F15797__La64_jit_atomic_decode(Kernel m, long l0, int l1)
     {
         unchecked
         {
@@ -62821,7 +64745,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15793__La64_jit_emit_xzrLoad(Kernel m, long l0, long l1)
+    internal static void F15798__La64_jit_emit_xzrLoad(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -63289,7 +65213,7 @@ internal static partial class F_99
             L87:;
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)(long)(uint)l9, 948092UL, 1);
             i2 = ((l5 == 31) ? 32 : l5);
-            F_99.F15774__La64_ops_mk(m, l11, i1, i2, l2, l8, l10, l6, l7, ((l4 == 3) ? 1 : 0), l13);
+            F_99.F15779__La64_ops_mk(m, l11, i1, i2, l2, l8, l10, l6, l7, ((l4 == 3) ? 1 : 0), l13);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l11, 8UL, 8);
             l12 = j0;
             j0 = *(long*)(M + (ulong)l11);
@@ -63444,7 +65368,7 @@ internal static partial class F_99
         }
     }
 
-    internal static void F15794__La64_jit_vec_decode(Kernel m, long l0, int l1)
+    internal static void F15799__La64_jit_vec_decode(Kernel m, long l0, int l1)
     {
         unchecked
         {
@@ -63532,7 +65456,7 @@ internal static partial class F_99
             if (!(l18 != 0)) goto L52;
             if ((l1 & 1608549376) == 1577059328) goto L45;
             if ((l1 & 1595933696) != 1579156480) goto L50;
-            F_106.F15919__La64_jit_vec_satSame(m, (l2 + 504L), l1, 1);
+            F_106.F15924__La64_jit_vec_satSame(m, (l2 + 504L), l1, 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 531L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 539L), 0UL, 8);
@@ -63573,7 +65497,7 @@ internal static partial class F_99
             if ((l1 & 266372096) == 234882048) goto L45;
             if ((l1 & 253789184) == 234881024) goto L45;
             if ((l1 & 253756416) != 236979200) goto L49;
-            F_106.F15919__La64_jit_vec_satSame(m, (l2 + 760L), l1, 0);
+            F_106.F15924__La64_jit_vec_satSame(m, (l2 + 760L), l1, 0);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 787L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 795L), 0UL, 8);
@@ -63610,7 +65534,7 @@ internal static partial class F_99
             goto L48;
             L50:;
             if (!((l1 & 1597901824) == 1579157504)) goto L54;
-            F_106.F15920__La64_jit_vec_satMisc(m, (l2 + 568L), l1, 1);
+            F_106.F15925__La64_jit_vec_satMisc(m, (l2 + 568L), l1, 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 595L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 603L), 0UL, 8);
@@ -63700,7 +65624,7 @@ internal static partial class F_99
             goto L48;
             L56:;
             if (!((l1 & 1602225152) == 1593836544)) goto L62;
-            F_106.F15921__La64_jit_vec_satShift(m, (l2 + 632L), l1, 1);
+            F_106.F15926__La64_jit_vec_satShift(m, (l2 + 632L), l1, 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 659L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 667L), 0UL, 8);
@@ -63737,7 +65661,7 @@ internal static partial class F_99
             goto L48;
             L62:;
             if ((l1 & 1593836544) != 1593835520) goto L47;
-            F_106.F15922__La64_jit_vec_satElem(m, (l2 + 696L), l1, 1);
+            F_106.F15927__La64_jit_vec_satElem(m, (l2 + 696L), l1, 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 723L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 731L), 0UL, 8);
@@ -63774,7 +65698,7 @@ internal static partial class F_99
             goto L48;
             L49:;
             if (!((l1 & 255724544) == 236980224)) goto L64;
-            F_106.F15920__La64_jit_vec_satMisc(m, (l2 + 824L), l1, 0);
+            F_106.F15925__La64_jit_vec_satMisc(m, (l2 + 824L), l1, 0);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 851L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 859L), 0UL, 8);
@@ -63869,7 +65793,7 @@ internal static partial class F_99
             goto L48;
             L66:;
             if (!((l1 & 260047872) == 251659264)) goto L74;
-            F_106.F15921__La64_jit_vec_satShift(m, (l2 + 888L), l1, 0);
+            F_106.F15926__La64_jit_vec_satShift(m, (l2 + 888L), l1, 0);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 915L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 923L), 0UL, 8);
@@ -63906,7 +65830,7 @@ internal static partial class F_99
             goto L48;
             L74:;
             if ((l1 & 251659264) != 251658240) goto L47;
-            F_106.F15922__La64_jit_vec_satElem(m, (l2 + 952L), l1, 0);
+            F_106.F15927__La64_jit_vec_satElem(m, (l2 + 952L), l1, 0);
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 979L), 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)(l2 + 416L), 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 987L), 0UL, 8);
@@ -63976,7 +65900,7 @@ internal static partial class F_99
             L46:;
             if (!(l18 != 0)) goto L76;
             if (!((l1 & 1595933696) == 1579156480)) goto L78;
-            F_106.F15923__La64_jit_vec_threeSame(m, (l2 + 88L), l1, 1);
+            F_106.F15928__La64_jit_vec_threeSame(m, (l2 + 88L), l1, 1);
             l3 = (l2 + 88L);
             goto L3;
             L78:;
@@ -64252,7 +66176,7 @@ internal static partial class F_99
             goto L3;
             L79:;
             if (!((l1 & 1602225152) == 1593836544)) goto L108;
-            F_106.F15924__La64_jit_vec_shiftImm(m, (l2 + 88L), l1, 1);
+            F_107.F15929__La64_jit_vec_shiftImm(m, (l2 + 88L), l1, 1);
             l3 = (l2 + 88L);
             goto L3;
             L108:;
@@ -64879,7 +66803,7 @@ internal static partial class F_99
             goto L10;
             L139:;
             *(byte*)W.Ea64G(M, L, (ulong)l2, 964UL, 1) = (byte)12;
-            F_106.F15925__La64_jit_vec_narrowIdx(m, (l2 + 952L));
+            F_107.F15930__La64_jit_vec_narrowIdx(m, (l2 + 952L));
             goto L10;
             L138:;
             *(byte*)W.Ea64G(M, L, (ulong)l2, 964UL, 1) = (byte)11;
@@ -65231,7 +67155,7 @@ internal static partial class F_99
             goto L3;
             L185:;
             if (!((l1 & 260047872) == 251659264)) goto L206;
-            F_106.F15924__La64_jit_vec_shiftImm(m, (l2 + 88L), l1, 0);
+            F_107.F15929__La64_jit_vec_shiftImm(m, (l2 + 88L), l1, 0);
             l3 = (l2 + 88L);
             goto L3;
             L206:;
@@ -65938,7 +67862,7 @@ internal static partial class F_99
             i0 = (int)(l3 >>> (int)56L);
             goto L251;
             L254:;
-            F_96.F15682__La64_simd_move_permuteOp__anon_22940(m, (l2 + 32L), l1, l17, 578437695752307201L, 1157159078456920585L, 1735880461161533969L, 2314601843866147353L);
+            F_96.F15687__La64_simd_move_permuteOp__anon_22940(m, (l2 + 32L), l1, l17, 578437695752307201L, 1157159078456920585L, 1735880461161533969L, 2314601843866147353L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 40UL, 8);
             l3 = j0;
             j1 = *(long*)(M + (ulong)l2 + 32UL);
@@ -65961,7 +67885,7 @@ internal static partial class F_99
             i0 = (int)(l3 >>> (int)56L);
             goto L251;
             L253:;
-            F_96.F15683__La64_simd_move_permuteOp__anon_22941(m, (l2 + 48L), l1, l17, 578437695752307201L, 1157159078456920585L, 1735880461161533969L, 2314601843866147353L);
+            F_96.F15688__La64_simd_move_permuteOp__anon_22941(m, (l2 + 48L), l1, l17, 578437695752307201L, 1157159078456920585L, 1735880461161533969L, 2314601843866147353L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 56UL, 8);
             l3 = j0;
             j1 = *(long*)(M + (ulong)l2 + 48UL);
@@ -66194,7 +68118,7 @@ internal static partial class F_99
             *(byte*)W.Ea64G(M, L, (ulong)l2, 964UL, 1) = (byte)20;
             l1 = ((l1 >>> 29) & 1);
             *(byte*)(M + (ulong)l2 + 970UL) = (byte)l1;
-            F_96.F15684__La64_simd_move_expandImm(m, (l2 + 888L), l1, l18, ((l19 & 31) | (l21 << 5)), l17);
+            F_96.F15689__La64_simd_move_expandImm(m, (l2 + 888L), l1, l18, ((l19 & 31) | (l21 << 5)), l17);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l2, 896UL, 1);
             if (!(i0 != 0)) goto L278;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 960L), 0UL, 8);
@@ -67496,7 +69420,7 @@ internal static partial class F_99
             l3 = (l2 + 88L);
             goto L3;
             L6:;
-            F_106.F15923__La64_jit_vec_threeSame(m, (l2 + 88L), l1, 0);
+            F_106.F15928__La64_jit_vec_threeSame(m, (l2 + 88L), l1, 0);
             l3 = (l2 + 88L);
             goto L3;
             L5:;
@@ -67565,7 +69489,7 @@ internal static partial class F_99
 
 internal static partial class F_100
 {
-    internal static void F15795__La64_jit_emit_blockUse(Kernel m, long l0, long l1, long l2)
+    internal static void F15800__La64_jit_emit_blockUse(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {
@@ -68909,7 +70833,7 @@ internal static partial class F_100
             l70 = (((l69 << 16) | l63) | (l67 << 8));
             l68 = (l66 << 24);
             l66 = (l70 | l68);
-            F_99.F15791__La64_jit_generic_decode(m, (l3 + 32L), l66);
+            F_99.F15796__La64_jit_generic_decode(m, (l3 + 32L), l66);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 72UL, 1);
             if (i0 == 0) goto L15;
             i0 = (int)*(byte*)(M + (ulong)l3 + 61UL);
@@ -69641,13 +71565,13 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 372UL) = (byte)l68;
             goto L217;
             L219:;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l3 + 88L), (l3 + 16L));
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l3 + 88L), (l3 + 16L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 104UL, 1);
             if (!(i0 != 0)) goto L223;
-            F_106.F15928__La64_jit_mem_usage(m, (l3 + 112L), (l3 + 88L));
+            F_107.F15933__La64_jit_mem_usage(m, (l3 + 112L), (l3 + 88L));
             goto L6;
             L223:;
-            F_99.F15794__La64_jit_vec_decode(m, (l3 + 112L), l66);
+            F_99.F15799__La64_jit_vec_decode(m, (l3 + 112L), l66);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 168UL, 1);
             if (!(i0 != 0)) goto L236;
             i0 = (int)*(byte*)(M + (ulong)l3 + 130UL);
@@ -69953,7 +71877,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 652UL) = 0;
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)((l57 == 33) ? 1 : 0);
             *(byte*)(M + (ulong)l3 + 669UL) = (byte)((l57 == 35) ? 1 : 0);
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 392L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 392L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 396UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 400UL);
@@ -70008,7 +71932,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 614UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 615UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
             *(byte*)W.Ea64G(M, L, (ulong)l3, 536UL, 1) = (byte)0;
             *(byte*)(M + (ulong)l3 + 784UL) = (byte)0;
             *(int*)(M + (ulong)l3 + 664UL) = l57;
@@ -70020,7 +71944,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 670UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 784UL);
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 412L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 412L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 416UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 420UL);
@@ -70053,7 +71977,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 670UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 452L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 452L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 456UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 460UL);
@@ -70075,7 +71999,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 604UL) = l57;
             *(byte*)(M + (ulong)l3 + 632UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
             *(byte*)W.Ea64G(M, L, (ulong)l3, 556UL, 1) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(int*)(M + (ulong)l3 + 664UL) = l57;
@@ -70087,7 +72011,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 670UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 472L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 472L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 476UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 480UL);
@@ -70616,7 +72540,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 614UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 615UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
             l4 = (l3 + 632L);
             goto L227;
             L249:;
@@ -70638,7 +72562,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 648UL) = (byte)0;
             *(short*)(M + (ulong)l3 + 650UL) = (short)0;
             *(byte*)(M + (ulong)l3 + 649UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 671UL, 1);
             l59 = i0;
             i0 = (int)*(byte*)(M + (ulong)l3 + 670UL);
@@ -70675,7 +72599,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 604UL) = l57;
             *(byte*)(M + (ulong)l3 + 632UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
             j0 = (l3 + 632L);
             L246:;
             l4 = j0;
@@ -70686,7 +72610,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 556UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 352L), l4, (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 352L), l4, (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 356UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 360UL);
@@ -70734,7 +72658,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 614UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 615UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
             l4 = (l3 + 632L);
             goto L232;
             L283:;
@@ -70756,7 +72680,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 652UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 632UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 272L), (l3 + 596L));
             *(byte*)W.Ea64G(M, L, (ulong)l3, 556UL, 1) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(int*)(M + (ulong)l3 + 664UL) = l57;
@@ -70768,7 +72692,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 670UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 512L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 512L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 516UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 520UL);
@@ -70806,7 +72730,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 556UL) = 0;
             *(byte*)(M + (ulong)l3 + 575UL) = (byte)((l64 == 33) ? 1 : 0);
             *(byte*)(M + (ulong)l3 + 573UL) = (byte)((l64 == 35) ? 1 : 0);
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 576L), (l3 + 536L), (l3 + 556L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 576L), (l3 + 536L), (l3 + 556L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 592UL, 1);
             l61 = i0;
             i0 = (int)*(byte*)(M + (ulong)l3 + 594UL);
@@ -70847,7 +72771,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 650UL) = (byte)i3;
             i3 = (int)*(byte*)(M + (ulong)l3 + 776UL);
             *(byte*)(M + (ulong)l3 + 651UL) = (byte)i3;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
             j2 = (l3 + 652L);
             goto L286;
             L288:;
@@ -70871,7 +72795,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 650UL) = (byte)i3;
             i3 = (int)*(byte*)(M + (ulong)l3 + 776UL);
             *(byte*)(M + (ulong)l3 + 651UL) = (byte)i3;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 596L), (l3 + 632L));
             j2 = (l3 + 652L);
             L286:;
             l4 = j2;
@@ -70953,7 +72877,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 640UL) = l58;
             *(byte*)(M + (ulong)l3 + 596UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 272L), (l3 + 632L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 652L), (l3 + 272L), (l3 + 632L));
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l3, 668UL, 1);
             l64 = i0;
             i0 = (int)*(byte*)(M + (ulong)l3 + 669UL);
@@ -71016,7 +72940,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 670UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 671UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 312L), (l3 + 632L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 312L), (l3 + 632L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 316UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 320UL);
@@ -71194,7 +73118,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 632UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 596UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 576UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 492L), (l3 + 272L), (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 492L), (l3 + 272L), (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 496UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 500UL);
@@ -71216,7 +73140,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 556UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 784UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 432L), l4, (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 432L), l4, (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 436UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 440UL);
@@ -71252,7 +73176,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 614UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 615UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
             j0 = (l3 + 632L);
             L230:;
             l4 = j0;
@@ -71263,7 +73187,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 556UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 784UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 372L), l4, (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 372L), l4, (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 376UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 380UL);
@@ -71299,7 +73223,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 614UL) = (byte)i1;
             i1 = (int)*(byte*)(M + (ulong)l3 + 536UL);
             *(byte*)(M + (ulong)l3 + 615UL) = (byte)i1;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 632L), (l3 + 576L), (l3 + 596L));
             j0 = (l3 + 632L);
             L228:;
             l4 = j0;
@@ -71310,7 +73234,7 @@ internal static partial class F_100
             *(byte*)(M + (ulong)l3 + 556UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 784UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 332L), l4, (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 332L), l4, (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 336UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 340UL);
@@ -71332,7 +73256,7 @@ internal static partial class F_100
             *(int*)(M + (ulong)l3 + 664UL) = (1 << l58);
             *(byte*)(M + (ulong)l3 + 536UL) = (byte)0;
             *(byte*)(M + (ulong)l3 + 784UL) = (byte)0;
-            F_106.F15929__La64_jit_emit_Use_with(m, (l3 + 292L), l4, (l3 + 652L));
+            F_107.F15934__La64_jit_emit_Use_with(m, (l3 + 292L), l4, (l3 + 652L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 296UL, 4);
             l65 = i0;
             i0 = *(int*)(M + (ulong)l3 + 300UL);
@@ -71765,7 +73689,7 @@ internal static partial class F_100
         }
     }
 
-    internal static void F15796__La64_jit_emit_locals(Kernel m, long l0)
+    internal static void F15801__La64_jit_emit_locals(Kernel m, long l0)
     {
         unchecked
         {
@@ -71958,7 +73882,7 @@ internal static partial class F_100
         }
     }
 
-    internal static void F15797__La64_jit_emit_prologue(Kernel m, long l0, long l1)
+    internal static void F15802__La64_jit_emit_prologue(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -72112,22 +74036,22 @@ internal static partial class F_100
             L23:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             if (!(((l3 >>> l2) & 1) != 0)) goto L25;
-            F_105.F15874__La64_jit_common_loadV(m, l0, (int)l1);
+            F_105.F15879__La64_jit_common_loadV(m, l0, (int)l1);
             L25:;
             l2 = (l2 + 1);
             l1 = (l1 + 1L);
             if (l1 != 32L) goto L23;
             if (!(((l8 & 1) | (l7 & 1)) != 0)) goto L27;
-            F_106.F15926__La64_jit_emit_load(m, l0, 41, 3, 35, 69);
+            F_107.F15931__La64_jit_emit_load(m, l0, 41, 3, 35, 69);
             L27:;
             if (!(((l6 & 1) | (l5 & 1)) != 0)) goto L29;
-            F_106.F15926__La64_jit_emit_load(m, l0, 53, 2, 33, 12);
+            F_107.F15931__La64_jit_emit_load(m, l0, 53, 2, 33, 12);
             L29:;
             return;
         }
     }
 
-    internal static void F15798__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(Kernel m, long l0, long l1, long l2, long l3, long l4)
+    internal static void F15803__Lemu_jitcore_Jit_a64_jit_emit__emitMemb(Kernel m, long l0, long l1, long l2, long l3, long l4)
     {
         unchecked
         {
@@ -72613,7 +74537,7 @@ internal static partial class F_100
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 128UL, 4);
             *(int*)(M + (ulong)l0 + 128UL) = (i1 + 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
-            F_103.F15804__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, j1, 66L);
+            F_104.F15809__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, j1, 66L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8);
             l5 = j0;
             if (!((ulong)l5 <= (ulong)32767L)) goto L86;
@@ -73215,7 +75139,7 @@ internal static partial class F_100
             i1 = *(int*)W.Ea64G(M, L, (ulong)l0, 128UL, 4);
             *(int*)(M + (ulong)l0 + 128UL) = (i1 + 1);
             j1 = *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8);
-            F_103.F15804__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, j1, 66L);
+            F_104.F15809__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, j1, 66L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8);
             l5 = j0;
             if (!((ulong)l5 <= (ulong)32767L)) goto L182;
@@ -73564,7 +75488,7 @@ internal static partial class F_100
             i1 = (((l19 << 8) | l17) | (i2 << 16));
             l17 = (l18 << 24);
             l16 = (i1 | l17);
-            F_99.F15791__La64_jit_generic_decode(m, (l9 + 16L), l16);
+            F_99.F15796__La64_jit_generic_decode(m, (l9 + 16L), l16);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l9, 56UL, 1);
             if (i0 != 0) goto L232;
             l22 = (l9 + 65L);
@@ -73696,10 +75620,10 @@ internal static partial class F_100
             L239:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l9, 71UL, 1);
             if (i0 != 0) goto L232;
-            F_99.F15793__La64_jit_emit_xzrLoad(m, (l9 + 72L), l9);
+            F_99.F15798__La64_jit_emit_xzrLoad(m, (l9 + 72L), l9);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l9, 88UL, 1);
             if (i0 != 0) goto L232;
-            F_99.F15794__La64_jit_vec_decode(m, (l9 + 96L), l16);
+            F_99.F15799__La64_jit_vec_decode(m, (l9 + 96L), l16);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l9, 152UL, 1);
             if (i0 != 0) goto L232;
             if ((l16 & 2145443840) != 448806912) goto L230;
@@ -74054,7 +75978,7 @@ internal static partial class F_100
             *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8) = j1;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             *(long*)W.Ea64G(M, L, (ulong)l9, 96UL, 8) = j1;
-            F_100.F15803__La64_jit_emit_emitOp(m, l0, (l9 + 96L), l6, l7, l11, l16);
+            F_101.F15808__La64_jit_emit_emitOp(m, l0, (l9 + 96L), l6, l7, l11, l16);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l10, 0UL, 8);
             i2 = (int)*(byte*)W.Ea64G(M, L, (ulong)l9, 96UL, 1);
             j0 = (((uint)((i2 - 79) & 255) < (uint)2) ? j0 : (l7 + 4L));
@@ -74092,7 +76016,7 @@ internal static partial class F_100
             if (l8 != l6) goto L320;
             goto L315;
             L319:;
-            F_103.F15804__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, l7, l8);
+            F_104.F15809__Lemu_jitcore_Jit_a64_jit_emit__Emit_exi(m, l0, l7, l8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8);
             l5 = j0;
             if (!((ulong)l5 <= (ulong)32767L)) goto L323;
@@ -74154,15 +76078,15 @@ internal static partial class F_100
             l5 = 0L;
             L334:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
-            F_104.F15838__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l5);
+            F_104.F15843__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l5);
             l5 = (l5 + 1L);
             if (l7 != l5) goto L334;
             goto L314;
             L330:;
-            F_104.F15839__Lemu_jitcore_Jit_a64_jit_emit__Emit_toM(m, l0, l2, l6);
+            F_104.F15844__Lemu_jitcore_Jit_a64_jit_emit__Emit_toM(m, l0, l2, l6);
             goto L314;
             L316:;
-            F_104.F15838__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l6);
+            F_104.F15843__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l6);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 8UL, 8);
             l8 = j0;
             if (l8 == 0L) goto L314;
@@ -74182,7 +76106,7 @@ internal static partial class F_100
             if (l8 != l7) goto L335;
             goto L314;
             L337:;
-            F_104.F15838__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l7);
+            F_104.F15843__Lemu_jitcore_Jit_a64_jit_emit__Emit_tar(m, l0, l2, l7);
             L314:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8);
             l5 = j0;
@@ -74257,7 +76181,7 @@ internal static partial class F_100
         }
     }
 
-    internal static void F15799__La64_jit_emit_epilogue(Kernel m, long l0, long l1)
+    internal static void F15804__La64_jit_emit_epilogue(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -74400,22 +76324,22 @@ internal static partial class F_100
             L23:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             if (!(((l5 >>> l2) & 1) != 0)) goto L25;
-            F_103.F15808__La64_jit_common_storeV(m, l0, (int)l1);
+            F_104.F15813__La64_jit_common_storeV(m, l0, (int)l1);
             L25:;
             l2 = (l2 + 1);
             l1 = (l1 + 1L);
             if (l1 != 32L) goto L23;
             if (!((l4 & 1) != 0)) goto L27;
-            F_103.F15807__La64_jit_emit_store(m, l0, 55, 3, 35, 69);
+            F_104.F15812__La64_jit_emit_store(m, l0, 55, 3, 35, 69);
             L27:;
             if (!((l3 & 1) != 0)) goto L29;
-            F_103.F15807__La64_jit_emit_store(m, l0, 62, 2, 33, 12);
+            F_104.F15812__La64_jit_emit_store(m, l0, 62, 2, 33, 12);
             L29:;
             return;
         }
     }
 
-    internal static void F15800__Lemu_jitcore_Jit_a64_jit_emit__regionEx(Kernel m, long l0)
+    internal static void F15805__Lemu_jitcore_Jit_a64_jit_emit__regionEx(Kernel m, long l0)
     {
         unchecked
         {
@@ -74539,7 +76463,7 @@ internal static partial class F_100
         }
     }
 
-    internal static void F15801__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(Kernel m, long l0, long l1)
+    internal static void F15806__Lemu_jitcore_Jit_a64_jit_emit__Emit_cha(Kernel m, long l0, long l1)
     {
         unchecked
         {
@@ -77115,7 +79039,7 @@ internal static partial class F_100
             L306:;
             *(byte*)W.Ea64G(M, L, (ulong)l3, 0UL, 1) = (byte)0;
             L305:;
-            F_103.F15805__La64_jit_emit_poll(m, l0);
+            F_104.F15810__La64_jit_emit_poll(m, l0);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 8UL, 8);
             l1 = j0;
             if ((ulong)l1 > (ulong)32767L) goto L315;
@@ -78081,7 +80005,11 @@ internal static partial class F_100
         }
     }
 
-    internal static void F15802__La64_jit_emit_beginMember(Kernel m, long l0, long l1, long l2)
+}
+
+internal static partial class F_101
+{
+    internal static void F15807__La64_jit_emit_beginMember(Kernel m, long l0, long l1, long l2)
     {
         unchecked
         {

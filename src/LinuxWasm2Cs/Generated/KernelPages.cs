@@ -7,7 +7,7 @@ public static partial class KernelBundle
     public const ulong ImagePages = 175;
 
     /// <summary>The 64 KiB pages of memory <see cref="KernelSmp"/>'s image declares: the least a host gives it.</summary>
-    public const ulong SmpImagePages = 185;
+    public const ulong SmpImagePages = 189;
 
     /// <summary>The most 64 KiB pages the kernels' memory may have: 64 GiB (kernel.yml raises unkernel's 16).</summary>
     public const ulong MaxPages = 1048576;

@@ -41,9 +41,9 @@ Its complete source, at the revisions built:
   whose source `.github/workflows/kernel.yml` builds the kernels translated
   (`vmlinux`, wasm64, UP and SMP; this repository's prerelease
   `kernel-0.3.0-261211-8c60aa6-wasm64-2`: `unkernel-up-wasm64.wasm`, SHA-256
-  `5e9a47221387c3df2449477d5a7f461de59138cd44ad6187c8e36f2291c93229`, and
+  `b829cc586b1f17a4a3afd2bba845e9119e28a16327733d1966a23212b9b39e54`, and
   `unkernel-smp-wasm64.wasm`, SHA-256
-  `54a3eaffcd7a980332873cdff8d7415065eb3adc4c478036d349532ad7fae0fb`), with
+  `6b5c5e89cb4f8dab1e8ec7aa9b8afc022829301303044ba945a6ca1368515ae3`), with
   the initramfs and command line of its assets `unkernel-up.wasm` (SHA-256
   `00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69`) and
   `unkernel-smp.wasm` (SHA-256
