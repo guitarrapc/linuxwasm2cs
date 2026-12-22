@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [full]
+        variant: [smp]
     env:
       UNKERNEL_RELEASE: ${{ needs.toolchain.outputs.release }}
     steps:
@@ -132,10 +132,10 @@ jobs:
           done
           echo zz-android-config.patch >> kernel/patches/linux/series
           git apply "$GITHUB_WORKSPACE"/kernel/patches/kwemu/*.patch
-          # After the kernels' own fragments, on both. What an option needs may be missing on one of
-          # them (cpusets need SMP), so an option that did not stick is printed and not an error.
-          sed -i 's/^\t\[ -x "$toolchain\/wasm-ld" \] && .*/\tfrags+=(android.config)\n&/; s/check_config "$out" "${frags\[@\]}" || exit 1/check_config "$out" "${frags[@]}" || true/' kernel/build.sh
-          grep -n 'android.config\|check_config "$out"' kernel/build.sh
+          # On the SMP kernel only, after its own fragments: Android needs several CPUs to be usable,
+          # and one CPU's kernel stays as small as it is.
+          sed -i 's/^\t\[ -x "$toolchain\/wasm-ld" \] && .*/\t[ "$variant" != smp ] || frags+=(android.config)\n&/' kernel/build.sh
+          grep -n 'android.config' kernel/build.sh
       - name: Build the kernel
         working-directory: ${{ runner.temp }}/unkernel
         run: |
