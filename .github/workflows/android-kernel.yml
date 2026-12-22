@@ -188,6 +188,6 @@ jobs:
           VARIANT: ${{ matrix.variant }}
         run: |
           cp "$RUNNER_TEMP/unkernel/vendor/build/kernel/.config" out/config.txt
-          gh release create "android-proto-$VARIANT-$GITHUB_RUN_ID" --draft --target "$GITHUB_SHA" \
+          gh release create "android-proto-$VARIANT-$GITHUB_RUN_ID" --draft \
             --title "android-proto-$VARIANT-$GITHUB_RUN_ID" --notes "Prototype kernel, not for use." \
             out/unkernel-up-wasm64.wasm out/SHA256SUMS out/config.txt
