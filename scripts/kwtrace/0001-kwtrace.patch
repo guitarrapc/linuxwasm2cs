@@ -1,38 +1,40 @@
-From 5cd7bf3372baeae50e075685d4da7f8dbc47d22b Mon Sep 17 00:00:00 2001
+From d4fd807f351d1c5bc951b8c8171f7fbbbbe25551 Mon Sep 17 00:00:00 2001
 From: c <c@x>
-Date: Tue, 22 Dec 2026 11:54:18 +0000
-Subject: [PATCH] n_tty: KWDELAY window-widening (experiment, DO NOT MERGE)
+Date: Tue, 22 Dec 2026 12:06:46 +0000
+Subject: [PATCH] n_tty: deliver a committed-but-unflushed tail on peer-close
+ before EIO
 
 ---
- drivers/tty/n_tty.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/tty/n_tty.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
-index e6a0f5b..ce4c010 100644
+index e6a0f5b..10c5bd3 100644
 --- a/drivers/tty/n_tty.c
 +++ b/drivers/tty/n_tty.c
-@@ -43,6 +43,7 @@
- #include <linux/signal.h>
- #include <linux/slab.h>
- #include <linux/string.h>
-+#include <linux/delay.h>
- #include <linux/tty.h>
- #include <linux/types.h>
- #include <linux/uaccess.h>
-@@ -2248,6 +2249,13 @@ static ssize_t n_tty_read(struct tty_struct *tty, struct file *file, u8 *kbuf,
- 		if (!input_available_p(tty, 0)) {
- 			up_read(&tty->termios_rwsem);
- 			tty_buffer_flush_work(tty->port);
-+			/* KWDELAY (experiment, DO NOT MERGE): widen the window between the
-+			 * flush and the closed-check so a reader delayed here (as under a
-+			 * slow host task switch) lets the writer commit its final output
-+			 * and close; demonstrates the n_tty_read tail-loss race from delay
-+			 * alone, at conc1, independent of host scheduling contention. */
-+			if (test_bit(TTY_OTHER_CLOSED, &tty->flags) == 0)
-+				usleep_range(2000, 3000);
- 			down_read(&tty->termios_rwsem);
- 			if (!input_available_p(tty, 0)) {
- 				int ret = n_tty_wait_for_input(tty, file, &wait,
+@@ -2137,8 +2137,21 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+ 				struct wait_queue_entry *wait, long *timeout)
+ {
+-	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
++	if (test_bit(TTY_OTHER_CLOSED, &tty->flags)) {
++		/*
++		 * The peer closed, but the program's final write may be
++		 * committed-but-unflushed in the flip buffer: the earlier
++		 * flush in n_tty_read() can run before that write commits,
++		 * and we must not drop it. Flush once more and, if it now
++		 * delivers input, let the reader consume it before EIO.
++		 */
++		up_read(&tty->termios_rwsem);
++		tty_buffer_flush_work(tty->port);
++		down_read(&tty->termios_rwsem);
++		if (input_available_p(tty, 0))
++			return 1;
+ 		return -EIO;
++	}
+ 	if (tty_hung_up_p(file))
+ 		return 0;
+ 	/*
 -- 
 2.43.0
 
