@@ -202,6 +202,17 @@ jobs:
           name: kernel-wasm64
           path: out/
           if-no-files-found: error
+      - name: Export the traced kernel as a draft release (EXPERIMENT branch only; artifact host is firewalled)
+        if: startsWith(github.ref, 'refs/heads/claude/kwtty-ktrace-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="kwtrace-${{ github.run_id }}"
+          gh release create "$tag" --draft --prerelease --title "$tag (pty tail-loss trace — do not use)" \
+            --notes "Traced wasm64 UP kernel for the kwtty tail-loss investigation. Experiment only; never merged or shipped." \
+            out/unkernel-up-wasm64.wasm out/SHA256SUMS
+          echo "draft release $tag created with the traced UP kernel"
       - uses: actions/attest-build-provenance@v4.2.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' || inputs.publish
         with:
