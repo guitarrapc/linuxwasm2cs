@@ -1,0 +1,142 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: guitarrapc linuxwasm2cs <linuxwasm2cs@localhost>
+Date: Tue, 22 Dec 2026 02:36:40 +0000
+Subject: [PATCH] wasm: take tagged user addresses, as arm64 does
+
+arm64 Linux runs user code with TBI0 and lets a task that asked with
+prctl(PR_SET_TAGGED_ADDR_CTRL) pass tagged pointers to system calls.
+Android's libc needs both: its allocator tags every heap pointer.
+---
+ arch/wasm/include/asm/processor.h   |  6 ++++++
+ arch/wasm/include/asm/thread_info.h |  3 +++
+ arch/wasm/include/asm/uaccess.h     | 27 +++++++++++++++++++++++++++
+ arch/wasm/kernel/process.c          | 19 +++++++++++++++++++
+ arch/wasm/mm/fault.c                |  2 +-
+ 5 files changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/arch/wasm/include/asm/processor.h b/arch/wasm/include/asm/processor.h
+index 7898bac..7a045ba 100644
+--- a/arch/wasm/include/asm/processor.h
++++ b/arch/wasm/include/asm/processor.h
+@@ -82,6 +82,12 @@ __visible unsigned long wasm_memory_grow(unsigned long delta_pages);
+ 
+ void start_thread(struct pt_regs *regs, unsigned long pc, unsigned long sp);
+ 
++/* PR_{SET,GET}_TAGGED_ADDR_CTRL prctl */
++long set_tagged_addr_ctrl(unsigned long arg);
++long get_tagged_addr_ctrl(void);
++#define SET_TAGGED_ADDR_CTRL(arg)	set_tagged_addr_ctrl(arg)
++#define GET_TAGGED_ADDR_CTRL()		get_tagged_addr_ctrl()
++
+ static inline unsigned long __get_wchan(struct task_struct *p)
+ {
+ 	return 0;
+diff --git a/arch/wasm/include/asm/thread_info.h b/arch/wasm/include/asm/thread_info.h
+index 92d2c16..5399b51 100644
+--- a/arch/wasm/include/asm/thread_info.h
++++ b/arch/wasm/include/asm/thread_info.h
+@@ -47,5 +47,8 @@ void arch_setup_new_exec(void);
+ /* ptrace single-step: kw_run() one instruction at a time (traps.c) */
+ #define TIF_SINGLESTEP		18
+ #define _TIF_SINGLESTEP		(1 << TIF_SINGLESTEP)
++/* prctl(PR_SET_TAGGED_ADDR_CTRL): system calls take tagged addresses */
++#define TIF_TAGGED_ADDR		20
++#define _TIF_TAGGED_ADDR	(1 << TIF_TAGGED_ADDR)
+ 
+ #endif /* _ASM_WASM_THREAD_INFO_H */
+diff --git a/arch/wasm/include/asm/uaccess.h b/arch/wasm/include/asm/uaccess.h
+index 7f2812f..705eb99 100644
+--- a/arch/wasm/include/asm/uaccess.h
++++ b/arch/wasm/include/asm/uaccess.h
+@@ -9,11 +9,38 @@
+  * pages in through handle_mm_fault() like a hardware page fault would.
+  */
+ 
++#include <linux/bitops.h>
+ #include <linux/compiler.h>
++#include <linux/sched.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
+ #include <asm/errno.h>
+ 
++/*
++ * As arm64: user code runs with TBI0, so the top byte of a user address
++ * (bit 55 clear) is a tag. An address with bit 55 set stays as it is.
++ */
++#define untagged_addr(addr)						\
++	((__force __typeof__(addr))((__force u64)(addr) &		\
++		(u64)sign_extend64((__force u64)(addr), 55)))
++
++static inline int __access_ok(const void __user *ptr, unsigned long size);
++
++/*
++ * The arm64 tagged address ABI (Documentation/arch/arm64/tagged-address-abi.rst):
++ * a task that asked for it (or a kernel thread working for one) may pass
++ * tagged pointers to system calls.
++ */
++static inline int access_ok(const void __user *addr, unsigned long size)
++{
++	if (current->flags & PF_KTHREAD || test_thread_flag(TIF_TAGGED_ADDR))
++		addr = untagged_addr(addr);
++	return likely(__access_ok(addr, size));
++}
++#define access_ok access_ok
++
++#include <asm-generic/access_ok.h>
++
+ unsigned long raw_copy_from_user(void *to, const void __user *from,
+ 				 unsigned long n);
+ unsigned long raw_copy_to_user(void __user *to, const void *from,
+diff --git a/arch/wasm/kernel/process.c b/arch/wasm/kernel/process.c
+index 1a63b4e..b930e5f 100644
+--- a/arch/wasm/kernel/process.c
++++ b/arch/wasm/kernel/process.c
+@@ -12,6 +12,7 @@
+ #include <linux/entry-common.h>
+ #include <linux/kthread.h>
+ #include <linux/mm.h>
++#include <linux/prctl.h>
+ #include <linux/ptrace.h>
+ #include <linux/sched.h>
+ #include <linux/sched/debug.h>
+@@ -413,6 +414,24 @@ asmlinkage void __ret_from_fork(struct task_struct *prev)
+ 
+ void flush_thread(void)
+ {
++	clear_thread_flag(TIF_TAGGED_ADDR);
++}
++
++/* The tagged address ABI, without MTE (arch/arm64/kernel/process.c). */
++long set_tagged_addr_ctrl(unsigned long arg)
++{
++	if (arg & ~PR_TAGGED_ADDR_ENABLE)
++		return -EINVAL;
++	if (arg & PR_TAGGED_ADDR_ENABLE)
++		set_thread_flag(TIF_TAGGED_ADDR);
++	else
++		clear_thread_flag(TIF_TAGGED_ADDR);
++	return 0;
++}
++
++long get_tagged_addr_ctrl(void)
++{
++	return test_thread_flag(TIF_TAGGED_ADDR) ? PR_TAGGED_ADDR_ENABLE : 0;
+ }
+ 
+ int copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
+diff --git a/arch/wasm/mm/fault.c b/arch/wasm/mm/fault.c
+index cce5fbe..ccdd1e4 100644
+--- a/arch/wasm/mm/fault.c
++++ b/arch/wasm/mm/fault.c
+@@ -237,7 +237,7 @@ void do_user_page_fault(struct pt_regs *regs, unsigned long addr,
+  */
+ void *kw_user_addr(const void __user *uaddr, size_t len, bool write)
+ {
+-	unsigned long addr = (unsigned long)uaddr;
++	unsigned long addr = untagged_addr((unsigned long)uaddr);
+ 	struct mm_struct *mm = current->mm;
+ 	int rounds = 0, code;
+ 
+-- 
+2.43.0
+

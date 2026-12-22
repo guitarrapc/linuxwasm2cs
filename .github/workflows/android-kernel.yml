@@ -7,7 +7,7 @@ name: Android kernel (prototype)
 on:
   push:
     branches: [claude/project-thread-1ynefv]
-    paths: [.github/workflows/android-kernel.yml]
+    paths: [.github/workflows/android-kernel.yml, "kernel/patches/**"]
 
 permissions:
   contents: read
@@ -142,7 +142,12 @@ jobs:
           git -C "$t" add -A
           git -C "$t" -c user.name=x -c user.email=x@localhost commit -q -m 'wasm: add the options Android needs'
           git -C "$t" format-patch -1 --stdout > kernel/patches/linux/zz-android-config.patch
+          for p in "$GITHUB_WORKSPACE"/kernel/patches/linux/*.patch; do
+            cp "$p" kernel/patches/linux/
+            basename "$p" >> kernel/patches/linux/series
+          done
           echo zz-android-config.patch >> kernel/patches/linux/series
+          git apply "$GITHUB_WORKSPACE"/kernel/patches/kwemu/*.patch
           sed -i 's/frags=(kw_defconfig) f stale/frags=(kw_defconfig android.config) f stale/' kernel/build.sh
           grep -n 'android.config' kernel/build.sh
       - name: Build the kernel

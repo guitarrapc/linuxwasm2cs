@@ -1,0 +1,59 @@
+diff --git a/src/emu/kwemu.zig b/src/emu/kwemu.zig
+index 1e6a18f..1729acd 100644
+--- a/src/emu/kwemu.zig
++++ b/src/emu/kwemu.zig
+@@ -368,6 +368,13 @@ const Priv = extern struct {
+     a64: a64_state.Priv,
+ };
+ 
++/// A data address without its tag: Linux runs EL0 with TCR_EL1.TBI0, so the
++/// top byte of an address whose bit 55 is clear is not part of it. An address
++/// whose bit 55 is set is kept whole (and faults). Only the slow paths call
++/// this: a tagged address never matches a TLB tag, so it always gets here.
++inline fn untag(va: u64) u64 {
++    return va & @as(u64, @bitCast(@as(i64, @bitCast(va << 8)) >> 8));
++}
+ inline fn hostLoad(comptime T: type, addr: u64) T {
+     return std.mem.littleToNative(T, @as(*allowzero align(1) const T, @ptrFromInt(@as(usize, @intCast(addr)))).*);
+ }
+@@ -479,7 +486,8 @@ pub const Cpu = extern struct {
+     /// two exec-TLB ways of va's own page. No permission check and no fault
+     /// (an unmapped va has no decoded code that could still be trusted: its
+     /// unmap was flushed).
+-    pub fn icInvalidate(self: *Cpu, va: u64) void {
++    pub fn icInvalidate(self: *Cpu, tagged: u64) void {
++        const va = untag(tagged);
+         gx(self, Gx.ic_inval, 1);
+         const vpn = va >> page_shift;
+         for (self.priv.tlb_x[2 * @as(usize, @intCast(vpn & (tlb_n - 1))) ..][0..2]) |*e| {
+@@ -618,7 +626,8 @@ pub const Cpu = extern struct {
+     }
+ 
+     /// Host address of `va` for a read (no straddle handling).
+-    inline fn readHost(self: *Cpu, va: u64) core.Error!u64 {
++    inline fn readHost(self: *Cpu, tagged: u64) core.Error!u64 {
++        const va = untag(tagged);
+         const vpn = va >> page_shift;
+         const e = &self.priv.tlb_r[@intCast(vpn & (dtlb_n - 1))];
+         if (e.tag == vpn) return va +% e.add;
+@@ -648,7 +657,8 @@ pub const Cpu = extern struct {
+ 
+     /// Host address of `va` for a write of `len` bytes that stays in the
+     /// page; handles stores into pages with decoded code.
+-    fn writeHost(self: *Cpu, va: u64, len: u64) core.Error!u64 {
++    fn writeHost(self: *Cpu, tagged: u64, len: u64) core.Error!u64 {
++        const va = untag(tagged);
+         const vpn = va >> page_shift;
+         const i: usize = @intCast(vpn & (dtlb_n - 1));
+         const e = &self.priv.tlb_w[i];
+@@ -1115,8 +1125,8 @@ pub const Cpu = extern struct {
+         switch (access) {
+             .read => _ = try self.readHost(va),
+             .write => {
+-                const vpn = va >> page_shift;
+-                if (self.priv.tlb_w[@intCast(vpn & (dtlb_n - 1))].tag & ~code_flag != vpn) _ = try self.translate(va, .write);
++                const vpn = untag(va) >> page_shift;
++                if (self.priv.tlb_w[@intCast(vpn & (dtlb_n - 1))].tag & ~code_flag != vpn) _ = try self.translate(untag(va), .write);
+             },
+             .exec => _ = try self.execHost(va),
+         }
