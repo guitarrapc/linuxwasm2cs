@@ -1,0 +1,52 @@
+From a99319af11b0c61bebdcfe438b1c2b6040b23fb9 Mon Sep 17 00:00:00 2001
+From: c <c@c.co>
+Date: Tue, 22 Dec 2026 08:13:47 +0000
+Subject: [PATCH] tty: KWEIO/KWPUSH trace for pty tail-loss investigation (DO
+ NOT MERGE)
+
+---
+ drivers/tty/n_tty.c | 8 +++++++-
+ drivers/tty/pty.c   | 7 ++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b..d31b2fa 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -2137,8 +2137,14 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+ 				struct wait_queue_entry *wait, long *timeout)
+ {
+-	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
++	if (test_bit(TTY_OTHER_CLOSED, &tty->flags)) {
++		struct tty_bufhead *b = &tty->port->buf;
++		struct n_tty_data *ld = tty->disc_data;
++		printk(KERN_EMERG "KWEIO commit=%lld read=%lld rh=%lld rt=%lld\n",
++		       (long long)b->head->commit, (long long)b->head->read,
++		       (long long)ld->read_head, (long long)ld->read_tail);
+ 		return -EIO;
++	}
+ 	if (tty_hung_up_p(file))
+ 		return 0;
+ 	/*
+diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
+index cc7f709..b6b6a66 100644
+--- a/drivers/tty/pty.c
++++ b/drivers/tty/pty.c
+@@ -113,7 +113,12 @@ static ssize_t pty_write(struct tty_struct *tty, const u8 *buf, size_t c)
+ 	if (tty->flow.stopped || !c)
+ 		return 0;
+ 
+-	return tty_insert_flip_string_and_push_buffer(to->port, buf, c);
++	{
++		ssize_t kwr = tty_insert_flip_string_and_push_buffer(to->port, buf, c);
++		printk(KERN_EMERG "KWPUSH c=%zu r=%zd commit=%lld\n", c, kwr,
++		       (long long)to->port->buf.head->commit);
++		return kwr;
++	}
+ }
+ 
+ /**
+-- 
+2.43.0
+

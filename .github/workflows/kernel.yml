@@ -126,6 +126,14 @@ jobs:
           eval "$(grep -E '^UNKERNEL_REPO=' scripts/gen-kernel.sh)"
           git clone --filter=blob:none --no-checkout "https://github.com/$UNKERNEL_REPO" "$RUNNER_TEMP/unkernel"
           git -C "$RUNNER_TEMP/unkernel" -c advice.detachedHead=false checkout "${{ needs.toolchain.outputs.commit }}"
+      - name: Inject the pty tail-loss trace patch (EXPERIMENT — this branch is never merged or released)
+        run: |
+          dst="$RUNNER_TEMP/unkernel/kernel/patches/linux"
+          cp "$GITHUB_WORKSPACE/scripts/kwtrace/0001-kwtrace.patch" "$dst/0001-kwtrace.patch"
+          # Append to the series so build.sh git_am applies it last, after unkernel's own patches.
+          [ -z "$(tail -c1 "$dst/series")" ] || echo >> "$dst/series"
+          echo "0001-kwtrace.patch" >> "$dst/series"
+          echo "series now:"; cat "$dst/series"
       - name: Restore the patched wasm-ld
         uses: actions/cache@v6.1.0
         with:
