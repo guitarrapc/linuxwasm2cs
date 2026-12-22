@@ -1,13 +1,13 @@
 name: Android kernel (prototype)
 
-# Prototype, on this branch only: the wasm64 UP kernel of kernel.yml with the options Android needs
+# Prototype, on this branch only: the wasm64 kernels of kernel.yml with the options Android needs
 # (drivers/android/Kconfig: Binder and binderfs), to find out whether Android runs in cs-linux. The
 # kernels go to draft releases, which only the repository's collaborators see.
 
 on:
   push:
     branches: [claude/project-thread-1ynefv]
-    paths: [.github/workflows/android-kernel.yml, "kernel/patches/**"]
+    paths: [.github/workflows/android-kernel.yml, "kernel/patches/**", kernel/android.config]
 
 permissions:
   contents: read
@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [binder, wide, bpf]
+        variant: [full]
     env:
       UNKERNEL_RELEASE: ${{ needs.toolchain.outputs.release }}
     steps:
@@ -116,29 +116,13 @@ jobs:
           echo "$RUNNER_TEMP/zig" >> "$GITHUB_PATH"
       - name: Add the Android options as a config fragment
         working-directory: ${{ runner.temp }}/unkernel
-        env:
-          VARIANT: ${{ matrix.variant }}
         run: |
           t=$(mktemp -d)
           git -C "$t" init -q
           git -C "$t" -c user.name=x -c user.email=x@localhost commit -q --allow-empty -m base
           mkdir -p "$t/arch/wasm/configs"
           f="$t/arch/wasm/configs/android.config"
-          {
-            echo 'CONFIG_ANDROID_BINDER_IPC=y'
-            echo 'CONFIG_ANDROID_BINDERFS=y'
-            echo 'CONFIG_ANDROID_BINDER_DEVICES="binder,hwbinder,vndbinder"'
-            if [ "$VARIANT" != binder ]; then
-              echo 'CONFIG_DMABUF_HEAPS=y'
-              echo 'CONFIG_DMABUF_HEAPS_SYSTEM=y'
-              echo 'CONFIG_IPV6=y'
-            fi
-            if [ "$VARIANT" = bpf ]; then
-              echo '# CONFIG_BPF_CGDEV_ONLY is not set'
-              echo 'CONFIG_BPF_SYSCALL=y'
-              echo 'CONFIG_CGROUP_BPF=y'
-            fi
-          } > "$f"
+          cp "$GITHUB_WORKSPACE/kernel/android.config" "$f"
           git -C "$t" add -A
           git -C "$t" -c user.name=x -c user.email=x@localhost commit -q -m 'wasm: add the options Android needs'
           git -C "$t" format-patch -1 --stdout > kernel/patches/linux/zz-android-config.patch
@@ -148,24 +132,29 @@ jobs:
           done
           echo zz-android-config.patch >> kernel/patches/linux/series
           git apply "$GITHUB_WORKSPACE"/kernel/patches/kwemu/*.patch
-          sed -i 's/frags=(kw_defconfig) f stale/frags=(kw_defconfig android.config) f stale/' kernel/build.sh
-          grep -n 'android.config' kernel/build.sh
+          # After the kernels' own fragments, on both. What an option needs may be missing on one of
+          # them (cpusets need SMP), so an option that did not stick is printed and not an error.
+          sed -i 's/^	\[ -x "$toolchain\/wasm-ld" \] && .*/	frags+=(android.config)
+&/; s/check_config "$out" "${frags\[@\]}" || exit 1/check_config "$out" "${frags[@]}" || true/' kernel/build.sh
+          grep -n 'android.config\|check_config "$out"' kernel/build.sh
       - name: Build the kernel
         working-directory: ${{ runner.temp }}/unkernel
         run: |
           [ -f vendor/toolchain/bin/.llvm-patches ] ||
             cat kernel/patches/llvm/*.patch | sha256sum | cut -d' ' -f1 > vendor/toolchain/bin/.llvm-patches
           zig build -Dkwemu-jit=true -Dcpu=baseline
-          export KWEMU="$PWD/zig-out/lib/libkwemu.a"
+          zig build -Dkwemu-jit=true -Dkwemu-atomics=true -Dcpu=baseline --prefix vendor/build/kwemu-smp
+          export KWEMU="$PWD/zig-out/lib/libkwemu.a" KWEMU_SMP="$PWD/vendor/build/kwemu-smp/lib/libkwemu.a"
           kernel/build.sh kernel
+          kernel/build.sh smp
           kernel/build.sh binaryen
-          ls -l vendor/build/kernel/vmlinux
+          ls -l vendor/build/kernel/vmlinux vendor/build/kernel-smp/vmlinux
       - name: Optimize without lowering, raise the memory maximum, graft the release's sections
         run: |
           u="$RUNNER_TEMP/unkernel"
           wasm_opt="$u/vendor/toolchain/binaryen/bin/wasm-opt"
           mkdir -p out release work
-          for k in up; do
+          for k in up smp; do
             dir=kernel; [ "$k" = up ] || dir=kernel-smp
             "$wasm_opt" "$u/vendor/build/$dir/vmlinux" -g -O2 -o "work/vmlinux-$k-O2.wasm"
             python3 scripts/memory-max.py "work/vmlinux-$k-O2.wasm" "work/vmlinux-$k-max.wasm" "$KERNEL_MAX_PAGES" | tee -a out/build.txt
@@ -174,7 +163,7 @@ jobs:
             python3 scripts/graft-kernel.py "work/vmlinux-$k-max.wasm" "release/unkernel-$k.wasm" "out/unkernel-$k-wasm64.wasm" | tee -a out/build.txt
           done
           "$wasm_opt" --version | tee -a out/build.txt
-          (cd out && sha256sum unkernel-up-wasm64.wasm | tee SHA256SUMS)
+          (cd out && sha256sum unkernel-up-wasm64.wasm unkernel-smp-wasm64.wasm | tee SHA256SUMS)
           {
             echo "### wasm64 kernels of $UNKERNEL_RELEASE (${{ needs.toolchain.outputs.commit }})"
             echo '```'
@@ -188,6 +177,7 @@ jobs:
           VARIANT: ${{ matrix.variant }}
         run: |
           cp "$RUNNER_TEMP/unkernel/vendor/build/kernel/.config" out/config.txt
+          cp "$RUNNER_TEMP/unkernel/vendor/build/kernel-smp/.config" out/config-smp.txt
           gh release create "android-proto-$VARIANT-$GITHUB_RUN_ID" --draft \
             --title "android-proto-$VARIANT-$GITHUB_RUN_ID" --notes "Prototype kernel, not for use." \
-            out/unkernel-up-wasm64.wasm out/SHA256SUMS out/config.txt
+            out/unkernel-up-wasm64.wasm out/unkernel-smp-wasm64.wasm out/SHA256SUMS out/config.txt out/config-smp.txt
