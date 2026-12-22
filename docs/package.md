@@ -7,7 +7,7 @@ built and checked is in the [README](../README.md).
 
 `scripts/gen-kernel.sh` downloads the wasm64 kernel modules
 (`unkernel-up-wasm64.wasm` and `unkernel-smp-wasm64.wasm`) of this
-repository's prerelease `kernel-<unkernel release>-wasm64`, checks their
+repository's prerelease `kernel-<unkernel release>-wasm64-<build>`, checks their
 SHA-256, and translates them with wasm2cs at the
 release (`v*` tag) the `external/wasm2cs` submodule points at
 (`scripts/check-wasm2cs-tag.sh` fails CI on an untagged commit; wasm2cs
@@ -26,7 +26,7 @@ than 4 GiB. As goccy/linux-wasm v0.3.0 does for linuxwasm2go v0.3.0,
 `.github/workflows/kernel.yml` builds `vmlinux` itself (memory64 and table64),
 UP and SMP, from the source of the release `gen-kernel.sh` pins, with
 unkernel's own build (its patched wasm-ld, clang 22, Zig 0.16, kwemu for a
-baseline CPU), then
+baseline CPU) after this repository's own changes (below), then
 
 1. optimizes it with the Binaryen unkernel pins, `-g -O2` as unkernel's build
    optimizes the kernel it ships, but without `--memory64-lowering` and
@@ -36,7 +36,8 @@ baseline CPU), then
 3. gives it the release's `unkernel.*` sections (initramfs, command line, data
    disk template; `scripts/graft-kernel.py`);
 
-and publishes both kernels as the prerelease `kernel-<release>-wasm64` with a
+and publishes both kernels as the prerelease `kernel-<release>-wasm64-<build>`
+(`KERNEL_BUILD` in `gen-kernel.sh`, a new number for each change under `kernel/`) with a
 build-provenance attestation (on `main`, or by hand with `publish`). Two builds
 of the same commit gave the same digests. The patched wasm-ld takes about an
 hour to build the first time and is cached.
@@ -47,6 +48,23 @@ compares each address with the memory's reservation (one compare per access;
 the guard after it covers offset and width), so a machine reserves only the
 memory it is given, whatever the maximum. The kernel's imports and exports
 are unchanged: they already passed pointers as i64.
+
+### Changes to unkernel's source
+
+`scripts/patch-unkernel.sh` applies what is under `kernel/` before the build:
+
+- `kernel/patches/linux` and `kernel/patches/kwemu`, on both kernels: user
+  code may use addresses with a tag in the top byte, as on arm64 (TBI0), and
+  system calls take them after `prctl(PR_SET_TAGGED_ADDR_CTRL)`. Android's
+  allocator tags every heap pointer. kwemu takes the tag off only where an
+  access misses its TLB, so other programs do not pay for it. A host with a
+  CPU engine of its own in `kw_run`'s slot has to do the same for its data
+  accesses.
+- `kernel/android.config`, on the SMP kernel only: Binder and binderfs, dma-buf
+  heaps, BPF system calls, cgroup controllers, IPv6, IPsec, traffic control,
+  legacy iptables and uinput, which AOSP's init, netd and framework ask for.
+  It adds 2.0 MB to the SMP kernel's wasm (11.94 to 13.99 MB); the one-CPU
+  kernel, which is what most machines run, grows by 20 KB for the patches.
 
 ## The kernel's WASI
 
