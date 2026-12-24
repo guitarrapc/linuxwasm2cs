@@ -8,8 +8,9 @@ name: Kernel
 #      Zig 0.16, kwemu for a baseline CPU, as its release.yml builds them), after this repository's
 #      patches (kernel/patches/linux and kwemu, on both kernels) and, on the SMP kernel only, the
 #      options Android needs (kernel/android.config; scripts/patch-unkernel.sh),
-#   2. optimized with the Binaryen it pins as its build optimizes the kernel it ships (-g -O2), but
-#      without --memory64-lowering and --table64-lowering,
+#   2. optimized with the Binaryen it pins (patch-unkernel.sh moves it to 134.a, which keeps the SMP
+#      kernel's fences) as its build optimizes the kernel it ships (-g -O2), but without
+#      --memory64-lowering and --table64-lowering,
 #   3. given a memory import maximum of 64 GiB (scripts/memory-max.py; unkernel links 16 GiB, and the
 #      kernel reads only the size it is given), and
 #   4. given the release's unkernel.* sections (initramfs, command line, data disk template;
@@ -26,12 +27,14 @@ on:
       - kernel/**
       - scripts/graft-kernel.py
       - scripts/memory-max.py
+      - scripts/patch-unkernel.sh
       - .github/workflows/kernel.yml
   pull_request:
     paths:
       - kernel/**
       - scripts/graft-kernel.py
       - scripts/memory-max.py
+      - scripts/patch-unkernel.sh
       - .github/workflows/kernel.yml
   workflow_dispatch:
     inputs:
@@ -180,6 +183,12 @@ jobs:
             python3 scripts/graft-kernel.py "work/vmlinux-$k-max.wasm" "release/unkernel-$k.wasm" "out/unkernel-$k-wasm64.wasm" | tee -a out/build.txt
           done
           "$wasm_opt" --version | tee -a out/build.txt
+          # The SMP kernel's memory barriers are fences; an optimizer that deletes them (wasm-opt up
+          # to 133) leaves a kernel that boots and then loses wakeups or reads stale data at times.
+          "${wasm_opt%-opt}-dis" -all out/unkernel-smp-wasm64.wasm -o work/smp.wat
+          fences=$(grep -c atomic.fence work/smp.wat || true)
+          echo "smp: $fences atomic.fence" | tee -a out/build.txt
+          [ "$fences" -ge 1000 ]
           cp "$u/vendor/build/kernel/.config" out/config-up.txt
           cp "$u/vendor/build/kernel-smp/.config" out/config-smp.txt
           (cd out && sha256sum unkernel-up-wasm64.wasm unkernel-smp-wasm64.wasm | tee SHA256SUMS)
