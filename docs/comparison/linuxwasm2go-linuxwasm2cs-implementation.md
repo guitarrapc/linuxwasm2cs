@@ -8,7 +8,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | --- | --- | --- |
 | Where the kernel is translated | in goccy/linux-wasm's CI; this repository vendors the result | here: `scripts/gen-kernel.sh`, output committed and regenerated in CI to check it |
 | Converter | wasm2go, chosen by linux-wasm | wasm2cs, from the `external/wasm2cs` submodule |
-| Kernels | unkernel SMP, wasm64, built from source by linux-wasm (v0.4.0; UP before) | unkernel UP and SMP, wasm64, built from source by `kernel.yml` |
+| Kernels | unkernel SMP, wasm64, built from source by linux-wasm (v0.4.0; UP before) | unkernel UP and SMP, wasm64, built from source by `kernel.yml` with the changes under `kernel/` (`scripts/patch-unkernel.sh`: tagged user addresses, Android's options on SMP, #73) |
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
 | Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides (`__multi3`; `crc32c` with the CRC32 instructions on x64 and arm64, #65), `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
 | Compiled by | the consumer's `go build` | here, by Roslyn without analyzers or source generators (#52), functions in nested classes compiled in parallel (#53); consumers get IL and ReadyToRun images |
@@ -19,10 +19,10 @@ How each is made and what the generated code looks like, in short. What each giv
 
 | | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
-| Functions | 15,398 | 15,395 |
+| Functions | 15,398 | 15,395; v0.22.0: 15,738 (UP), 20,322 (SMP) |
 | Layout | root package + `base` + `p0`–`p115` (v0.4.0; since v0.3.1 a package holds at most 64 KiB of wasm function bodies), one Go module again | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
 | Per architecture | pure Go, amd64 assembly, arm64 assembly | one IL assembly for every platform |
-| Size | 426 MiB of Go and assembly (SMP, v0.4.0; the UP kernel ~480 MiB in v0.3.1, 679 MiB before wasm2go v0.8.1) | C# 66 MB (UP) + 72 MB (SMP); IL ~18 + 19 MB (v0.21.1) |
+| Size | 426 MiB of Go and assembly (SMP, v0.4.0; the UP kernel ~480 MiB in v0.3.1, 679 MiB before wasm2go v0.8.1) | C# 67 MB (UP) + 90 MB (SMP); IL ~18 + 24 MB (v0.22.0) |
 | Calls between parts | `//go:linkname` aliases | ordinary static calls |
 | Function shape | `FnN(m *base.Module, l0 int64, …)` | `static F{index}_{name}(Kernel m, long l0, …)`; memory accesses through `W.Ea64G` (wasm64) |
 | Control flow | if/else where possible, `goto` otherwise | labels and `goto`, `switch` for `br_table` |
@@ -30,7 +30,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | Wrap-around arithmetic | identity helpers stop Go's constant folding | `unchecked` C# operators |
 | Steps | counted in every function | UP: interrupt flag at loop headers only; SMP: steps at loop headers |
 | Table 0 | 39 `InitElemSeg_*` functions | constant data; an entry's reference is made on its first use (wasm2cs's `Table.InitLazy`, #58) |
-| Data segments | `data.bin` via `//go:embed` | deflate-compressed embedded resource (1.5 → 0.23 MB) |
+| Data segments | `data.bin` via `//go:embed` | deflate-compressed embedded resource (UP 1.6 → 0.24 MB, SMP 2.4 → 0.31 MB in v0.22.0) |
 | Faults in exports | `SetPanicOnFault` + `recover` | the guard helper's `NullReferenceException` → `WasmTrap` |
 
 ## Platform-specific code
@@ -52,7 +52,7 @@ Where linuxwasm2cs had less than linuxwasm2go because of wasm2cs. wasm2cs's [was
 | Step budget and `Interrupt()` | ✅ v0.3.0 |
 | Copy-on-write images, fork, restore of globals | ✅ v0.3.0 (`MemoryImage`, `LinearMemory.Fork()`, `SaveGlobals`/`RestoreGlobals`) |
 | Optimization at translation time | ✅ wasm2cs tree passes (CSE left to RyuJIT/ILC); under the plain JIT the largest methods still get MinOpts |
-| Native code in the package | 🟡 ReadyToRun for linux-x64 (v0.5.0) and linux-arm64 (v0.18.0; the package grows from 53 to 92 MB; 107 MB with the wasm64 kernels); osx and Windows use the IL under the JIT, NativeAOT everywhere |
+| Native code in the package | 🟡 ReadyToRun for linux-x64 (v0.5.0) and linux-arm64 (v0.18.0; the package grows from 53 to 92 MB; 107 MB with the wasm64 kernels, 120 MB in v0.22.0); osx and Windows use the IL under the JIT, NativeAOT everywhere |
 | Fault → trap beyond Linux | ✅ v0.4.0: macOS and Windows |
 | Pre-sized memory, data-segment installer | ✅ v0.3.0 |
 | Constants for the table-call slots | ✅ v0.3.0 |
