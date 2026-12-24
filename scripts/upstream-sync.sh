@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Detects new commits in the upstream projects listed in docs/comparison/upstream.json
 # and opens (or updates) one issue per upstream, labelled "upstream-sync", that lists
-# what changed. The issue is the work item for catching up: updating
-# docs/comparison, porting what applies, and moving the recorded commit forward.
+# what changed. The issue asks for a record of what upstream added and how this
+# repository differs, never for a port: the maintainer decides what to implement.
 #
 # An upstream with "release_pin" is followed by its releases instead: the release in use
 # is the one that file pins (UNKERNEL_RELEASE in scripts/gen-kernel.sh for unkernel),
 # and a newer release (a tag v<ver>-<yymmdd>-<sha> whose kernel module is downloadable)
-# opens an issue to move the kernel to it.
+# opens an issue that records it; moving is the maintainer's decision.
 #
 # Usage: scripts/upstream-sync.sh [--dry-run]
 # Needs: gh (GH_TOKEN or GITHUB_TOKEN with issues: write), jq.
@@ -32,7 +32,7 @@ ensure_label() {
   [[ $dry_run == 1 ]] && return
   gh api "repos/$repo/labels/$label" --silent 2>/dev/null ||
     gh api "repos/$repo/labels" -f name="$label" -f color="1d76db" \
-      -f description="New upstream changes to catch up with" --silent
+      -f description="New upstream changes to record" --silent
 }
 
 # Writes the issue body for one upstream to stdout.
@@ -105,10 +105,10 @@ MD
   local hints
   hints="$(jq -r '
     [.files[].filename] as $f |
-    [ (if any($f[]; test("^README\\.md$")) then "- Upstream `README.md` changed: our README mirrors it section by section; port the change." else empty end),
-      (if any($f[]; test("^docs/")) then "- Upstream `docs/` changed: mirror the matching page in our `docs/`." else empty end),
-      (if any($f[]; test("^\\.github/")) then "- Upstream CI or release workflows changed: check whether ours should follow (see `docs/github-actions.md`)." else empty end),
-      (if any($f[]; test("_test\\.go$")) then "- Upstream tests changed: they may describe behavior we should match or test too." else empty end)
+    [ (if any($f[]; test("^README\\.md$")) then "- Upstream `README.md` changed: note features it newly names." else empty end),
+      (if any($f[]; test("^docs/")) then "- Upstream `docs/` changed: note what they newly describe." else empty end),
+      (if any($f[]; test("^\\.github/")) then "- Upstream CI or release workflows changed: note a difference that matters." else empty end),
+      (if any($f[]; test("_test\\.go$")) then "- Upstream tests changed: they may describe behavior that differs from ours." else empty end)
     ] | .[]' <<<"$cmp")"
   if [[ -n "$hints" ]]; then
     echo "### Hints"
@@ -120,9 +120,11 @@ MD
   cat <<MD
 ### How to close this issue
 
-1. Read each commit and decide what it means for this repository: a change to port, a feature to note, or nothing.
-2. Update the rows it affects in \`docs/comparison/\` (English), and port what applies, in one or more pull requests. Larger work can get its own issue, linked here.
-3. In the last pull request, move \`commit\` for \`$up\` in \`docs/comparison/upstream.json\` to the upstream commit that was reviewed, update "Versions compared" in \`docs/comparison/README.md\`, and write \`Closes #<this issue>\` in its description.
+This issue asks for a record, not for an implementation. Upstream changes are not ported on our own: the maintainer decides which ones to implement and how.
+
+1. Read each commit and note what it adds and how this repository differs today: something we lack, something we do differently, or nothing that concerns us.
+2. Hand that list to the maintainer to decide from.
+3. In one pull request without code changes, bring the rows it affects in \`docs/comparison/\` up to date (English, facts only), move \`commit\` for \`$up\` in \`docs/comparison/upstream.json\` to the upstream commit that was reviewed, update "Versions compared" in \`docs/comparison/README.md\`, and write \`Closes #<this issue>\` in its description.
 
 If upstream moves again before this is closed, this issue is updated in place.
 This issue is opened and updated by \`.github/workflows/upstream-sync.yml\`.
@@ -181,7 +183,9 @@ MD
       | gsub("(?<!`)#(?<n>[0-9]+)"; "`#\(.n)`")) ) + " |"' <<<"$cmp"
   echo
   cat <<MD
-### How to close this issue
+### If the maintainer decides to move
+
+Nothing is moved on our own: the maintainer decides whether and when. Until then this issue stays open as the record. Then:
 
 1. In \`$pin\`, set \`UNKERNEL_RELEASE\` to \`$head\` and \`UNKERNEL_SHA256\` / \`UNKERNEL_SMP_SHA256\` to the new modules' digests.
 2. Compare the modules' imports and exports with the old ones (\`wasm-objdump -x\`); memory pages are generated into \`KernelBundle.ImagePages\`.
@@ -297,7 +301,7 @@ for ((i = 0; i < count; i++)); do
   tags="$(gh api "repos/$up/tags?per_page=100" |
     jq -r --argjson s "$shas" --arg up "$up" '.[] | select(.commit.sha as $c | $s | index($c)) | "- [`\(.name)`](https://github.com/\($up)/releases/tag/\(.name))"')"
 
-  title="Catch up with $up: $ahead new commit(s) (${base:0:7}..${head:0:7})"
+  title="Record changes in $up: $ahead new commit(s) (${base:0:7}..${head:0:7})"
   body="$(render_body "$up" "$branch" "$base" "$head" "$cmp" "$tags")"
   if (( ${#body} > 60000 )); then
     body="${body:0:60000}"$'\n\n(truncated)'
