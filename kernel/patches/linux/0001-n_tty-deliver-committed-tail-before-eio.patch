@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: guitarrapc linuxwasm2cs <linuxwasm2cs@localhost>
+Date: Tue, 22 Dec 2026 12:00:00 +0000
+Subject: [PATCH] n_tty: deliver a committed-but-unflushed tail on peer-close
+ before EIO
+
+A program that writes its final output immediately before exiting on a
+pty can have that last line dropped when the reader is briefly delayed.
+n_tty_read() flushes the flip buffer and re-checks input before it may
+return EIO; but if the program's final write commits AFTER that flush and
+the slave then closes, n_tty_wait_for_input() returns -EIO on
+TTY_OTHER_CLOSED without flushing again, leaving the committed bytes in
+the flip buffer undelivered. The writer's commit happens-before the
+close, so a reader delayed in that window loses the tail. A subsequent
+read would flush and deliver it, so the data is only stranded because the
+consumer stops on the first EIO.
+
+Flush once more and re-check input on TTY_OTHER_CLOSED before giving up:
+if the flush now delivers data, return 1 so the reader consumes it; only
+return -EIO when the buffer is genuinely empty.
+
+Signed-off-by: guitarrapc linuxwasm2cs <linuxwasm2cs@localhost>
+---
+ drivers/tty/n_tty.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tty/n_tty.c b/drivers/tty/n_tty.c
+index e6a0f5b..10c5bd3 100644
+--- a/drivers/tty/n_tty.c
++++ b/drivers/tty/n_tty.c
+@@ -2137,8 +2137,21 @@ static ssize_t n_tty_continue_cookie(struct tty_struct *tty, u8 *kbuf,
+ static int n_tty_wait_for_input(struct tty_struct *tty, struct file *file,
+ 				struct wait_queue_entry *wait, long *timeout)
+ {
+-	if (test_bit(TTY_OTHER_CLOSED, &tty->flags))
++	if (test_bit(TTY_OTHER_CLOSED, &tty->flags)) {
++		/*
++		 * The peer closed, but the program's final write may be
++		 * committed-but-unflushed in the flip buffer: the earlier
++		 * flush in n_tty_read() can run before that write commits,
++		 * and we must not drop it. Flush once more and, if it now
++		 * delivers input, let the reader consume it before EIO.
++		 */
++		up_read(&tty->termios_rwsem);
++		tty_buffer_flush_work(tty->port);
++		down_read(&tty->termios_rwsem);
++		if (input_available_p(tty, 0))
++			return 1;
+ 		return -EIO;
++	}
+ 	if (tty_hung_up_p(file))
+ 		return 0;
+ 	/*
+-- 
+2.43.0
