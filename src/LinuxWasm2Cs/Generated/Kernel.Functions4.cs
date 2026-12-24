@@ -8474,7 +8474,7 @@ internal static partial class F_27
             l5 = (l6 + 12L);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l6 + 2L), 0UL, 2);
             l27 = i2;
-            if ((ulong)l9 >= (ulong)((l5 + (((long)(uint)l27 & 65535L) * 12L)) - 12L)) goto L14;
+            if ((ulong)l9 >= (ulong)((l5 + ((long)(uint)l27 * 12L)) - 12L)) goto L14;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l3, 0UL, 4);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l9, 0UL, 4);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l9 + 4L), 0UL, 2);
@@ -8699,7 +8699,7 @@ internal static partial class F_27
             L51:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l17 = (long)(uint)l28;
-            l14 = (l17 & 65535L);
+            l14 = l17;
             l10 = (l2 + (l14 * 48L));
             l5 = l10;
             l25 = 0;
@@ -9386,7 +9386,7 @@ internal static partial class F_27
             if ((ulong)l2 > (ulong)(-4096L)) goto L26;
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l16, 0UL, 2);
             l28 = i2;
-            j1 = *(long*)W.Ea64G(M, L, (ulong)((l2 + (((long)(uint)l28 & 65535L) * 48L)) + 32L), 0UL, 8);
+            j1 = *(long*)W.Ea64G(M, L, (ulong)((l2 + ((long)(uint)l28 * 48L)) + 32L), 0UL, 8);
             l5 = j1;
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l5 + 2L), 0UL, 2);
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l5 + 4L), 0UL, 2);
@@ -9639,7 +9639,7 @@ internal static partial class F_27
             l6 = j0;
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l2 + 10L), 0UL, 2);
             *(short*)W.Ea64G(M, L, (ulong)(l2 + 58L), 0UL, 2) = (short)i1;
-            l8 = ((((long)(uint)l9 & 65535L) * 12L) + 12L);
+            l8 = (((long)(uint)l9 * 12L) + 12L);
             if (!(l8 != 0L)) goto L8;
             W.Copy(m.Mem0, (ulong)l3, m.Mem0, (ulong)l4, (ulong)l8);
             L8:;
@@ -9999,7 +9999,7 @@ internal static partial class F_27
             L7:;
             i2 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l12, 0UL, 2);
             l3 = i2;
-            l13 = ((l14 + (((long)(uint)l3 & 65535L) * 12L)) - 12L);
+            l13 = ((l14 + ((long)(uint)l3 * 12L)) - 12L);
             j0 = l12;
             if (!((ulong)l13 > (ulong)l15)) goto L9;
             l13 = (((l13 - l2) + 4294967284L) & 4294967295L);
@@ -10208,7 +10208,7 @@ internal static partial class F_27
             if (l33 != 0) goto L10;
             *(int*)W.Ea64G(M, L, (ulong)l5, 140UL, 4) = l34;
             l33 = 0;
-            i0 = F_28.F4904_ext4_ext_search_right(m, l0, l6, (l5 + 140L), (l5 + 128L), 0L, 1342177280);
+            i0 = F_27.F4904_ext4_ext_search_right(m, l0, l6, (l5 + 140L), (l5 + 128L), 0L, 1342177280);
             l31 = i0;
             if (l31 < 0) goto L5;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l5, 128UL, 8);
@@ -10522,7 +10522,7 @@ internal static partial class F_27
             l47 = (l0 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l47, 0UL, 2);
             l48 = i1;
-            if (!((ulong)l49 > (ulong)((long)(uint)l48 & 65535L))) goto L68;
+            if (!((ulong)l49 > (ulong)(long)(uint)l48)) goto L68;
             *(long*)(M + (ulong)l51) = (l52 - 1L);
             l48 = (l48 + 512);
             L68:;
@@ -10622,7 +10622,7 @@ internal static partial class F_27
             l47 = (l0 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l47, 0UL, 2);
             l48 = i1;
-            if (!((ulong)l49 > (ulong)((long)(uint)l48 & 65535L))) goto L87;
+            if (!((ulong)l49 > (ulong)(long)(uint)l48)) goto L87;
             *(long*)(M + (ulong)l51) = (l52 - 1L);
             l48 = (l48 + 512);
             L87:;
@@ -10793,7 +10793,7 @@ internal static partial class F_27
             l47 = (l0 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l47, 0UL, 2);
             l48 = i1;
-            if (!((ulong)l49 > (ulong)((long)(uint)l48 & 65535L))) goto L108;
+            if (!((ulong)l49 > (ulong)(long)(uint)l48)) goto L108;
             *(long*)(M + (ulong)l51) = (l52 - 1L);
             l48 = (l48 + 512);
             L108:;
@@ -10982,7 +10982,7 @@ internal static partial class F_27
             l47 = (l0 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l47, 0UL, 2);
             l48 = i1;
-            if (!((ulong)l49 > (ulong)((long)(uint)l48 & 65535L))) goto L137;
+            if (!((ulong)l49 > (ulong)(long)(uint)l48)) goto L137;
             *(long*)(M + (ulong)l51) = (l52 - 1L);
             l48 = (l48 + 512);
             L137:;
@@ -11250,10 +11250,6 @@ internal static partial class F_27
         }
     }
 
-}
-
-internal static partial class F_28
-{
     internal static int F4904_ext4_ext_search_right(Kernel m, long l0, long l1, long l2, long l3, long l4, int l5)
     {
         unchecked
@@ -11422,6 +11418,10 @@ internal static partial class F_28
         }
     }
 
+}
+
+internal static partial class F_28
+{
     internal static int F4905_ext4_ext_rm_idx(Kernel m, long l0, long l1, long l2, int l3)
     {
         unchecked
@@ -12067,7 +12067,7 @@ internal static partial class F_28
             l21 = l32;
             l27 = (l21 & 65535);
             i2 = (((uint)l27 < (uint)32769) ? l27 : (l27 - 32768));
-            i0 = F_29.F4999_ext4_issue_zeroout(m, l1, ((long)(uint)l28 | (((long)(uint)l23 & 65535L) << (int)32L)), i2);
+            i0 = F_29.F4999_ext4_issue_zeroout(m, l1, ((long)(uint)l28 | ((long)(uint)l23 << (int)32L)), i2);
             if (i0 == 0) goto L58;
             goto L8;
             L58:;
@@ -12235,7 +12235,7 @@ internal static partial class F_28
             *(long*)(M + (ulong)l4 + 336UL) = (((long)(uint)l21 + (j2 | (j3 << (int)32L))) - 1L);
             L73:;
             *(int*)W.Ea64G(M, L, (ulong)l4, 324UL, 4) = l20;
-            i1 = F_28.F4904_ext4_ext_search_right(m, l1, l7, (l4 + 324L), (l4 + 344L), (l4 + 368L), l3);
+            i1 = F_27.F4904_ext4_ext_search_right(m, l1, l7, (l4 + 324L), (l4 + 344L), (l4 + 368L), l3);
             l20 = i1;
             *(int*)W.Ea64G(M, L, (ulong)l4, 364UL, 4) = l20;
             l21 = 0;
@@ -13557,7 +13557,7 @@ internal static partial class F_28
             l3 = (l3 + 1L);
             goto L67;
             L71:;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l6, l11, 0L, l8, l3, l13, l5);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l6, l11, 0L, l8, l3, l13, l5);
             l22 = i0;
             l8 = l7;
             l3 = 1L;
@@ -13567,7 +13567,7 @@ internal static partial class F_28
             l5 = (l5 + 4L);
             if ((ulong)l5 < (ulong)l9) goto L66;
             if (l3 == 0L) goto L45;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l6, l11, 0L, l8, l3, l13, l5);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l6, l11, 0L, l8, l3, l13, l5);
             goto L45;
             L56:;
             l8 = (l3 << (int)32L);
@@ -13597,7 +13597,7 @@ internal static partial class F_28
             goto L82;
             L86:;
             l5 = 0L;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l6, l11, 0L, l9, l7, l14, l3);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l6, l11, 0L, l9, l7, l14, l3);
             l22 = i0;
             l9 = l8;
             l7 = 1L;
@@ -13608,7 +13608,7 @@ internal static partial class F_28
             if ((ulong)l3 < (ulong)l13) goto L81;
             l5 = 0L;
             if (l7 == 0L) goto L76;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l6, l11, 0L, l9, l7, l14, l3);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l6, l11, 0L, l9, l7, l14, l3);
             goto L76;
             L78:;
             j0 = F_29.F4972_ext4_find_shared(m, l11, l21, (l4 + 288L), (l4 + 176L), (l4 + 76L));
@@ -14720,7 +14720,7 @@ internal static partial class F_28
             l15 = (l7 + 8L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l15, 0UL, 2);
             l2 = i1;
-            l13 = ((long)(uint)l2 & 65535L);
+            l13 = (long)(uint)l2;
             l9 = (l7 + (l13 * 48L));
             l12 = (l9 + 16L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
@@ -15187,7 +15187,7 @@ internal static partial class F_28
             l17 = (l11 + 8L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l17, 0UL, 2);
             l24 = i1;
-            l20 = ((long)(uint)l24 & 65535L);
+            l20 = (long)(uint)l24;
             l16 = (l11 + (l20 * 48L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l16 + 16L), 0UL, 8);
             l14 = j0;
@@ -15195,7 +15195,7 @@ internal static partial class F_28
             l18 = (l10 + 8L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l18, 0UL, 2);
             l27 = i1;
-            l13 = ((long)(uint)l27 & 65535L);
+            l13 = (long)(uint)l27;
             l8 = (l10 + (l13 * 48L));
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l8 + 16L), 0UL, 8);
             l12 = j0;
@@ -21585,7 +21585,7 @@ internal static partial class F_28
             l5 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l7 - 128L), 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L8;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l7, l4);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l7, l4);
             goto L6;
             L8:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l7, 2);
@@ -26817,10 +26817,6 @@ internal static partial class F_28
         }
     }
 
-}
-
-internal static partial class F_29
-{
     internal static int F4970_ext4_ind_trans_blocks(Kernel m, long l0, int l1)
     {
         unchecked
@@ -26914,6 +26910,10 @@ internal static partial class F_29
         }
     }
 
+}
+
+internal static partial class F_29
+{
     internal static long F4972_ext4_find_shared(Kernel m, long l0, int l1, long l2, long l3, long l4)
     {
         unchecked
@@ -27184,8 +27184,8 @@ internal static partial class F_29
             L31:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l0 = l4;
-            l2 = l7;
-            l1 = l3;
+            l1 = l7;
+            l2 = l3;
             j0 = (long)*(uint*)W.Ea64G(M, L, (ulong)l6, 0UL, 4);
             l4 = j0;
             if (!(l4 == 0L)) goto L35;
@@ -27193,24 +27193,24 @@ internal static partial class F_29
             goto L34;
             L35:;
             l7 = 1L;
-            if (!(l2 == 0L)) goto L37;
+            if (!(l1 == 0L)) goto L37;
             l3 = l6;
             goto L32;
             L37:;
-            if ((l0 + l2) != l4) goto L33;
-            l7 = (l2 + 1L);
+            if ((l0 + l1) != l4) goto L33;
+            l7 = (l1 + 1L);
             j0 = l0;
             L34:;
             l4 = j0;
             goto L32;
             L33:;
             l3 = l6;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l10, l9, l8, l0, l2, l1, l6);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l10, l9, l8, l0, l1, l2, l6);
             l5 = i0;
             if (l5 == 0) goto L32;
             l4 = l0;
-            l7 = l2;
-            l3 = l1;
+            l7 = l1;
+            l3 = l2;
             goto L30;
             L32:;
             l6 = (l6 + 4L);
@@ -27219,7 +27219,7 @@ internal static partial class F_29
             L30:;
             if (l5 != 0) goto L29;
             if (l7 == 0L) goto L29;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l10, l9, l8, l4, l7, l3, l6);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l10, l9, l8, l4, l7, l3, l6);
             l5 = i0;
             L29:;
             if (l14 != 0) goto L26;
@@ -28446,8 +28446,8 @@ internal static partial class F_29
             j0 = *(long*)W.Ea64G(M, L, (ulong)(j0 + 104L), 0UL, 8);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(j0 + 96L), 0UL, 1);
             if ((i0 & 64) == 0) goto L6;
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
-            l7 = (int)(short)i0;
+            i0 = (int)*(short*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
+            l7 = i0;
             if (l7 < (-28672)) goto L7;
             if ((l7 & (-4096)) == (-24576)) goto L7;
             if ((l7 & 61440) != 16384) goto L6;
@@ -29650,7 +29650,7 @@ internal static partial class F_29
             l19 = (l0 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l19, 0UL, 2);
             l21 = i1;
-            if (!((ulong)l20 > (ulong)((long)(uint)l21 & 65535L))) goto L60;
+            if (!((ulong)l20 > (ulong)(long)(uint)l21)) goto L60;
             *(long*)(M + (ulong)l22) = (l23 - 1L);
             l21 = (l21 + 512);
             L60:;
@@ -30824,7 +30824,7 @@ internal static partial class F_29
             l12 = i0;
             j0 = *(long*)(M + (ulong)l10);
             if (!((j0 & 524288L) == 0L)) goto L55;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, 1);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, 1);
             goto L53;
             L55:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, 1);
@@ -30967,7 +30967,7 @@ internal static partial class F_29
             l6 = (l6 + 1L);
             goto L77;
             L81:;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l2, l0, 0L, l7, l6, l3, l4);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l2, l0, 0L, l7, l6, l3, l4);
             l15 = i0;
             l7 = l9;
             l6 = 1L;
@@ -30977,7 +30977,7 @@ internal static partial class F_29
             l4 = (l4 + 4L);
             if ((ulong)l4 < (ulong)l10) goto L76;
             if (l6 == 0L) goto L73;
-            i0 = F_29.F4971_ext4_clear_blocks(m, l2, l0, 0L, l7, l6, l3, l4);
+            i0 = F_28.F4971_ext4_clear_blocks(m, l2, l0, 0L, l7, l6, l3, l4);
             goto L73;
             L75:;
             j0 = F_29.F4972_ext4_find_shared(m, l0, l16, (l1 + 128L), (l1 + 32L), (l1 + 28L));
@@ -33971,7 +33971,7 @@ internal static partial class F_29
             l29 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l13, 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L20;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l4, l30);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l4, l30);
             goto L18;
             L20:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l4, l30);
@@ -35759,7 +35759,7 @@ internal static partial class F_29
             l5 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l16, 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L22;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, l6);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, l6);
             goto L20;
             L22:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, l6);
@@ -35776,7 +35776,7 @@ internal static partial class F_29
             l5 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l16, 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L25;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, l7);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, l7);
             goto L23;
             L25:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, 1);
@@ -35793,7 +35793,7 @@ internal static partial class F_29
             l5 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l16, 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L28;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, l6);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, l6);
             goto L26;
             L28:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, 1);
@@ -36948,7 +36948,7 @@ internal static partial class F_29
             l2 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l0 - 128L), 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L2;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, l1);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, l1);
             goto L0;
             L2:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, 1);
@@ -37735,7 +37735,7 @@ internal static partial class F_29
             j0 = *(long*)(M + (ulong)l2);
             L0:;
             l1 = (int)l3;
-            F_20.F3420_inode_set_flags(m, l0, ((((((((l1 >>> 3) & 5) | ((l1 >>> 1) & 8)) | ((l1 >>> 6) & 2)) | ((l1 >>> 10) & 64)) | ((l1 << 3) & 16384)) | ((l1 >>> 15) & 32768)) | ((l1 >>> 4) & 65536)), 114767);
+            F_19.F3420_inode_set_flags(m, l0, ((((((((l1 >>> 3) & 5) | ((l1 >>> 1) & 8)) | ((l1 >>> 6) & 2)) | ((l1 >>> 10) & 64)) | ((l1 << 3) & 16384)) | ((l1 >>> 15) & 32768)) | ((l1 >>> 4) & 65536)), 114767);
             return;
         }
     }
@@ -38301,7 +38301,7 @@ internal static partial class F_29
             *(long*)(M + (ulong)l7 + 112UL) = j1;
             j1 = *(long*)(M + (ulong)l7 + 168UL);
             *(long*)(M + (ulong)l7 + 120UL) = j1;
-            F_20.F3422_inode_set_ctime_to_ts(m, (l7 + 144L), l5, (l7 + 112L));
+            F_19.F3422_inode_set_ctime_to_ts(m, (l7 + 144L), l5, (l7 + 112L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)(l6 + 8L), 0UL, 4);
             l15 = i0;
             l18 = (l5 + 544L);
@@ -39470,7 +39470,7 @@ internal static partial class F_29
             l2 = i0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l0 - 128L), 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L2;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l0, l1);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l0, l1);
             goto L0;
             L2:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l0, 1);
@@ -40292,7 +40292,7 @@ internal static partial class F_29
             l12 = (l8 - 128L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l12, 0UL, 8);
             if (!((j0 & 524288L) == 0L)) goto L10;
-            i0 = F_29.F4970_ext4_ind_trans_blocks(m, l8, l24);
+            i0 = F_28.F4970_ext4_ind_trans_blocks(m, l8, l24);
             goto L8;
             L10:;
             i0 = F_27.F4901_ext4_ext_index_trans_blocks(m, l8, 1);
@@ -41069,10 +41069,6 @@ internal static partial class F_29
         }
     }
 
-}
-
-internal static partial class F_30
-{
     internal static int F5060_ext4_da_write_begin(Kernel m, long l0, long l1, long l2, int l3, long l4, long l5)
     {
         unchecked
@@ -41250,6 +41246,10 @@ internal static partial class F_30
         }
     }
 
+}
+
+internal static partial class F_30
+{
     internal static int F5061_ext4_da_write_end(Kernel m, long l0, long l1, long l2, int l3, int l4, long l5, long l6)
     {
         unchecked
@@ -54407,7 +54407,7 @@ internal static partial class F_30
             *(int*)W.Ea64G(M, L, (ulong)l18, 0UL, 4) = l3;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l23, 0UL, 1);
             l5 = i0;
-            l21 = ((long)(uint)l5 & 255L);
+            l21 = (long)(uint)l5;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l34, 0UL, 8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)(j0 + 840L), 0UL, 8);
             l27 = j0;
@@ -58489,7 +58489,7 @@ internal static partial class F_31
             l31 = (l1 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l31, 0UL, 2);
             l33 = i1;
-            if (!((ulong)l32 > (ulong)((long)(uint)l33 & 65535L))) goto L172;
+            if (!((ulong)l32 > (ulong)(long)(uint)l33)) goto L172;
             *(long*)(M + (ulong)l34) = (l35 - 1L);
             l33 = (l33 + 512);
             L172:;
@@ -69337,7 +69337,7 @@ internal static partial class F_31
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             l31 = (l32 & 3L);
             if (!(l31 == 0L)) goto L26;
-            j1 = ((l32 == 0L) ? l34 : ((l32 + (((long)(uint)l36 & 255L) << (int)3L)) + 40L));
+            j1 = ((l32 == 0L) ? l34 : ((l32 + ((long)(uint)l36 << (int)3L)) + 40L));
             j1 = *(long*)W.Ea64G(M, L, (ulong)j1, 0UL, 8);
             goto L24;
             L26:;
@@ -78859,7 +78859,7 @@ internal static partial class F_32
             *(long*)W.Ea64G(M, L, (ulong)(l0 + 72L), 0UL, 8) = j1;
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l13 + 254L), 0UL, 2);
             l24 = i1;
-            l3 = ((long)(uint)l24 & 65535L);
+            l3 = (long)(uint)l24;
             *(long*)W.Ea64G(M, L, (ulong)l8, 0UL, 8) = l3;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l20, 0UL, 8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)(j0 + 104L), 0UL, 8);
@@ -83095,13 +83095,9 @@ internal static partial class F_32
             if (!(l6 == 0)) goto L16;
             F_32.F5220___ext4_warning(m, l0, 316352L, 6483, 316471L, 0L);
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)l4, 0UL, 1);
-            if (!((i0 & 2) != 0)) goto L18;
-            i0 = (-30);
-            goto L17;
-            L18:;
+            if (!((i0 & 2) == 0)) goto L18;
             *(int*)W.Ea64G(M, L, (ulong)(l4 + 8L), 0UL, 4) = 0;
-            i0 = 0;
-            L17:;
+            L18:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l4 + 40L), 0UL, 8);
             l2 = j0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l4 + 32L), 0UL, 8);
@@ -86305,7 +86301,7 @@ internal static partial class F_33
             *(long*)(M + (ulong)l5 + 72UL) = 0L;
             *(long*)(M + (ulong)l5 + 104UL) = 0L;
             *(long*)(M + (ulong)l5 + 96UL) = 0L;
-            F_20.F3422_inode_set_ctime_to_ts(m, (l5 + 80L), l4, (l5 - (-64L)));
+            F_19.F3422_inode_set_ctime_to_ts(m, (l5 + 80L), l4, (l5 - (-64L)));
             *(long*)W.Ea64G(M, L, (ulong)(l4 + 288L), 0UL, 8) = 1L;
             goto L5;
             L6:;
@@ -86760,7 +86756,7 @@ internal static partial class F_33
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l1 + 1L), 0UL, 1);
             l8 = i0;
             if ((uint)((l8 - 1) & 255) > (uint)9) goto L3;
-            l4 = ((long)(uint)l8 & 255L);
+            l4 = (long)(uint)l8;
             if (((1L << (int)l4) & 929L) != 0L) goto L3;
             j0 = *(long*)W.Ea64G(M, L, (ulong)((l4 << (int)3L) + 320976L), 0UL, 8);
             l4 = j0;
@@ -87400,7 +87396,7 @@ internal static partial class F_33
             *(long*)(M + (ulong)l6 + 32UL) = 0L;
             *(long*)(M + (ulong)l6 + 72UL) = 0L;
             *(long*)(M + (ulong)l6 + 64UL) = 0L;
-            F_20.F3422_inode_set_ctime_to_ts(m, (l6 + 48L), l4, (l6 + 24L));
+            F_19.F3422_inode_set_ctime_to_ts(m, (l6 + 48L), l4, (l6 + 24L));
             *(long*)W.Ea64G(M, L, (ulong)(l4 + 288L), 0UL, 8) = 1L;
             *(long*)W.Ea64G(M, L, (ulong)(l4 + 88L), 0UL, 8) = (long)(uint)l22;
             *(int*)W.Ea64G(M, L, (ulong)(l4 + 112L), 0UL, 4) = 0;
@@ -87893,7 +87889,7 @@ internal static partial class F_33
             l6 = (j0 + l10);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)(l8 + 2L), 0UL, 2);
             l18 = i0;
-            l7 = (((long)(uint)l18 & 65535L) - l10);
+            l7 = ((long)(uint)l18 - l10);
             if (!(l7 != 0L)) goto L31;
             W.Copy(m.Mem0, (ulong)(l6 + l11), m.Mem0, (ulong)l6, (ulong)l7);
             L31:;
@@ -88244,7 +88240,7 @@ internal static partial class F_33
             l6 = (l4 >>> (int)32L);
             *(long*)(M + (ulong)l3 + 144UL) = l6;
             *(long*)(M + (ulong)l3 + 88UL) = l6;
-            F_20.F3422_inode_set_ctime_to_ts(m, (l3 + 128L), l1, (l3 + 88L));
+            F_19.F3422_inode_set_ctime_to_ts(m, (l3 + 128L), l1, (l3 + 88L));
             *(long*)W.Ea64G(M, L, (ulong)(l1 + 288L), 0UL, 8) = (l4 & 4294967295L);
             if (!(l7 == 0)) goto L8;
             if (l4 != 1L) goto L6;
@@ -89305,7 +89301,7 @@ internal static partial class F_33
             l25 = (l1 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l25, 0UL, 2);
             l26 = i1;
-            if (!((ulong)l30 > (ulong)((long)(uint)l26 & 65535L))) goto L71;
+            if (!((ulong)l30 > (ulong)(long)(uint)l26)) goto L71;
             *(long*)(M + (ulong)l31) = (l32 - 1L);
             l26 = (l26 + 512);
             L71:;
@@ -89347,7 +89343,7 @@ internal static partial class F_33
             l25 = (l1 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l25, 0UL, 2);
             l26 = i1;
-            if (!((ulong)l30 > (ulong)((long)(uint)l26 & 65535L))) goto L75;
+            if (!((ulong)l30 > (ulong)(long)(uint)l26)) goto L75;
             *(long*)(M + (ulong)l31) = (l32 - 1L);
             l26 = (l26 + 512);
             L75:;
@@ -90480,7 +90476,7 @@ internal static partial class F_33
             l18 = (l1 + 128L);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l18, 0UL, 2);
             l20 = i1;
-            if (!((ulong)l19 > (ulong)((long)(uint)l20 & 65535L))) goto L43;
+            if (!((ulong)l19 > (ulong)(long)(uint)l20)) goto L43;
             *(long*)(M + (ulong)l21) = (l22 - 1L);
             l20 = (l20 + 512);
             L43:;
@@ -94682,8 +94678,8 @@ internal static partial class F_33
             l11 = (l1 - 96L);
             j0 = *(long*)W.Ea64G(M, L, (ulong)l11, 0UL, 8);
             if (j0 != l11) goto L1;
-            i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
-            l2 = (int)(short)i0;
+            i0 = (int)*(short*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
+            l2 = i0;
             if (l2 < (-28672)) goto L6;
             if ((l2 & (-4096)) == 16384) goto L6;
             if ((l2 & 61440) == 40960) goto L6;
