@@ -24,7 +24,7 @@ UNKERNEL_SMP_SHA256=${UNKERNEL_SMP_SHA256:-39989e29104ca630eeeecc370f903150cbed5
 # (patches and options). KERNEL_BUILD counts the builds of one release: a change under kernel/ takes
 # the next number, since a tag names one build.
 KERNEL_REPO=${KERNEL_REPO:-guitarrapc/linuxwasm2cs}
-KERNEL_BUILD=${KERNEL_BUILD:-2}
+KERNEL_BUILD=${KERNEL_BUILD:-3}
 KERNEL_TAG=${KERNEL_TAG:-kernel-${UNKERNEL_RELEASE#v}-wasm64-${KERNEL_BUILD}}
 KERNEL_ASSET=${KERNEL_ASSET:-unkernel-up-wasm64.wasm}
 KERNEL_SHA256=${KERNEL_SHA256:-b829cc586b1f17a4a3afd2bba845e9119e28a16327733d1966a23212b9b39e54}
