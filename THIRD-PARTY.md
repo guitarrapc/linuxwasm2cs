@@ -40,10 +40,10 @@ Its complete source, at the revisions built:
   [8c60aa6](https://github.com/pithings/unkernel/tree/8c60aa603a3e57e385b2abc7217702faf9a6cf81)),
   whose source `.github/workflows/kernel.yml` builds the kernels translated
   (`vmlinux`, wasm64, UP and SMP; this repository's prerelease
-  `kernel-0.3.0-261211-8c60aa6-wasm64-2`: `unkernel-up-wasm64.wasm`, SHA-256
-  `b829cc586b1f17a4a3afd2bba845e9119e28a16327733d1966a23212b9b39e54`, and
+  `kernel-0.3.0-261211-8c60aa6-wasm64-3`: `unkernel-up-wasm64.wasm`, SHA-256
+  `e2ad7714c558ce9d6f656ac8c345539dec4f84679de5941d7380da6a023954d3`, and
   `unkernel-smp-wasm64.wasm`, SHA-256
-  `6b5c5e89cb4f8dab1e8ec7aa9b8afc022829301303044ba945a6ca1368515ae3`), with
+  `d30afe1e12fd402fc570fd53ab3afd705fca64ef600e6b5f2df4f41f70afc361`), with
   the initramfs and command line of its assets `unkernel-up.wasm` (SHA-256
   `00c447f7a6ff672b773d002b7e917982f436cf188a5a858f680d78798e084b69`) and
   `unkernel-smp.wasm` (SHA-256

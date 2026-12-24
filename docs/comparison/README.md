@@ -17,8 +17,8 @@ They are updated together with the code.
 | Project | Version |
 | --- | --- |
 | goccy/linuxwasm2go | v0.4.0 (c66e192, 2026-12-23): the bundle of goccy/linux-wasm v0.4.0, translated by wasm2go v0.9.1. Rows that name an older version were measured on it |
-| linuxwasm2cs | v0.22.0 (`LinuxWasm2Cs` 0.22.0): wasm2cs v0.23.2. Measured numbers are from v0.2.0 (wasm2cs 8b7e4ae) unless a row names a later version |
-| The kernel | unkernel v0.3.0-261211-8c60aa6's kernel, wasm64 (memory64 and table64, up to 64 GiB), built from source. linuxwasm2go: the SMP kernel as goccy/linux-wasm v0.4.0 builds it (v0.3.0 and v0.3.1: the single-CPU kernel). linuxwasm2cs (v0.20.0 on): the UP and SMP kernels as `.github/workflows/kernel.yml` builds them (v0.22.0: the prerelease `kernel-0.3.0-261211-8c60aa6-wasm64-2`, with the changes under `kernel/`); before, the 32-bit release assets `unkernel-up.wasm` and `unkernel-smp.wasm` |
+| linuxwasm2cs | v0.23.0 (`LinuxWasm2Cs` 0.23.0): wasm2cs v0.23.2. Measured numbers are from v0.2.0 (wasm2cs 8b7e4ae) unless a row names a later version |
+| The kernel | unkernel v0.3.0-261211-8c60aa6's kernel, wasm64 (memory64 and table64, up to 64 GiB), built from source. linuxwasm2go: the SMP kernel as goccy/linux-wasm v0.4.0 builds it (v0.3.0 and v0.3.1: the single-CPU kernel). linuxwasm2cs (v0.20.0 on): the UP and SMP kernels as `.github/workflows/kernel.yml` builds them (v0.23.0: the prerelease `kernel-0.3.0-261211-8c60aa6-wasm64-3`, with the changes under `kernel/`); before, the 32-bit release assets `unkernel-up.wasm` and `unkernel-smp.wasm` |
 
 ## Symbols
 

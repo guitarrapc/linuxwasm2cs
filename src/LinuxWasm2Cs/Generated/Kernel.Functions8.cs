@@ -13,6 +13,39 @@ public sealed unsafe partial class Kernel
 {
 internal static partial class F_54
 {
+    internal static int F8546_virtio_gpu_driver_init(Kernel m)
+    {
+        unchecked
+        {
+            long l0 = 0L;
+            int l1 = 0;
+            int i0 = 0;
+            long j0 = 0L;
+            byte* M = m.Mem0.Base;
+            ulong L = m.Mem0.Limit;
+            j0 = m.G0;
+            l0 = (j0 - 32L);
+            m.G0 = l0;
+            i0 = *(int*)W.Ea64G(M, L, (ulong)1626048L, 0UL, 4);
+            if (i0 == 0) goto L0;
+            j0 = *(long*)(M + (ulong)1626040L);
+            if (j0 != 0L) goto L0;
+            *(long*)W.Ea64G(M, L, (ulong)(l0 + 16L), 0UL, 8) = 468614L;
+            *(int*)W.Ea64G(M, L, (ulong)l0, 8UL, 4) = 476;
+            *(long*)(M + (ulong)l0) = 468549L;
+            F_6.F1165__printk(m, 468520L, l0);
+            F_1.F263_panic(m, 468609L, 0L);
+            throw W.Unreachable();
+            L0:;
+            *(long*)W.Ea64G(M, L, (ulong)1625896L, 0UL, 8) = 0L;
+            *(long*)(M + (ulong)1625888L) = 468656L;
+            i0 = F_56.F8800_driver_register(m, 1625880L);
+            l1 = i0;
+            m.G0 = (l0 + 32L);
+            return l1;
+        }
+    }
+
     internal static int F8547_virtio_gpu_probe(Kernel m, long l0)
     {
         unchecked
@@ -2341,7 +2374,7 @@ internal static partial class F_54
             if (!(l16 == 0)) goto L350;
             return 0;
             L350:;
-            F_55.F8553_virtio_gpu_deinit(m, l9);
+            F_54.F8553_virtio_gpu_deinit(m, l9);
             L227:;
             F_51.F8141_drm_dev_put(m, l9);
             L0:;
@@ -2540,7 +2573,7 @@ internal static partial class F_54
             L2:;
             m.G0 = (l2 + 80L);
             L1:;
-            F_55.F8553_virtio_gpu_deinit(m, l0);
+            F_54.F8553_virtio_gpu_deinit(m, l0);
             F_51.F8141_drm_dev_put(m, l0);
             return;
         }
@@ -2716,10 +2749,6 @@ internal static partial class F_54
         }
     }
 
-}
-
-internal static partial class F_55
-{
     internal static int F8552_virtio_gpu_pm_notifier(Kernel m, long l0, long l1, long l2)
     {
         unchecked
@@ -2834,6 +2863,10 @@ internal static partial class F_55
         }
     }
 
+}
+
+internal static partial class F_55
+{
     internal static void F8554_virtio_gpu_release(Kernel m, long l0)
     {
         unchecked
@@ -7712,7 +7745,7 @@ internal static partial class F_55
         unchecked
         {
             long j0 = 0L;
-            j0 = F_54.F8460_drm_gem_shmem_get_sg_table(m, l0);
+            j0 = F_53.F8460_drm_gem_shmem_get_sg_table(m, l0);
             return j0;
         }
     }
@@ -15679,9 +15712,9 @@ internal static partial class F_55
             long j0 = 0L, j1 = 0L;
             byte* M = m.Mem0.Base;
             ulong L = m.Mem0.Limit;
-            F_56.F8772_wait_for_device_probe(m);
+            F_55.F8772_wait_for_device_probe(m);
             *(byte*)W.Ea64G(M, L, (ulong)11408312L, 0UL, 1) = (byte)1;
-            F_56.F8772_wait_for_device_probe(m);
+            F_55.F8772_wait_for_device_probe(m);
             j0 = *(long*)W.Ea64G(M, L, (ulong)11408192L, 0UL, 8);
             l0 = j0;
             j1 = *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8);
@@ -19330,10 +19363,6 @@ internal static partial class F_55
         }
     }
 
-}
-
-internal static partial class F_56
-{
     internal static int F8771_bus_uevent_filter(Kernel m, long l0)
     {
         unchecked
@@ -19521,6 +19550,10 @@ internal static partial class F_56
         }
     }
 
+}
+
+internal static partial class F_56
+{
     internal static int F8775_device_bind_driver(Kernel m, long l0)
     {
         unchecked
@@ -21093,7 +21126,7 @@ internal static partial class F_56
             l11 = i0;
             if (!(l11 == 2)) goto L22;
             F_6.F1114_mutex_unlock(m, 11408232L);
-            F_56.F8772_wait_for_device_probe(m);
+            F_55.F8772_wait_for_device_probe(m);
             goto L17;
             L22:;
             *(int*)W.Ea64G(M, L, (ulong)l6, 0UL, 4) = 4;
@@ -29450,14 +29483,14 @@ internal static partial class F_56
             l8 = i0;
             if (l8 != 0) goto L3;
             if (!(l0 >= 0)) goto L6;
-            i0 = F_94.F14443_idr_alloc(m, 1630072L, l1, l0, (l0 + 1), 3264);
+            i0 = F_93.F14443_idr_alloc(m, 1630072L, l1, l0, (l0 + 1), 3264);
             l0 = i0;
             if (l0 != (-28)) goto L4;
             F_6.F1114_mutex_unlock(m, 11408880L);
             l8 = (-17);
             goto L3;
             L6:;
-            i0 = F_94.F14443_idr_alloc(m, 1630072L, l1, 0, 0, 3264);
+            i0 = F_93.F14443_idr_alloc(m, 1630072L, l1, 0, 0, 3264);
             l0 = i0;
             L4:;
             F_6.F1114_mutex_unlock(m, 11408880L);
@@ -33133,7 +33166,7 @@ internal static partial class F_56
             l6 = (-12);
             goto L0;
             L2:;
-            i0 = F_94.F14443_idr_alloc(m, 1630824L, l3, 0, 0, 3264);
+            i0 = F_93.F14443_idr_alloc(m, 1630824L, l3, 0, 0, 3264);
             l7 = i0;
             if (!(l7 < 0)) goto L5;
             l6 = l7;
@@ -36938,7 +36971,7 @@ internal static partial class F_57
             l1 = (l0 + l2);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
             l26 = i1;
-            l10 = ((long)(uint)l26 & 65535L);
+            l10 = (long)(uint)l26;
             l8 = (l3 - l10);
             l1 = (l1 + 2L);
             l27 = (l27 & 15);
@@ -37154,7 +37187,7 @@ internal static partial class F_57
             l1 = (l0 + l2);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l1, 0UL, 2);
             l26 = i1;
-            l10 = ((long)(uint)l26 & 65535L);
+            l10 = (long)(uint)l26;
             l5 = (l4 - l10);
             l1 = (l1 + 2L);
             l27 = (l27 & 15);
@@ -37372,7 +37405,7 @@ internal static partial class F_57
             l4 = (l2 + l6);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l4, 0UL, 2);
             l27 = i1;
-            l10 = ((long)(uint)l27 & 65535L);
+            l10 = (long)(uint)l27;
             l5 = (l9 - l10);
             l26 = (l26 & 15);
             l6 = (long)(uint)l26;
@@ -37672,7 +37705,7 @@ internal static partial class F_57
             l2 = (l0 + l3);
             i1 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l2, 0UL, 2);
             l26 = i1;
-            l10 = ((long)(uint)l26 & 65535L);
+            l10 = (long)(uint)l26;
             l5 = (l6 - l10);
             l27 = (l27 & 15);
             l3 = (long)(uint)l27;
@@ -39055,7 +39088,7 @@ internal static partial class F_57
             i0 = F_57.F9018_kwshm_pin(m, l0, l1, j2, l2);
             l3 = i0;
             if (l3 != 0) goto L6;
-            i0 = F_94.F14444_idr_alloc_cyclic(m, 1630848L, l5, 1, 2147483647, 3264);
+            i0 = F_93.F14444_idr_alloc_cyclic(m, 1630848L, l5, 1, 2147483647, 3264);
             l3 = i0;
             if (!(l3 >= 0)) goto L8;
             *(int*)W.Ea64G(M, L, (ulong)l5, 0UL, 4) = l3;
@@ -46372,14 +46405,10 @@ internal static partial class F_57
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l0 + 116L), 0UL, 4);
             l6 = (l5 - i1);
             if ((uint)l6 > (uint)13) goto L13;
-            if (!((uint)l5 < (uint)14)) goto L15;
-            i0 = 9;
-            goto L14;
-            L15:;
+            if (!((uint)l5 >= (uint)14)) goto L15;
             j0 = F_65.F10538___pskb_pull_tail(m, l0, (14 - l6));
             if (j0 != 0L) goto L13;
-            i0 = 0;
-            L14:;
+            L15:;
             F_67.F10708_netdev_core_stats_inc(m, l1, 8);
             F_65.F10515_sk_skb_reason_drop(m, l0);
             goto L12;
@@ -49958,7 +49987,7 @@ internal static partial class F_57
             i0 = 5;
             L126:;
             l10 = i0;
-            i1 = F_67.F10690_call_netdevice_notifiers(m, 15L, l0);
+            i1 = F_66.F10690_call_netdevice_notifiers(m, 15L, l0);
             l1 = (i1 & (-32769));
             i0 = ((l1 > 1) ? (1 - l1) : 0);
             l1 = i0;
@@ -49994,7 +50023,7 @@ internal static partial class F_57
             F_66.F10687_netdev_info(m, l2, 595771L, (l5 + 80L));
             L142:;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l3 + 2064L), 0UL, 8);
-            i0 = F_67.F10690_call_netdevice_notifiers(m, 16L, j1);
+            i0 = F_66.F10690_call_netdevice_notifiers(m, 16L, j1);
             goto L30;
             L100:;
             l4 = 0L;
@@ -58753,10 +58782,7 @@ internal static partial class F_58
             l4 = j0;
             if (!(l4 != 0L)) goto L23;
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)l4, Tli_i); i0 = ((delegate*<object, long, int, int>)ce.Fn)(ce.Instance, l1, l2); }
-            goto L22;
             L23:;
-            i0 = l2;
-            L22:;
             L21:;
             l4 = (l3 + 914L);
             *(byte*)W.Ea64G(M, L, (ulong)l4, 0UL, 1) = (byte)l2;
@@ -64011,7 +64037,7 @@ internal static partial class F_58
             if (l5 == 0L) goto L90;
             i0 = *(int*)W.Ea64G(M, L, (ulong)(l5 + 480L), 0UL, 4);
             if (i0 != 0) goto L90;
-            F_60.F9495_link_peers_report(m, l9, l5);
+            F_59.F9495_link_peers_report(m, l9, l5);
             L90:;
             l9 = (l6 + 220L);
             i0 = (int)*(ushort*)W.Ea64G(M, L, (ulong)l9, 0UL, 2);
@@ -67079,10 +67105,6 @@ internal static partial class F_58
         }
     }
 
-}
-
-internal static partial class F_59
-{
     internal static long F9306_dma_map_single_attrs(Kernel m, long l0, long l1, long l2, int l3)
     {
         unchecked
@@ -67136,6 +67158,10 @@ internal static partial class F_59
         }
     }
 
+}
+
+internal static partial class F_59
+{
     internal static int F9308_unlink1(Kernel m, long l0, long l1, int l2)
     {
         unchecked
@@ -67325,7 +67351,7 @@ internal static partial class F_59
             if (l1 == 0L) goto L9;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l1 + 4L), 0UL, 1);
             l14 = i0;
-            l10 = ((long)(uint)l14 & 255L);
+            l10 = (long)(uint)l14;
             l7 = (l5 + 240L);
             L10:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
@@ -67882,7 +67908,7 @@ internal static partial class F_59
             m.G0 = l2;
             F_6.F1111_mutex_lock(m, 11409512L);
             l1 = l0;
-            i0 = F_94.F14443_idr_alloc(m, 1633256L, l1, 1, 64, 3264);
+            i0 = F_93.F14443_idr_alloc(m, 1633256L, l1, 1, 64, 3264);
             l7 = i0;
             if (!(l7 < 0)) goto L13;
             j1 = *(long*)W.Ea64G(M, L, (ulong)1632904L, 0UL, 8);
@@ -69420,7 +69446,7 @@ internal static partial class F_59
             goto L141;
             L151:;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l5 + 8L), 0UL, 8);
-            j1 = F_59.F9306_dma_map_single_attrs(m, j1, l3, 8L, 1);
+            j1 = F_58.F9306_dma_map_single_attrs(m, j1, l3, 8L, 1);
             l3 = j1;
             *(long*)W.Ea64G(M, L, (ulong)(l4 + 152L), 0UL, 8) = l3;
             if (l3 != (-1L))
@@ -69563,7 +69589,7 @@ internal static partial class F_59
             goto L142;
             L171:;
             j1 = *(long*)W.Ea64G(M, L, (ulong)(l5 + 8L), 0UL, 8);
-            j1 = F_59.F9306_dma_map_single_attrs(m, j1, l3, (long)(uint)l12, l1);
+            j1 = F_58.F9306_dma_map_single_attrs(m, j1, l3, (long)(uint)l12, l1);
             l3 = j1;
             *(long*)W.Ea64G(M, L, (ulong)(l4 + 104L), 0UL, 8) = l3;
             if (!(l3 == (-1L))) goto L173;
@@ -69649,7 +69675,7 @@ internal static partial class F_59
             if (!(j0 == 0L)) goto L5;
             return (-43);
             L5:;
-            i0 = F_59.F9307_usb_hcd_unlink_urb(m, l0, (-104));
+            i0 = F_58.F9307_usb_hcd_unlink_urb(m, l0, (-104));
             return i0;
         }
     }
@@ -69681,7 +69707,7 @@ internal static partial class F_59
             l2 = (l0 + 20L);
             i1 = *(int*)W.Ea64G(M, L, (ulong)l2, 0UL, 4);
             *(int*)(M + (ulong)l2) = (i1 + 1);
-            i0 = F_59.F9307_usb_hcd_unlink_urb(m, l0, (-2));
+            i0 = F_58.F9307_usb_hcd_unlink_urb(m, l0, (-2));
             l0 = (l0 + 16L);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 0UL, 4);
             if (!(i0 != 0)) goto L2;
@@ -69777,7 +69803,7 @@ internal static partial class F_59
             if (j0 == 0L) goto L0;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l0 + 72L), 0UL, 8);
             if (j0 == 0L) goto L0;
-            i0 = F_59.F9307_usb_hcd_unlink_urb(m, l0, (-2));
+            i0 = F_58.F9307_usb_hcd_unlink_urb(m, l0, (-2));
             l0 = (l0 + 16L);
             i0 = *(int*)W.Ea64G(M, L, (ulong)l0, 0UL, 4);
             if (i0 == 0) goto L0;
@@ -70664,7 +70690,7 @@ internal static partial class F_59
             l3 = j1;
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l3 + 4L), 0UL, 1);
             l9 = i1;
-            if ((ulong)l5 < (ulong)((long)(uint)l9 & 255L)) goto L2;
+            if ((ulong)l5 < (ulong)(long)(uint)l9) goto L2;
             if (l9 == 0) goto L1;
             L3:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
@@ -70708,7 +70734,7 @@ internal static partial class F_59
             l6 = (l6 + 1L);
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l3 + 4L), 0UL, 1);
             l9 = i1;
-            if ((ulong)l6 < (ulong)((long)(uint)l9 & 255L)) goto L3;
+            if ((ulong)l6 < (ulong)(long)(uint)l9) goto L3;
             if (l9 == 0) goto L1;
             l2 = 152L;
             l5 = (l0 + 640L);
@@ -71426,7 +71452,7 @@ internal static partial class F_59
             L9:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l7 + 4L), 0UL, 1);
             l26 = i0;
-            l2 = ((long)(uint)l26 & 255L);
+            l2 = (long)(uint)l26;
             j0 = F_15.F2697___kmalloc_noprof(m, (l2 << (int)3L), 3072);
             l9 = j0;
             if (!(l9 == 0L)) goto L12;
@@ -71494,7 +71520,7 @@ internal static partial class F_59
             l15 = (l7 + 24L);
             l19 = (l7 + 408L);
             l20 = (l7 + 152L);
-            l21 = ((long)(uint)l26 & 255L);
+            l21 = (long)(uint)l26;
             l22 = (l10 + 264L);
             l23 = (l6 + 52L);
             L30:;
@@ -71657,7 +71683,7 @@ internal static partial class F_59
             l5 = 0L;
             if (l26 == 0) goto L53;
             l2 = (l7 + 152L);
-            l3 = ((long)(uint)l26 & 255L);
+            l3 = (long)(uint)l26;
             L56:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             j1 = *(long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8);
@@ -71706,7 +71732,7 @@ internal static partial class F_59
             l25 = 0;
             if (l26 == 0) goto L0;
             l15 = (l5 + 152L);
-            l14 = ((long)(uint)l26 & 255L);
+            l14 = (long)(uint)l26;
             l11 = (l0 + 176L);
             l4 = 0L;
             L63:;
@@ -71982,7 +72008,6 @@ internal static partial class F_59
         {
             long l1 = 0L;
             long l2 = 0L;
-            int l3 = 0;
             int i0 = 0;
             long j0 = 0L;
             byte* M = m.Mem0.Base;
@@ -71995,15 +72020,10 @@ internal static partial class F_59
             if (!((i0 & 1) != 0)) goto L1;
             l0 = (l1 + 80L);
             i0 = F_26.F4765_internal_create_group(m, l0, 1, 611392L);
-            l3 = i0;
-            if (!(l3 >= 0)) goto L3;
+            if (!(i0 >= 0)) goto L3;
             F_26.F4733_sysfs_notify(m, l0, 611440L);
             F_94.F14489_kobject_uevent(m, l0, 2);
-            i0 = 0;
-            goto L2;
             L3:;
-            i0 = l3;
-            L2:;
             L1:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8);
             F_6.F1114_mutex_unlock(m, (j0 + 136L));
@@ -82480,13 +82500,13 @@ internal static partial class F_59
             L18:;
             l2 = (l2 + 8L);
             l5 = (l5 + 1L);
-            if ((ulong)l5 < (ulong)((long)(uint)l10 & 255L)) goto L16;
+            if ((ulong)l5 < (ulong)(long)(uint)l10) goto L16;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l0 + 617L), 0UL, 1);
             l9 = i0;
             L15:;
             l4 = (l4 + 680L);
             l3 = (l3 + 1L);
-            if ((ulong)l3 < (ulong)((long)(uint)l9 & 255L)) goto L13;
+            if ((ulong)l3 < (ulong)(long)(uint)l9) goto L13;
             goto L3;
             L12:;
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l1 + 24L), 0UL, 4);
@@ -83650,10 +83670,6 @@ internal static partial class F_59
         }
     }
 
-}
-
-internal static partial class F_60
-{
     internal static int F9494_match_location(Kernel m, long l0, long l1)
     {
         unchecked
@@ -83692,7 +83708,7 @@ internal static partial class F_60
             i0 = *(int*)W.Ea64G(M, L, (ulong)(l0 + 480L), 0UL, 4);
             i1 = *(int*)W.Ea64G(M, L, (ulong)(l1 + 480L), 0UL, 4);
             if (i0 != i1) goto L2;
-            F_60.F9495_link_peers_report(m, l1, l0);
+            F_59.F9495_link_peers_report(m, l1, l0);
             return 1;
             L2:;
             l3 = (l3 + 1);
@@ -83815,6 +83831,10 @@ internal static partial class F_60
         }
     }
 
+}
+
+internal static partial class F_60
+{
     internal static long F9498_location_show(Kernel m, long l0, long l1, long l2)
     {
         unchecked
@@ -85297,7 +85317,7 @@ internal static partial class F_60
             L18:;
             l11 = i0;
             if (l11 != 0) goto L17;
-            i0 = F_94.F14444_idr_alloc_cyclic(m, 1637112L, l3, 1, 2147483647, 2080);
+            i0 = F_93.F14444_idr_alloc_cyclic(m, 1637112L, l3, 1, 2147483647, 2080);
             l11 = i0;
             if (!(l11 < 0)) goto L20;
             F_58.F9303_usb_hcd_unlink_urb_from_ep(m, l1);
@@ -85837,53 +85857,53 @@ internal static partial class F_60
             i0 = *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4);
             l5 = i0;
             j0 = l4;
-            if (!(l1 >= 64)) goto L45;
+            if (!(l1 >= 64)) goto L46;
             i1 = (((l5 & (-65536)) | l3) | 512);
             goto L44;
-            L45:;
+            L46:;
             i1 = (l5 & (-1559));
             L44:;
             l1 = i1;
             *(int*)W.Ea64G(M, L, (ulong)j0, 0UL, 4) = (l1 | 16);
-            if (!(l3 == 0)) goto L48;
+            if (!(l3 == 0)) goto L49;
             *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4) = ((l1 & (-1048593)) | 1048576);
-            goto L46;
-            L48:;
+            goto L47;
+            L49:;
             *(byte*)W.Ea64G(M, L, (ulong)(l7 + 13L), 0UL, 1) = (byte)0;
             *(short*)W.Ea64G(M, L, (ulong)(l7 + 11L), 0UL, 2) = (short)256;
             i0 = F52_wasm_driver_usb_port_op(m, l2, 1);
             l1 = i0;
-            if (l1 == 0) goto L49;
+            if (l1 == 0) goto L50;
             *(short*)W.Ea64G(M, L, (ulong)(l7 + 12L), 0UL, 2) = (short)0;
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l7 + 10L), 0UL, 1);
             l3 = i1;
             l4 = (l7 + ((long)(uint)(l3 << 2) & 4L));
             i0 = *(int*)W.Ea64G(M, L, (ulong)l4, 0UL, 4);
             l2 = i0;
-            if ((l2 & 16) == 0) goto L49;
+            if ((l2 & 16) == 0) goto L50;
             l2 = (l2 & (-1048593));
             *(int*)(M + (ulong)l4) = (l2 | 1048576);
-            if (l1 <= 0) goto L49;
+            if (l1 <= 0) goto L50;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l7 + 9L), 0UL, 1);
-            if (i0 != 1) goto L49;
+            if (i0 != 1) goto L50;
             l1 = (l2 | 1048578);
             *(int*)(M + (ulong)l4) = l1;
-            if (!((l3 & 1) == 0)) goto L51;
+            if (!((l3 & 1) == 0)) goto L52;
             i4 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l7 + 8L), 0UL, 1);
             l2 = i4;
             i2 = ((l2 == 3) ? 1024 : 0);
             i1 = ((l2 == 1) ? 512 : i2);
             *(int*)(M + (ulong)l4) = (i1 | l1);
-            L51:;
+            L52:;
             *(byte*)W.Ea64G(M, L, (ulong)(l7 + 11L), 0UL, 1) = (byte)1;
-            L49:;
-            L46:;
+            L50:;
+            L47:;
             goto L7;
             L37:;
-            if (!(l11 > 63)) goto L53;
+            if (!(l11 > 63)) goto L54;
             l10 = (-32);
             goto L7;
-            L53:;
+            L54:;
             i0 = *(int*)W.Ea64G(M, L, (ulong)l6, 0UL, 4);
             l1 = i0;
             if ((l1 & 2) == 0) goto L7;
@@ -86849,7 +86869,7 @@ internal static partial class F_60
             l6 = (l6 + 1L);
             i1 = (int)*(byte*)W.Ea64G(M, L, (ulong)l5, 0UL, 1);
             l9 = i1;
-            if ((ulong)l6 < (ulong)((long)(uint)l9 & 255L)) goto L4;
+            if ((ulong)l6 < (ulong)(long)(uint)l9) goto L4;
             L3:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 8L), 0UL, 8);
             j0 = *(long*)W.Ea64G(M, L, (ulong)(j0 + 256L), 0UL, 8);
@@ -86875,7 +86895,7 @@ internal static partial class F_60
             L18:;
             l1 = (l1 + 8L);
             l3 = (l3 + 1L);
-            if ((ulong)l3 < (ulong)((long)(uint)l9 & 255L)) goto L16;
+            if ((ulong)l3 < (ulong)(long)(uint)l9) goto L16;
             L15:;
             j0 = *(long*)W.Ea64G(M, L, (ulong)(l2 + 24L), 0UL, 8);
             l1 = j0;
@@ -87804,7 +87824,7 @@ internal static partial class F_60
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             j1 = *(long*)W.Ea64G(M, L, (ulong)l5, 0UL, 8);
             l6 = j1;
-            i0 = F_94.F14443_idr_alloc(m, 1637176L, l6, 0, 512, 3264);
+            i0 = F_93.F14443_idr_alloc(m, 1637176L, l6, 0, 512, 3264);
             l20 = i0;
             if (!(l20 < 0)) goto L137;
             if (l1 == 0L) goto L132;
@@ -94981,7 +95001,7 @@ internal static partial class F_60
             L2:;
             l0 = (l0 + 88L);
             l2 = (l2 + 1L);
-            if ((ulong)l2 < (ulong)((long)(uint)l8 & 255L)) goto L1;
+            if ((ulong)l2 < (ulong)(long)(uint)l8) goto L1;
             L0:;
             i0 = (int)*(byte*)W.Ea64G(M, L, (ulong)(l1 + 2L), 0UL, 1);
             if (!(i0 != 0)) goto L4;
@@ -99302,7 +99322,7 @@ internal static partial class F_60
             l1 = (l4 - 1L);
             j2 = *(long*)W.Ea64G(M, L, (ulong)(l2 + (l1 << (int)3L)), 0UL, 8);
             l7 = (l7 & 1);
-            i0 = F_61.F9728_input_bits_to_string(m, (l6 + (long)l3), i1, j2, l7);
+            i0 = F_60.F9728_input_bits_to_string(m, (l6 + (long)l3), i1, j2, l7);
             l3 = (i0 + l3);
             if (l3 != 0) goto L3;
             if (!((ulong)l4 >= (ulong)2L)) goto L5;
@@ -99310,7 +99330,7 @@ internal static partial class F_60
             L6:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             j2 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
-            i0 = F_61.F9728_input_bits_to_string(m, l6, l11, j2, l7);
+            i0 = F_60.F9728_input_bits_to_string(m, l6, l11, j2, l7);
             l3 = i0;
             if (!(l3 != 0)) goto L8;
             l1 = (l4 - 2L);
@@ -99847,7 +99867,7 @@ internal static partial class F_60
             l3 = (4096 - l2);
             i1 = ((l3 > 0) ? l3 : 0);
             j2 = *(long*)W.Ea64G(M, L, (ulong)l1, 0UL, 8);
-            i0 = F_61.F9728_input_bits_to_string(m, (l0 + (long)l2), i1, j2, l4);
+            i0 = F_60.F9728_input_bits_to_string(m, (l0 + (long)l2), i1, j2, l4);
             l3 = (i0 + l2);
             l2 = 0;
             if (!(l3 != 0)) goto L3;
@@ -100518,7 +100538,7 @@ internal static partial class F_60
             L3:;
             if (m.__steps.InterruptPending) m.__steps.TakeInterrupt();
             j2 = *(long*)W.Ea64G(M, L, (ulong)l2, 0UL, 8);
-            i0 = F_61.F9728_input_bits_to_string(m, (l4 + 32L), 18, j2, (l3 & 1));
+            i0 = F_60.F9728_input_bits_to_string(m, (l4 + 32L), 18, j2, (l3 & 1));
             if (i0 != 0) goto L2;
             l2 = (l2 - 8L);
             l6 = (l1 + 1L);
@@ -100550,10 +100570,6 @@ internal static partial class F_60
         }
     }
 
-}
-
-internal static partial class F_61
-{
     internal static int F9724_input_proc_handlers_open(Kernel m, long l0, long l1)
     {
         unchecked
@@ -100671,6 +100687,10 @@ internal static partial class F_61
         }
     }
 
+}
+
+internal static partial class F_61
+{
     internal static void F9729_input_dev_poller_start(Kernel m, long l0)
     {
         unchecked
@@ -111579,30 +111599,6 @@ internal static partial class F_61
             j2 = *(long*)W.Ea64G(M, L, (ulong)(l0 + 912L), 0UL, 8);
             { ref TableEntry ce = ref m.Tab0.Callee((ulong)j2, Tll_i); i0 = ((delegate*<object, long, long, int>)ce.Fn)(ce.Instance, j0, l2); }
             return i0;
-        }
-    }
-
-    internal static void F9886_v4l_print_event_subscription(Kernel m, long l0, int l1)
-    {
-        unchecked
-        {
-            long l2 = 0L;
-            long l3 = 0L;
-            int i1 = 0;
-            long j0 = 0L;
-            byte* M = m.Mem0.Base;
-            ulong L = m.Mem0.Limit;
-            j0 = m.G0;
-            l2 = (j0 - 16L);
-            m.G0 = l2;
-            j0 = *(long*)W.Ea64G(M, L, (ulong)l0, 0UL, 8);
-            l3 = j0;
-            i1 = *(int*)W.Ea64G(M, L, (ulong)(l0 + 8L), 0UL, 4);
-            *(int*)W.Ea64G(M, L, (ulong)l2, 8UL, 4) = i1;
-            *(long*)(M + (ulong)l2) = l3;
-            F_6.F1165__printk(m, 702632L, l2);
-            m.G0 = (l2 + 16L);
-            return;
         }
     }
 
