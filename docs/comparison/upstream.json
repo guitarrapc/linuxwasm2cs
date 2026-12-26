@@ -3,7 +3,7 @@
     {
       "repository": "goccy/linuxwasm2go",
       "branch": "main",
-      "commit": "c66e1929cfbd74fd7b9b4e3154695012e9b08274"
+      "commit": "6f80d4309bf56ef1ef96187626edb5129c3a85b5"
     },
     {
       "repository": "pithings/unkernel",

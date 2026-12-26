@@ -8,7 +8,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | --- | --- | --- |
 | Where the kernel is translated | in goccy/linux-wasm's CI; this repository vendors the result | here: `scripts/gen-kernel.sh`, output committed and regenerated in CI to check it |
 | Converter | wasm2go, chosen by linux-wasm | wasm2cs, from the `external/wasm2cs` submodule |
-| Kernels | unkernel SMP, wasm64, built from source by linux-wasm (v0.4.0; UP before) | unkernel UP and SMP, wasm64, built from source by `kernel.yml` with the changes under `kernel/` (`scripts/patch-unkernel.sh`: tagged user addresses, Android's options on SMP, #73) |
+| Kernels | unkernel SMP, wasm64, built from source by linux-wasm (v0.4.0; UP before), since v0.5.0 with the x86-64 front end of unkernel's branch `x86-exp` | unkernel UP and SMP, wasm64, built from source by `kernel.yml` with the changes under `kernel/` (`scripts/patch-unkernel.sh`: tagged user addresses, Android's options on SMP, #73) |
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
 | Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides (`__multi3`; `crc32c` with the CRC32 instructions on x64 and arm64, #65), `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
 | Compiled by | the consumer's `go build` | here, by Roslyn without analyzers or source generators (#52), functions in nested classes compiled in parallel (#53); consumers get IL and ReadyToRun images |
@@ -20,7 +20,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | | linuxwasm2go | linuxwasm2cs |
 | --- | --- | --- |
 | Functions | 15,398 | 15,395; v0.22.0: 15,738 (UP), 20,322 (SMP) |
-| Layout | root package + `base` + `p0`–`p115` (v0.4.0; since v0.3.1 a package holds at most 64 KiB of wasm function bodies), one Go module again | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
+| Layout | root package + `base` + `p0`–`p138` (v0.5.0; `p115` in v0.4.0; since v0.3.1 a package holds at most 64 KiB of wasm function bodies), one Go module again | one class per kernel (`Kernel`, `KernelSmp`) with its functions in nested classes of ~64 KiB of wasm (`F_0`, `F_1`, …), split over files of ~4 MiB |
 | Per architecture | pure Go, amd64 assembly, arm64 assembly | one IL assembly for every platform |
 | Size | 426 MiB of Go and assembly (SMP, v0.4.0; the UP kernel ~480 MiB in v0.3.1, 679 MiB before wasm2go v0.8.1) | C# 67 MB (UP) + 90 MB (SMP); IL ~18 + 24 MB (v0.22.0) |
 | Calls between parts | `//go:linkname` aliases | ordinary static calls |
