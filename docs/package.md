@@ -53,13 +53,21 @@ are unchanged: they already passed pointers as i64.
 
 `scripts/patch-unkernel.sh` applies what is under `kernel/` before the build:
 
-- `kernel/patches/linux` and `kernel/patches/kwemu`, on both kernels: user
+- `wasm-take-tagged-user-addresses.patch` (`kernel/patches/linux`) and
+  `kernel/patches/kwemu`, on both kernels: user
   code may use addresses with a tag in the top byte, as on arm64 (TBI0), and
   system calls take them after `prctl(PR_SET_TAGGED_ADDR_CTRL)`. Android's
   allocator tags every heap pointer. kwemu takes the tag off only where an
   access misses its TLB, so other programs do not pay for it. A host with a
   CPU engine of its own in `kw_run`'s slot has to do the same for its data
   accesses.
+- `0001-n_tty-deliver-committed-tail-before-eio.patch`, on both kernels: a
+  terminal's reader gets what a program wrote just before it exited, and only
+  then the end of file (since 0.23.0).
+- `wasm-native-acquire-release.patch`: `smp_load_acquire()` and
+  `smp_store_release()` are wasm's own atomic loads and stores, which takes
+  fewer fences. The script also moves the build to Binaryen 134.a, as earlier
+  versions delete every fence (since 0.23.0).
 - `kernel/android.config`, on the SMP kernel only: Binder and binderfs, dma-buf
   heaps, BPF system calls, cgroup controllers, IPv6, IPsec, traffic control,
   legacy iptables and uinput, which AOSP's init, netd and framework ask for.
