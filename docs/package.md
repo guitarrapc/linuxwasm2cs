@@ -206,8 +206,8 @@ dotnet run -c Release --project scripts/minopts-calls -- --baseline scripts/mino
 
 ## Releases
 
-Pushing the tag `v<Version>` stages the package on nuget.org (trusted
-publishing; a person promotes it there) and publishes a GitHub release, which also carries `linuxwasm2cs.sha256`.
+Pushing the tag `v<Version>` publishes the package on nuget.org (trusted
+publishing) and a GitHub release, which also carries `linuxwasm2cs.sha256`.
 The release job signs a SLSA build-provenance attestation of the `.nupkg` and
 `linuxwasm2cs.sha256`; check a downloaded release asset with
 

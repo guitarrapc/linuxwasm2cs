@@ -12,7 +12,7 @@ How each is made and what the generated code looks like, in short. What each giv
 | JIT hook slots | linux-wasm's `kwslots` rewrites the wasm | wasm2cs's `--table-calls` while translating (no rewrite) |
 | Main options | gcasm (amd64/arm64 assembly + pure Go), step budget, guarded memory | guarded memory, `--wasi`, `--table-calls`, C# overrides (`__multi3`; `crc32c` with the CRC32 instructions on x64 and arm64, #65), `--gate` on kwemu's own JIT (UP: runs only where the runtime has dynamic code, so NativeAOT drops it; SMP: left out, its hosts offer no JIT); UP: `--interrupt-checks`; SMP: step budget at loop headers, `--ordered-memory` |
 | Compiled by | the consumer's `go build` | here, by Roslyn without analyzers or source generators (#52), functions in nested classes compiled in parallel (#53); consumers get IL and ReadyToRun images |
-| Release | a commit and a module tag | a `v*` tag: CI packs, stages it on nuget.org (a person promotes it) and attests it |
+| Release | a commit and a module tag | a `v*` tag: CI packs, attests it and pushes it to nuget.org |
 | Provenance | the release's attestation is verified | unkernel's attestation verified on input, and `kernel.yml`'s on the wasm64 kernels it builds from that release's source; each release attests its own `.nupkg` |
 
 ## The generated code

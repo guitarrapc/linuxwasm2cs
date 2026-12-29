@@ -207,16 +207,15 @@ jobs:
           fi
       # SLSA build provenance of the release's assets, signed for this workflow at the tag:
       # `gh attestation verify <file> -R guitarrapc/linuxwasm2cs`. nuget.org adds its repository
-      # signature to the package it serves, so verify the GitHub release's copy (or the one from
-      # the staging push), not nuget.org's.
+      # signature to the package it serves, so verify the GitHub release's copy, not nuget.org's.
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4.2.2
         with:
           subject-path: |
             artifacts/*.nupkg
             artifacts/linuxwasm2cs.sha256
-      # nuget.org, staged: the package goes to the staging group linuxwasm2cs-v<version> and becomes
-      # public only when a person promotes it on nuget.org. No API key is stored: NuGet/login trades
+      # nuget.org: the package is public as soon as the push is accepted, and a version there cannot
+      # be replaced. No API key is stored: NuGet/login trades
       # the job's OIDC token for a short-lived key under the trusted publishing policy for this
       # workflow (ci.yml), for the nuget.org account in the SYNCED_NUGET_USER secret (no secret, no push).
       # The step tests only whether the secret is empty and never prints its value.
@@ -226,23 +225,24 @@ jobs:
         env:
           SYNCED_NUGET_USER: ${{ secrets.SYNCED_NUGET_USER }}
         run: |
-          if [ -z "$SYNCED_NUGET_USER" ]; then echo "::warning::SYNCED_NUGET_USER is not set: nothing staged on nuget.org"; echo "set=false" >> "$GITHUB_OUTPUT"; else echo "set=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$SYNCED_NUGET_USER" ]; then echo "::warning::SYNCED_NUGET_USER is not set: nothing pushed to nuget.org"; echo "set=false" >> "$GITHUB_OUTPUT"; else echo "set=true" >> "$GITHUB_OUTPUT"; fi
       - name: NuGet login (OIDC)
         if: ${{ steps.nuget-user.outputs.set == 'true' }}
         id: nuget-login
         uses: NuGet/login@v1.2.0
         with:
           user: ${{ secrets.SYNCED_NUGET_USER }}
-      - name: Stage on nuget.org
+      # --skip-duplicate: a run started again after the push (or a tag pushed again) leaves the
+      # version nuget.org already has and goes on to the GitHub release.
+      - name: Push to nuget.org
         if: ${{ steps.nuget-user.outputs.set == 'true' }}
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           TAG: ${{ github.ref_name }}
         run: |
-          dotnet package stage push "artifacts/LinuxWasm2Cs.${TAG#v}.nupkg" \
+          dotnet nuget push "artifacts/LinuxWasm2Cs.${TAG#v}.nupkg" \
             --source https://api.nuget.org/v3/index.json \
-            --api-key "$NUGET_API_KEY" --group "linuxwasm2cs-$TAG"
-          echo "::notice::staged on nuget.org in the group linuxwasm2cs-$TAG: promote it there to publish"
+            --api-key "$NUGET_API_KEY" --skip-duplicate
       - name: GitHub release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
